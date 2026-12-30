@@ -10,7 +10,9 @@ EN.anotar("TXP:nota", () => EN.textos("nota", {titulo: a => propio(TITULOS, a, "
 // armado. Un texto que en castellano es una función puede ser acá un texto, y al revés no. No llevan inglés las claves que no se ven (ESTRUCTURA) ni
 // las que lx, ly, ux y uy, que en inglés son la clave de las palabras de cruce.js
 const ESTRUCTURA = new Set(["id", "tabla", "x", "y", "espera", "desde", "nuevo", "yAuto", "sec", "icono", "titulo", "c", "t", "tipo", "filas", "la", "lb", "mejor", "baja", "dec", "pre",
-  "col", "clave", "lx", "ly", "ux", "uy", "frec", "dek"]);
+  "col", "clave", "lx", "ly", "ux", "uy", "frec", "dek",
+  // las de los de series que no son texto (lo que calculan, dibujan e inician), y texto, que sale de oraciones. fichas, csv y oraciones van aparte, en EN.articulo
+  "tablas", "cuentas", "graficos", "dib", "iniciar", "texto", "fichas", "csv", "oraciones"]);
 const mezclar = (es, en, donde) => {
   const mal = t => { throw new Error(`datina, inglés: ${donde} ${t} (scripts/en/partes/)`); };
   if (Array.isArray(es)) { if (!Array.isArray(en) || en.length !== es.length) mal(`tiene ${es.length} textos en castellano y ${en?.length ?? 0} en inglés`); }
@@ -25,5 +27,17 @@ const mezclar = (es, en, donde) => {
     else es[k] = w;
   }
 };
-EN.articulo = (id, en) => EN.anotar("TXP:art:" + id, () => { mezclar(TXP["art:" + id], typeof en === "function" ? en() : en, id); return {[id]: true}; });
+// los de series: en fichas y csv, que son pares [archivo o ficha, texto], el inglés es la lista de los textos, y oraciones recibe las mismas cuentas que en
+// castellano. Las dos se arman cada vez y se mezclan, así el control de la forma vale para lo que salga con los datos de ese día
+const pares = (es, en, donde) => { mezclar(es.map(x => x[1]), en ?? [], donde); return es.map(([k], i) => [k, en[i]]); };
+EN.articulo = (id, f) => EN.anotar("TXP:art:" + id, () => {
+  const es = TXP["art:" + id], {fichas, csv, oraciones, ...en} = typeof f === "function" ? f() : f;
+  if (!es.oraciones !== !oraciones) throw new Error(`datina, inglés: ${id} ${oraciones ? "tiene de más" : "no tiene"} oraciones (scripts/en/partes/)`);
+  if (oraciones) {
+    es.fichas = pares(es.fichas, fichas, id + ".fichas"); es.csv = pares(es.csv, csv, id + ".csv");
+    const o = es.oraciones; es.oraciones = k => { const t = o(k); mezclar(t, oraciones(k), id + ".oraciones"); return t; };
+  }
+  mezclar(es, en, id);
+  return {[id]: true};
+});
 })();

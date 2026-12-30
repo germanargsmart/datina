@@ -518,7 +518,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **La prueba**: `scripts/recorrido_relaciones.mjs` recorre todos los estados de la página (más de 1.200) en cada idioma y `prueba_ingles_paginas.mjs relaciones` los compara: los mismos enlaces, las mismas cifras y nada en castellano. Suelto, sirve para comparar el castellano antes y después de un cambio.
 - **Vocabulario**: organismo es *organization*, archivo *file*, ficha *chart*, "alimenta" *feeds*, "depende de" *affiliation* (hay dominios públicos, países y universidades). El resto y lo que revisó el editor: `ingles/revision_editor_32.md`.
 
-**Los artículos, primera tanda: los 9 cruces (30 de diciembre de 2026, rama `claude/ingles-articulos`)**: `a-pobreza-desocupacion`, `a-alquiler-pobreza`, `a-viviendas-alquiler`, `a-atn-presupuesto`, `a-exportaciones-empleo`, `a-cloacas-mortalidad`, `a-cobertura-esperanza`, `a-internet-aprender` y `a-inversion-aprender`, enteros en inglés. Los 17 de series siguen en castellano. El castellano no cambia: los 26 artículos se compararon antes y después, con 180 estados.
+**Los artículos, primera tanda: los 9 cruces (30 de diciembre de 2026, rama `claude/ingles-articulos`)**: `a-pobreza-desocupacion`, `a-alquiler-pobreza`, `a-viviendas-alquiler`, `a-atn-presupuesto`, `a-exportaciones-empleo`, `a-cloacas-mortalidad`, `a-cobertura-esperanza`, `a-internet-aprender` y `a-inversion-aprender`, enteros en inglés. Los de series van en las tandas que siguen. El castellano no cambia: los 26 artículos se compararon antes y después, con 180 estados.
 
 - **El código**: en `scripts/partes/articulos.js`, las cuentas y los umbrales quedan una sola vez y las oraciones comunes de los cruces pasan a `CR`, enteras y como funciones. Cada artículo entrega sus textos con `textosDe("art:<id>", a)` antes de calcular, y ahí los reemplaza el inglés.
 - **El inglés**: `scripts/en/partes/cruce.js` (las oraciones de `CR`), `indicadores.js` (los nombres y las unidades, los mismos de Cruces), `articulo.js` (lo común a todos los artículos) y un archivo por artículo, `a-<id>.js`, con la misma forma que su entrada de `ART`. Uno que falta, que sobra o una lista con otra cantidad frena el armado.
@@ -530,13 +530,21 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **"Artículos con este dato"** sigue sin ir en las fichas en inglés: queda para cuando estén todos.
 - **Vocabulario** y lo que revisó el editor: `ingles/revision_editor_33.md`.
 
+**Los artículos, segunda tanda: siete de series (30 de diciembre de 2026, rama `claude/ingles-articulos-2`)**: `a-dolar-inversion`, `a-compras-dolares`, `a-turismo-dolar`, `a-nafta-dolares`, `a-exportaciones-dolar`, `a-salario-real` y `a-canasta-regiones` (con su calculadora), enteros en inglés. Quedan diez de series en castellano. El castellano no cambia: los 26 artículos se compararon antes y después.
+
+- **El código**: cada uno de los siete separa las cuentas (`cuentas()`, que da los números y las condiciones) de las oraciones (`oraciones(k)`), y los rótulos de cada gráfico van en `rot`. `textoSerie` los junta. El inglés reemplaza `oraciones` y `rot`, nunca las cuentas.
+- **Lo compartido** (`SER` en `articulos.js`): las oraciones sobre dos relaciones, los límites, los trimestres y los meses. Su inglés está en `scripts/en/partes/serie.js`, con las ayudas que usan los siete (dólares, "less than in", el sentido de un cambio, la respuesta corta). Tiene su propia huella, `serie`.
+- **El control de la forma** se hace en cada estado: si una sección en inglés tiene más o menos piezas que la castellana, el artículo avisa en vez de salir mal.
+- **Qué frases no salen nunca en la prueba**: `node scripts/recorrido_articulos.mjs --ramas sitio a-<id>` lo mide en Chrome. En los siete no queda ninguna (sí el error interno de una edad que no se entiende, en la calculadora).
+- **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_34.md`.
+
 **Cómo se pasa un artículo nuevo**:
 
 1. Guardar lo que muestra el castellano: `node scripts/recorrido_articulos.mjs sitio ANTES.json`, con la salida fuera del repositorio.
-2. En un artículo de series (`ART_SERIE`), dejar cada texto en su entrada como texto o función, sin oraciones armadas de a pedazos en el código. Volver a correr el recorrido y comparar (`--comparar ANTES.json DESPUES.json`): 0 diferencias. Las claves que no se ven y no llevan inglés están en `ESTRUCTURA` de `scripts/en/partes/articulo.js`: puede haber que sumar alguna.
+2. En un artículo de series (`ART_SERIE`), dejar cada texto en su entrada como texto o función, sin oraciones armadas de a pedazos en el código. Volver a correr el recorrido y comparar (`--comparar ANTES.json DESPUES.json`): 0 diferencias. Las claves que no se ven y no llevan inglés están en `ESTRUCTURA` de `scripts/en/partes/articulo.js`: puede haber que sumar alguna. El modelo es cualquiera de los siete de la segunda tanda: `cuentas()`, `oraciones(k)`, `graficos` y `rot`.
 3. Escribir `scripts/en/partes/a-<id>.js` con `EN.articulo("a-<id>", () => ({...}))` y las mismas claves.
-4. Sumarlo a `"paginas"` de `textos.json`: `titulo` (el mismo de `"articulos"`), `descripcion`, `resumen` (lo que lee) y `partes_en` (`"articulo"`, los comunes que use y el suyo). Un cruce lleva también `"indicadores"` y `"cruce"`.
-5. Sumar a `ESCENARIOS` los cambios de datos que hagan salir cada frase condicional.
+4. Sumarlo a `"paginas"` de `textos.json`: `titulo` (el mismo de `"articulos"`), `descripcion`, `resumen` (lo que lee) y `partes_en` (`"articulo"`, los comunes que use y el suyo). Un cruce lleva también `"indicadores"` y `"cruce"`, y uno de series, `"serie"`.
+5. Sumar a `ESCENARIOS` los cambios de datos que hagan salir cada frase condicional, y controlar con `--ramas` que no quede ninguna.
 6. `python scripts/ingles.py --anotar`, que tiene que nombrar solo lo nuevo, el armado, `node scripts/prueba_ingles_paginas.mjs a-<id> articulos inicio`, `python scripts/prueba_ingles.py` y la revisión del editor. El peso nuevo, con `node scripts/peso_paginas.mjs --guardar-nuevas`.
 
 ## Decisiones del autor (28 de noviembre de 2026)

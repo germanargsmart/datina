@@ -591,13 +591,32 @@ ART.forEach(a => {
 const DL = R.dolar;
 const r100 = r => Math.round(r * 100) / 100, fz = fuerza, ab = r => Math.abs(r100(r));
 const ORD_T = ["1.er", "2.º", "3.er", "4.º"], triCorto = r => `${ORD_T[r.trimestre - 1]} trim. ${r.anio}`;
-const pctAbs = v => pct(Math.abs(v));
+const pctAbs = v => pct(Math.abs(v)), masPct = v => (v > 0 ? "+" : "") + pct(v), ejePct = v => n0(v) + "%";
+// un cambio que se muestra como cero ("no cambió", "lo mismo") no es ni suba ni baja: -1, 0 o 1, con la misma regla que cambioPct
+const sentido = v => Math.round(Math.abs(v) * 10) === 0 ? 0 : v < 0 ? -1 : 1;
 const PLURAL = {"fuerte": "fuertes", "moderada": "moderadas", "débil": "débiles", "casi nula": "casi nulas"};
-// dos relaciones a la vez: "las dos relaciones son débiles" o "la primera relación es fuerte y la segunda, moderada"
-const dosRel = (r1, r2) => fz(r1) === fz(r2) ? `las dos relaciones son ${PLURAL[fz(r1)]}` : `la primera relación es ${fz(r1)} y la segunda, ${fz(r2)}`;
-// el final del texto de los límites para comprar dólares al tipo de cambio oficial, que repiten los artículos del dólar (un hecho fijo,
-// como en FIJOS de 03). Los años enteros que abarcaron los calcula 02
-const LIMITES = "septiembre de 2019 y abril de 2025";
+// Los artículos que ya están separados para la edición en inglés (docs/roadmap/INGLES.md, segunda tanda, 30 de diciembre de 2026) tienen, en lugar de
+// texto(): cuentas(), con todas las cuentas y los umbrales, una sola vez, oraciones(k), que las recibe y solo escribe, graficos, lo que no es texto de cada
+// sección, en el mismo orden, y rot, los rótulos de cada gráfico, que su dibujo recibe como tercer dato. En inglés se reemplazan oraciones y rot
+// (scripts/en/partes/), y lo que comparten, que es SER (scripts/en/partes/serie.js).
+const SER = textosDe("serie", {
+  // dos relaciones a la vez: "las dos relaciones son débiles" o "la primera relación es fuerte y la segunda, moderada"
+  dosRel: (r1, r2) => fz(r1) === fz(r2) ? `las dos relaciones son ${PLURAL[fz(r1)]}` : `la primera relación es ${fz(r1)} y la segunda, ${fz(r2)}`,
+  // el final del texto de los límites para comprar dólares al tipo de cambio oficial, que repiten los artículos del dólar (un hecho fijo,
+  // como en FIJOS de 03). Los años enteros que abarcaron los calcula 02
+  limites: "septiembre de 2019 y abril de 2025",
+  // el período de un punto o de una fila: "1.er trim. 2025" y "octubre de 2026"
+  tri: triCorto, mes: mesPer,
+});
+// la caja de la calculadora de la canasta (a-canasta-regiones), que completa su iniciar
+const calcCanasta = ({calc: L}) => `<div class="calc" id="calc-canasta"><label class="selector-ficha"><span>${L.region}</span><select class="calc-region">` +
+  T.canasta_regiones.map(r => `<option value="${r.codigo}">${L.enLista(r.region)}</option>`).join("") + `</select></label>` +
+  `<fieldset class="calc-personas"><legend>${L.quienes}</legend><ol class="calc-lista"></ol>` +
+  `<button type="button" class="boton chico calc-sumar">${L.sumar}</button></fieldset>` +
+  // F9 (plan de mejora, 1 de noviembre de 2026): con el ingreso del hogar, si queda bajo la línea de pobreza o de indigencia. No se guarda ni se envía
+  `<label class="selector-ficha calc-ingreso"><span>${L.ingreso}</span><input type="number" min="0" step="1000" inputmode="numeric" class="calc-ingreso-in"></label>` +
+  `<p class="calc-res" aria-live="polite"></p></div>`;
+const textoSerie = a => { const t = a.oraciones(a.cuentas()); return {...t, secciones: t.secciones.map((s, i) => ({...a.graficos[i], ...s}))}; };
 const ART_SERIE = [{
   // 1 de diciembre de 2026 (pedido del autor: "un artículo en Historias", después de ver los informes con la versión 2023 de Maddison): cuánto se
   // alejó la Argentina de los países ricos, con la Maddison Project Database, una base académica (excepción declarada a la fuente nacional,
@@ -1368,9 +1387,12 @@ const ART_SERIE = [{
   csv: [["salario_real_mensual", "Descargar CSV por mes"], ["salarios_provincias", "Descargar CSV por provincia"]],
   fuentes: "INDEC, índice de salarios e índice de precios al consumidor, y Secretaría de Trabajo, remuneración de los asalariados registrados del sector " +
     "privado por provincia (SIPA)",
-  texto: () => {
-    const S = ESR, P = R.salarios, mm = v => Math.round(Math.abs(v) * 10) === 0 ? "lo mismo" : `${pct(Math.abs(v))} ${v < 0 ? "menos" : "más"}`;
-    const un = v => Math.round(Math.abs(v) * 10) === 0 ? "lo mismo" : "un " + mm(v);
+  graficos: [{g: "salario-real", forma: "lineas"}, {g: "sal-anio", forma: "barras"}, {g: "sal-ia", forma: "lineas"}, {g: "sal-gob", forma: "barras"},
+    {g: "sal-prov", forma: "barras"}],
+  cuentas: () => ({S: ESR, P: R.salarios, G: ESR.gobiernos, nBaja: ESR.gobiernos.filter(g => g.priv < 0).length}),
+  oraciones: ({S, P, G, nBaja}) => {
+    const mm = v => !sentido(v) ? "lo mismo" : `${pct(Math.abs(v))} ${v < 0 ? "menos" : "más"}`;
+    const un = v => !sentido(v) ? "lo mismo" : "un " + mm(v);
     const respuesta = `${mayusc(mm(S.vs_base_priv))} que en ${S.base}, en el sector privado registrado.`;
     const bajada = `Es lo que compraba en ${S.mes} un salario privado registrado, descontada la inflación, frente a lo que compraba en ${S.base}. ` +
       `Uno del sector público compraba ${mm(S.vs_base_pub)}. En los últimos doce meses, el salario real privado ${cambioPct(S.real_priv)} y el público ${cambioPct(S.real_pub)}.`;
@@ -1395,7 +1417,6 @@ const ART_SERIE = [{
       `El público, en ${S.ia_pos_pub}. La mejora más grande fue la de ${maxM}, con ${pct(maxV)} más que un año antes, y la caída más grande, la de ${minM}, ` +
       `con ${pctAbs(minV)} menos. Las subas y las bajas no se compensan: una caída del 10% necesita una suba de más del 11% para volver al mismo nivel.`;
     // 4. cada gobierno
-    const G = S.gobiernos, nBaja = G.filter(g => g.priv < 0).length;
     const s4 = G.map(g => `Entre ${g.desde}${g.parcial ? ", cuando empieza la serie," : ""} y ${g.hasta}${g.en_curso ? ", el último mes con datos," : ","} ` +
       `con ${g.presidente}, el salario real privado ${cambioPct(g.priv)} y el público ${cambioPct(g.pub)}.`).join(" ");
     // 5. las provincias, con la remuneración del SIPA
@@ -1416,45 +1437,52 @@ const ART_SERIE = [{
       "Gobiernos: del último mes antes de que asuma cada presidente, o del comienzo de la serie, al último mes antes de que asuma el siguiente, o al último mes con datos. Sin los interinos.",
       `Provincias: remuneración promedio por todo concepto de los asalariados registrados del sector privado (Secretaría de Trabajo, SIPA), por provincia donde está declarado el trabajador, de ${P.mes}, sin aguinaldo.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto compra hoy un salario?", g: "salario-real", forma: "lineas",
+      {preg: "¿Cuánto compra hoy un salario?",
         tit: `Un salario privado registrado compra ${un(S.vs_base_priv)} que en ${S.base}`,
         pie: `Índice, ${S.base} = 100 (la línea gris): el índice de salarios dividido por el de precios. Las líneas punteadas marcan el mes en que asumió cada presidente.`, txt: [s1]},
-      {preg: "¿Le ganaron los salarios a la inflación en el último año?", g: "sal-anio", forma: "barras",
+      {preg: "¿Le ganaron los salarios a la inflación en el último año?",
         tit: `Los salarios privados subieron ${pct(S.nom_priv)} en un año y los precios, ${pct(S.ipc)}`,
         pie: `% de suba entre ${S.mes_ant} y ${S.mes}, sin descontar la inflación.`, txt: [s2]},
-      {preg: "¿Cuántas veces le ganó el salario al del año anterior?", g: "sal-ia", forma: "lineas",
+      {preg: "¿Cuántas veces le ganó el salario al del año anterior?",
         tit: `En ${S.ia_pos_priv} de los ${S.ia_n} meses, el salario real privado compraba más que un año antes`,
         pie: "% de cambio del salario real frente al mismo mes del año anterior. Arriba de la línea del cero, compraba más que un año antes.", txt: [s3]},
-      {preg: "¿Cuánto cambió en cada gobierno?", g: "sal-gob", forma: "barras",
+      {preg: "¿Cuánto cambió en cada gobierno?",
         tit: nBaja === G.length ? `El salario real privado bajó en los ${G.length} períodos de gobierno de la serie` : `El salario real privado bajó en ${nBaja} de los ${G.length} períodos de gobierno de la serie`,
         pie: "% de cambio del salario real entre el comienzo y el final de cada período. El primero empieza con la serie, no con el gobierno.", txt: [s4]},
-      {preg: "¿En qué provincias subió el salario real en el último año?", g: "sal-prov", forma: "barras",
+      {preg: "¿En qué provincias subió el salario real en el último año?",
         tit: `La remuneración real privada subió en ${P.n_suben} de las 24 jurisdicciones`,
         pie: `% de cambio de la remuneración promedio de los asalariados privados registrados entre ${P.ant} y ${P.mes}, descontada la inflación. La línea marca el país.`, txt: [s5]},
     ]};
   },
+  rot: {
+    "salario-real": {privado: "Privado registrado", privadoCorto: "Privado", publico: "Público"},
+    "sal-anio": {priv: "Salarios privados", pub: "Salarios públicos", ipc: "Precios", tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} entre ${ESR.mes_ant} y ${ESR.mes}`},
+    "sal-ia": {privado: "Privado registrado", privadoCorto: "Privado", publico: "Público"},
+    "sal-gob": {priv: g => `${g.corto}, privado`, pub: g => `${g.corto}, público`, tip: d => `<b>${d.territorio}</b><br>${cambioPct(d.v)} descontada la inflación`},
+    "sal-prov": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${cambioPct(d.var_real_12m)} descontada la inflación<br>${n0(d.salario)} pesos en ${R.salarios.mes}`},
+  },
   dib: {
-    "salario-real": (el, a) => lineas(el, {anim: a, data: T.salario_real_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
-      xl: r => mesPer(r.periodo), mensual: true, ref: 100,
+    "salario-real": (el, a, L) => lineas(el, {anim: a, data: T.salario_real_mensual.map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0, vf: n1, yf: n0,
+      xl: r => SER.mes(r.periodo), mensual: true, ref: 100,
       eventos: ESR.gobiernos.filter(g => !g.parcial).map(g => ({x: tPer(g.desde_p) + 1 / 12, lab: g.corto})),
-      series: [{k: "privado", lab: "Privado registrado", corto: "Privado", c: NAR}, {k: "publico", lab: "Público", c: FRI}]}),
-    "sal-anio": (el, a) => barrasH(el, {anim: a, sinOrden: true, k: "v", vf: pct, af: v => n0(v) + "%", l: 190, lAngosto: 150,
-      data: [{codigo_indec: "priv", territorio: "Salarios privados", v: ESR.nom_priv}, {codigo_indec: "pub", territorio: "Salarios públicos", v: ESR.nom_pub},
-        {codigo_indec: "ipc", territorio: "Precios", v: ESR.ipc}],
-      color: d => css(d.codigo_indec === "ipc" ? "--sol" : "--celeste"), tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} entre ${ESR.mes_ant} y ${ESR.mes}`}),
-    "sal-ia": (el, a) => {
+      series: [{k: "privado", lab: L.privado, corto: L.privadoCorto, c: NAR}, {k: "publico", lab: L.publico, c: FRI}]}),
+    "sal-anio": (el, a, L) => barrasH(el, {anim: a, sinOrden: true, k: "v", vf: pct, af: ejePct, l: 190, lAngosto: 150,
+      data: [{codigo_indec: "priv", territorio: L.priv, v: ESR.nom_priv}, {codigo_indec: "pub", territorio: L.pub, v: ESR.nom_pub},
+        {codigo_indec: "ipc", territorio: L.ipc, v: ESR.ipc}],
+      color: d => css(d.codigo_indec === "ipc" ? "--sol" : "--celeste"), tip: L.tip}),
+    "sal-ia": (el, a, L) => {
       const data = T.salario_real_mensual.filter(r => r.interanual_real_privado != null).map(r => ({...r, t: tPer(r.periodo)}));
-      return lineas(el, {anim: a, data, x: "t", conNegativos: true, ref: 0, vf: v => (v > 0 ? "+" : "") + pct(v), yf: v => n0(v) + "%",
-        xl: r => mesPer(r.periodo), mensual: true,
-        series: [{k: "interanual_real_privado", lab: "Privado registrado", corto: "Privado", c: NAR}, {k: "interanual_real_publico", lab: "Público", c: FRI}]});
+      return lineas(el, {anim: a, data, x: "t", conNegativos: true, ref: 0, vf: masPct, yf: ejePct,
+        xl: r => SER.mes(r.periodo), mensual: true,
+        series: [{k: "interanual_real_privado", lab: L.privado, corto: L.privadoCorto, c: NAR}, {k: "interanual_real_publico", lab: L.publico, c: FRI}]});
     },
-    "sal-gob": (el, a) => barrasH(el, {anim: a, sinOrden: true, k: "v", vf: v => (v > 0 ? "+" : "") + pct(v), af: v => n0(v) + "%", l: 190, lAngosto: 150,
-      data: ESR.gobiernos.flatMap(g => [{codigo_indec: g.corto + "-priv", territorio: `${g.corto}, privado`, v: g.priv, priv: true},
-        {codigo_indec: g.corto + "-pub", territorio: `${g.corto}, público`, v: g.pub, priv: false}]),
-      color: d => css(d.priv ? "--celeste" : "--sol"), tip: d => `<b>${d.territorio}</b><br>${cambioPct(d.v)} descontada la inflación`}),
-    "sal-prov": (el, a) => barrasH(el, {anim: a, k: "var_real_12m", vf: v => (v > 0 ? "+" : "") + pct(v), af: v => n0(v) + "%",
-      data: T.salarios_provincias.filter(r => r.codigo_indec !== "00"), ref: R.salarios.var_real_12m, refLab: `País ${pct(R.salarios.var_real_12m)}`,
-      tip: d => `<b>${d.territorio}</b><br>${cambioPct(d.var_real_12m)} descontada la inflación<br>${n0(d.salario)} pesos en ${R.salarios.mes}`}),
+    "sal-gob": (el, a, L) => barrasH(el, {anim: a, sinOrden: true, k: "v", vf: masPct, af: ejePct, l: 190, lAngosto: 150,
+      data: ESR.gobiernos.flatMap(g => [{codigo_indec: g.corto + "-priv", territorio: L.priv(g), v: g.priv, priv: true},
+        {codigo_indec: g.corto + "-pub", territorio: L.pub(g), v: g.pub, priv: false}]),
+      color: d => css(d.priv ? "--celeste" : "--sol"), tip: L.tip}),
+    "sal-prov": (el, a, L) => barrasH(el, {anim: a, k: "var_real_12m", vf: masPct, af: ejePct,
+      data: T.salarios_provincias.filter(r => r.codigo_indec !== "00"), ref: R.salarios.var_real_12m, refLab: L.pais(pct(R.salarios.var_real_12m)),
+      tip: L.tip}),
   },
 }, {
   // etapa 5 del plan de mejora: aportantes por jubilación o pensión desde 1994, con los haberes frente al salario (auditoría de los
@@ -1926,13 +1954,25 @@ const ART_SERIE = [{
     ["canasta_mensual", "Descargar CSV de la canasta del Gran Buenos Aires por mes"]],
   fuentes: "INDEC, canasta básica alimentaria y canasta básica total (valores por región del informe de pobreza, serie mensual del Gran Buenos Aires y " +
     "tabla de adulto equivalente), e incidencia de la pobreza y la indigencia, Encuesta Permanente de Hogares",
-  texto: () => {
+  graficos: [{g: "canasta-regiones", forma: "barras"}, {html: calcCanasta}, {g: "canasta-alimentos", forma: "barras"},
+    {g: "canasta-suba", forma: "lineas"}, {g: "canasta-pobreza", forma: "barras"}, {g: "canasta-indigencia", forma: "barras"}],
+  cuentas: () => {
     const C = ECB, ae = C.adultos_hogar, regs = T.canasta_regiones, [rMin, vMin] = C.reg_min, [rMax, vMax] = C.reg_max;
     const fila = n => regs.find(r => r.region === n), pr = T.pobreza_aglomerados.filter(r => r.tipo === "region"), tot = T.pobreza_aglomerados.find(r => r.tipo === "total");
-    const respuesta = `De ${n0(vMin * ae)} pesos por mes en ${REG_ART[rMin]} a ${n0(vMax * ae)} en ${REG_ART[rMax]}.`;
+    const mayor = (xs, f) => xs.reduce((a, b) => f(b) > f(a) ? b : a), menor = (xs, f) => xs.reduce((a, b) => f(b) < f(a) ? b : a);
+    // la canasta de cada región, y cuánto pesan los alimentos en la canasta total
+    const fMax = fila(rMax), fMin = fila(rMin), difT = (vMax / vMin - 1) * 100, difA = (fMax.cba / fMin.cba - 1) * 100;
+    const al = regs.map(r => ({region: r.region, v: r.cba / r.cbt * 100})), ia = regs.map(r => r.interanual_cbt);
+    const [masPob, menosPob, masInd, menosInd] = [mayor(pr, r => r.pobreza), menor(pr, r => r.pobreza), mayor(pr, r => r.indigencia), menor(pr, r => r.indigencia)];
+    return {C, ae, rMin, rMax, hogMin: vMin * ae, hogMax: vMax * ae, hogGba: fila("Gran Buenos Aires").cbt * ae, hogMasPob: fila(masPob.nombre).cbt * ae, difT, difA,
+      alimentosMenos: difA < difT / 2, aMax: mayor(al, r => r.v), aMin: menor(al, r => r.v), iaMin: Math.min(...ia), iaMax: Math.max(...ia), tot, masPob, menosPob, masInd, menosInd,
+      pobCara: pr.find(r => r.nombre === rMax).pobreza, gbaCadaMes: C.periodo !== regs[0].periodo, subeMas: C.ia_cbt > C.ia_ipc_gba};
+  },
+  oraciones: ({C, ae, rMin, rMax, hogMin, hogMax, hogGba, hogMasPob, difT, difA, alimentosMenos, aMax, aMin, iaMin, iaMax, tot, masPob, menosPob, masInd, menosInd, pobCara, gbaCadaMes, subeMas}) => {
+    const respuesta = `De ${n0(hogMin)} pesos por mes en ${REG_ART[rMin]} a ${n0(hogMax)} en ${REG_ART[rMax]}.`;
     const bajada = `Es la canasta básica total de ${C.reg_mes} para el hogar de ejemplo del INDEC, de cuatro integrantes: un varón de 35 años, una mujer de 31, ` +
       "un hijo de 6 y una hija de 8. Si los ingresos de un hogar así no llegan a esa cifra, el hogar y quienes viven en él cuentan como pobres." +
-      (C.periodo !== regs[0].periodo ? ` En el Gran Buenos Aires, la canasta se publica cada mes: la de ${C.mes} fue de ${n0(C.cbt_hogar)} pesos.` : "");
+      (gbaCadaMes ? ` En el Gran Buenos Aires, la canasta se publica cada mes: la de ${C.mes} fue de ${n0(C.cbt_hogar)} pesos.` : "");
     const contexto = "El INDEC mide la pobreza por los ingresos. Primero valoriza una canasta de alimentos que cubre lo que necesita comer una persona, " +
       "la canasta básica alimentaria, que marca la línea de indigencia. Después le suma los demás bienes y servicios, como la ropa, el transporte, " +
       "la educación y la salud: es la canasta básica total, que marca la línea de pobreza. Y como los precios y lo que se consume cambian de un lugar " +
@@ -1942,34 +1982,28 @@ const ART_SERIE = [{
       "La pobreza y la indigencia son la parte de las personas que viven en hogares con ingresos por debajo de su canasta total y de su canasta " +
       "alimentaria, en los aglomerados urbanos que releva la Encuesta Permanente de Hogares."];
     // 1. la canasta de cada región
-    const fMax = fila(rMax), fMin = fila(rMin), difT = (vMax / vMin - 1) * 100, difA = (fMax.cba / fMin.cba - 1) * 100;
     const s1 = `La canasta ${deReg(rMax)} cuesta ${pct(difT)} más que la ${deReg(rMin)}.` +
-      (difA < difT / 2 ? ` En los alimentos solos, la diferencia es de ${pct(difA)}: el resto viene de los demás bienes y servicios, que pesan distinto en cada región.` : "") +
-      ` En el Gran Buenos Aires, el hogar de ejemplo necesitaba ${n0(fila("Gran Buenos Aires").cbt * ae)} pesos.`;
+      (alimentosMenos ? ` En los alimentos solos, la diferencia es de ${pct(difA)}: el resto viene de los demás bienes y servicios, que pesan distinto en cada región.` : "") +
+      ` En el Gran Buenos Aires, el hogar de ejemplo necesitaba ${n0(hogGba)} pesos.`;
     // 2. cuánto pesan los alimentos en la canasta total
-    const al = regs.map(r => ({region: r.region, v: r.cba / r.cbt * 100})), aMax = al.reduce((a, b) => b.v > a.v ? b : a), aMin = al.reduce((a, b) => b.v < a.v ? b : a);
     const s2 = `En ${REG_ART[aMax.region]}, los alimentos son el ${pct(aMax.v)} de la canasta total, y en ${REG_ART[aMin.region]}, el ${pct(aMin.v)}. ` +
       "Donde los alimentos pesan más, el resto de los bienes y servicios cuesta menos frente a ellos, y la canasta total queda más cerca de la alimentaria. " +
       "Por eso una misma suba de los alimentos mueve más la línea de pobreza de esas regiones.";
     // 3. cuánto subió en un año
-    const ia = regs.map(r => r.interanual_cbt), iaMin = Math.min(...ia), iaMax = Math.max(...ia);
     const s3 = `En los doce meses hasta ${C.mes}, la canasta total del Gran Buenos Aires subió ${pct(C.ia_cbt)}, la alimentaria, ${pct(C.ia_cba)}, y los precios ` +
       `en general, ${pct(C.ia_ipc_gba)}. En el último mes, la canasta total subió ${pct(C.m_cbt)}. Por región, en el año hasta ${C.reg_mes} la canasta total ` +
-      `subió entre ${pct(iaMin)} y ${pct(iaMax)}.` + (C.ia_cbt > C.ia_ipc_gba ? " Cuando la canasta sube más que los precios, la línea de pobreza se aleja aunque los ingresos acompañen a la inflación." : "");
+      `subió entre ${pct(iaMin)} y ${pct(iaMax)}.` + (subeMas ? " Cuando la canasta sube más que los precios, la línea de pobreza se aleja aunque los ingresos acompañen a la inflación." : "");
     // 4. la pobreza por región
-    const masPob = pr.reduce((a, b) => b.pobreza > a.pobreza ? b : a), menosPob = pr.reduce((a, b) => b.pobreza < a.pobreza ? b : a);
-    const pobDe = n => pr.find(r => r.nombre === n);
     const s4 = (menosPob.nombre === rMax
       ? `La región con la canasta más cara, ${REG_ART[rMax]}, es la que tiene menos personas bajo la línea de pobreza: ${pct(menosPob.pobreza)}.`
-      : `${mayusc(REG_ART[rMax])}, la región con la canasta más cara, tiene ${pct(pobDe(rMax).pobreza)} de sus personas bajo la línea de pobreza.`) +
-      ` La de más pobreza es ${REG_ART[masPob.nombre]}, con ${pct(masPob.pobreza)}` + (masPob.nombre !== rMax ? `, y su canasta cuesta ${n0(fila(masPob.nombre).cbt * ae)} pesos.` : ".") +
+      : `${mayusc(REG_ART[rMax])}, la región con la canasta más cara, tiene ${pct(pobCara)} de sus personas bajo la línea de pobreza.`) +
+      ` La de más pobreza es ${REG_ART[masPob.nombre]}, con ${pct(masPob.pobreza)}` + (masPob.nombre !== rMax ? `, y su canasta cuesta ${n0(hogMasPob)} pesos.` : ".") +
       ` En el total de los 31 aglomerados, la pobreza es del ${pct(tot.pobreza)}. La pobreza depende de lo que cuesta la canasta y también de lo que ganan los hogares de cada región.`;
     // 5. la indigencia por región
-    const masInd = pr.reduce((a, b) => b.indigencia > a.indigencia ? b : a), menosInd = pr.reduce((a, b) => b.indigencia < a.indigencia ? b : a);
     const s5 = `Bajo la línea de indigencia, la de los hogares que no llegan a cubrir los alimentos, está el ${pct(tot.indigencia)} de las personas de los ` +
       `31 aglomerados. Va del ${pct(menosInd.indigencia)} en ${REG_ART[menosInd.nombre]} al ${pct(masInd.indigencia)} en ${REG_ART[masInd.nombre]}. ` +
       "Con porcentajes chicos, la encuesta tiene más margen de error: una diferencia de un punto entre dos regiones puede no ser real.";
-    const sintesis = [`El hogar de ejemplo del INDEC necesitaba de ${n0(vMin * ae)} pesos por mes en ${REG_ART[rMin]} a ${n0(vMax * ae)} en ${REG_ART[rMax]}.`,
+    const sintesis = [`El hogar de ejemplo del INDEC necesitaba de ${n0(hogMin)} pesos por mes en ${REG_ART[rMin]} a ${n0(hogMax)} en ${REG_ART[rMax]}.`,
       `Los alimentos van del ${pct(aMin.v)} de la canasta total en ${REG_ART[aMin.region]} al ${pct(aMax.v)} en ${REG_ART[aMax.region]}.`,
       `En el último año, la canasta total del Gran Buenos Aires subió ${pct(C.ia_cbt)} y los precios, ${pct(C.ia_ipc_gba)}.`,
       `La pobreza va del ${pct(menosPob.pobreza)} de las personas en ${REG_ART[menosPob.nombre]} al ${pct(masPob.pobreza)} en ${REG_ART[masPob.nombre]}.`];
@@ -1981,35 +2015,42 @@ const ART_SERIE = [{
     const notas = ["Canastas por región: informe semestral de pobreza del INDEC, valores del último mes del semestre por adulto equivalente. Para el hogar de ejemplo, multiplicados por sus " + n2(ae) + " adultos equivalentes.",
       "Canasta del Gran Buenos Aires: serie mensual del INDEC. Los precios son los del índice de precios al consumidor del Gran Buenos Aires.",
       `Pobreza e indigencia: Encuesta Permanente de Hogares, ${PZA.semestre}, % de las personas de los aglomerados urbanos de cada región.`];
-    const opcR = regs.map(r => `<option value="${r.codigo}">${r.region}</option>`).join("");
-    const calc = `<div class="calc" id="calc-canasta"><label class="selector-ficha"><span>Región</span><select class="calc-region">${opcR}</select></label>` +
-      `<fieldset class="calc-personas"><legend>Quiénes viven en el hogar</legend><ol class="calc-lista"></ol>` +
-      `<button type="button" class="boton chico calc-sumar">Sumar una persona</button></fieldset>` +
-      // F9 (plan de mejora, 1 de noviembre de 2026): con el ingreso del hogar, si queda bajo la línea de pobreza o de indigencia. No se guarda ni se envía
-      `<label class="selector-ficha calc-ingreso"><span>Ingresos del hogar por mes, en pesos (opcional)</span><input type="number" min="0" step="1000" inputmode="numeric" class="calc-ingreso-in"></label>` +
-      `<p class="calc-res" aria-live="polite"></p></div>`;
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto necesita un hogar en cada región?", g: "canasta-regiones", forma: "barras",
+      {preg: "¿Cuánto necesita un hogar en cada región?",
         tit: `La canasta ${deReg(rMax)} cuesta ${pct(difT)} más que la ${deReg(rMin)}`,
         pie: `Canasta básica total del hogar de ejemplo, pesos por mes, ${C.reg_mes}. Hogar de cuatro integrantes, ${n2(ae)} adultos equivalentes.`, txt: [s1]},
-      {preg: "¿Cuánto necesita tu hogar?", tit: "La canasta de un hogar según quiénes viven en él y en qué región", html: calc,
+      {preg: "¿Cuánto necesita tu hogar?", tit: "La canasta de un hogar según quiénes viven en él y en qué región",
         pie: `Cada persona cuenta según la tabla de adulto equivalente del INDEC, y la canasta es la de ${C.reg_mes} de cada región. Lo que se elige y el ingreso que se escribe no se guardan ni se envían: el cálculo se hace en tu navegador.`, txt: []},
-      {preg: "¿Cuánto pesan los alimentos en la canasta?", g: "canasta-alimentos", forma: "barras",
+      {preg: "¿Cuánto pesan los alimentos en la canasta?",
         tit: `En ${REG_ART[aMax.region]}, los alimentos son el ${pct(aMax.v)} de la canasta total`,
         pie: `Canasta básica alimentaria como % de la canasta básica total, ${C.reg_mes}.`, txt: [s2]},
-      {preg: "¿Cuánto subió la canasta en el último año?", g: "canasta-suba", forma: "lineas",
+      {preg: "¿Cuánto subió la canasta en el último año?",
         tit: `En el último año, la canasta total del Gran Buenos Aires subió ${pct(C.ia_cbt)} y los precios, ${pct(C.ia_ipc_gba)}`,
         pie: "% de suba frente al mismo mes del año anterior, Gran Buenos Aires.", txt: [s3]},
-      {preg: "¿Dónde hay más personas bajo la línea de pobreza?", g: "canasta-pobreza", forma: "barras",
+      {preg: "¿Dónde hay más personas bajo la línea de pobreza?",
         tit: `La pobreza va del ${pct(menosPob.pobreza)} en ${REG_ART[menosPob.nombre]} al ${pct(masPob.pobreza)} en ${REG_ART[masPob.nombre]}`,
         pie: `% de las personas de los aglomerados urbanos de cada región, ${PZA.semestre}. La línea marca el total de los 31 aglomerados.`, txt: [s4]},
-      {preg: "¿Y bajo la línea de indigencia?", g: "canasta-indigencia", forma: "barras",
+      {preg: "¿Y bajo la línea de indigencia?",
         tit: `La indigencia va del ${pct(menosInd.indigencia)} en ${REG_ART[menosInd.nombre]} al ${pct(masInd.indigencia)} en ${REG_ART[masInd.nombre]}`,
         pie: `% de las personas de los aglomerados urbanos de cada región, ${PZA.semestre}. La línea marca el total de los 31 aglomerados.`, txt: [s5]},
     ]};
   },
+  // los textos de la calculadora. queda dice dónde cae el ingreso escrito: "indigencia", "pobreza" o "arriba"
+  calc: {
+    region: "Región", quienes: "Quiénes viven en el hogar", sumar: "Sumar una persona", ingreso: "Ingresos del hogar por mes, en pesos (opcional)",
+    persona: i => `Persona ${i}`, edadDe: i => `Edad de la persona ${i}`, sexoDe: i => `Sexo de la persona ${i}`, quitarA: i => `Quitar a la persona ${i}`,
+    edad: "Edad", sexo: "Sexo", mujer: "Mujer", varon: "Varón", quitar: "Quitar", tramo: e => e, enLista: r => r,
+    resultado: ({n, u, region, cbt, cba}) => `${n === 1 ? "Una persona" : `Un hogar de ${n} personas`} suma ${n2(u)} ${u === 1 ? "adulto equivalente" : "adultos equivalentes"}. ` +
+      `En ${REG_ART[region]}, su canasta básica total de ${ECB.reg_mes} era de <b>${n0(cbt)} pesos por mes</b>: con ingresos por debajo de esa cifra, ` +
+      `el INDEC lo cuenta como pobre. Su canasta alimentaria, la línea de indigencia, era de ${n0(cba)} pesos.`,
+    conIngreso: ({v, queda, falta, veces}) => `Con ${n0(v)} pesos por mes, ` + (queda === "indigencia"
+      ? `queda bajo la línea de indigencia y también bajo la de pobreza: le faltan ${n0(falta)} pesos para llegar a su canasta total.`
+      : queda === "pobreza" ? `queda bajo la línea de pobreza: le faltan ${n0(falta)} pesos para llegar a su canasta total.`
+      : `queda por encima de la línea de pobreza: sus ingresos son ${n2(veces)} veces su canasta total.`) +
+      ` La canasta es la de ${ECB.reg_mes}: si el ingreso es de un mes posterior, los precios también subieron.`,
+  },
   // la calculadora: arranca con el hogar de ejemplo del INDEC y la región de la provincia elegida
-  iniciar: nota => {
+  iniciar: (nota, {calc: L}) => {
     const caja = nota.querySelector("#calc-canasta"), tab = T.adulto_equivalente, regs = T.canasta_regiones;
     if (!caja || !tab) return;
     const lista = caja.querySelector(".calc-lista"), selR = caja.querySelector(".calc-region"), res = caja.querySelector(".calc-res");
@@ -2017,32 +2058,26 @@ const ART_SERIE = [{
     selR.value = (REG_IPC[prov] || ["gba"])[0];
     const deEdad = e => tab.findIndex(r => r.edad_desde <= e && (r.edad_hasta == null || r.edad_hasta >= e));
     // F9: con un ingreso escrito, frente a la canasta total (la línea de pobreza) y a la alimentaria (la de indigencia), con la aclaración del mes
-    const bajoLinea = (v, cbt, cba) => !(v > 0) ? "" : `<br>Con ${n0(v)} pesos por mes, ` + (v < cba
-      ? `queda bajo la línea de indigencia y también bajo la de pobreza: le faltan ${n0(cbt - v)} pesos para llegar a su canasta total.`
-      : v < cbt ? `queda bajo la línea de pobreza: le faltan ${n0(cbt - v)} pesos para llegar a su canasta total.`
-      : `queda por encima de la línea de pobreza: sus ingresos son ${n2(v / cbt)} veces su canasta total.`) +
-      ` La canasta es la de ${ECB.reg_mes}: si el ingreso es de un mes posterior, los precios también subieron.`;
+    const bajoLinea = (v, cbt, cba) => !(v > 0) ? "" : "<br>" + L.conIngreso({v, queda: v < cba ? "indigencia" : v < cbt ? "pobreza" : "arriba", falta: cbt - v, veces: v / cbt});
     const calcular = () => {
       const filas = [...lista.children], n = filas.length;
       filas.forEach((li, i) => {
-        li.querySelector(".calc-n").textContent = `Persona ${i + 1}`;
-        li.querySelectorAll("select").forEach(s => s.setAttribute("aria-label", `${s.dataset.c === "edad" ? "Edad" : "Sexo"} de la persona ${i + 1}`));
-        li.querySelector(".calc-quitar").setAttribute("aria-label", `Quitar a la persona ${i + 1}`);
+        li.querySelector(".calc-n").textContent = L.persona(i + 1);
+        li.querySelectorAll("select").forEach(s => s.setAttribute("aria-label", (s.dataset.c === "edad" ? L.edadDe : L.sexoDe)(i + 1)));
+        li.querySelector(".calc-quitar").setAttribute("aria-label", L.quitarA(i + 1));
         li.querySelector(".calc-quitar").hidden = n === 1;
       });
       sumar.disabled = n >= MAX;
       const u = filas.reduce((s, li) => s + tab[+li.querySelector('[data-c="edad"]').value][li.querySelector('[data-c="sexo"]').value], 0);
       const r = regs.find(x => x.codigo === selR.value);
-      res.innerHTML = `${n === 1 ? "Una persona" : `Un hogar de ${n} personas`} suma ${n2(u)} ${u === 1 ? "adulto equivalente" : "adultos equivalentes"}. ` +
-        `En ${REG_ART[r.region]}, su canasta básica total de ${ECB.reg_mes} era de <b>${n0(u * r.cbt)} pesos por mes</b>: con ingresos por debajo de esa cifra, ` +
-        `el INDEC lo cuenta como pobre. Su canasta alimentaria, la línea de indigencia, era de ${n0(u * r.cba)} pesos.` + bajoLinea(+ing.value, u * r.cbt, u * r.cba);
+      res.innerHTML = L.resultado({n, u, region: r.region, cbt: u * r.cbt, cba: u * r.cba}) + bajoLinea(+ing.value, u * r.cbt, u * r.cba);
     };
     const persona = (edad, sexo) => {
       const li = document.createElement("li");
-      li.innerHTML = `<span class="calc-n"></span><label class="selector-ficha"><span>Edad</span><select data-c="edad">` +
-        tab.map((r, i) => `<option value="${i}">${r.edad}</option>`).join("") + `</select></label>` +
-        `<label class="selector-ficha"><span>Sexo</span><select data-c="sexo"><option value="mujeres">Mujer</option><option value="varones">Varón</option></select></label>` +
-        `<button type="button" class="enlace calc-quitar">Quitar</button>`;
+      li.innerHTML = `<span class="calc-n"></span><label class="selector-ficha"><span>${L.edad}</span><select data-c="edad">` +
+        tab.map((r, i) => `<option value="${i}">${L.tramo(r.edad)}</option>`).join("") + `</select></label>` +
+        `<label class="selector-ficha"><span>${L.sexo}</span><select data-c="sexo"><option value="mujeres">${L.mujer}</option><option value="varones">${L.varon}</option></select></label>` +
+        `<button type="button" class="enlace calc-quitar">${L.quitar}</button>`;
       li.querySelector('[data-c="edad"]').value = deEdad(edad);
       li.querySelector('[data-c="sexo"]').value = sexo;
       li.querySelector(".calc-quitar").addEventListener("click", () => {
@@ -2058,33 +2093,40 @@ const ART_SERIE = [{
     sumar.addEventListener("click", () => { persona(35, "mujeres"); calcular(); lista.lastElementChild.querySelector("select").focus(); });
     calcular();
   },
+  rot: {
+    "canasta-regiones": {miles: v => n0(v / 1000) + " mil", eje: ejeMil, tip: d => `<b>${d.territorio}</b><br>Canasta básica total: ${n0(d.v)} pesos por mes<br>Canasta básica alimentaria: ${n0(d.cba)} pesos`},
+    "canasta-alimentos": {tip: d => `<b>${d.territorio}</b><br>Los alimentos son el ${pct(d.v)} de la canasta total`},
+    "canasta-suba": {total: "Canasta total", totalCorto: "Canasta", precios: "Precios"},
+    "canasta-pobreza": {total: v => `Total ${v}`, tip: d => `<b>${d.territorio}</b><br>Pobreza: ${pct(d.v)} de las personas<br>Indigencia: ${pct(d.ind)}`},
+    "canasta-indigencia": {total: v => `Total ${v}`, tip: d => `<b>${d.territorio}</b><br>Indigencia: ${pct(d.v)} de las personas<br>Pobreza: ${pct(d.pob)}`},
+  },
   dib: {
-    "canasta-regiones": (el, a) => {
+    "canasta-regiones": (el, a, L) => {
       const ae = ECB.adultos_hogar, regs = new Set((REG_IPC[prov] || []).map(r => "r-" + r));
       barrasH(el, {anim: a, data: T.canasta_regiones.map(r => ({codigo_indec: "r-" + r.codigo, territorio: r.region, v: r.cbt * ae, cba: r.cba * ae})),
-        k: "v", vf: v => n0(v / 1000) + " mil", af: ejeMil, l: 150, lAngosto: 128, marcar: regs,
-        tip: d => `<b>${d.territorio}</b><br>Canasta básica total: ${n0(d.v)} pesos por mes<br>Canasta básica alimentaria: ${n0(d.cba)} pesos`});
+        k: "v", vf: L.miles, af: L.eje, l: 150, lAngosto: 128, marcar: regs,
+        tip: L.tip});
     },
-    "canasta-alimentos": (el, a) => {
+    "canasta-alimentos": (el, a, L) => {
       const regs = new Set((REG_IPC[prov] || []).map(r => "r-" + r));
       barrasH(el, {anim: a, data: T.canasta_regiones.map(r => ({codigo_indec: "r-" + r.codigo, territorio: r.region, v: r.cba / r.cbt * 100})),
-        k: "v", vf: pct, af: v => n0(v) + "%", l: 150, lAngosto: 128, marcar: regs,
-        tip: d => `<b>${d.territorio}</b><br>Los alimentos son el ${pct(d.v)} de la canasta total`});
+        k: "v", vf: pct, af: ejePct, l: 150, lAngosto: 128, marcar: regs,
+        tip: L.tip});
     },
-    "canasta-suba": (el, a) => lineas(el, {anim: a, data: T.canasta_mensual.filter(r => r.interanual_cbt != null).map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0,
-      vf: pct, yf: v => n0(v) + "%", xl: r => mesPer(r.periodo), mensual: true,
-      series: [{k: "interanual_cbt", lab: "Canasta total", corto: "Canasta", c: NAR}, {k: "interanual_ipc_gba", lab: "Precios", c: FRI}]}),
-    "canasta-pobreza": (el, a) => {
+    "canasta-suba": (el, a, L) => lineas(el, {anim: a, data: T.canasta_mensual.filter(r => r.interanual_cbt != null).map(r => ({...r, t: tPer(r.periodo)})), x: "t", y0: 0,
+      vf: pct, yf: ejePct, xl: r => SER.mes(r.periodo), mensual: true,
+      series: [{k: "interanual_cbt", lab: L.total, corto: L.totalCorto, c: NAR}, {k: "interanual_ipc_gba", lab: L.precios, c: FRI}]}),
+    "canasta-pobreza": (el, a, L) => {
       const tot = T.pobreza_aglomerados.find(r => r.tipo === "total"), regs = new Set((REG_IPC[prov] || []).map(r => "r-" + r));
       barrasH(el, {anim: a, data: T.pobreza_aglomerados.filter(r => r.tipo === "region").map(r => ({codigo_indec: "r-" + r.clave, territorio: r.nombre, v: r.pobreza, ind: r.indigencia})),
-        k: "v", vf: pct, af: v => n0(v) + "%", l: 150, lAngosto: 128, marcar: regs, ref: tot.pobreza, refLab: `Total ${pct(tot.pobreza)}`,
-        tip: d => `<b>${d.territorio}</b><br>Pobreza: ${pct(d.v)} de las personas<br>Indigencia: ${pct(d.ind)}`});
+        k: "v", vf: pct, af: ejePct, l: 150, lAngosto: 128, marcar: regs, ref: tot.pobreza, refLab: L.total(pct(tot.pobreza)),
+        tip: L.tip});
     },
-    "canasta-indigencia": (el, a) => {
+    "canasta-indigencia": (el, a, L) => {
       const tot = T.pobreza_aglomerados.find(r => r.tipo === "total"), regs = new Set((REG_IPC[prov] || []).map(r => "r-" + r));
       barrasH(el, {anim: a, data: T.pobreza_aglomerados.filter(r => r.tipo === "region").map(r => ({codigo_indec: "r-" + r.clave, territorio: r.nombre, v: r.indigencia, pob: r.pobreza})),
-        k: "v", vf: pct, af: v => n0(v) + "%", l: 150, lAngosto: 128, marcar: regs, ref: tot.indigencia, refLab: `Total ${pct(tot.indigencia)}`,
-        tip: d => `<b>${d.territorio}</b><br>Indigencia: ${pct(d.v)} de las personas<br>Pobreza: ${pct(d.pob)}`});
+        k: "v", vf: pct, af: ejePct, l: 150, lAngosto: 128, marcar: regs, ref: tot.indigencia, refLab: L.total(pct(tot.indigencia)),
+        tip: L.tip});
     },
   },
 }, {
@@ -2095,16 +2137,23 @@ const ART_SERIE = [{
   csv: [["dolar_inversion_trimestral", "Descargar CSV por trimestre"]],
   fuentes: "Banco Central de la República Argentina, índice de tipo de cambio real multilateral, e INDEC y Banco Central vía API de Series de Tiempo: " +
     "inversión bruta interna fija (oferta y demanda globales) y tipo de cambio de referencia (Comunicación \"A\" 3500)",
-  texto: () => {
-    const d = DL, sin = d.primeros_hasta + 1, ip = d.inv_pct;
+  graficos: [{g: "dolar-espejo", forma: "lineas"}, {g: "inv-partes", forma: "lineas"}, {g: "dolar-equipos", forma: "puntos"},
+    {g: "inv-var", forma: "puntos"}, {g: "dolar-construccion", forma: "puntos"}],
+  cuentas: () => {
+    const d = DL, extremo = (max, min) => d.ult === max ? "max" : d.ult === min ? "min" : "";
+    const maxVar = Math.max(ab(d.rs_var_total), ab(d.rs_var_imp), ab(d.rs_var_nac), ab(d.rs_var_cons));
+    return {d, sin: d.primeros_hasta + 1, ip: d.inv_pct, igualSin: fz(d.rs_sig_sin) === fz(d.rs_sig), extReal: extremo(d.itcrm_max, d.itcrm_min), extCosto: extremo(d.costo_max, d.costo_min),
+      enEspejo: ab(d.rs_espejo) >= .7, impQuieto: ab(d.rs_imp) < .2, sigQuieto: ab(d.rs_sig) < .2, variacion: maxVar < .2 ? "nada" : maxVar < .4 ? "poco" : "algo"};
+  },
+  oraciones: ({d, sin, ip, igualSin, extReal, extCosto, enEspejo, impQuieto, sigQuieto, variacion}) => {
     // la respuesta: la construcción del año siguiente, desde el fin de los primeros años de la serie (los que siguieron a la devaluación de 2002);
     // si en toda la serie la relación es más marcada, lo dice
-    const respuesta = fz(d.rs_sig_sin) === fz(d.rs_sig) ? respuestaR(d.rs_sig_sin)
+    const respuesta = igualSin ? respuestaR(d.rs_sig_sin)
       : `Desde ${sin}, ${respuestaR(d.rs_sig_sin).toLowerCase()} Antes, la relación era más marcada.`;
     const dirImp = d.rs_imp < 0 ? "pesaron menos" : "pesaron más", dirSig = d.rs_sig < 0 ? "crecer más" : "crecer menos";
     const bajada = `Desde el ${d.desde}, con el dólar más caro en términos reales, las máquinas y equipos importados ${dirImp} en la inversión, ` +
       `y cuando construir fue más barato en dólares, la inversión en construcción tendió a ${dirSig} en el año siguiente. ` +
-      `Desde ${sin}, ${dosRel(d.rs_imp_sin, d.rs_sig_sin)}.`;
+      `Desde ${sin}, ${SER.dosRel(d.rs_imp_sin, d.rs_sig_sin)}.`;
     const contexto = "El tipo de cambio mueve los precios relativos. Con un dólar caro, lo que se trae de afuera cuesta más pesos, y lo que se hace en el país, " +
       "como una obra, cuesta menos dólares. " +
       `Este artículo pone al lado, trimestre por trimestre desde ${d.desde_anio}, lo que cuesta construir medido en dólares, ` +
@@ -2113,13 +2162,13 @@ const ART_SERIE = [{
       "sirven para producir durante varios años. Se mide en pesos de 2004, así que sus cambios son cambios en la cantidad, no en los precios.",
       "El dólar real es el índice de tipo de cambio real multilateral del Banco Central: cuando sube, el dólar está más caro frente a los precios del país."];
     // 1. el dólar real y lo que cuesta construir en dólares
-    const extremo = (q, max, min, nom) => q === max ? `, el ${nom} más alto de la serie` : q === min ? `, el ${nom} más bajo de la serie` : "";
-    const espejo = ab(d.rs_espejo) >= .7 ? "va casi en espejo" : "tiende a moverse en sentido contrario";
+    const extremo = q => q === "max" ? ", el valor más alto de la serie" : q === "min" ? ", el valor más bajo de la serie" : "";
+    const espejo = enEspejo ? "va casi en espejo" : "tiende a moverse en sentido contrario";
     const s1 = `En el ${d.ult}, el índice del dólar real estaba ` +
-      `${pctAbs(d.itcrm_vs_prom)} ${d.itcrm_vs_prom < 0 ? "por debajo" : "por encima"} de su promedio desde ${d.desde_anio}${extremo(d.ult, d.itcrm_max, d.itcrm_min, "valor")}.` +
+      `${pctAbs(d.itcrm_vs_prom)} ${d.itcrm_vs_prom < 0 ? "por debajo" : "por encima"} de su promedio desde ${d.desde_anio}${extremo(extReal)}.` +
       ` Lo que cuesta construir medido en dólares ${espejo}, como es esperable: los dos índices comparan los precios del país con el dólar, en sentido contrario. ` +
       `En ese trimestre, construir costaba en dólares un ${pctAbs(d.costo_vs_prom)} ${d.costo_vs_prom < 0 ? "menos" : "más"} que su promedio desde ${d.desde_anio}` +
-      `${extremo(d.ult, d.costo_max, d.costo_min, "valor")}.` + (d.costo_max !== d.ult ? ` El más caro fue el ${d.costo_max}.` : "");
+      `${extremo(extCosto)}.` + (d.costo_max !== d.ult ? ` El más caro fue el ${d.costo_max}.` : "");
     // 2. cómo se reparte la inversión, en años completos
     const s2 = `Entre ${d.inv_ini} y ${d.inv_ult}, la inversión ${d.inv_var < 0 ? "cayó" : "creció"} ${pctAbs(d.inv_var)}, descontados los precios. ` +
       (d.inv_max_anio === d.inv_ult ? `${d.inv_ult} fue el año más alto de la serie. ` : `El año más alto fue ${d.inv_max_anio}, y en ${d.inv_ult} la inversión estaba un ${pctAbs(d.inv_ult_vs_max)} por debajo. `) +
@@ -2127,21 +2176,20 @@ const ART_SERIE = [{
       `las máquinas y equipos importados, del ${pct(ip.equipo_importado[0])} al ${pct(ip.equipo_importado[1])}, y los nacionales, del ${pct(ip.equipo_nacional[0])} ` +
       `al ${pct(ip.equipo_nacional[1])}. El resto son otros rubros de la inversión.`;
     // 3. qué parte de la inversión va a equipos importados según el dólar real
-    const sImp = ab(d.rs_imp) < .2 ? "La parte de la inversión que va a máquinas, equipos y vehículos importados casi no se mueve con el dólar real."
+    const sImp = impQuieto ? "La parte de la inversión que va a máquinas, equipos y vehículos importados casi no se mueve con el dólar real."
       : `La parte de la inversión que va a máquinas, equipos y vehículos importados tiende a ser mayor cuando el dólar está ${d.rs_imp < 0 ? "barato" : "caro"} en términos reales.`;
     const s3 = `${sImp} En el tercio de los trimestres con el dólar real más bajo, fue en promedio el ${pct(d.imp_dolar_barato)} de toda la inversión, y en el tercio ` +
       `con el dólar más alto, el ${pct(d.imp_dolar_caro)}. Desde ${sin}, la relación es ${fz(d.rs_imp_sin)}. ` +
       `En el ${d.ult}, la parte importada era del ${pct(d.imp_ult)}.`;
     // 4. cuánto cambia la inversión de un año a otro con lo que cambia el dólar
-    const maxVar = Math.max(ab(d.rs_var_total), ab(d.rs_var_imp), ab(d.rs_var_nac), ab(d.rs_var_cons));
     const s4 = `Si se compara cada trimestre con el mismo del año anterior, lo que cambió el dólar real y lo que cambió la inversión total tienen una relación ` +
       `${fz(d.rs_var_total)}. Para los equipos importados es ${fz(d.rs_var_imp)}, para los nacionales, ${fz(d.rs_var_nac)}, y para la construcción, ${fz(d.rs_var_cons)}. ` +
-      (maxVar < .2 ? "El cambio del dólar casi no anticipa cuánto cambia la inversión ese año."
-        : maxVar < .4 ? `Cuando el dólar real sube, la inversión de ese año tiende a ${d.rs_var_total < 0 ? "caer" : "subir"}, con muchas excepciones.`
+      (variacion === "nada" ? "El cambio del dólar casi no anticipa cuánto cambia la inversión ese año."
+        : variacion === "poco" ? `Cuando el dólar real sube, la inversión de ese año tiende a ${d.rs_var_total < 0 ? "caer" : "subir"}, con muchas excepciones.`
         : `Cuando el dólar real sube, la inversión de ese año tiende a ${d.rs_var_total < 0 ? "caer" : "subir"}.`);
     // 5. lo que cuesta construir en dólares y la construcción del año siguiente
     const cambio = v => `${v < 0 ? "cayó" : "creció"} ${pctAbs(v)}`;
-    const s5 = (ab(d.rs_sig) < .2 ? "Lo que costaba construir en dólares casi no anticipa lo que pasó con la construcción en el año siguiente. "
+    const s5 = (sigQuieto ? "Lo que costaba construir en dólares casi no anticipa lo que pasó con la construcción en el año siguiente. "
       : `Cuando construir fue más barato en dólares, la inversión en construcción tendió a ${dirSig} en el año siguiente. `) +
       `En el tercio de los trimestres con la construcción más barata en dólares, la inversión en construcción ${cambio(d.sig_barato)} en los cuatro trimestres ` +
       `siguientes (la mediana). En el tercio intermedio ${cambio(d.sig_medio)} y en el más caro, ${cambio(d.sig_caro)}. ` +
@@ -2161,51 +2209,58 @@ const ART_SERIE = [{
       `Correlación de Spearman, de menos 1 a 1: ${rTxt(d.rs_espejo)} entre los dos índices, ${rTxt(d.rs_imp)} con la parte importada, ` +
       `${rTxt(d.rs_var_total)} con la inversión y ${rTxt(d.rs_sig)} con la construcción del año siguiente (${rTxt(d.rs_sig_sin)} desde ${sin}).`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Qué pasa con lo que cuesta construir cuando sube el dólar?", g: "dolar-espejo", forma: "lineas",
+      {preg: "¿Qué pasa con lo que cuesta construir cuando sube el dólar?",
         tit: `Lo que cuesta construir en dólares ${espejo} del dólar real`,
         pie: `Índices, con el promedio desde ${d.desde_anio} = 100. Un índice más alto del dólar real es un dólar más caro frente a los precios del país.`, txt: [s1]},
-      {preg: "¿En qué se invierte?", g: "inv-partes", forma: "lineas",
+      {preg: "¿En qué se invierte?",
         tit: `La construcción pasó del ${pct(ip.construccion[0])} al ${pct(ip.construccion[1])} de la inversión entre ${d.inv_ini} y ${d.inv_ult}`,
         pie: "Inversión de cada año completo, en miles de millones de pesos de 2004.", txt: [s2]},
-      {preg: "¿Pesan más las máquinas importadas cuando el dólar está barato?", g: "dolar-equipos", forma: "puntos",
+      {preg: "¿Pesan más las máquinas importadas cuando el dólar está barato?",
         tit: `Con el dólar real barato, los equipos importados fueron el ${pct(d.imp_dolar_barato)} de la inversión, y con el dólar caro, el ${pct(d.imp_dolar_caro)}`,
         pie: "Cada punto es un trimestre. La línea punteada muestra la tendencia. La inversión se mide en pesos de 2004.", txt: [s3]},
-      {preg: "¿Cambia cuánto se invierte cuando cambia el dólar?", g: "inv-var", forma: "puntos",
+      {preg: "¿Cambia cuánto se invierte cuando cambia el dólar?",
         tit: `Lo que cambia el dólar real y lo que cambia la inversión ese año: una relación ${fz(d.rs_var_total)}`,
         pie: "Cada punto es un trimestre, frente al mismo trimestre del año anterior. La línea punteada muestra la tendencia.", txt: [s4]},
-      {preg: "¿Se construye más después de que construir fue barato en dólares?", g: "dolar-construccion", forma: "puntos",
+      {preg: "¿Se construye más después de que construir fue barato en dólares?",
         tit: `Lo que cuesta construir en dólares y la construcción del año siguiente: una relación ${fz(d.rs_sig)}`,
         pie: `Cada punto es un trimestre: lo que costaba construir en dólares (promedio desde ${d.desde_anio} = 100) y cuánto cambió la inversión en construcción en los cuatro trimestres siguientes.`, txt: [s5]},
     ]};
   },
+  rot: {
+    "dolar-espejo": {real: "Dólar real", construir: "Construir en dólares"},
+    "inv-partes": {construccion: "Construcción", importado: "Equipos importados", importadoCorto: "Importados", nacional: "Equipos nacionales", nacionalCorto: "Nacionales"},
+    "dolar-equipos": {ejeX: "Dólar real (índice del Banco Central)", ejeY: "Equipos importados, % de la inversión"},
+    "inv-var": {ejeX: "Cambio del dólar real", ejeY: "Cambio de la inversión"},
+    "dolar-construccion": {ejeX: "Lo que cuesta construir en dólares (índice)", ejeY: "Cambio de la construcción en el año siguiente"},
+  },
   // los gráficos de cada sección, con las tablas del artículo ya cargadas
   dib: {
-    "dolar-espejo": (el, a) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: triCorto,
+    "dolar-espejo": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
       data: T.dolar_inversion_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
-      series: [{k: "indice_dolar_real", lab: "Dólar real", c: NAR}, {k: "indice_construccion_usd", lab: "Construir en dólares", c: FRI}]}),
-    "inv-partes": (el, a) => {
+      series: [{k: "indice_dolar_real", lab: L.real, c: NAR}, {k: "indice_construccion_usd", lab: L.construir, c: FRI}]}),
+    "inv-partes": (el, a, L) => {
       // los años con sus cuatro trimestres, en miles de millones de pesos de 2004
       const ks = ["construccion", "equipo_importado", "equipo_nacional"];
       const data = d3.groups(T.dolar_inversion_trimestral.filter(r => r.inversion_total != null), r => r.anio).filter(([, rs]) => rs.length === 4)
         .map(([anio, rs]) => Object.fromEntries([["anio", anio], ...ks.map(k => [k, d3.sum(rs, r => r[k]) / 1e3])]));
       return lineas(el, {anim: a, x: "anio", y0: 0, vf: n1, yf: n0, data,
-        series: [{k: "construccion", lab: "Construcción", c: NAR}, {k: "equipo_importado", lab: "Equipos importados", corto: "Importados", c: FRI},
-          {k: "equipo_nacional", lab: "Equipos nacionales", corto: "Nacionales", c: css("--azul-hondo")}]});
+        series: [{k: "construccion", lab: L.construccion, c: NAR}, {k: "equipo_importado", lab: L.importado, corto: L.importadoCorto, c: FRI},
+          {k: "equipo_nacional", lab: L.nacional, corto: L.nacionalCorto, c: css("--azul-hondo")}]});
     },
-    "dolar-equipos": (el, a) => dispersion(el, {anim: a, x: "itcrm", y: "pct_equipo_importado", yAuto: true,
-      data: T.dolar_inversion_trimestral.map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)})),
-      marcar: [T.dolar_inversion_trimestral.at(-1).periodo], xLab: "Dólar real (índice del Banco Central)", yLab: "Equipos importados, % de la inversión",
-      fx: n0, fy: v => n0(v) + "%", vx: n1, vy: pct}),
-    "inv-var": (el, a) => {
-      const data = T.dolar_inversion_trimestral.filter(r => r.var_itcrm != null && r.var_inversion_total != null).map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)}));
+    "dolar-equipos": (el, a, L) => dispersion(el, {anim: a, x: "itcrm", y: "pct_equipo_importado", yAuto: true,
+      data: T.dolar_inversion_trimestral.map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)})),
+      marcar: [T.dolar_inversion_trimestral.at(-1).periodo], xLab: L.ejeX, yLab: L.ejeY,
+      fx: n0, fy: ejePct, vx: n1, vy: pct}),
+    "inv-var": (el, a, L) => {
+      const data = T.dolar_inversion_trimestral.filter(r => r.var_itcrm != null && r.var_inversion_total != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)}));
       return dispersion(el, {anim: a, data, x: "var_itcrm", y: "var_inversion_total", yAuto: true, marcar: [data.at(-1).periodo],
-        xLab: "Cambio del dólar real", yLab: "Cambio de la inversión", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
-    "dolar-construccion": (el, a) => dispersion(el, {anim: a, x: "indice_construccion_usd", y: "construccion_anio_siguiente", yAuto: true,
-      data: T.dolar_inversion_trimestral.filter(r => r.construccion_anio_siguiente != null).map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)})),
-      xLab: "Lo que cuesta construir en dólares (índice)", yLab: "Cambio de la construcción en el año siguiente",
-      fx: n0, fy: v => n0(v) + "%", vx: n1, vy: v => (v > 0 ? "+" : "") + pct(v)}),
+    "dolar-construccion": (el, a, L) => dispersion(el, {anim: a, x: "indice_construccion_usd", y: "construccion_anio_siguiente", yAuto: true,
+      data: T.dolar_inversion_trimestral.filter(r => r.construccion_anio_siguiente != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)})),
+      xLab: L.ejeX, yLab: L.ejeY,
+      fx: n0, fy: ejePct, vx: n1, vy: masPct}),
   },
 }, {
   // etapa 5: las compras de dólares de personas y empresas, que hasta entonces eran la cuarta sección del artículo del dólar y la inversión
@@ -2214,11 +2269,18 @@ const ART_SERIE = [{
   fichas: [["f-bcra", "dólar, tasas y dinero"]],
   csv: [["compras_dolares_anual", "Descargar CSV por año"], ["dolar_inversion_trimestral", "Descargar CSV por trimestre"]],
   fuentes: "Banco Central de la República Argentina, balance cambiario, vía API de Series de Tiempo, e índice de tipo de cambio real multilateral",
-  texto: () => {
-    const d = DL, y = d.fae_ytd, mill = v => `${n0(v)} millones`;
+  graficos: [{g: "dolar-compras", forma: "lineas"}, {g: "compras-acum", forma: "lineas"}, {g: "compras-tramos", forma: "barras"},
+    {g: "compras-trim", forma: "lineas"}, {g: "compras-tcr", forma: "puntos"}],
+  cuentas: () => {
+    const d = DL;
+    return {d, y: d.fae_ytd, esMax: d.fae_max_anio === d.fae_anio, quieto: ab(d.rs_fae) < .2, tot: d.fae_total, top5: d.fae_top5_pct, pCon: d.fae_con_prom, pSin: d.fae_sin_prom,
+      cinco: d.fae_top.map(([an]) => an).sort().map(String), tramos: d.fae_tramos.filter(t => t.limites)};
+  },
+  oraciones: ({d, y, esMax, quieto, tot, top5, pCon, pSin, cinco, tramos}) => {
+    const mill = v => `${n0(v)} millones`;
     const respuesta = `${n0(d.fae_ult)} millones de dólares en ${d.fae_anio}.`;
     const bajada = `Es lo que compraron en neto, en billetes y divisas, las personas y las empresas en el mercado oficial de cambios: las compras menos las ventas` +
-      (d.fae_max_anio === d.fae_anio ? `. Es el monto más alto de la serie, que empieza en ${d.fae_ini}.` : `. El año más alto de la serie, que empieza en ${d.fae_ini}, fue ${d.fae_max_anio}.`);
+      (esMax ? `. Es el monto más alto de la serie, que empieza en ${d.fae_ini}.` : `. El año más alto de la serie, que empieza en ${d.fae_ini}, fue ${d.fae_max_anio}.`);
     const contexto = "Las personas y las empresas compran dólares para ahorrar, para viajar, para importar o para pagar deudas en dólares, y los venden cuando " +
       "necesitan pesos. Después de muchos años de inflación alta, muchas personas ahorran en dólares para que sus ahorros no pierdan valor. El Banco Central " +
       `registra cada mes esas compras y ventas en el mercado oficial de cambios. Este artículo suma lo comprado en neto cada año y cada trimestre desde ${d.fae_ini}, ` +
@@ -2229,18 +2291,17 @@ const ART_SERIE = [{
       "socios comerciales, medidos en la misma moneda. Cuando sube, el dólar y las otras monedas están más caros frente a los precios del país."];
     // todo sale del resumen: el texto se arma antes de que lleguen las tablas diferidas, que usan solo los gráficos
     // 1. los años: los tres más altos, el promedio y lo que va del año
-    const tot = d.fae_total, top5 = d.fae_top5_pct, pCon = d.fae_con_prom, pSin = d.fae_sin_prom;
     const s1 = `Los tres años con más compras netas fueron ${lista(d.fae_top.slice(0, 3).map(([an, v]) => `${an}, con ${mill(v)}`))}. ` +
       `En promedio, desde ${d.fae_ini}, compraron ${mill(d.fae_prom)} de dólares por año.` +
       (d.fae_neg.length ? ` En ${listaY(d.fae_neg.map(String))}, vendieron más de lo que compraron.` : "") +
       (y ? ` Entre enero y ${MESES[y.mes - 1]} de ${y.anio} compraron ${mill(y.millones)}, frente a ${n0(y.ant)} en los mismos meses de ${y.anio - 1}.` : "");
     // 2. lo acumulado y cuánto pesan los cinco años más altos
     const s2 = `Sumados todos los años desde ${d.fae_ini} hasta ${d.fae_anio}, las personas y las empresas compraron en neto ${mill(tot)} de dólares. ` +
-      `Los cinco años con más compras explican el ${pct(top5)} de ese total: ${listaY(d.fae_top.map(([an]) => an).sort().map(String))}. ` +
+      `Los cinco años con más compras explican el ${pct(top5)} de ese total: ${listaY(cinco)}. ` +
       "Por eso la curva sube a saltos.";
     // 3. los años enteros con límites para comprar dólares, en tramos seguidos (de 02)
     const rango = t => t.ini === t.fin ? String(t.ini) : `${t.ini} a ${t.fin}`;
-    const s3 = `Entre fines de 2011 y fines de 2015, y entre ${LIMITES}, las personas tuvieron límites para comprar dólares al tipo de cambio oficial. ` +
+    const s3 = `Entre fines de 2011 y fines de 2015, y entre ${SER.limites}, las personas tuvieron límites para comprar dólares al tipo de cambio oficial. ` +
       `En los ${d.fae_con_n} años enteros con límites, las compras netas promediaron ${mill(pCon)} de dólares por año, y en los otros ${d.fae_sin_n}, ${mill(pSin)}. ` +
       `Los años con límites suman el ${pct(d.fae_con_pct)} de lo comprado en toda la serie. ` +
       "Los límites cambian lo que se puede comprar en el mercado oficial, no lo que la gente quiere comprar: una parte de la demanda pasó a otros mercados.";
@@ -2250,19 +2311,18 @@ const ART_SERIE = [{
       `${mill(-vMin)} vendidos en neto. En ${d.fae_q_neg} de los ${d.fae_q_n} trimestres, las personas y las empresas vendieron más dólares de los que ` +
       `compraron. En el ${qUlt} compraron ${mill(vUlt)}.`;
     // 5. el nivel del dólar real: las compras del tercio de trimestres con el dólar más barato y las del tercio con el más caro
-    const medBar = d.fae_tcr_barato, medCar = d.fae_tcr_caro;
-    const s5 = `${ab(d.rs_fae) < .2 ? "Las compras de cada trimestre casi no se mueven con el nivel del dólar real." :
+    const s5 = `${quieto ? "Las compras de cada trimestre casi no se mueven con el nivel del dólar real." :
       `Las compras de cada trimestre tienden a ser ${d.rs_fae < 0 ? "mayores" : "menores"} con el dólar real barato.`} ` +
-      `En el tercio de los trimestres con el dólar más barato, la mediana fue de ${mill(medBar)} de dólares, y en el tercio con el dólar más caro, de ` +
-      `${mill(medCar)}. Con el dólar barato, comprar rinde más, pero en varios de esos trimestres había límites para hacerlo.`;
+      `En el tercio de los trimestres con el dólar más barato, la mediana fue de ${mill(d.fae_tcr_barato)} de dólares, y en el tercio con el dólar más caro, de ` +
+      `${mill(d.fae_tcr_caro)}. Con el dólar barato, comprar rinde más, pero en varios de esos trimestres había límites para hacerlo.`;
     const sintesis = [`En ${d.fae_anio}, las personas y las empresas compraron en neto ${mill(d.fae_ult)} de dólares.`,
       `Desde ${d.fae_ini}, suman ${mill(tot)} de dólares, y los cinco años con más compras explican el ${pct(top5)}.`,
       `En los años enteros con límites para comprar, las compras promediaron ${mill(pCon)} de dólares por año, y en los demás, ${mill(pSin)}.`,
-      `Con el dólar real barato o caro, las compras de cada trimestre ${ab(d.rs_fae) < .2 ? "no muestran un patrón claro" : `muestran una relación ${fz(d.rs_fae)}`}.`];
+      `Con el dólar real barato o caro, las compras de cada trimestre ${quieto ? "no muestran un patrón claro" : `muestran una relación ${fz(d.rs_fae)}`}.`];
     const lim = [
       "Las compras de dólares son las del sector privado no financiero en el mercado oficial de cambios que registra el Banco Central, en neto: compras menos ventas. " +
       "No dicen en qué se usaron esos dólares, si quedaron guardados, si se depositaron en un banco del país o si sirvieron para comprar una vivienda o hacer una obra.",
-      "Entre fines de 2011 y fines de 2015, y entre " + LIMITES + ", las personas tuvieron límites para comprar dólares al tipo de cambio " +
+      "Entre fines de 2011 y fines de 2015, y entre " + SER.limites + ", las personas tuvieron límites para comprar dólares al tipo de cambio " +
       "oficial: lo que se compró en esos años depende de esas reglas, además de lo que la gente quería comprar. Los años en que los límites rigieron solo una parte del año cuentan entre los demás.",
       "Las compras por fuera del mercado oficial, como las del dólar que no pasa por los bancos, no se cuentan.",
       "Son dólares de cada año, sin descontar la inflación de los Estados Unidos.",
@@ -2272,43 +2332,50 @@ const ART_SERIE = [{
       `Correlación de Spearman entre las compras de cada trimestre y el dólar real, de menos 1 a 1: ${rTxt(d.rs_fae)}.`,
       "Los años enteros con límites para comprar son los que los tuvieron de enero a diciembre."];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuántos dólares compran por año?", g: "dolar-compras", forma: "lineas",
-        tit: d.fae_max_anio === d.fae_anio ? `${d.fae_anio} fue el año con más compras netas desde ${d.fae_ini}` : `El año con más compras netas desde ${d.fae_ini} fue ${d.fae_max_anio}`,
+      {preg: "¿Cuántos dólares compran por año?",
+        tit: esMax ? `${d.fae_anio} fue el año con más compras netas desde ${d.fae_ini}` : `El año con más compras netas desde ${d.fae_ini} fue ${d.fae_max_anio}`,
         pie: "Millones de dólares de cada año: compras menos ventas de billetes y divisas del sector privado no financiero (personas, empresas e inversores institucionales) en el mercado oficial de cambios.", txt: [s1]},
-      {preg: `¿Cuánto suman desde ${d.fae_ini}?`, g: "compras-acum", forma: "lineas",
+      {preg: `¿Cuánto suman desde ${d.fae_ini}?`,
         tit: `Desde ${d.fae_ini}, compraron en neto ${mill(tot)} de dólares`,
         pie: `Compras netas acumuladas desde ${d.fae_ini}, millones de dólares de cada año.`, txt: [s2]},
-      {preg: "¿Cambiaron las compras con los límites para comprar dólares?", g: "compras-tramos", forma: "barras",
+      {preg: "¿Cambiaron las compras con los límites para comprar dólares?",
         tit: `Con límites, las compras promediaron ${mill(pCon)} por año, frente a ${mill(pSin)} en los demás años`,
-        pie: `Promedio por año de las compras netas, millones de dólares. Con límites para comprar todo el año: ${listaY(d.fae_tramos.filter(t => t.limites).map(rango))}.`, txt: [s3]},
-      {preg: "¿Cómo se mueven trimestre por trimestre?", g: "compras-trim", forma: "lineas",
+        pie: `Promedio por año de las compras netas, millones de dólares. Con límites para comprar todo el año: ${listaY(tramos.map(rango))}.`, txt: [s3]},
+      {preg: "¿Cómo se mueven trimestre por trimestre?",
         tit: `El trimestre con más compras netas fue el ${qMax}`,
         pie: "Compras netas de cada trimestre, millones de dólares. Debajo de la línea del cero, vendieron más de lo que compraron.", txt: [s4]},
-      {preg: "¿Se compran más dólares cuando el dólar está barato?", g: "compras-tcr", forma: "puntos",
+      {preg: "¿Se compran más dólares cuando el dólar está barato?",
         tit: `Las compras de cada trimestre y el dólar real: una relación ${fz(d.rs_fae)}`,
         pie: "Cada punto es un trimestre: el índice de tipo de cambio real multilateral y las compras netas de ese trimestre. La línea punteada muestra la tendencia.", txt: [s5]},
     ]};
   },
+  rot: {
+    "dolar-compras": {compras: "Compras netas", comprasCorto: "Compras"},
+    "compras-acum": {acumulado: "Acumulado"},
+    "compras-tramos": {tramo: t => (t.ini === t.fin ? String(t.ini) : `${t.ini} a ${t.fin}`) + (t.limites ? ", con límites" : ""), tip: d => `<b>${d.territorio}</b><br>${n0(d.prom)} millones de dólares por año, en promedio`},
+    "compras-trim": {compras: "Compras netas", comprasCorto: "Compras"},
+    "compras-tcr": {ejeX: "Dólar real (índice del Banco Central)", ejeY: "Compras netas, millones de dólares", valor: v => `${n0(v)} millones`},
+  },
   dib: {
-    "dolar-compras": (el, a) => lineas(el, {anim: a, x: "anio", y0: Math.min(0, d3.min(T.compras_dolares_anual, r => r.millones_usd)), ref: 0, vf: n0, yf: n0,
-      data: T.compras_dolares_anual, series: [{k: "millones_usd", lab: "Compras netas", corto: "Compras", c: NAR}]}),
-    "compras-acum": (el, a) => {
+    "dolar-compras": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: Math.min(0, d3.min(T.compras_dolares_anual, r => r.millones_usd)), ref: 0, vf: n0, yf: n0,
+      data: T.compras_dolares_anual, series: [{k: "millones_usd", lab: L.compras, corto: L.comprasCorto, c: NAR}]}),
+    "compras-acum": (el, a, L) => {
       let s = 0;
       const data = T.compras_dolares_anual.map(r => ({anio: r.anio, acum: s += r.millones_usd}));
-      return lineas(el, {anim: a, x: "anio", y0: Math.min(0, d3.min(data, r => r.acum)), vf: n0, yf: n0, data, series: [{k: "acum", lab: "Acumulado", c: NAR}]});
+      return lineas(el, {anim: a, x: "anio", y0: Math.min(0, d3.min(data, r => r.acum)), vf: n0, yf: n0, data, series: [{k: "acum", lab: L.acumulado, c: NAR}]});
     },
-    "compras-tramos": (el, a) => barrasH(el, {anim: a, sinOrden: true, k: "prom", vf: n0, af: n0, l: 190, lAngosto: 180,
-      data: DL.fae_tramos.map((t, i) => ({...t, codigo_indec: "t" + i, territorio: (t.ini === t.fin ? String(t.ini) : `${t.ini} a ${t.fin}`) + (t.limites ? ", con límites" : "")})),
-      color: d => css(d.limites ? "--sol" : "--celeste"), tip: d => `<b>${d.territorio}</b><br>${n0(d.prom)} millones de dólares por año, en promedio`}),
-    "compras-trim": (el, a) => {
+    "compras-tramos": (el, a, L) => barrasH(el, {anim: a, sinOrden: true, k: "prom", vf: n0, af: n0, l: 190, lAngosto: 180,
+      data: DL.fae_tramos.map((t, i) => ({...t, codigo_indec: "t" + i, territorio: L.tramo(t)})),
+      color: d => css(d.limites ? "--sol" : "--celeste"), tip: L.tip}),
+    "compras-trim": (el, a, L) => {
       const data = T.dolar_inversion_trimestral.filter(r => r.compras_netas_usd != null).map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4}));
-      return lineas(el, {anim: a, x: "t", y0: Math.min(0, d3.min(data, r => r.compras_netas_usd)), ref: 0, vf: n0, yf: n0, xl: triCorto, data,
-        series: [{k: "compras_netas_usd", lab: "Compras netas", corto: "Compras", c: NAR}]});
+      return lineas(el, {anim: a, x: "t", y0: Math.min(0, d3.min(data, r => r.compras_netas_usd)), ref: 0, vf: n0, yf: n0, xl: SER.tri, data,
+        series: [{k: "compras_netas_usd", lab: L.compras, corto: L.comprasCorto, c: NAR}]});
     },
-    "compras-tcr": (el, a) => {
-      const data = T.dolar_inversion_trimestral.filter(r => r.compras_netas_usd != null && r.itcrm != null).map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)}));
+    "compras-tcr": (el, a, L) => {
+      const data = T.dolar_inversion_trimestral.filter(r => r.compras_netas_usd != null && r.itcrm != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)}));
       return dispersion(el, {anim: a, data, x: "itcrm", y: "compras_netas_usd", yAuto: true, marcar: [data.at(-1).periodo],
-        xLab: "Dólar real (índice del Banco Central)", yLab: "Compras netas, millones de dólares", fx: n0, fy: n0, vx: n1, vy: v => `${n0(v)} millones`});
+        xLab: L.ejeX, yLab: L.ejeY, fx: n0, fy: n0, vx: n1, vy: L.valor});
     },
   },
 }, {
@@ -2319,13 +2386,20 @@ const ART_SERIE = [{
   csv: [["turismo_dolar_mensual", "Descargar CSV por mes"]],
   fuentes: "Secretaría de Turismo y Ambiente, SINTA, estimación de turismo internacional (viajes de turistas no residentes y residentes), y Banco Central " +
     "de la República Argentina, índices de tipo de cambio real multilateral y bilaterales",
-  texto: () => {
-    const t = R.turismo_dolar, mm = v => `${n1(v / 1e6)} millones`, O = t.origen_12m, OP = t.origen_pct, O0 = t.origen_ini;
-    const debil = Math.min(ab(t.rs_llegan), ab(t.rs_salen)), fuerte = Math.max(ab(t.rs_llegan), ab(t.rs_salen));
-    const respuesta = fz(debil) === fz(fuerte) || fuerte < .4 ? respuestaR(debil) : "En parte.";
+  graficos: [{g: "turismo-flujos", forma: "lineas"}, {g: "turismo-balanza", forma: "lineas"}, {g: "turismo-salidas", forma: "puntos"},
+    {g: "turismo-origen", forma: "lineas"}, {g: "turismo-brasil", forma: "puntos"}],
+  cuentas: () => {
+    const t = R.turismo_dolar, debil = Math.min(ab(t.rs_llegan), ab(t.rs_salen)), fuerte = Math.max(ab(t.rs_llegan), ab(t.rs_salen));
+    // la relación que contesta la pregunta: la más débil de las dos, si las dos son parecidas o ninguna llega a moderada. Si no, "En parte" (null)
+    return {t, O: t.origen_12m, OP: t.origen_pct, O0: t.origen_ini, resp: fz(debil) === fz(fuerte) || fuerte < .4 ? debil : null, neg: t.bz_n - t.bz_pos,
+      seDebilitan: ab(t.rs_salen_con) + ab(t.rs_llegan_con) < ab(t.rs_salen) + ab(t.rs_llegan)};
+  },
+  oraciones: ({t, O, OP, O0, resp, neg, seDebilitan}) => {
+    const mm = v => `${n1(v / 1e6)} millones`;
+    const respuesta = resp != null ? respuestaR(resp) : "En parte.";
     const salen = t.rs_salen < 0 ? "viajan menos" : "viajan más", llegan = t.rs_llegan > 0 ? "llegan más" : "llegan menos";
     const bajada = `Cuando el dólar real sube frente al mismo mes del año anterior, ${salen} residentes al exterior y ${llegan} turistas extranjeros: ` +
-      `${dosRel(t.rs_salen, t.rs_llegan)}. Los meses de la pandemia, con las fronteras cerradas o con restricciones, no se cuentan.`;
+      `${SER.dosRel(t.rs_salen, t.rs_llegan)}. Los meses de la pandemia, con las fronteras cerradas o con restricciones, no se cuentan.`;
     const contexto = "Un dólar caro abarata los viajes a la Argentina para quien llega con otra moneda y encarece los viajes al exterior para quien cobra " +
       "en pesos. Con un dólar barato pasa lo contrario. Este artículo pone al lado, mes por mes, cuántos turistas extranjeros llegan, cuántos residentes viajan al exterior, de dónde " +
       "vienen los turistas y el dólar en términos reales.";
@@ -2338,7 +2412,7 @@ const ART_SERIE = [{
       `Las llegadas fueron las más altas de la serie en los doce meses hasta ${t.llegan_12m_max_mes}, con ${mm(t.llegan_12m_max)}, y las salidas, en los doce meses ` +
       `hasta ${t.salen_12m_max_mes}, con ${mm(t.salen_12m_max)}. En ${t.tcr_ult}, el dólar real estaba ${pctAbs(t.tcr_vs_prom)} ${t.tcr_vs_prom < 0 ? "por debajo" : "por encima"} de su promedio desde ${t.desde}.`;
     // 2. la balanza: llegadas menos salidas en doce meses
-    const [bMax, vMax] = t.bz_max, [bMin, vMin] = t.bz_min, neg = t.bz_n - t.bz_pos;
+    const [bMax, vMax] = t.bz_max, [bMin, vMin] = t.bz_min;
     const dif = t.balanza_12m < 0 ? `salieron ${mm(-t.balanza_12m)} más de los que llegaron` : `llegaron ${mm(t.balanza_12m)} más de los que salieron`;
     const s2 = `En los doce meses hasta ${t.ult}, ${dif}. Desde ${t.bz_desde}, en ${neg} de los ${t.bz_n} períodos de doce meses viajaron al exterior más ` +
       `residentes que los turistas extranjeros que llegaron. La diferencia más grande hacia las salidas fue la de los doce meses hasta ${bMin}, con ${mm(-vMin)}, ` +
@@ -2348,7 +2422,7 @@ const ART_SERIE = [{
     // 3. las salidas y el dólar real, frente al mismo mes del año anterior
     const s3 = `Si se compara cada mes con el mismo mes del año anterior, cuando el dólar real sube, ${salen} residentes al exterior: la relación es ` +
       `${fz(t.rs_salen)}. Para las llegadas de turistas extranjeros es ${fz(t.rs_llegan)}. Con los meses de la pandemia adentro, las dos se ` +
-      `${ab(t.rs_salen_con) + ab(t.rs_llegan_con) < ab(t.rs_salen) + ab(t.rs_llegan) ? "debilitan" : "mantienen"}. ` +
+      `${seDebilitan ? "debilitan" : "mantienen"}. ` +
       "El dólar pesa en todo el viaje de quien cobra en pesos, y para un extranjero es solo una de las cosas que cuentan.";
     // 4. de dónde llegan
     const s4 = `${t.brasil_primero ? "Brasil es el país del que llegan más turistas" : "Brasil es uno de los países de los que llegan más turistas"}: fue el ` +
@@ -2366,57 +2440,64 @@ const ART_SERIE = [{
     const lim = [`Los meses entre ${t.pand_ini} y ${t.pand_fin} quedaron fuera de las correlaciones principales: con las fronteras cerradas o con restricciones, ` +
       "los viajes no dependían del dólar.",
       "Una correlación no prueba que una cosa cause la otra, y los meses seguidos no son casos independientes. También cuentan los ingresos en cada país, los vuelos, las temporadas y los feriados.",
-      `Entre fines de 2011 y fines de 2015, y entre ${LIMITES}, hubo límites para comprar dólares y recargos a los gastos con tarjeta en el exterior: lo que pagaba un turista podía estar lejos del tipo de cambio oficial.`,
+      `Entre fines de 2011 y fines de 2015, y entre ${SER.limites}, hubo límites para comprar dólares y recargos a los gastos con tarjeta en el exterior: lo que pagaba un turista podía estar lejos del tipo de cambio oficial.`,
       `Los datos desde ${t.provisorio_desde} son provisorios.`];
     const notas = ["Turistas: estimación de turismo internacional del SINTA (Secretaría de Turismo y Ambiente), viajes de turistas no residentes que llegan y de residentes que viajan al exterior, por mes. Los doce meses suman cada mes con los once anteriores.",
       "Dólar real: índices de tipo de cambio real multilateral y bilaterales del Banco Central, promedio de cada mes.",
       "Pandemia: los meses desde 2020 en que llegó menos de la mitad de los turistas que en el mismo mes de 2019, y los que se comparan con uno de ellos.",
       `Correlación de Spearman, de menos 1 a 1: ${rTxt(t.rs_salen)} para las salidas, ${rTxt(t.rs_llegan)} para las llegadas, ${rTxt(t.rs_balanza)} para la balanza y ${rTxt(t.rs_brasil)} para Brasil.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuántos turistas llegan y cuántos residentes viajan al exterior?", g: "turismo-flujos", forma: "lineas",
+      {preg: "¿Cuántos turistas llegan y cuántos residentes viajan al exterior?",
         tit: `En los doce meses hasta ${t.ult} viajaron al exterior ${mm(t.salen_12m)} de residentes y llegaron ${mm(t.llegan_12m)} de turistas`,
         pie: `Viajes de turistas en los doce meses que terminan en cada mes, en millones. Las salidas de residentes empiezan en ${t.desde_salen}.`, txt: [s1]},
-      {preg: "¿Son más los turistas que llegan o los residentes que salen?", g: "turismo-balanza", forma: "lineas",
+      {preg: "¿Son más los turistas que llegan o los residentes que salen?",
         tit: `En ${neg} de los ${t.bz_n} períodos de doce meses salieron más residentes que los turistas que llegaron`,
         pie: "Turistas extranjeros que llegan menos residentes que viajan al exterior, en los doce meses que terminan en cada mes, en millones. Debajo de la línea del cero, salen más de los que llegan.", txt: [s2]},
-      {preg: "¿Viajan menos residentes al exterior cuando el dólar está caro?", g: "turismo-salidas", forma: "puntos",
+      {preg: "¿Viajan menos residentes al exterior cuando el dólar está caro?",
         tit: `Lo que cambia el dólar real y lo que cambian los viajes al exterior: una relación ${fz(t.rs_salen)}`,
         pie: "Cada punto es un mes, frente al mismo mes del año anterior. Sin los meses de la pandemia. La línea punteada muestra la tendencia.", txt: [s3]},
-      {preg: "¿De dónde llegan los turistas?", g: "turismo-origen", forma: "lineas",
+      {preg: "¿De dónde llegan los turistas?",
         tit: `Brasil fue el ${pct(OP.brasil)} de las llegadas de los últimos doce meses`,
         pie: "Viajes de turistas de cada país en los doce meses que terminan en cada mes, en millones.", txt: [s4]},
-      {preg: "¿Llegan más turistas de Brasil cuando la Argentina se abarata para ellos?", g: "turismo-brasil", forma: "puntos",
+      {preg: "¿Llegan más turistas de Brasil cuando la Argentina se abarata para ellos?",
         tit: `El tipo de cambio real con Brasil y los turistas de Brasil: una relación ${fz(t.rs_brasil)}`,
         pie: "Cada punto es un mes, frente al mismo mes del año anterior. Sin los meses de la pandemia. La línea punteada muestra la tendencia.", txt: [s5]},
     ]};
   },
+  rot: {
+    "turismo-flujos": {llegan: "Llegan", salen: "Salen", millones: v => n1(v / 1e6) + " M", eje: v => v === 0 ? "0" : n0(v / 1e6) + " M"},
+    "turismo-balanza": {balanza: "Llegan menos salen", balanzaCorto: "Balanza", millones: v => n1(v / 1e6) + " M", eje: v => v === 0 ? "0" : n0(v / 1e6) + " M"},
+    "turismo-salidas": {ejeX: "Cambio del dólar real", ejeY: "Cambio de los viajes al exterior"},
+    "turismo-origen": {brasil: "Brasil", chile: "Chile", uruguay: "Uruguay", millones: v => n1(v / 1e6) + " M", eje: v => v === 0 ? "0" : n1(v / 1e6) + " M"},
+    "turismo-brasil": {ejeX: "Cambio del tipo de cambio real con Brasil", ejeY: "Cambio de los turistas de Brasil"},
+  },
   dib: {
-    "turismo-flujos": (el, a) => lineas(el, {anim: a, x: "t", y0: 0, vf: v => n1(v / 1e6) + " M", yf: v => v === 0 ? "0" : n0(v / 1e6) + " M", xl: r => mesPer(r.mes),
+    "turismo-flujos": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: L.millones, yf: L.eje, xl: r => SER.mes(r.mes),
       data: T.turismo_dolar_mensual.filter(r => r.llegan_12m != null).map(r => ({...r, t: tPer(r.mes)})), mensual: true,
-      series: [{k: "llegan_12m", lab: "Llegan", c: NAR}, {k: "salen_12m", lab: "Salen", c: FRI}]}),
-    "turismo-balanza": (el, a) => {
+      series: [{k: "llegan_12m", lab: L.llegan, c: NAR}, {k: "salen_12m", lab: L.salen, c: FRI}]}),
+    "turismo-balanza": (el, a, L) => {
       const data = T.turismo_dolar_mensual.filter(r => r.balanza_12m != null).map(r => ({...r, t: tPer(r.mes)}));
-      return lineas(el, {anim: a, x: "t", y0: Math.min(0, d3.min(data, r => r.balanza_12m)), ref: 0, mensual: true, xl: r => mesPer(r.mes),
-        vf: v => n1(v / 1e6) + " M", yf: v => v === 0 ? "0" : n0(v / 1e6) + " M", data, series: [{k: "balanza_12m", lab: "Llegan menos salen", corto: "Balanza", c: NAR}]});
+      return lineas(el, {anim: a, x: "t", y0: Math.min(0, d3.min(data, r => r.balanza_12m)), ref: 0, mensual: true, xl: r => SER.mes(r.mes),
+        vf: L.millones, yf: L.eje, data, series: [{k: "balanza_12m", lab: L.balanza, corto: L.balanzaCorto, c: NAR}]});
     },
-    "turismo-salidas": (el, a) => {
-      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_salen != null && r.var_tcr_itcrm != null).map(r => ({...r, codigo_indec: r.mes, territorio: mesPer(r.mes)}));
+    "turismo-salidas": (el, a, L) => {
+      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_salen != null && r.var_tcr_itcrm != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_itcrm", y: "var_salen", yAuto: true, marcar: [data.at(-1).mes],
-        xLab: "Cambio del dólar real", yLab: "Cambio de los viajes al exterior", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
-    "turismo-origen": (el, a) => {
+    "turismo-origen": (el, a, L) => {
       // los doce meses de cada país, sumados acá: la tabla trae solo los viajes de cada mes
       const M = T.turismo_dolar_mensual, ks = ["llegan_brasil", "llegan_chile", "llegan_uruguay"];
       const data = M.slice(11).map((r, i) => Object.fromEntries([["mes", r.mes], ["t", tPer(r.mes)], ...ks.map(k => [k, d3.sum(M.slice(i, i + 12), x => x[k])])]));
-      return lineas(el, {anim: a, x: "t", y0: 0, mensual: true, xl: r => mesPer(r.mes), vf: v => n1(v / 1e6) + " M", yf: v => v === 0 ? "0" : n1(v / 1e6) + " M", data,
-        series: [{k: "llegan_brasil", lab: "Brasil", c: NAR}, {k: "llegan_chile", lab: "Chile", c: FRI}, {k: "llegan_uruguay", lab: "Uruguay", c: css("--azul-hondo")}]});
+      return lineas(el, {anim: a, x: "t", y0: 0, mensual: true, xl: r => SER.mes(r.mes), vf: L.millones, yf: L.eje, data,
+        series: [{k: "llegan_brasil", lab: L.brasil, c: NAR}, {k: "llegan_chile", lab: L.chile, c: FRI}, {k: "llegan_uruguay", lab: L.uruguay, c: css("--azul-hondo")}]});
     },
-    "turismo-brasil": (el, a) => {
-      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_llegan_brasil != null && r.var_tcr_brasil != null).map(r => ({...r, codigo_indec: r.mes, territorio: mesPer(r.mes)}));
+    "turismo-brasil": (el, a, L) => {
+      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_llegan_brasil != null && r.var_tcr_brasil != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_brasil", y: "var_llegan_brasil", yAuto: true, marcar: [data.at(-1).mes],
-        xLab: "Cambio del tipo de cambio real con Brasil", yLab: "Cambio de los turistas de Brasil", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
   },
 }, {
@@ -2427,12 +2508,15 @@ const ART_SERIE = [{
   csv: [["nafta_dolares_mensual", "Descargar CSV por mes"], ["nafta_dolares_anual", "Descargar CSV por año"]],
   fuentes: "Secretaría de Energía, precios en estaciones de servicio (Resolución 1104/2004), Banco Central de la República Argentina, tipo de cambio de " +
     "referencia (Comunicación \"A\" 3500), y Administración de Información Energética de los Estados Unidos (EIA), precio del petróleo Brent",
-  texto: () => {
-    const t = R.nafta_dolares, usd = v => n2(v), m = Math.max(ab(t.rs_var), ab(t.rs_nivel));
-    const respuesta = respuestaR(m);
+  graficos: [{g: "nafta-dolares", forma: "lineas"}, {g: "nafta-veces", forma: "lineas"}, {g: "nafta-dif", forma: "lineas"},
+    {g: "nafta-cambios", forma: "puntos"}, {g: "nafta-tc", forma: "puntos"}],
+  cuentas: () => { const t = R.nafta_dolares; return {t, resp: Math.max(ab(t.rs_var), ab(t.rs_nivel)), nivelFlojo: ab(t.rs_nivel) < .4}; },
+  oraciones: ({t, resp, nivelFlojo}) => {
+    const usd = v => n2(v);
+    const respuesta = respuestaR(resp);
     const bajada = `Al tipo de cambio oficial, cuando el petróleo Brent sube frente al mismo mes del año anterior, la nafta en dólares tiende a ` +
       `${t.rs_var > 0 ? "subir" : "bajar"}: la relación es ${fz(t.rs_var)}. Entre los precios de cada mes, la relación es ${fz(t.rs_nivel)}` +
-      (ab(t.rs_nivel) < .4 ? ": hubo años con el petróleo caro y la nafta barata en dólares, y al revés." : ".");
+      (nivelFlojo ? ": hubo años con el petróleo caro y la nafta barata en dólares, y al revés." : ".");
     const contexto = "La nafta se hace con petróleo, que se compra y se vende en dólares en todo el mundo. Pero en el precio también pesan los impuestos, la refinación, el transporte, " +
       "la distribución y las decisiones de precios de las petroleras y del Estado. Este artículo compara, mes por mes desde " + t.desde + ", el precio de " +
       "la nafta súper medido en dólares al tipo de cambio oficial con el del petróleo Brent, una referencia internacional.";
@@ -2468,7 +2552,7 @@ const ART_SERIE = [{
       `Lo que cambia el petróleo y lo que cambia la nafta en dólares tienen una relación ${fz(t.rs_var)}.`,
       `En pesos, la nafta y el dólar oficial tienen una relación ${fz(t.rs_pesos_tc)}.`];
     const lim = ["El precio en dólares usa el tipo de cambio oficial de referencia del Banco Central. Entre fines de 2011 y fines de " +
-      `2015, y entre ${LIMITES}, las personas tuvieron límites para comprar dólares, y con otros tipos de cambio el precio en dólares de esos años sería más bajo.`,
+      `2015, y entre ${SER.limites}, las personas tuvieron límites para comprar dólares, y con otros tipos de cambio el precio en dólares de esos años sería más bajo.`,
       "El petróleo que procesan las refinerías del país puede tener otro precio que el Brent.",
       "Una correlación no prueba que una cosa cause la otra, y los meses seguidos no son casos independientes: una misma devaluación pesa en varios a la vez.",
       "Son dólares de cada año, sin descontar la inflación de los Estados Unidos."];
@@ -2478,45 +2562,52 @@ const ART_SERIE = [{
       `Correlación de Spearman, de menos 1 a 1: ${rTxt(t.rs_var)} entre los cambios del Brent y de la nafta en dólares, ${rTxt(t.rs_nivel)} entre los precios ` +
       `y ${rTxt(t.rs_pesos_tc)} entre la nafta en pesos y el dólar oficial. Los promedios de cada año cuentan solo los años completos.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto cuesta la nafta en dólares?", g: "nafta-dolares", forma: "lineas",
+      {preg: "¿Cuánto cuesta la nafta en dólares?",
         tit: `En ${t.ult}, el litro de nafta súper costaba ${usd(t.nafta_usd)} dólares al tipo de cambio oficial`,
         pie: "Dólares por litro. La nafta, al tipo de cambio oficial de referencia, mediana de las estaciones del país. El Brent, promedio de cada mes.", txt: [s1]},
-      {preg: "¿Cuánto más cara que el petróleo es la nafta?", g: "nafta-veces", forma: "lineas",
+      {preg: "¿Cuánto más cara que el petróleo es la nafta?",
         tit: `En ${t.veces_ult_anio}, un litro de nafta costó ${n1(t.veces_ult)} veces lo que un litro de petróleo`,
         pie: "Promedio de cada año completo: la nafta en dólares dividida por el Brent por litro.", txt: [s2]},
-      {preg: "¿Cuánto se suma por encima del petróleo?", g: "nafta-dif", forma: "lineas",
+      {preg: "¿Cuánto se suma por encima del petróleo?",
         tit: `Por encima del petróleo, el litro de nafta suma ${usd(t.dif_ult)} dólares`,
         pie: "Dólares por litro: la nafta súper al tipo de cambio oficial menos un litro de Brent, por mes.", txt: [s3]},
-      {preg: "¿Sube la nafta cuando sube el petróleo?", g: "nafta-cambios", forma: "puntos",
+      {preg: "¿Sube la nafta cuando sube el petróleo?",
         tit: `Lo que cambia el petróleo y lo que cambia la nafta en dólares: una relación ${fz(t.rs_var)}`,
         pie: "Cada punto es un mes, frente al mismo mes del año anterior. La línea punteada muestra la tendencia.", txt: [s4]},
-      {preg: "¿Y en pesos, la nafta sigue al dólar?", g: "nafta-tc", forma: "puntos",
+      {preg: "¿Y en pesos, la nafta sigue al dólar?",
         tit: `Lo que cambia el dólar oficial y lo que cambia la nafta en pesos: una relación ${fz(t.rs_pesos_tc)}`,
         pie: "Cada punto es un mes, frente al mismo mes del año anterior. Arriba de la línea punteada, la nafta subió más de lo que indica la tendencia.", txt: [s5]},
     ]};
   },
+  rot: {
+    "nafta-dolares": {nafta: "Nafta súper", brent: "Petróleo Brent"},
+    "nafta-veces": {veces: "Veces"},
+    "nafta-dif": {dif: "Por encima del petróleo", difCorto: "Diferencia"},
+    "nafta-cambios": {ejeX: "Cambio del Brent", ejeY: "Cambio de la nafta en dólares"},
+    "nafta-tc": {ejeX: "Cambio del dólar oficial", ejeY: "Cambio de la nafta en pesos"},
+  },
   dib: {
-    "nafta-dolares": (el, a) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => mesPer(r.mes), mensual: true,
+    "nafta-dolares": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => SER.mes(r.mes), mensual: true,
       data: T.nafta_dolares_mensual.map(r => ({...r, t: tPer(r.mes)})),
-      series: [{k: "nafta_usd", lab: "Nafta súper", c: NAR}, {k: "brent_litro", lab: "Petróleo Brent", c: FRI}]}),
-    "nafta-veces": (el, a) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n1, yf: n0, data: T.nafta_dolares_anual,
-      series: [{k: "veces", lab: "Veces", c: NAR}]}),
-    "nafta-dif": (el, a) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => mesPer(r.mes), mensual: true,
+      series: [{k: "nafta_usd", lab: L.nafta, c: NAR}, {k: "brent_litro", lab: L.brent, c: FRI}]}),
+    "nafta-veces": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n1, yf: n0, data: T.nafta_dolares_anual,
+      series: [{k: "veces", lab: L.veces, c: NAR}]}),
+    "nafta-dif": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => SER.mes(r.mes), mensual: true,
       data: T.nafta_dolares_mensual.map(r => ({...r, t: tPer(r.mes), dif: r.nafta_usd - r.brent_litro})),
-      series: [{k: "dif", lab: "Por encima del petróleo", corto: "Diferencia", c: NAR}]}),
-    "nafta-cambios": (el, a) => {
-      const data = T.nafta_dolares_mensual.filter(r => r.var_brent != null && r.var_nafta_usd != null).map(r => ({...r, codigo_indec: r.mes, territorio: mesPer(r.mes)}));
+      series: [{k: "dif", lab: L.dif, corto: L.difCorto, c: NAR}]}),
+    "nafta-cambios": (el, a, L) => {
+      const data = T.nafta_dolares_mensual.filter(r => r.var_brent != null && r.var_nafta_usd != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes)}));
       return dispersion(el, {anim: a, data, x: "var_brent", y: "var_nafta_usd", yAuto: true, marcar: [data.at(-1).mes],
-        xLab: "Cambio del Brent", yLab: "Cambio de la nafta en dólares", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
-    "nafta-tc": (el, a) => {
+    "nafta-tc": (el, a, L) => {
       // los cambios frente al mismo mes del año anterior, calculados acá con la nafta en pesos y el tipo de cambio de la tabla
-      const M = T.nafta_dolares_mensual, data = M.slice(12).map((r, i) => ({...r, codigo_indec: r.mes, territorio: mesPer(r.mes),
+      const M = T.nafta_dolares_mensual, data = M.slice(12).map((r, i) => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes),
         var_pesos: (r.nafta / M[i].nafta - 1) * 100, var_tc: (r.a3500 / M[i].a3500 - 1) * 100}));
       return dispersion(el, {anim: a, data, x: "var_tc", y: "var_pesos", yAuto: true, marcar: [data.at(-1).mes],
-        xLab: "Cambio del dólar oficial", yLab: "Cambio de la nafta en pesos", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
   },
 }, {
@@ -2527,13 +2618,19 @@ const ART_SERIE = [{
   csv: [["exportaciones_dolar_trimestral", "Descargar CSV por trimestre"], ["exportaciones_cantidades_anual", "Descargar CSV por año"]],
   fuentes: "INDEC, índices de valor, precio y cantidad de las exportaciones de bienes e intercambio comercial argentino, vía API de Series de Tiempo, y Banco " +
     "Central de la República Argentina, índices de tipo de cambio real multilateral y bilateral con Brasil",
-  texto: () => {
-    const t = R.exportaciones_dolar, rs = t.rs, P = t.pct, K = t.cant_ult, mx = Math.max(ab(rs.total), ab(t.rs_moi_brasil));
+  graficos: [{g: "export-partes", forma: "barras"}, {g: "export-cantidades", forma: "lineas", alto: "396px"}, {g: "export-tcr", forma: "lineas"},
+    {g: "export-dolar", forma: "puntos"}, {g: "export-rubros", forma: "barras"}, {g: "export-brasil", forma: "puntos"}],
+  cuentas: () => {
+    const t = R.exportaciones_dolar, rs = t.rs, P = t.pct, rub = ["primarios", "moa", "moi", "combustibles"], topR = rub.reduce((a, b) => ab(rs[b]) > ab(rs[a]) ? b : a);
+    return {t, rs, P, K: t.cant_ult, resp: Math.max(ab(rs.total), ab(t.rs_moi_brasil)), topP: rub.reduce((a, b) => P[b] > P[a] ? b : a), topR,
+      otros: rub.filter(k => k !== topR).sort((p, q) => ab(rs[q]) - ab(rs[p])), esMax: t.total_max_anio === t.anio_ult,
+      antesMas: ab(rs.total) > Math.max(ab(t.rs_mismo), ab(t.rs_anio)), brasilIgual: fz(t.rs_moi_brasil) === fz(rs.moi)};
+  },
+  oraciones: ({t, rs, P, K, resp, topP, topR, otros, esMax, antesMas, brasilIgual}) => {
     // los rubros con su artículo, para nombrarlos en cualquier lugar de la oración
     const NOM = {primarios: "los productos primarios", moa: "las manufacturas de origen agropecuario", moi: "las manufacturas de origen industrial", combustibles: "los combustibles y la energía"};
     const May = x => x[0].toUpperCase() + x.slice(1);
-    const rub = Object.keys(NOM), topP = rub.reduce((a, b) => P[b] > P[a] ? b : a), topR = rub.reduce((a, b) => ab(rs[b]) > ab(rs[a]) ? b : a);
-    const respuesta = respuestaR(mx);
+    const respuesta = respuestaR(resp);
     const sube = rs.total > 0 ? "crecer" : "caer";
     const bajada = `Cuando el dólar real sube frente al año anterior, las cantidades que exporta el país medio año después tienden a ${sube}` +
       `: la relación es ${fz(rs.total)}. En el mismo trimestre, la relación es ${fz(t.rs_mismo)}.`;
@@ -2552,7 +2649,7 @@ const ART_SERIE = [{
     // 2. las cantidades por rubro
     const cam = v => `${v < 100 ? "un " + pctAbs(v - 100) + " menos" : "un " + pct(v - 100) + " más"} que en ${t.desde_anio}`;
     const s2 = `Medidas en cantidades, sin el efecto de los precios, las exportaciones de ${t.anio_ult} fueron ` +
-      (t.total_max_anio === t.anio_ult ? `las más altas de la serie: ${cam(K.total)}. ` : `${cam(K.total)}, menores que las de ${t.total_max_anio}, el año más alto. `) +
+      (esMax ? `las más altas de la serie: ${cam(K.total)}. ` : `${cam(K.total)}, menores que las de ${t.total_max_anio}, el año más alto. `) +
       `Por rubro, los productos primarios exportaron ${cam(K.primarios)}, las manufacturas de origen agropecuario, ${cam(K.moa)}, las de origen industrial, ` +
       `${cam(K.moi)}, y los combustibles, ${cam(K.combustibles)}. Los combustibles se multiplicaron por ${n1(t.comb_veces)} desde ${t.comb_min_anio}, y los ` +
       `productos primarios tuvieron su mayor caída en ${t.pp_caida_anio}, cuando bajaron ${pctAbs(t.pp_caida)} frente al año anterior.`;
@@ -2563,16 +2660,15 @@ const ART_SERIE = [{
     // 4. el dólar de medio año antes y las cantidades
     const s4 = `Si se compara cada trimestre con el mismo del año anterior, lo que cambió el dólar real medio año antes y lo que cambiaron las cantidades ` +
       `exportadas tienen una relación ${fz(rs.total)}. Desde ${t.sin_desde}, es ${fz(t.rs_sin)}. Con el dólar del mismo trimestre es ${fz(t.rs_mismo)}, y con el ` +
-      `de un año antes, ${fz(t.rs_anio)}.` + (ab(rs.total) > Math.max(ab(t.rs_mismo), ab(t.rs_anio)) ?
+      `de un año antes, ${fz(t.rs_anio)}.` + (antesMas ?
       " El medio año de espera es el que muestra la relación más marcada: los cambios en las ventas al exterior llevan tiempo." : "");
     // 5. por rubro
-    const otros = rub.filter(k => k !== topR).sort((p, q) => ab(rs[q]) - ab(rs[p]));
     const s5 = `Por rubro, con medio año de espera, la relación más marcada es la de ${NOM[topR]}: ${fz(rs[topR])}. Es ` +
       `${lista(otros.map(k => `${fz(rs[k])} en ${NOM[k]}`))}. Las cosechas dependen del clima, y los combustibles, de lo invertido en pozos.`;
     // 6. Brasil y las manufacturas industriales
     const s6 = "Brasil es uno de los principales socios comerciales del país y uno de los principales destinos de las manufacturas industriales, como los autos. " +
       `Con el tipo de cambio real con Brasil de medio año antes, la relación de esas manufacturas es ${fz(t.rs_moi_brasil)}` +
-      (fz(t.rs_moi_brasil) === fz(rs.moi) ? ", como con el dólar real multilateral" : `, frente a una relación ${fz(rs.moi)} con el dólar real multilateral`) +
+      (brasilIgual ? ", como con el dólar real multilateral" : `, frente a una relación ${fz(rs.moi)} con el dólar real multilateral`) +
       `, y desde ${t.sin_desde}, ${fz(t.rs_moi_brasil_sin)}.`;
     const sintesis = [`En los doce meses hasta ${t.doce_hasta}, el país exportó ${n0(t.doce_total)} millones de dólares. ${May(NOM[topP])} fueron el ${pct(P[topP])}.`,
       `Las cantidades exportadas de ${t.anio_ult} fueron ${cam(K.total)}.`,
@@ -2588,62 +2684,76 @@ const ART_SERIE = [{
       "Dólar real: índices de tipo de cambio real multilateral y bilateral con Brasil del Banco Central, promedio de cada trimestre. El de medio año antes es el cambio de dos trimestres atrás.",
       `Correlación de Spearman, de menos 1 a 1: ${rTxt(rs.total)} para el total, ${rTxt(t.rs_mismo)} con el mismo trimestre y ${rTxt(t.rs_moi_brasil)} para las manufacturas industriales con Brasil. El INDEC revisa los últimos trimestres en cada publicación.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Qué exporta el país?", g: "export-partes", forma: "barras",
+      {preg: "¿Qué exporta el país?",
         tit: `${May(NOM[topP])} fueron el ${pct(P[topP])} de lo exportado en los últimos doce meses`,
         pie: `% de las exportaciones en dólares de los doce meses hasta ${t.doce_hasta}.`, txt: [s1]},
-      {preg: "¿Cuánto cambiaron las cantidades exportadas?", g: "export-cantidades", forma: "lineas", alto: "396px",
+      {preg: "¿Cuánto cambiaron las cantidades exportadas?",
         tit: `Las cantidades exportadas de ${t.anio_ult} fueron ${cam(K.total)}`,
         pie: `Índices de cantidad del INDEC, ${t.desde_anio} = 100, sin el efecto de los precios. Años completos.`, txt: [s2]},
-      {preg: "¿Cómo se movió el dólar real?", g: "export-tcr", forma: "lineas",
+      {preg: "¿Cómo se movió el dólar real?",
         tit: `En el ${t.ult}, el dólar real estaba ${pctAbs(t.tcr_vs_prom)} ${t.tcr_vs_prom < 0 ? "por debajo" : "por encima"} de su promedio`,
         pie: "Índices de tipo de cambio real del Banco Central, promedio de cada trimestre. Más alto quiere decir un país más barato frente a sus socios.", txt: [s3]},
-      {preg: "¿Se exporta más medio año después de que sube el dólar?", g: "export-dolar", forma: "puntos",
+      {preg: "¿Se exporta más medio año después de que sube el dólar?",
         tit: `Lo que cambia el dólar real y lo que cambian las cantidades exportadas medio año después: una relación ${fz(rs.total)}`,
         pie: "Cada punto es un trimestre, frente al mismo trimestre del año anterior. La línea punteada muestra la tendencia.", txt: [s4]},
-      {preg: "¿Qué rubro se mueve más con el dólar?", g: "export-rubros", forma: "barras",
+      {preg: "¿Qué rubro se mueve más con el dólar?",
         tit: `La relación más marcada es la de ${NOM[topR]}`,
         pie: "Correlación entre el cambio del dólar real de medio año antes y el de las cantidades exportadas de cada rubro, de menos 1 a 1.", txt: [s5]},
-      {preg: "¿Y las manufacturas industriales con Brasil?", g: "export-brasil", forma: "puntos",
+      {preg: "¿Y las manufacturas industriales con Brasil?",
         tit: `El tipo de cambio real con Brasil y las manufacturas de origen industrial: una relación ${fz(t.rs_moi_brasil)}`,
         pie: "Cada punto es un trimestre: el cambio del tipo de cambio real con Brasil de medio año antes y el de las cantidades de manufacturas de origen industrial exportadas.", txt: [s6]},
     ]};
   },
+  rot: {
+    "export-partes": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
+      tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} de las exportaciones de los doce meses hasta ${R.exportaciones_dolar.doce_hasta}`},
+    "export-cantidades": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"}},
+    "export-tcr": {real: "Dólar real", brasil: "Con Brasil"},
+    "export-dolar": {ejeX: "Cambio del dólar real, medio año antes", ejeY: "Cambio de las cantidades exportadas"},
+    "export-rubros": {rubros: {total: "Total", primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
+      tip: d => `<b>${d.territorio}</b><br>Correlación de ${rTxt(d.v)}, una relación ${fz(d.v)}`},
+    "export-brasil": {ejeX: "Cambio del tipo de cambio real con Brasil, medio año antes", ejeY: "Cambio de las manufacturas industriales"},
+  },
   dib: {
-    "export-partes": (el, a) => {
-      const X = R.exportaciones_dolar, NOM = {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"};
-      return barrasH(el, {anim: a, data: Object.entries(NOM).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.pct[k]})), k: "v", vf: pct, af: v => n0(v) + "%",
-        l: 190, lAngosto: 180, tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} de las exportaciones de los doce meses hasta ${X.doce_hasta}`});
+    "export-partes": (el, a, L) => {
+      const X = R.exportaciones_dolar;
+      return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.pct[k]})), k: "v", vf: pct, af: ejePct,
+        l: 190, lAngosto: 180, tip: L.tip});
     },
-    "export-cantidades": (el, a) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
-      series: [{k: "primarios", lab: "Productos primarios", c: NAR}, {k: "moa", lab: "Manufacturas agropecuarias", c: FRI},
-        {k: "moi", lab: "Manufacturas industriales", c: css("--azul-hondo")}, {k: "combustibles", lab: "Combustibles", c: css("--sol-borde")}]}),
-    "export-tcr": (el, a) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: triCorto,
+    "export-cantidades": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
+      series: [{k: "primarios", lab: L.rubros.primarios, c: NAR}, {k: "moa", lab: L.rubros.moa, c: FRI},
+        {k: "moi", lab: L.rubros.moi, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, c: css("--sol-borde")}]}),
+    "export-tcr": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
       data: T.exportaciones_dolar_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
-      series: [{k: "tcr", lab: "Dólar real", c: NAR}, {k: "tcr_brasil", lab: "Con Brasil", c: FRI}]}),
-    "export-dolar": (el, a) => {
-      const data = T.exportaciones_dolar_trimestral.filter(r => r.var_tcr_antes != null && r.var_total != null).map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)}));
+      series: [{k: "tcr", lab: L.real, c: NAR}, {k: "tcr_brasil", lab: L.brasil, c: FRI}]}),
+    "export-dolar": (el, a, L) => {
+      const data = T.exportaciones_dolar_trimestral.filter(r => r.var_tcr_antes != null && r.var_total != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_antes", y: "var_total", yAuto: true, marcar: [data.at(-1).periodo],
-        xLab: "Cambio del dólar real, medio año antes", yLab: "Cambio de las cantidades exportadas", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
-    "export-rubros": (el, a) => {
-      const X = R.exportaciones_dolar, NOM = {total: "Total", primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"};
-      return barrasH(el, {anim: a, data: Object.entries(NOM).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.rs[k]})), k: "v", vf: rTxt, af: n1,
-        l: 190, lAngosto: 180, marcar: new Set(["total"]), tip: d => `<b>${d.territorio}</b><br>Correlación de ${rTxt(d.v)}, una relación ${fz(d.v)}`});
+    "export-rubros": (el, a, L) => {
+      const X = R.exportaciones_dolar;
+      return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.rs[k]})), k: "v", vf: rTxt, af: n1,
+        l: 190, lAngosto: 180, marcar: new Set(["total"]), tip: L.tip});
     },
-    "export-brasil": (el, a) => {
-      const data = T.exportaciones_dolar_trimestral.filter(r => r.var_tcr_brasil_antes != null && r.var_moi != null).map(r => ({...r, codigo_indec: r.periodo, territorio: triCorto(r)}));
+    "export-brasil": (el, a, L) => {
+      const data = T.exportaciones_dolar_trimestral.filter(r => r.var_tcr_brasil_antes != null && r.var_moi != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_brasil_antes", y: "var_moi", yAuto: true, marcar: [data.at(-1).periodo],
-        xLab: "Cambio del tipo de cambio real con Brasil, medio año antes", yLab: "Cambio de las manufacturas industriales", fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
+        xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
+        vx: masPct, vy: masPct});
     },
   },
 }];
 ART_SERIE.forEach(a => {
   Object.assign(a, DAT_ART[a.id]);
+  if (a.oraciones) a.texto = () => textoSerie(a);
   const nota = document.getElementById(a.id); if (!nota) return;
-  textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a);
-  const t = a.texto(), ficha = id => id && paginaDe(id) ? urlPagina(paginaDe(id), "#" + id) : null;
+  let t;
+  // si falla (en inglés, también si no llegó el archivo de sus textos), un aviso en lugar del artículo, como en los de cruces
+  try { conTextos("nota", ...(a.oraciones ? ["serie"] : []), "art:" + a.id); textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); t = a.texto(); }
+  catch (e) { nota.innerHTML = `<p class="nota">${tr("No se pudo armar este artículo. Probá recargar la página.")}</p>`; console.error(`Datina: no se pudo armar el artículo ${a.id}.`, e); return; }
+  const ficha = id => id && paginaDe(id) ? urlPagina(paginaDe(id), "#" + id) : null;
   yaEscrito(nota).innerHTML =
     `<div class="nota-cab"><span class="nota-ico">${icono(a.icono)}</span><div><p class="nota-meta">${NOTA.meta(a)}</p><h1 class="nota-tit" style="view-transition-name:t-${a.id}">${a.titulo}</h1></div></div>` +
     `<p class="nota-bajada"><mark>${t.respuesta}</mark> ${t.bajada}</p>` +
@@ -2655,16 +2765,16 @@ ART_SERIE.forEach(a => {
     (t.sintesis ? `<div class="nota-frase nota-sintesis"><h2>${tr("En síntesis")}</h2><ul>${t.sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "") +
     `<p>${t.contexto}</p>` + (t.medimos ? `<div class="nota-medimos"><h2>${tr("Qué medimos")}</h2>${t.medimos.map(x => `<p>${x}</p>`).join("")}</div>` : "") +
     t.secciones.map(s => (s.preg ? `<div class="nota-sec"><h2>${s.preg}</h2>` : "") + `<div class="nota-graf"><h${s.preg ? 3 : 2}>${s.tit}</h${s.preg ? 3 : 2}>` +
-      (s.html || (s.antes || "") + `<div class="grafico" data-g="art-${s.g}" data-forma="${s.forma}"${s.alto ? ` style="--alto:${s.alto}"` : ""}></div>` + (s.despues || "")) +
+      ((typeof s.html === "function" ? s.html(a) : s.html) || (s.antes || "") + `<div class="grafico" data-g="art-${s.g}" data-forma="${s.forma}"${s.alto ? ` style="--alto:${s.alto}"` : ""}></div>` + (s.despues || "")) +
       `<p class="nota-pie-graf">${s.pie}</p></div>` + s.txt.map(p => `<p>${p}</p>`).join("") + (s.preg ? "</div>" : "")).join("") +
     `<div class="nota-fuentes">` + (t.notas ? `<h2>${tr("Fuentes y metodología")}</h2><ol class="nota-notas">${t.notas.map(x => `<li>${x}</li>`).join("")}</ol>` : "") +
     detLimites(t.lim) +
     `<p>${tr("Fuentes")}: ${a.fuentes}.</p><div class="acciones">` +
     a.fichas.filter(([id]) => ficha(id)).map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">${tr("Ficha:")} ${nom}</a>`).join("") +
     a.csv.map(([n, lab]) => `<a class="boton chico accion" href="${RAIZ}datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
-  Object.entries(a.dib).forEach(([g, f]) => { DIB["art-" + g] = conTablas("art-" + g, a.tablas, anim => f(G("art-" + g), anim)); });
+  Object.entries(a.dib).forEach(([g, f]) => { DIB["art-" + g] = conTablas("art-" + g, a.tablas, anim => f(G("art-" + g), anim, a.rot?.[g])); });
   // lo que no es un gráfico, como la calculadora de la canasta (etapa 5 del plan de mejora)
-  a.iniciar?.(nota);
+  a.iniciar?.(nota, a);
 });
 // todos los artículos, primero los de series (los más nuevos). La lista de Artículos la escribe el constructor en este mismo orden
 const ARTS = [...ART_SERIE, ...ART];

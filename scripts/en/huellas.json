@@ -895,5 +895,33 @@
   "a-inversion-aprender": {
     "articulo": "b3032d8e",
     "cruce": "482097e0"
+  },
+  "a-salario-real": {
+    "articulo": "18f3ea65",
+    "serie": "50a7b163"
+  },
+  "a-canasta-regiones": {
+    "articulo": "c62190b2",
+    "serie": "50a7b163"
+  },
+  "a-dolar-inversion": {
+    "articulo": "0604d67e",
+    "serie": "50a7b163"
+  },
+  "a-compras-dolares": {
+    "articulo": "8461704a",
+    "serie": "50a7b163"
+  },
+  "a-turismo-dolar": {
+    "articulo": "f31e98d5",
+    "serie": "50a7b163"
+  },
+  "a-nafta-dolares": {
+    "articulo": "52a8e4ec",
+    "serie": "50a7b163"
+  },
+  "a-exportaciones-dolar": {
+    "articulo": "eeea9eb0",
+    "serie": "50a7b163"
   }
 }

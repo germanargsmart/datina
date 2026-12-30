@@ -6,6 +6,8 @@
 // Suelto, guarda lo que muestran los artículos, o compara dos guardados (para controlar que el castellano no cambió):
 //   node scripts/recorrido_articulos.mjs SITIO SALIDA.json [es|en] [a-artículo...]
 //   node scripts/recorrido_articulos.mjs --comparar ANTES.json DESPUES.json
+// Y --ramas mide qué textos en inglés no salen nunca en el recorrido, para sumarles un escenario:
+//   node scripts/recorrido_articulos.mjs --ramas SITIO a-artículo...
 // Termina con 1 si algo cambió. Un artículo de series nuevo en inglés suma sus escenarios a la lista.
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -38,6 +40,8 @@ const corr = (t, x, y, r) => { const F = T[t].filter(f => f[x] != null && f[y] !
   F.forEach((f, i) => { f[y] = ys[mejor[1][i]]; }); };
 `;
 const cruzar = r => CRUCES.map(([, t, x, y]) => `corr("${t}", "${x}", "${y}", ${r});`).join("\n");
+// los artículos de series: los datos del resumen que cambian, por su lugar ("economia.salarios"). Las relaciones (rs) van del 0,8 al 0,05 y con los dos signos
+const res = (donde, o) => `Object.assign(${["R", ...donde.split(".")].join(".")}, ${JSON.stringify(o)});`;
 const med = o => Object.entries(o).map(([k, v]) => `Object.assign(R.cruces_series_med["${k}"], ${JSON.stringify(v)});`).join("\n");
 // [nombre, artículos, lo que cambia en los datos]
 export const ESCENARIOS = [
@@ -63,12 +67,48 @@ export const ESCENARIOS = [
   ["las conexiones y la inversión no suben en ninguna", APRENDER, med({internet_fijo: {sube: 0}, gasto_alumno: {sube: 0}})],
   ["las conexiones y la inversión suben en todas", APRENDER, med({internet_fijo: {sube: 24}, gasto_alumno: {sube: 24}})],
   ["sin Aprender por tipo de escuela", APRENDER, `T.aprender_diagnostico = [];`],
+  // los de series (segunda tanda). Cada escenario fuerza varias frases a la vez: son dos cargas por artículo en la prueba
+  ["los salarios le ganan a los precios", ["a-salario-real"], res("economia.salarios", {vs_base_priv: 5.2, vs_base_pub: 3.1, vs_base_reg: 2, real_priv: 2.4, real_pub: 1.1}) +
+    `R.economia.salarios.gobiernos.forEach((g, i) => { g.priv = i ? 3.3 : -2; g.pub = 1.2; }); R.salarios.var_real_12m = 4; R.salarios.n_suben = 24;`],
+  ["los salarios no cambian", ["a-salario-real"], res("economia.salarios", {vs_base_priv: 0, vs_base_pub: 0.04, vs_base_reg: 0, real_priv: 0, real_pub: 0}) +
+    `R.economia.salarios.gobiernos.forEach(g => { g.priv = 0; g.pub = 0; }); R.salarios.var_real_12m = 0; R.salarios.n_suben = 1;`],
+  ["la canasta más cara, con más pobreza", ["a-canasta-regiones"], `R.economia.canasta.periodo = T.canasta_regiones[0].periodo; R.economia.canasta.ia_cbt = 20; const pat = T.canasta_regiones.find(r => r.codigo === "patagonia"); pat.cba = 330000; ` +
+    `T.pobreza_aglomerados.filter(r => r.nombre === "Patagonia").forEach(r => { r.pobreza = 60; r.indigencia = 15; });`],
+  ["la canasta más cara, ni con más ni con menos pobreza", ["a-canasta-regiones"], `const pat = T.canasta_regiones.find(r => r.codigo === "patagonia"), nea = T.canasta_regiones.find(r => r.codigo === "noreste"); pat.cba = nea.cba * 1.02; ` +
+    `T.pobreza_aglomerados.filter(r => r.nombre === "Patagonia").forEach(r => { r.pobreza = 32; r.indigencia = 7; });`],
+  ["el dólar real en su máximo y una relación fuerte", ["a-dolar-inversion"], `const D = R.dolar; D.itcrm_max = D.costo_min = D.ult; ` + res("dolar", {itcrm_vs_prom: 30, costo_vs_prom: -25, rs_espejo: -.5, rs_imp: .5, rs_sig: .8, rs_sig_sin: .7,
+    rs_imp_sin: .7, rs_var_total: .5, rs_var_imp: .8, inv_var: -12, sig_barato: -3, sig_medio: -1, sig_caro: 4}) + `D.inv_max_anio = D.inv_ult;`],
+  ["el dólar real en su mínimo y ninguna relación", ["a-dolar-inversion"], `const D = R.dolar; D.itcrm_min = D.costo_max = D.ult; ` + res("dolar", {rs_imp: .1, rs_sig: -.1, rs_sig_sin: -.05, rs_imp_sin: .1, rs_var_total: -.1, rs_var_imp: .05, rs_var_nac: 0, rs_var_cons: .1})],
+  ["la inversión y el dólar, una relación moderada", ["a-dolar-inversion"], res("dolar", {rs_imp: -.3, rs_sig: -.7, rs_sig_sin: -.45, rs_imp_sin: -.65, rs_var_total: -.45, rs_var_imp: -.5})],
+  ["la inversión sube con el dólar, y desde el final de los primeros años no hay relación", ["a-dolar-inversion"], res("dolar", {rs_sig: -.65, rs_sig_sin: .1, rs_var_total: .3, rs_var_imp: .3, rs_var_nac: .3, rs_var_cons: .3})],
+  ["el año más alto de las compras es otro", ["a-compras-dolares"], `const D = R.dolar; D.fae_max_anio = 2019; D.fae_max = 40000; D.fae_neg = []; D.fae_ytd = null; D.rs_fae = -.5;`],
+  ["las compras, menores con el dólar barato", ["a-compras-dolares"], `const D = R.dolar; D.fae_neg = [2013]; D.fae_ytd.mes = 1; D.rs_fae = .7;`],
+  ["en el último trimestre se vendieron más dólares de los que se compraron", ["a-compras-dolares"], `R.dolar.fae_q_ult[1] = -300;`],
+  ["el turismo al revés", ["a-turismo-dolar"], res("turismo_dolar", {rs_salen: .7, rs_llegan: -.65, rs_salen_con: .8, rs_llegan_con: -.7, rs_balanza: -.5, rs_brasil: .05, rs_chile: .7, rs_uruguay: .5, balanza_12m: 1500000, tcr_vs_prom: 12, tcr_brasil_vs_prom: 8, brasil_primero: false})],
+  ["el turismo sin relación", ["a-turismo-dolar"], res("turismo_dolar", {rs_salen: -.1, rs_llegan: .05, rs_balanza: .1}) + `R.turismo_dolar.bz_max[1] = -20000; R.turismo_dolar.bz_pos = 0;`],
+  ["el turismo, dos relaciones débiles", ["a-turismo-dolar"], res("turismo_dolar", {rs_salen: -.3, rs_llegan: .3})],
+  ["el turismo, dos relaciones moderadas", ["a-turismo-dolar"], res("turismo_dolar", {rs_salen: -.5, rs_llegan: .5})],
+  ["la nafta sigue al petróleo", ["a-nafta-dolares"], res("nafta_dolares", {rs_var: .8, rs_nivel: .7, rs_var_sin: .85, pesos_var_ult: -4, tc_var_ult: -2})],
+  ["la nafta va al revés del petróleo", ["a-nafta-dolares"], res("nafta_dolares", {rs_var: -.3, rs_nivel: .1, rs_var_sin: -.1, rs_pesos_tc: .5, tc_var_ult: -6})],
+  ["la nafta y el petróleo sin relación", ["a-nafta-dolares"], res("nafta_dolares", {rs_var: .1, rs_nivel: .1})],
+  ["las exportaciones, menores que en el comienzo", ["a-exportaciones-dolar"], `const X = R.exportaciones_dolar; ` + res("exportaciones_dolar", {total_max_anio: 2011, tcr_vs_prom: 20, tcr_brasil_vs_prom: 15, rs_mismo: -.7, rs_moi_brasil: .65}) +
+    `Object.assign(X.rs, {total: -.5, primarios: .1, moa: .7}); Object.assign(X.pct, {primarios: 50}); Object.assign(X.cant_ult, {total: 90, primarios: 80, moa: 95, moi: 70, combustibles: 160});`],
+  ["las manufacturas industriales, primeras", ["a-exportaciones-dolar"], `const X = R.exportaciones_dolar; ` + res("exportaciones_dolar", {rs_moi_brasil: .1}) + `Object.assign(X.rs, {total: .1, moi: .5}); Object.assign(X.pct, {moi: 50});`],
+  ["los combustibles, primeros", ["a-exportaciones-dolar"], `const X = R.exportaciones_dolar; ` + res("exportaciones_dolar", {rs_moi_brasil: .1}) + `Object.assign(X.rs, {total: .05, combustibles: -.6}); Object.assign(X.pct, {combustibles: 50});`],
 ];
+// los estados de la calculadora de la canasta (a-canasta-regiones): cada región, una persona sola (con un adulto equivalente justo y con una parte), los doce
+// lugares ocupados, que apagan el botón, y los tres resultados de un ingreso. $ es la caja
+const CALCULADORA = [
+  ...["gba", "pampeana", "noreste", "noroeste", "cuyo", "patagonia"].map(r => [`calculadora: ${r}`, `poner($(".calc-region"), "${r}");`]),
+  ["calculadora: ingreso bajo la línea de indigencia", `poner(ing, 500000);`], ["calculadora: ingreso bajo la línea de pobreza", `poner(ing, 1000000);`], ["calculadora: ingreso por encima", `poner(ing, 4000000);`],
+  ["calculadora: una persona", `poner(ing, ""); while ($(".calc-lista").children.length > 1) $(".calc-lista li:last-child .calc-quitar").click();`],
+  ["calculadora: una mujer mayor", `poner($("[data-c=sexo]"), "mujeres"); poner($("[data-c=edad]"), "22");`],
+  ["calculadora: doce personas", `while (!$(".calc-sumar").disabled) $(".calc-sumar").click();`]];
 
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".geojson": "application/json",
   ".csv": "text/csv; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg"};
 // las tablas con los datos cambiados: una dirección con ?escenario=N pide los datos (fichas.js) desde una página con esa marca
-export function conEscenario(texto, n) { return `${texto}\n;(() => {${AYUDA}\n${ESCENARIOS[n][2]}\n})();`; }
+export function conEscenario(texto, n) { return `${texto}\n;(() => {${AYUDA}\n{ ${ESCENARIOS[n][2]} }\n})();`; }
 
 // lo que muestra el artículo de la página: su texto con sus marcas (sin los dibujos), y cada gráfico con sus rótulos y sus cuadros
 const LEER = graficos => `(async () => {
@@ -77,7 +117,8 @@ const LEER = graficos => `(async () => {
   c.querySelectorAll("*").forEach(e => { if (!e.getAttribute("class")) e.removeAttribute("class"); });
   const t = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let x; (x = w.nextNode());) { const s = x.nodeValue.replace(/\\u00a0/g, " ").trim(); if (s) t.push(s); }
   const r = {html: c.innerHTML, textos: t, parrafos: [...c.querySelectorAll("h1, h2, h3, p, li, summary, .accion")].map(e => e.textContent.replace(/\\s+/g, " ").trim()),
-    enlaces: [...c.querySelectorAll("a[href]")].map(a => a.getAttribute("href")), graficos: {}};
+    enlaces: [...c.querySelectorAll("a[href]")].map(a => a.getAttribute("href")),
+    etiquetas: [...c.querySelectorAll("[aria-label], button, option")].map(e => (e.getAttribute("aria-label") || e.textContent) + (e.disabled ? " (apagado)" : "") + (e.hidden ? " (oculto)" : "")), graficos: {}};
   if (${graficos}) for (const g of n.querySelectorAll(".grafico")) {
     const tips = [], el = document.getElementById("tip");
     for (const e of g.querySelectorAll("*")) for (const o of e.__on || []) if (/^pointer(enter|move)$/.test(o.type)) { el.innerHTML = ""; const b = e.getBoundingClientRect();
@@ -88,19 +129,28 @@ const LEER = graficos => `(async () => {
   return r; })()`;
 
 // recorre un artículo con una pestaña de cdp.mjs: base es la dirección de su carpeta ("http://.../" o "http://.../en/"). Devuelve {estado: lo que muestra}
-export async function recorrerArticulo(p, base, id, {anchos = [1440, 390], escenarios = true} = {}) {
+// (con cada, una función que corre después de leer cada estado, mientras la página sigue abierta)
+export async function recorrerArticulo(p, base, id, {anchos = [1440, 390], escenarios = true, cada = null} = {}) {
   const r = {};
   for (const ancho of anchos) {
     await p.tamano(ancho, 900);
     await p.ir(base + id, 700); await p.recorrer(700, 90); await espera(1100);
     const e = await p.eval(LEER(true)), vacios = Object.entries(e?.graficos || {}).filter(([, g]) => !g.rotulos.length).map(([k]) => `el gráfico ${k} quedó sin dibujar`);
     r[`${ancho}`] = {...e, errores: [...p.errores, ...vacios]};
+    await cada?.(`${ancho}`);
+  }
+  if (await p.eval(`!!document.getElementById("calc-canasta")`)) for (const [nombre, js] of CALCULADORA) {
+    await p.eval(`(() => { const c = document.getElementById("calc-canasta"), $ = s => c.querySelector(s), ing = $(".calc-ingreso-in");
+      const poner = (e, v) => { e.value = v; e.dispatchEvent(new Event(e === ing ? "input" : "change", {bubbles: true})); }; ${js} })()`);
+    r[nombre] = {...await p.eval(LEER(false)), errores: [...p.errores]};
+    await cada?.(nombre);
   }
   if (escenarios) {
     await p.tamano(1440, 900);
     for (const [i, [nombre, arts]] of ESCENARIOS.entries()) if (arts.includes(id)) {
       await p.ir(`${base}${id}?escenario=${i}`, 150);
       r[nombre] = {...await p.eval(LEER(false)), errores: [...p.errores]};
+      await cada?.(nombre);
     }
   }
   return r;
@@ -116,6 +166,10 @@ const cifras = (t, idioma) => { const es = idioma === "es";
   t = t.replace(/\u00a0/g, " ").replace(/−/g, "-").replace(es ? /(?:promedio de )?(?:los )?(?:últimos )?cuatro trimestres(?: hasta el \S+ de \d{4})?/g : /Q[1-4] \d{4} through Q[1-4] \d{4}|four-quarter average|(?:latest )?four (?:published )?quarters/g, " ")
     .replace(es ? /(?:segundo|tercer|cuarto) (?:semestre|trimestre)/g : /January through June|July through December|the second half|Q[1-4](?= \d{4})/g, " ");
   // (el nombre del indicador de Aprender lleva el grado en inglés y en castellano no)
+  // los de series: el rótulo de un trimestre ("2.º trim. 2025" y "Q2 2025"), y lo que en castellano no es una cifra ("la segunda, débil", "en el tercio de trimestres")
+  // y los miles cortos ("1.785 mil", que en inglés va entero, "1,785,000")
+  if (es) t = t.replace(/[1-4]\.(?:er|º) trim\./g, " ").replace(/(\d{1,3}(?:\.\d{3})*) mil(?!\p{L}| mill)/gu, "$1.000");
+  else t = t.replace(/-US\$/g, "US$-").replace(/\bsold US\$(?=[\d,]+ million more than they bought)/g, "US$-").replace(/\b(?:second|third|fourth) quarter(?= of \d{4})|\bfrom -1 to 1\b|Updated every six months/g, " ").replace(/\bthe second, (?=strong|moderate|weak|nearly)|\bthe third (?=of quarters|when it was|with the highest)|\b(?:middle|expensive) third\b/g, " ");
   if (!es) { t = t.replace(/\ba third\b|6th-grade math \(Aprender\)/g, " ");
     // "the third-lowest" de 24 es la 22.ª con más
     const total = +(t.match(/^Of the (\d+) .* furthest from/) || [])[1]; if (total) t = t.replace(/the (?:(\d+)\w\w-|(\w+)-)?lowest/g, (m, a, b) => ` ${total + 1 - (+a || PALABRAS.en[b] || 1)} `); }
@@ -130,12 +184,14 @@ export function paridad(id, es, en, {soloEs, nombres = []}) {
     if (!a?.textos || !b?.textos) { di("no se pudo leer en los dos idiomas"); continue; }
     a.errores.forEach(e => di(`error en castellano: ${e.slice(0, 200)}`)); b.errores.forEach(e => di(`error en inglés: ${e.slice(0, 200)}`));
     if (/undefined|NaN|null|\[object/.test(b.textos.join(" "))) di(`un dato sin completar: «${b.textos.find(t => /undefined|NaN|null|\[object/.test(t)).slice(0, 160)}»`);
-    const pares = [["párrafos", a.parrafos, b.parrafos]];
+    const pares = [["párrafos", a.parrafos, b.parrafos], ["etiquetas y opciones", a.etiquetas, b.etiquetas]];
     for (const g of new Set([...Object.keys(a.graficos), ...Object.keys(b.graficos)])) {
       const x = a.graficos[g], y = b.graficos[g];
       if (!x || !y) { di(`el gráfico ${g} no está en los dos idiomas`); continue; }
       pares.push([`cuadros de ${g}`, x.tips.map(texto), y.tips.map(texto)]);
-      if (cifras(x.rotulos.join(" | "), "es") !== cifras(y.rotulos.join(" | "), "en")) di(`los rótulos de ${g} no tienen las mismas cifras: «${x.rotulos.join(" | ").slice(0, 300)}» y «${y.rotulos.join(" | ").slice(0, 300)}»`);
+      // en una nube de puntos de fechas, los nombres que entran sin pisarse dependen de su largo ("febrero de 2025"): sus fechas se comparan en los cuadros
+      const sinFechas = r => r.filter(s => !/^\p{L}+(?: de)? \d{4}$/u.test(s)).join(" | ");
+      if (cifras(sinFechas(x.rotulos), "es") !== cifras(sinFechas(y.rotulos), "en")) di(`los rótulos de ${g} no tienen las mismas cifras: «${x.rotulos.join(" | ").slice(0, 300)}» y «${y.rotulos.join(" | ").slice(0, 300)}»`);
       if (x.nombres.length !== y.nombres.length) di(`${g} tiene ${x.nombres.length} nombres para lectores de pantalla en castellano y ${y.nombres.length} en inglés`);
     }
     for (const [que, x, y] of pares) {
@@ -144,13 +200,21 @@ export function paridad(id, es, en, {soloEs, nombres = []}) {
     }
     if (a.enlaces.length !== b.enlaces.length) di(`${a.enlaces.length} enlaces en castellano y ${b.enlaces.length} en inglés`);
     const iguales = new Set(a.parrafos.filter(t => /\p{L}{4}/u.test(sin(t))));
-    for (const t of new Set([...b.textos, ...b.parrafos, ...Object.values(b.graficos).flatMap(g => [...g.rotulos.map(s => s.replace(/^(.{3,}?)…(?=\1)/, "")), ...g.nombres, ...g.tips.map(texto)])]))
+    for (const t of new Set([...b.textos, ...b.parrafos, ...b.etiquetas.map(s => s.replace(/ \((?:apagado|oculto)\)$/, "")), ...Object.values(b.graficos).flatMap(g => [...g.rotulos.map(s => s.replace(/^(.{3,}?)…(?=\1)/, "")), ...g.nombres, ...g.tips.map(texto)])]))
       if (iguales.has(t) || soloEs.test(sin(t)) || /\bCABA\b/.test(t)) di(`quedó en castellano: «${t.slice(0, 200)}»`);
   }
   return mal;
 }
-// las respuestas de los cruces ("En síntesis") de cada estado, en los dos idiomas: la del artículo tiene que ser la de su tarjeta en la lista (ingles_listas.py)
-export const respuestas = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, [...(v.html || "").matchAll(/<li>(<mark>.*?)<\/li>/g)].map(m => m[1].replace(/<[^>]+>/g, "").replace(/&nbsp;|\u00a0/g, " "))]));
+// las respuestas de cada estado: la del artículo tiene que ser la de su tarjeta en la lista (ingles_listas.py). En los cruces, las de "En síntesis". En los de
+// series, la de la bajada, y con la primera oración que sigue si la castellana (guia, el mismo artículo en castellano) mide menos de 40 letras, como la tarjeta
+// (DATINA_ARMADO_ARTICULOS en scripts/partes/articulos.js)
+const limpiar = h => h.replace(/<[^>]+>/g, "").replace(/&nbsp;|\u00a0/g, " ");
+export const respuestas = (r, guia = r) => Object.fromEntries(Object.entries(r).map(([k, v]) => {
+  const cruce = [...(v.html || "").matchAll(/<li>(<mark>.*?)<\/li>/g)].map(m => limpiar(m[1]));
+  if (cruce.length) return [k, cruce];
+  const partes = h => h?.match(/<p class="nota-bajada"><mark>(.*?)<\/mark>\s*([\s\S]*?)<\/p>/), m = partes(v.html), g = partes(guia[k]?.html);
+  return [k, m && g ? [limpiar(g[1]).length < 40 ? `${limpiar(m[1])} ${limpiar(m[2]).split(/(?<=\.)\s/)[0]}` : limpiar(m[1])] : []];
+}));
 // un servidor de una carpeta de sitio armado, que cambia los datos de las páginas con ?escenario=N (el navegador manda la dirección de la página en Referer)
 export function servir(sitio, fallidos = []) {
   const raiz = normalize(resolve(sitio) + "/");
@@ -176,6 +240,38 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     mirar(x, y, "");
     console.log(dif.length ? `${dif.length} diferencias\n` + dif.slice(0, 40).join("\n") : `0 diferencias (${Object.keys(x).length} artículos, ${Object.values(x).reduce((s, r) => s + Object.keys(r).length, 0)} estados)`);
     process.exit(dif.length ? 1 : 0);
+  }
+  if (a === "--ramas" && b && c) {
+    // el navegador anota qué partes del código corrieron (Profiler). Cada pedido de una parte en inglés sale distinto, con un número en su última línea: si es
+    // igual al anterior, Chrome reusa lo ya leído y no da el detalle. Mide las condiciones con sus dos textos, y no los que se eligen de una lista
+    const srv = servir(b), servirlo = srv.listeners("request")[0], visto = {}; let vez = 0, faltan = 0;
+    srv.removeAllListeners("request");
+    srv.on("request", (req, res) => {
+      if (/\/en\/partes\//.test(req.url)) { const fin = res.end.bind(res); res.end = d => fin(d ? Buffer.concat([Buffer.from(d), Buffer.from(`\n//${++vez}`)]) : d); }
+      servirlo(req, res);
+    });
+    await new Promise(r => srv.listen(0, "127.0.0.1", r));
+    const ch = await abrirChrome(9600 + Math.floor(Math.random() * 90)), p = await ch.pestana();
+    await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]});
+    await p.send("Profiler.enable"); await p.send("Profiler.startPreciseCoverage", {callCount: true, detailed: true});
+    const cada = async () => { for (const s of (await p.send("Profiler.takePreciseCoverage")).result) {
+      const f = /\/en\/partes\/((?:a-[\w-]+|serie|cruce)\.js)/.exec(s.url)?.[1]; if (!f) continue;
+      const v = visto[f] ??= {txt: readFileSync(join(b, "en", "partes", f), "utf8"), salio: new Set()}, veces = new Int32Array(v.txt.length);
+      s.functions.flatMap(x => x.ranges.map(r => ({...r, count: x.isBlockCoverage ? r.count : 0}))).sort((x, y) => x.startOffset - y.startOffset || y.endOffset - x.endOffset)
+        .forEach(r => veces.fill(r.count, r.startOffset, r.endOffset));
+      veces.forEach((n, i) => { if (n > 0) v.salio.add(i); });
+    } };
+    for (const id of [c, ...resto]) { await recorrerArticulo(p, `http://127.0.0.1:${srv.address().port}/en/`, id, {cada}); process.stderr.write(id + " "); }
+    await ch.cerrar(); srv.close();
+    console.log("");
+    for (const [f, {txt, salio}] of Object.entries(visto)) {
+      const sin = [];
+      for (let i = 0; i < txt.length; i++) if (!salio.has(i)) { let j = i; while (j < txt.length && !salio.has(j)) j++;
+        const s = txt.slice(i, j); if (/["'`]/.test(s) && /\p{L}{2}/u.test(s)) sin.push(`  línea ${txt.slice(0, i).split("\n").length}: ${s.replace(/\s+/g, " ").trim().slice(0, 200)}`); i = j; }
+      console.log(`${f}: ${(txt.match(/ \? /g) || []).length} condiciones, ${sin.length} textos que no salieron`); sin.forEach(s => console.log(s)); faltan += sin.length;
+    }
+    console.log(`${faltan} textos que no salieron nunca`);
+    process.exit(0);
   }
   if (!a || !b) { console.error("Uso: node scripts/recorrido_articulos.mjs SITIO SALIDA.json [es|en] [artículo...], o --comparar ANTES.json DESPUES.json"); process.exit(2); }
   const en = c === "en", carpeta = join(a, en ? "en" : ""), fallidos = [], srv = servir(a, fallidos);

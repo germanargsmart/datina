@@ -805,7 +805,8 @@ for (const pid of PAGS) {
   if (pid.startsWith("a-")) {
     const [x, y] = [await recorrerArticulo(p, BART, pid), await recorrerArticulo(p, BART + "en/", pid)];
     problemas.push(...paridad(pid, x, y, {soloEs: ES_SOLO, nombres: [...LUGARES, "¿Cómo Votó?"]}));
-    const rx = respuestas(x), ry = respuestas(y);
+    const rx = respuestas(x), ry = respuestas(y, x);
+    if (Object.values(rx).some(l => !l.length)) problemas.push(`${pid}: un estado sin su respuesta`);
     const tarjetas = JSON.parse(execFileSync(process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"), [fileURLToPath(new URL("./ingles_listas.py", import.meta.url)), "--respuestas"], {input: JSON.stringify(rx), encoding: "utf8"}));
     for (const k of Object.keys(rx)) tarjetas[k].forEach((t, i) => { if (t !== ry[k][i]) problemas.push(`${pid} (${k}): la respuesta no es la de su tarjeta: «${ry[k][i]}» y «${t}»`); });
     console.log(`${pid}: ${Object.keys(x).length} estados iguales en los dos idiomas`);

@@ -127,6 +127,16 @@ FALLAR = ["/datos/cruces_series.csv"];
 await p.ir(BASE + "en/a-exportaciones-empleo", 1500); await p.recorrer(); await espera(800);
 r = JSON.parse(await p.eval(`JSON.stringify({series: [...document.querySelectorAll('.grafico[data-g*="-s"]')].map(g => g.textContent), otros: [...document.querySelectorAll('.grafico[data-g^="art-"]:not([data-g*="-s"])')].every(g => g.querySelector("svg")), frase: document.querySelector(".nota-frase").textContent.length})`));
 caso("Artículo en inglés sin la tabla de sus series: aviso en inglés y el resto queda", r.series.length > 0 && r.series.every(t => sinNbsp(t).includes("The data could not be loaded. Try reloading the page.")) && r.otros && r.frase > 80, JSON.stringify(r).slice(0, 200));
+// los de series (segunda tanda): los suyos y lo que comparten, y la tabla de sus gráficos
+for (const [que, f] of [["los suyos", "/en/partes/a-canasta-regiones.js"], ["los comunes de los de series", "/en/partes/serie.js"]]) {
+  FALLAR = [f];
+  r = await articuloEn("a-canasta-regiones");
+  caso(`Artículo de series en inglés sin sus textos (${que}): aviso en inglés`, r === AVISO_ART, r.slice(0, 80));
+}
+FALLAR = ["/datos/nafta_dolares_mensual.csv"];
+await p.ir(BASE + "en/a-nafta-dolares", 1500); await p.recorrer(); await espera(800);
+r = JSON.parse(await p.eval(`JSON.stringify({graficos: [...document.querySelectorAll('.grafico[data-g^="art-"]')].map(g => g.textContent), frase: document.querySelector(".nota-frase").textContent.length})`));
+caso("Artículo de series en inglés sin su tabla: aviso en inglés en los gráficos y el resto queda", r.graficos.length === 5 && r.graficos.every(t => sinNbsp(t).includes("The data could not be loaded. Try reloading the page.")) && r.frase > 80, JSON.stringify(r).slice(0, 200));
 FALLAR = [];
 
 // 4. P2-18: "Ver tabla" vuelve a intentar después de una falla

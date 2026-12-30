@@ -756,6 +756,11 @@ def articulos(problemas):
         bien("un comentario cambia la huella", otra == base)
         otra = hu(t[:j] + '  nueva: "x",\n' + t[j:])
         bien("un cambio en las oraciones de los cruces no marca todos los cruces", [p for p in arts if otra[p]["cruce" if p in cruces else "articulo"] != base[p]["cruce" if p in cruces else "articulo"]] == cruces)
+        # lo que comparten los de series (SER, segunda tanda): marca a todos los de series y a ninguno de los cruces
+        series = [p for p in arts if "serie" in T["paginas"][p]["partes_en"]]
+        bien("los artículos en inglés no son todos cruces o de series, o alguno es las dos cosas", sorted(cruces + series) == sorted(arts))
+        otra = hu(t.replace('const SER = textosDe("serie", {\n', 'const SER = textosDe("serie", {\n  nueva: "x",\n', 1))
+        bien("un cambio en lo que comparten los de series no los marca a todos, o marca otro", [p for p in arts if otra[p] != base[p]] == [p for p in arts if p in series])
 
     # los controles de cada artículo y de lo que dicen los enlaces a él
     for p in arts:

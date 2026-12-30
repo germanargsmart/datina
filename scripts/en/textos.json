@@ -4412,6 +4412,113 @@
         "a-inversion-aprender"
       ],
       "textos": []
+    },
+    "a-salario-real": {
+      "titulo": "How much does a salary buy today compared with other years?",
+      "descripcion": "How much does a salary buy today compared with other years? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "economia.salarios",
+        "salarios"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-salario-real"
+      ],
+      "textos": []
+    },
+    "a-canasta-regiones": {
+      "titulo": "How much does a family need to earn to stay out of poverty in each region?",
+      "descripcion": "How much does a family need to earn to stay out of poverty in each region? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "economia.canasta",
+        "pobreza_aglomerados"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-canasta-regiones"
+      ],
+      "textos": []
+    },
+    "a-dolar-inversion": {
+      "titulo": "Is there more investment in construction when building is cheap in dollars?",
+      "descripcion": "Is there more investment in construction when building is cheap in dollars? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-dolar-inversion"
+      ],
+      "textos": []
+    },
+    "a-compras-dolares": {
+      "titulo": "How many dollars do people and companies buy each year?",
+      "descripcion": "How many dollars do people and companies buy each year? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-compras-dolares"
+      ],
+      "textos": []
+    },
+    "a-turismo-dolar": {
+      "titulo": "Do more tourists arrive and fewer residents travel abroad when the peso is weak?",
+      "descripcion": "Do more tourists arrive and fewer residents travel abroad when the peso is weak? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "turismo_dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-turismo-dolar"
+      ],
+      "textos": []
+    },
+    "a-nafta-dolares": {
+      "titulo": "Does the price of gasoline in dollars follow the price of oil?",
+      "descripcion": "Does the price of gasoline in dollars follow the price of oil? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "nafta_dolares"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-nafta-dolares"
+      ],
+      "textos": []
+    },
+    "a-exportaciones-dolar": {
+      "titulo": "Does Argentina export more when the peso is weak?",
+      "descripcion": "Does Argentina export more when the peso is weak? This article compares official nationwide series and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "exportaciones_dolar"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-exportaciones-dolar"
+      ],
+      "textos": []
     }
   },
   "js_comun": [
@@ -6382,6 +6489,7 @@
     "En síntesis": "In brief",
     "Qué medimos": "What we measured",
     "Cómo leer un cruce": "How to read a correlation",
+    "Fuentes": "Sources",
     "Fuentes y metodología": "Sources and methods",
     "Límites de estos datos": "Limits of this data",
     "No se pudo armar este artículo. Probá recargar la página.": "This article could not be loaded. Try reloading the page."

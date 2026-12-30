@@ -896,7 +896,7 @@ def _entradas_js(texto):
 
 
 def _huellas_articulo(pid, conf, t=None):
-    """El castellano de un artículo en scripts/partes/articulos.js: su entrada de ART o de ART_SERIE y, si es un cruce, las oraciones comunes de los cruces.
+    """El castellano de un artículo en scripts/partes/articulos.js: su entrada de ART o de ART_SERIE y, si es un cruce, las oraciones comunes de los cruces, y si es uno de series, lo que comparten (SER).
     Va por artículo, así un cambio en uno no marca los demás. Sin los comentarios."""
     t = t or (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8").replace("\r\n", "\n")
     limpio = lambda s: huella("\n".join(l for l in s.split("\n") if not l.lstrip().startswith("//")))
@@ -917,6 +917,11 @@ def _huellas_articulo(pid, conf, t=None):
             k = t.index(a)
             trozos.append(t[k:t.index(b, k)])
         out["cruce"] = limpio("\n".join(trozos))
+    if "serie" in conf.get("partes_en", []):
+        a, b = "const ORD_T = [", "\nconst ART_SERIE = [{"
+        if t.count(a) != 1 or t.count(b) != 1:
+            raise FallaIngles("no se encontró lo que comparten los artículos de series en scripts/partes/articulos.js (_huellas_articulo en ingles.py)")
+        out["serie"] = limpio(t[t.index(a):t.index(b)])
     return out
 
 
