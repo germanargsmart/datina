@@ -405,10 +405,12 @@
     "EXTRA.x-nombres-prov": "55398ca1",
     "SERIE_CIFRA.f-carne": "ae0b3c64",
     "SERIE_CIFRA.f-vino": "fa9fd4bc",
-    "SERIE_CIFRA.f-yerba": "30f210ec"
+    "SERIE_CIFRA.f-yerba": "30f210ec",
+    "CLAVE.f-grandes-empresas": "d2e7d6cd",
+    "CLAVE.f-empresas-lideres": "989263a4"
   },
   "provincia": {
-    "parte": "4467111f"
+    "parte": "22c632f6"
   },
   "datos-destacados": {},
   "inicio": {
@@ -548,7 +550,7 @@
     "TX.salario-minimo": "606ebd44"
   },
   "empresas": {
-    "parte": "b33c2149",
+    "parte": "134b2405",
     "LEAD.empresas-tamano": "17e2ef22",
     "LEAD.sociedades": "d03a0a29",
     "LEAD.empresas": "cd8d1c22",

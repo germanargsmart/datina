@@ -243,7 +243,7 @@ FRECUENCIA = {
     # Economía y precios
     "f-inflacion": "mes", "f-inflacion-rubros": "mes", "f-mayoristas": "mes", "f-socios-que": "anio", "f-valor-kilo": "anio", "f-canastas": "mes", "f-salario-minimo": "mes", "f-crianza": "mes", "f-salario-real": "mes", "f-emae": "mes", "f-sectores-empleo": "trimestre", "f-industria": "mes", "f-socios": "mes", "f-socios-hist": "anio", "f-supermercados": "mes", "f-bcra": "mes", "f-expectativas": "mes", "f-confianza-consumidor": "mes",
     # Empresas y oportunidades
-    "f-empresas": "mes", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio",
+    "f-empresas": "mes", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio", "f-grandes-empresas": "semestre", "f-empresas-lideres": "mes",
     # Pobreza y hogares
     "f-pobreza": "semestre", "f-pobreza-ninez": "semestre", "f-ingresos-aglomerados": "trimestre", "f-censo": "censo", "f-internet": "trimestre", "f-telefonia": "trimestre", "f-tv-paga": "trimestre",
     # Salud
@@ -882,7 +882,7 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              "empresas_tamano_sector", "empleadores_pais", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "divorcios_matrimonios", "divorcios_provincias", "divorcios_jurisdicciones", "divorcios_duracion", "estado_conyugal_serie", "estado_conyugal_aglomerados",
              "hijos_padres_separados", "vial_red", "vial_historia", "vial_rutas", "vial_provincias", "trenes_vias", "trenes_vias_provincias", "trenes_pasajeros", "trenes_cargas",
-             "trenes_operadores", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
+             "trenes_operadores", "grandes_empresas", "empresas_lideres", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
@@ -2217,7 +2217,7 @@ def perfil_menu():
     orden en que aparecen. datina.js esconde lo que no se ve con la provincia elegida y copia los títulos de las secciones. Mismo aspecto que
     la fila de capítulos: una letra, un tamaño y sin negrita, con la marca amarilla en lo que se está viendo."""
     grupos = [[("prov-destaca", "Dónde se destaca"), ("prov-compara", "Comparar con otra provincia"), ("prov-puestos", "Cómo cambió su puesto"),
-               ("prov-censos", "Cómo cambió entre los censos 2010 y 2022"), ("prov-establecimientos", "Escuelas y hospitales")],
+               ("prov-censos", "Cómo cambió entre los censos 2010 y 2022"), ("prov-empresas", "Grandes empresas"), ("prov-establecimientos", "Escuelas y hospitales")],
               [(f"pg-{g}", t) for g, t in PERFIL_GRUPOS],
               [("prov-historia", "Historia")]]
     listas = "".join("<ul>" + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in g) + "</ul>" for g in grupos)
