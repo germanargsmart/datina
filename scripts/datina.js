@@ -4733,7 +4733,7 @@ async function imagenFicha(f) {
   }, "image/png");
 }
 // "De dónde sale": abre el Explorador de relaciones en la ficha (qué archivo la alimenta y qué organismo lo publica). No va en las
-// herramientas ni en las fichas que el explorador deja afuera (las de suicidios), que le pasa el constructor desde scripts/relaciones.py
+// herramientas ni en las fichas que el explorador deja afuera (las de suicidios y la de muertes violentas), que le pasa el constructor desde scripts/relaciones.py
 const SIN_RELACIONES = new Set(/*SIN_RELACIONES*/[]);
 // "En el catálogo" (11 de octubre de 2026, pedido del autor): lleva a la tabla del pie en catalogo.html, abierta con su vista previa. Solo
 // en las fichas cuya tabla está en el catálogo, que le pasa el constructor desde scripts/catalogo.py (las de suicidio no están)
@@ -4763,7 +4763,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
   // hasta seis botones en dos o tres filas en el celular)
   const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
   const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
-    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
+    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${enlaceIdioma(`relaciones?n=${f.id}`)}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
     .filter(Boolean);
   if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
   acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +

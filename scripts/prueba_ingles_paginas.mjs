@@ -14,7 +14,8 @@
 // - En inglés: html lang="en", cada gráfico con su nombre ("Chart: ...") y CABA siempre como Buenos Aires City.
 //
 // El ancho de 320 a 390 píxeles lo mira prueba_320.mjs, que recorre también sitio/en/. Las palabras prohibidas y el glosario de los textos
-// fuente, scripts/prueba_ingles.py. Unos 2 minutos por página. Uso: node scripts/prueba_ingles_paginas.mjs [página...]
+// fuente, scripts/prueba_ingles.py. El Explorador de relaciones no usa
+// datina.js y tiene su propio recorrido (scripts/recorrido_relaciones.mjs). Unos 2 minutos por página. Uso: node scripts/prueba_ingles_paginas.mjs [página...]
 // Node 22 o más y Google Chrome (otra ruta: variable CHROME). Termina con 1 si algo falla.
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
@@ -22,6 +23,7 @@ import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
+import { compararRelaciones, recorrerRelaciones } from "./recorrido_relaciones.mjs";
 import { HERRAMIENTAS_TABLERO, IGUAL_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
@@ -485,6 +487,8 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   // los del mapa son SVG: su href no es texto, se resuelve desde la página
   const enlaces = await p.eval(`[...document.querySelectorAll("a[href]")].map(a => new URL(a.getAttribute("href"), location.href).href)`);
   enlaces.filter(u => u.startsWith(B)).forEach(u => { const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) rotos.add(pth); });
+  // "de dónde sale", al pie de cada ficha, abre el Explorador en el idioma de la página (30 de diciembre de 2026)
+  if (enlaces.some(u => u.startsWith(B) && /\/relaciones\?n=/.test(u) && u.startsWith(B + "en/") !== (idioma === "en"))) errores.push("un enlace de ficha lleva al Explorador de relaciones en el otro idioma");
   const extra = idioma === "en" ? await p.eval(`({lang: document.documentElement.lang, hechos: window.EN?.hechos?.() || [],
     sinNombre: [...document.querySelectorAll('svg[role="img"]')].filter(s => !s.getAttribute("aria-label") || /^(Gráfico|Mapa)\\b/.test(s.getAttribute("aria-label"))).length})`) : {};
   errores.push(...p.errores);
@@ -567,6 +571,27 @@ const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|añ
 const problemas = [];
 for (const pid of PAGS) {
   const t0 = Date.now();
+  // el Explorador de relaciones no usa datina.js: ni lupa, ni provincia, ni fichas. Tiene su propio recorrido, con el diagrama, la tabla y el detalle de
+  // cada punto, y su comparación (30 de diciembre de 2026)
+  if (pid === "relaciones") {
+    const estados = {}, datos = {};
+    for (const [idioma, ruta] of [["es", ""], ["en", "en/"]]) {
+      await p.tamano(1440, 900); await p.ir(`${B}${ruta}relaciones`, 1500);
+      estados[idioma] = await recorrerRelaciones(p);
+      datos[idioma] = JSON.parse(readFileSync(join(SITIO, ruta, "datos", "relaciones.json"), "utf8"));
+      p.errores.forEach(e => problemas.push(`relaciones (${idioma}): ${e.slice(0, 300)}`));
+      const {enlaces, html} = await p.eval(`({html: document.documentElement.lang, enlaces: [...document.querySelectorAll("a[href]")].map(a => [new URL(a.getAttribute("href"), location.href).href, a.hreflang, a.className])})`);
+      if (html !== idioma) problemas.push(`relaciones: <html lang="${html}">`);
+      // los enlaces de los puntos: cada ficha abierta desde su detalle
+      const deFichas = estados[idioma].flatMap(x => x.enlaces).map(u => [new URL(u, `${B}${ruta}relaciones`).href]);
+      for (const [u, hl, c] of [...enlaces, ...deFichas]) { if (!u.startsWith(B)) continue;
+        const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) problemas.push(`relaciones: enlace a un archivo que no existe: ${pth}`);
+        if (idioma === "en" && hl === "es" && c !== "idioma-btn") problemas.push(`relaciones: un enlace lleva a una página en castellano: ${pth}`); }
+    }
+    compararRelaciones(estados.es, estados.en, datos.es, datos.en, new Set(Object.keys(TEXTOS.paginas)), numeros).forEach(x => problemas.push(`relaciones: ${x}`));
+    console.log(`relaciones: ${estados.en.length} estados en cada idioma, ${Math.round((Date.now() - t0) / 1000)} s`);
+    continue;
+  }
   // la portada es index.html ("inicio" en textos.json)
   const ruta = pid === "inicio" ? "" : pid;
   const en = await recorrer(`${B}en/${ruta}`, "en", "completo");

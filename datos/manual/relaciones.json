@@ -830,7 +830,7 @@
    "id": "org:cancilleria",
    "nombre": "Ministerio de Relaciones Exteriores, Comercio Internacional y Culto",
    "sigla": "Cancillería",
-   "depende": "Dirección Nacional del Antártico",
+   "depende": "",
    "url": "https://www.cancilleria.gob.ar/es/iniciativas/dna",
    "alias": [
     "Cancillería",

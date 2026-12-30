@@ -11,6 +11,8 @@ Prueba de la edición en inglés sin Chrome (docs/roadmap/INGLES.md, etapa 1, pa
 4. Artículos, el Catálogo y Consultas con IA (29 de diciembre de 2026): la respuesta de cada artículo y cada tabla del Catálogo dicen las mismas
    cifras en los dos idiomas, una forma nueva frena el armado, y Consultas con IA tiene en inglés cada aviso de la función y el título de
    cada tabla que puede citar.
+5. El Explorador de relaciones (30 de diciembre de 2026): sus datos en inglés son los de hoy, con los mismos puntos y las mismas relaciones, y frenan
+   un archivo, un organismo, una unidad, un "depende de" y un período sin inglés. Un castellano que cambió y una traducción que sobra se avisan.
 
 Uso: python scripts/prueba_ingles.py   (termina con 1 si algo falla). La prueba en Chrome de las páginas es scripts/prueba_ingles_paginas.mjs.
 """
@@ -290,52 +292,57 @@ def controles(problemas):
                 problemas.append(f"{pid}: el inglés de la herramienta quedó sin sus datos, o pide un archivo por su cuenta")
             # la actualización automática (DATINA_INGLES_TOLERANTE): si un texto de los datos cambia, sitio/en/ queda como estaba y lee los datos nuevos. El
             # archivo de hoy, corrido en Node, tiene que dar el inglés de un texto conocido, el castellano de uno que no conoce (nunca "undefined") y avisarlo
-            conocido = next(k for k in T["datos"] if json.dumps(k, ensure_ascii=False) in t_en)
+            # (el Explorador de relaciones no pide datos por este camino: los suyos los controla explorador())
+            con_datos = bool(conf.get("datos"))
+            conocido = next(k for k in T["datos"] if json.dumps(k, ensure_ascii=False) in t_en) if con_datos else ""
             prog_js = tmp / f"dato_{pid}.js"
             prog_js.write_text("globalThis.window = globalThis; const avisos = []; console.error = x => avisos.push(x);\n" + t_en +
                                f"\nconst H = DATINA_HERR.usar('nada', {{}}); DATINA_HERR.en('nada', {{}}); const {{dato}} = DATINA_HERR.usar('nada', {{}});\n"
                                f"console.log(JSON.stringify([H, dato({json.dumps(conocido)}), dato('Una nota nueva sin traducir'), avisos.filter(a => a.includes('Una nota nueva')).length]));", encoding="utf-8")
             r = __import__("subprocess").run(["node", str(prog_js)], capture_output=True, text=True, encoding="utf-8")
             sale = json.loads(r.stdout) if r.returncode == 0 else r.stderr[-300:]
-            if sale == [None, T["datos"][conocido], "Una nota nueva sin traducir", 1]:
+            if sale == [None, T["datos"].get(conocido, ""), "Una nota nueva sin traducir", 1]:
                 hechos += 1
             else:
                 problemas.append(f"{pid}: con un texto de los datos sin inglés, la página no muestra el castellano: {sale}")
-            archivo = next(iter(conf["datos"]))
-            otro_sitio = tmp / f"sitio_{pid}"
-            (otro_sitio / "datos").mkdir(parents=True)
-            for otro in conf["datos"]:  # los demás archivos de la herramienta, como están
-                for f_otro in sorted((SITIO / "datos").glob(otro)) if "*" in otro else [SITIO / "datos" / otro]:
-                    destino = otro_sitio / "datos" / f_otro.relative_to(SITIO / "datos")
-                    destino.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy(f_otro, destino)
-            d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
+            if con_datos:
+                archivo = next(iter(conf["datos"]))
+                otro_sitio = tmp / f"sitio_{pid}"
+                (otro_sitio / "datos").mkdir(parents=True)
+                for otro in conf["datos"]:  # los demás archivos de la herramienta, como están
+                    for f_otro in sorted((SITIO / "datos").glob(otro)) if "*" in otro else [SITIO / "datos" / otro]:
+                        destino = otro_sitio / "datos" / f_otro.relative_to(SITIO / "datos")
+                        destino.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy(f_otro, destino)
+                d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
 
-            def otra(v):  # cambia el primer texto con inglés que encuentra, sirva a la herramienta que sirva
-                for k, x in v.items() if isinstance(v, dict) else enumerate(v):
-                    if isinstance(x, str) and x in T["datos"]:
-                        v[k] = x + " (otra redacción)"
-                        return True
-                    if isinstance(x, (dict, list)) and otra(x):
-                        return True
-                return False
-            if not otra(d):
-                problemas.append(f"{pid}: la prueba no encontró un texto de los datos para cambiar")
-            (otro_sitio / "datos" / archivo).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-            una = next(k for k in ingles._datos_en(pid, conf, T, SITIO, set()) if k in T["datos"])
-            sin_una = {**T, "datos": {k: v for k, v in T["datos"].items() if k != una}}
+                def otra(v):  # cambia el primer texto con inglés que encuentra, sirva a la herramienta que sirva
+                    for k, x in v.items() if isinstance(v, dict) else enumerate(v):
+                        if isinstance(x, str) and x in T["datos"]:
+                            v[k] = x + " (otra redacción)"
+                            return True
+                        if isinstance(x, (dict, list)) and otra(x):
+                            return True
+                    return False
+                if not otra(d):
+                    problemas.append(f"{pid}: la prueba no encontró un texto de los datos para cambiar")
+                (otro_sitio / "datos" / archivo).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                una = next(k for k in ingles._datos_en(pid, conf, T, SITIO, set()) if k in T["datos"])
+                sin_una = {**T, "datos": {k: v for k, v in T["datos"].items() if k != una}}
             casos = [("un texto de los datos que cambió", lambda: ingles._herramienta(pid, conf, T, otro_sitio, set()), "otra redacción"),
-                     ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)]
+                     ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)] if con_datos else []
             prog = conf["programas"][-1]
-            # una clave de primer nivel de su inglés (Rutas comerciales no avisa que terminó de cargar, y Elecciones por mesa no se reproduce)
+            # una clave de primer nivel de su inglés (Rutas comerciales no avisa que terminó de cargar, y Elecciones por mesa no se reproduce, y el Explorador ninguna de las dos)
             en_js = (ingles.JS_EN / "herramientas" / f"{prog}.js").read_text(encoding="utf-8")
-            clave = next(c for c in ("cargados", "reproducir", "jefe") if f"\n    {c}:" in en_js)
+            clave = next(c for c in ("cargados", "reproducir", "jefe", "sigla") if f"\n    {c}:" in en_js)
             for nombre, cambio, dice in [
                     ("una clave de menos", lambda x: re.sub(rf"\n    {clave}: [^\n]*", "", x, count=1), f"{clave}: sin inglés"),
                     ("una clave de más", lambda x: x.replace(f"\n    {clave}:", f"\n    de_mas: 1, {clave}:", 1), "de_mas"),
                     ("una función que pide más datos", lambda x: re.sub(r"(\n    \w+: )(\w+) =>", r"\1(\2, de_mas) =>", x, count=1), "pide 2 datos"),
                     ("una lista más corta", lambda x: re.sub(r'(DATINA_HERR\.en\((?:.|\n)*?\n {4,6}\w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
                     ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
+                if nombre == "una lista más corta" and pid == "relaciones":  # sus textos no tienen listas
+                    continue
                 carpeta = tmp / f"en_{pid}_{len(casos)}"
                 (carpeta / "herramientas").mkdir(parents=True)
                 shutil.copy(ingles.JS_EN / "herramienta.js", carpeta)
@@ -567,6 +574,87 @@ console.log(JSON.stringify({n, malos}));"""
     return hechos + d["n"]
 
 
+def explorador(problemas):
+    """Punto 5 del comienzo. Arma los datos en inglés desde sitio/datos/relaciones.json, como 03."""
+    import copy
+
+    import ingles_relaciones
+    import relaciones
+    T, R, hechos = json.loads(ingles.TEXTOS.read_text(encoding="utf-8")), resumen(), 0
+    D = json.loads((SITIO / "datos" / "relaciones.json").read_text(encoding="utf-8"))
+    paginas = {q.stem: q.read_text(encoding="utf-8") for q in SITIO.glob("*.html")}
+    frases = ast.literal_eval(re.search(r"^FRASE_FRECUENCIA = (\{.*?\})$", (RAIZ / "scripts" / "03_construir_sitio.py").read_text(encoding="utf-8"), re.S | re.M)[1])
+    atrasos = {m[0]: f" The latest figure is for {ingles.periodo(m[1])}, more out of date than usual."
+               for n in D["nodos"] for m in re.finditer(r" El último dato es (?:de|del) ([^,<]+), más atrasado que lo habitual\.", f' {n.get("fuente_texto") or ""} {n.get("frecuencia") or ""}')}
+
+    def pasar(D2=D, T2=T):
+        return ingles_relaciones.datos_en(D2, T2, R, paginas, T["frecuencia"], frases, atrasos, set(T["paginas"]))
+
+    def con(grupo, clave, valor=None):
+        """textos.json con una entrada de "relaciones" cambiada, o sin ella."""
+        g = {k: v for k, v in T["relaciones"][grupo].items() if k != clave}
+        return {**T, "relaciones": {**T["relaciones"], grupo: g if valor is None else {**g, clave: valor}}}
+
+    def frena(nombre, f, dice):
+        nonlocal hechos
+        try:
+            f()
+            problemas.append(f"Explorador, {nombre}: el control no frenó")
+        except ingles.FallaIngles as e:
+            if dice in str(e):
+                hechos += 1
+            else:
+                problemas.append(f"Explorador, {nombre}: frenó por otra cosa: {str(e)[:200]}")
+
+    def avisa(nombre, f, dice):
+        nonlocal hechos
+        viejos = f()[1]
+        if len(viejos) == 1 and dice in viejos[0]:
+            hechos += 1
+        else:
+            problemas.append(f"Explorador, {nombre}: los avisos de inglés viejo son {viejos[:4]}")
+    try:
+        en, viejos = pasar()
+    except ingles.FallaIngles as e:
+        problemas.append(f"con los datos de hoy, el Explorador no pasa: {str(e)[:300]}")
+        return hechos
+    if viejos:
+        problemas.append(f"Explorador: inglés viejo: {viejos[:5]}")
+    if en != json.loads((SITIO / "en" / "datos" / "relaciones.json").read_text(encoding="utf-8")):
+        problemas.append("Explorador: sitio/en/datos/relaciones.json no es el de hoy (falta armar el sitio)")
+    if en["aristas"] != D["aristas"] or [n["id"] for n in en["nodos"]] != [n["id"] for n in D["nodos"]]:
+        problemas.append("Explorador: los puntos o las relaciones no son los mismos en los dos idiomas")
+    otros = [q.name for q in (SITIO / "en" / "datos").rglob("*") if q.is_file() and q.name != "relaciones.json"]
+    if otros:
+        problemas.append(f"sitio/en/datos/ tiene archivos que no van: {otros[:5]}")
+    nodo = lambda tipo, si=lambda n: True: next(n for n in D["nodos"] if n["tipo"] == tipo and si(n))
+    # un cambio en un punto del castellano, sin tocar los demás
+    otro = lambda n, **k: {**copy.deepcopy(D), "nodos": [{**x, **k} if x["id"] == n["id"] else x for x in D["nodos"]]}
+    c, u = nodo("conjunto"), nodo("indicador", lambda n: any(x in T["relaciones"]["unidades"] for x in n["unidad"]))
+    propio, dep = nodo("fuente", lambda n: n["id"] in T["relaciones"]["organismos"]), nodo("fuente", lambda n: n["depende"])
+    unidad = next(x for x in u["unidad"] if x in T["relaciones"]["unidades"])
+    frena("un archivo sin inglés", lambda: pasar(T2=con("conjuntos", c["id"])), c["nombre"][:60])
+    frena("un organismo sin inglés", lambda: pasar(T2=con("organismos", propio["id"])), propio["id"])
+    frena("una unidad sin inglés", lambda: pasar(T2=con("unidades", unidad)), unidad)
+    frena('un "depende de" sin inglés', lambda: pasar(T2=con("depende", dep["depende"])), dep["depende"])
+    frena("una pregunta que cambió", lambda: pasar(otro(u, nombre="¿Una pregunta nueva?")), "¿Una pregunta nueva?")
+    frena("una frecuencia nueva", lambda: pasar(otro(nodo("indicador", lambda n: n["frecuencia"]), frecuencia="Se actualiza cada tanto.")), "Se actualiza cada tanto.")
+    frena("un período de forma nueva", lambda: ingles_relaciones.periodo_tabla(("2024", "2026-otoño")), "2026-otoño")
+    frena("un tema sin inglés", lambda: pasar({**D, "secciones": [*D["secciones"], ["algo", "Un tema nuevo"]]}), "Un tema nuevo")
+    avisa("un archivo que cambió su castellano", lambda: pasar(otro(c, nombre=c["nombre"] + " y algo más")), f'relaciones.conjuntos.{c["id"]}')
+    avisa("una unidad que sobra", lambda: pasar(T2=con("unidades", "pesos de antes", "old pesos")), "pesos de antes")
+    # las formas del período de una tabla, y los meses del año, que en la tabla son números y como texto quedan desordenados
+    for x, y in [(("2024", "2024"), "2024"), (("2017-03", "2026-09"), "March 2017 through September 2026"), (("2017-03-02", "2026-04-09"), "March 2, 2017 through April 9, 2026"),
+                 (("1T2017", "2T2026"), "Q1 2017 through Q2 2026"), (("1S2017", "2S2025"), "The first half of 2017 through the second half of 2025"), (("1", "12"), "January through December")]:
+        if (z := ingles_relaciones.periodo_tabla(x)) == y:
+            hechos += 1
+        else:
+            problemas.append(f"Explorador: el período {x} da «{z}»")
+    if relaciones.extremos([{"mes": str(i)} for i in range(1, 13)], lambda v: v.zfill(2)) != ("1", "12"):
+        problemas.append("Explorador: los meses del año no quedan en orden")
+    return hechos + 1
+
+
 def palabras(problemas):
     T = json.loads(ingles.TEXTOS.read_text(encoding="utf-8"))
     textos = []
@@ -612,10 +700,12 @@ if __name__ == "__main__":
     n_lis = listas(problemas) + compuestas(problemas)
     n_con = controles(problemas)
     n_lis27 = articulos_catalogo_ia(problemas)
+    n_rel = explorador(problemas)
     n_pal = palabras(problemas)
     if problemas:
         print("Problemas de la edición en inglés:\n" + "\n".join("  " + p for p in problemas))
         sys.exit(1)
     print(f"Inglés: {n_per} períodos y {n_lis} tramos y listas iguales en Python y en la página, {n_con} controles del armado que frenan o pasan "
           f"como deben, {n_lis27} respuestas de artículos, tablas del Catálogo y avisos de Consultas con IA con su inglés y sus cifras, "
+          f"{n_rel} controles del Explorador de relaciones, "
           f"y {n_pal} textos sin las palabras de la regla 2 ni términos fuera del glosario.")

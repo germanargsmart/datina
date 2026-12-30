@@ -19,7 +19,7 @@ Cada ficha muestra además lo que ya está escrito en el sitio: título, secció
 - Relaciones por tema: dos fichas de Salud no quedan unidas por ser de Salud.
 - El productor original cuando otro lo republica: el organismo es quien publica el archivo que baja Datina (por ejemplo, PISA figura como OCDE porque así lo cita el sitio, aunque el archivo venga de Our World in Data; las votaciones figuran como ¿Cómo Votó?, el proyecto abierto que copia las actas oficiales).
 - Los documentos de "Para entender los datos": son por sección, no por ficha.
-- Las fichas sobre suicidios (reglas de temas sensibles).
+- Las fichas sobre suicidios (reglas de temas sensibles) y, desde el 30 de diciembre de 2026, la de muertes violentas, que también los cuenta (`SIN_MOSTRAR` en `scripts/relaciones.py`). Sus relaciones siguen en el catálogo, de donde el Catálogo de datos saca los organismos y las fechas de su tabla.
 
 ## Decisiones dudosas que quedaron anotadas
 
@@ -37,5 +37,6 @@ Los agentes que rastrearon el catálogo anotaron 52 dudas. **Resueltas el 14 de 
 
 - Ficha nueva: sumar en `datos/manual/relaciones.json` el archivo (si es nuevo, con su organismo y la línea de `01_descargar.py` que lo nombra) y la relación "alimenta" con el texto exacto de la línea de `02_procesar.py` que lo lee. Si falta, `03_construir_sitio.py` no arma el sitio y dice qué ficha no tiene origen.
 - Si un cambio en `02_procesar.py` borra o cambia una línea citada como evidencia, el armado lo marca: actualizar el texto citado.
+- La edición en inglés (`en/relaciones.html`, desde el 30 de diciembre de 2026): un archivo, un organismo, una unidad o un "depende de" nuevo, o un cambio en la descripción de un archivo, necesita su inglés en `"relaciones"` de `scripts/en/textos.json`. Sin él, el armado frena y dice cuál falta. Un texto nuevo del programa va en `ES` de `scripts/relaciones.js` y en `scripts/en/herramientas/relaciones.js`. Detalle: `INGLES.md`, "El Explorador de relaciones".
 - Validar sin armar: `python scripts/relaciones.py`. Probar el validador: `python scripts/prueba_relaciones.py`.
 - Si el pie de una ficha nombra al organismo de otra forma, sumar ese nombre a `alias` del organismo (el validador exige que el pie nombre al menos uno de los organismos de los que salen sus datos).

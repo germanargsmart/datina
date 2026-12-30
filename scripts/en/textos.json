@@ -4049,6 +4049,236 @@
           "codigo_indec"
         ]
       }
+    },
+    "relaciones": {
+      "titulo": "Relationship explorer",
+      "titulo_google": "Relationship explorer: sources of every figure | Datina",
+      "descripcion": "Relationship explorer: Where does each number come from? Which organization publishes each figure on Datina, which file the site downloads and which charts it builds from it, with the evidence in the code.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "b4a1d5ed",
+          "Go to search"
+        ],
+        [
+          "ef63739a",
+          "Back to Datina"
+        ],
+        [
+          "94625fe6",
+          "Relationship explorer"
+        ],
+        [
+          "fd2e1893",
+          "Where does each number come from?"
+        ],
+        [
+          "45240bbb",
+          "See which organization publishes each figure, which file Datina downloads and which charts it builds from it. Each relationship comes with its evidence: the line of the site's code that confirms it. The code and the file names are in Spanish."
+        ],
+        [
+          "f719b68c",
+          "The program that draws the explorer could not be loaded. Try reloading the page."
+        ],
+        [
+          "d90a535b",
+          "This is a sample: not all of the site's charts are here yet."
+        ],
+        [
+          "6ee64182",
+          "Search and filter"
+        ],
+        [
+          "a62405e2",
+          "Search"
+        ],
+        [
+          "1bff4bf9",
+          "An organization, a file or a chart"
+        ],
+        [
+          "6ae1bcaf",
+          "Topic"
+        ],
+        [
+          "7b4e9053",
+          "All topics"
+        ],
+        [
+          "769d9ba9",
+          "Organization"
+        ],
+        [
+          "db6f8b35",
+          "All organizations"
+        ],
+        [
+          "906dc617",
+          "Show"
+        ],
+        [
+          "42458579",
+          "Organizations"
+        ],
+        [
+          "9cc5b00d",
+          "Files"
+        ],
+        [
+          "06451bbe",
+          "Charts"
+        ],
+        [
+          "462d2dd3",
+          "View"
+        ],
+        [
+          "ac101ee0",
+          "Diagram"
+        ],
+        [
+          "41e155be",
+          "Table"
+        ],
+        [
+          "8ac7b158",
+          "Zoom in and out"
+        ],
+        [
+          "f6092204",
+          "Zoom in"
+        ],
+        [
+          "b2ff5750",
+          "Zoom out"
+        ],
+        [
+          "c2cc627f",
+          "Center on the selection"
+        ],
+        [
+          "007b86ab",
+          "Center"
+        ],
+        [
+          "f9cada97",
+          "Reset: back to the initial view"
+        ],
+        [
+          "4f70d8c3",
+          "Reset"
+        ],
+        [
+          "290f0f76",
+          "diagram"
+        ],
+        [
+          "16eb51f8",
+          "Diagram of organizations, files and charts"
+        ],
+        [
+          "40b53065",
+          "Select a point to see where it comes from and where it leads. Drag the diagram to move around. To zoom in or out, use the buttons or Ctrl and the mouse wheel. On the keyboard, the arrow keys move between points, Enter selects one, + zooms in and − zooms out. The Table view shows the same information in rows."
+        ],
+        [
+          "c82d9b0f",
+          "Skip the table"
+        ],
+        [
+          "2c266f61",
+          "Organizations, files and charts with their relationships"
+        ],
+        [
+          "6cc6198d",
+          "Type"
+        ],
+        [
+          "e68491e9",
+          "Name"
+        ],
+        [
+          "acdaa35e",
+          "Comes from"
+        ],
+        [
+          "97880860",
+          "Leads to"
+        ],
+        [
+          "96fdad83",
+          "What each shape means"
+        ],
+        [
+          "12cc9928",
+          "Organization that publishes"
+        ],
+        [
+          "e17a95f2",
+          "File that Datina downloads or builds"
+        ],
+        [
+          "c79d75bd",
+          "Chart on the site"
+        ],
+        [
+          "ded4f68e",
+          "Calculated from another chart"
+        ],
+        [
+          "6bf6130e",
+          "Close the details"
+        ],
+        [
+          "489b46bd",
+          "What each relationship means"
+        ],
+        [
+          "efbb8ece",
+          "Publishes"
+        ],
+        [
+          "628a887e",
+          "The organization publishes the file that Datina downloads. The evidence is the download address or the program that builds the file."
+        ],
+        [
+          "8270ebe0",
+          "Feeds"
+        ],
+        [
+          "25e9a7ed",
+          "One of the site's programs reads the file to build the table behind the chart. The evidence is the line that reads it."
+        ],
+        [
+          "e0173368",
+          "Calculated from"
+        ],
+        [
+          "86714995",
+          "The figure in one chart uses the figure in another chart on the site."
+        ],
+        [
+          "86ad00ba",
+          "What it does not show: whether one indicator influences another, or whether two indicators go together. To see whether they do, go to the"
+        ],
+        [
+          "16c521bf",
+          "page and the"
+        ],
+        [
+          "0846f4b5",
+          ". Being on the same topic does not link two charts in the explorer. The charts about suicide are not in the explorer."
+        ],
+        [
+          "f645f83b",
+          "articles"
+        ]
+      ],
+      "programas": [
+        "relaciones"
+      ]
     }
   },
   "js_comun": [
@@ -21273,5 +21503,1210 @@
       "(\\d{4}), segunda vuelta",
       "$1, runoff"
     ]
-  ]
+  ],
+  "relaciones": {
+    "_": "El Explorador de relaciones (30 de diciembre de 2026, scripts/ingles_relaciones.py): lo que muestra y no está traducido en otra parte. \"conjuntos\": la descripción de cada archivo, por su id, con la huella de su castellano. \"organismos\": los que el Catálogo no lista, igual. \"siglas\": el nombre corto de un organismo, cuando no sale de su etiqueta. \"depende\", \"unidades\" y \"origen\", por su castellano.",
+    "conjuntos": {
+      "ds:manual/grandes_empresas.csv": [
+        "bee9d25f",
+        "Large companies with a production site in each province, with the source and date for each one"
+      ],
+      "ds:se_produccion_provincia_empresa.csv": [
+        "43b1a7d3",
+        "Monthly oil and gas production by province and company (summary of the Chapter IV reports)"
+      ],
+      "ds:se_ventas_combustibles_empresas.csv": [
+        "dc0597ac",
+        "Monthly sales of gasoline and diesel to the public, by province and oil company"
+      ],
+      "ds:bcra_sucursales.csv": [
+        "a5535e45",
+        "Branches of banks and finance companies by province"
+      ],
+      "ds:dnrpa_marcas.csv": [
+        "7882af2e",
+        "First registrations of new vehicles by province and brand"
+      ],
+      "ds:ALL.json": [
+        "269efbf4",
+        "Poverty and extreme poverty in the 31 urban areas, by half-year (extract from the INDEC dashboard)"
+      ],
+      "ds:acnur_asilo_argentina.csv": [
+        "e546e84b",
+        "UNHCR: refugees and asylum seekers living in Argentina, by year"
+      ],
+      "ds:acnur_asilo_argentina_origen.csv": [
+        "d00e75aa",
+        "UNHCR: refugees and asylum seekers in Argentina, by country of origin"
+      ],
+      "ds:acnur_origen_argentina.csv": [
+        "4f3ae977",
+        "UNHCR: people from Argentina who are refugees or asylum seekers in other countries, by year"
+      ],
+      "ds:acnur_origen_argentina_destino.csv": [
+        "656d7723",
+        "UNHCR: people from Argentina who are refugees or asylum seekers, by destination country"
+      ],
+      "ds:aif_provincias.xlsx": [
+        "7ad7036d",
+        "Fiscal accounts of each province (savings-investment-financing format), yearly since 2005"
+      ],
+      "ds:aprender_meta.json": [
+        "d75b3db4",
+        "Year and school level of the Aprender data (a record written by the download)"
+      ],
+      "ds:aprender_primaria_lengua.csv": [
+        "52cf25b1",
+        "Aprender assessment, 6th grade of primary school, language: aggregated performance data"
+      ],
+      "ds:aprender_primaria_matematica.csv": [
+        "2ddd7f60",
+        "Aprender assessment, 6th grade of primary school, math: aggregated performance data"
+      ],
+      "ds:bcra_hipotecas_uva.csv": [
+        "b520b9ca",
+        "Mortgage loans in UVA, an inflation-linked unit, granted to the private sector each month"
+      ],
+      "ds:bess_indicadores.xlsx": [
+        "adfb2514",
+        "Social Security Statistical Bulletin, indicator tables (4.1.1.1 and 4.1.1.3)"
+      ],
+      "ds:bm_ER.FSH.CAPT.MT.json": [
+        "5d8d6a93",
+        "Capture fisheries, Argentina and OECD countries"
+      ],
+      "ds:bm_ER.LND.PTLD.ZS.json": [
+        "463851b6",
+        "Protected land area (% of territory), Argentina and OECD countries"
+      ],
+      "ds:bm_NY.GDP.DEFL.ZS.json": [
+        "ef93109d",
+        "Argentina's GDP deflator (World Bank, NY.GDP.DEFL.ZS)"
+      ],
+      "ds:bm_SI.DST.50MD.json": [
+        "aa8a5064",
+        "People with incomes below half the median: Argentina and OECD countries"
+      ],
+      "ds:bm_SL.UEM.TOTL.ZS.json": [
+        "b5b7f2cd",
+        "Unemployment rate: Argentina and OECD countries"
+      ],
+      "ds:bm_SP.ADO.TFRT.json": [
+        "1621d224",
+        "Adolescent fertility (World Bank, SP.ADO.TFRT), Argentina and OECD"
+      ],
+      "ds:bm_SP.DYN.CBRT.IN.json": [
+        "cf778eda",
+        "Crude birth rate (World Bank, SP.DYN.CBRT.IN), Argentina and OECD"
+      ],
+      "ds:bm_SP.DYN.IMRT.IN.json": [
+        "deec9f0c",
+        "Infant mortality rate: Argentina and OECD countries"
+      ],
+      "ds:bm_SP.DYN.LE00.IN.json": [
+        "db93bb59",
+        "Life expectancy at birth: Argentina and OECD countries"
+      ],
+      "ds:bm_SP.DYN.TFRT.IN.json": [
+        "0e2c1e4d",
+        "Total fertility rate (World Bank, SP.DYN.TFRT.IN), Argentina and OECD"
+      ],
+      "ds:bm_SP.POP.TOTL.json": [
+        "f4b3b0ab",
+        "Total population (World Bank, SP.POP.TOTL), Argentina and OECD"
+      ],
+      "ds:bm_ST.INT.ARVL.json": [
+        "13e2caa0",
+        "International tourist arrivals, Argentina and OECD countries"
+      ],
+      "ds:bm_paises.json": [
+        "859a1aaf",
+        "World Bank list of countries (names in Spanish)"
+      ],
+      "ds:cammesa_demanda_provincias.csv": [
+        "45086082",
+        "Monthly electricity demand by province and type of user"
+      ],
+      "ds:censo2022_migraciones_c1.xlsx": [
+        "f4b732d1",
+        "2022 census, migration, table 1: place of birth by jurisdiction"
+      ],
+      "ds:censo2022_migraciones_c10.xlsx": [
+        "1c3f333d",
+        "2022 census, migration, table 10: country of birth by jurisdiction"
+      ],
+      "ds:cfp_stock_deuda_provincial.xlsx": [
+        "bbae6b7f",
+        "Debt stock of each province by creditor, as of the latest quarter"
+      ],
+      "ds:cgecse_inversion_educativa.csv": [
+        "17bae997",
+        "Education spending by jurisdiction: spending per public school student and share of public spending"
+      ],
+      "ds:cgecse_salario_docente.csv": [
+        "28641809",
+        "Teacher salaries by jurisdiction and quarter (gross pay and additional sums)"
+      ],
+      "ds:ciam_anomalia_temperatura.csv": [
+        "9934fc87",
+        "Annual temperature and precipitation anomalies since 1961 (National Meteorological Service)"
+      ],
+      "ds:ciam_areas_protegidas_provincias.csv": [
+        "e259e6c9",
+        "Protected areas by province"
+      ],
+      "ds:ciam_desembarques_especie.csv": [
+        "9ac1191a",
+        "Marine fish landings by species"
+      ],
+      "ds:ciam_glaciares.csv": [
+        "1a22ca69",
+        "National Glacier Inventory by province (IANIGLA)"
+      ],
+      "ds:ciam_pesca_continental.csv": [
+        "f12c231f",
+        "Commercial inland fishing by species and province"
+      ],
+      "ds:concesiones.topo.json": [
+        "47b170fa",
+        "Oil and gas production concession areas, simplified boundaries"
+      ],
+      "ds:congreso_votaciones_diputados.json.gz": [
+        "1759d24d",
+        "Roll-call voting records of the Chamber of Deputies (compressed copy from ¿Cómo Votó?)"
+      ],
+      "ds:congreso_votaciones_senadores.json.gz": [
+        "acfa1a98",
+        "Roll-call voting records of the Senate (compressed copy from ¿Cómo Votó?)"
+      ],
+      "ds:deis_defunciones_AAAA.csv": [
+        "ddba716d",
+        "Deaths by ICD-10 cause, province, sex and age (one file per year)"
+      ],
+      "ds:deis_mortalidad_infantil.csv": [
+        "cf42aecd",
+        "Infant mortality rate by jurisdiction, since 1990"
+      ],
+      "ds:deis_nacidos_AAAA.csv": [
+        "9a45d41d",
+        "Live births by province of residence (one file per year)"
+      ],
+      "ds:desnz_gas_domestico.csv": [
+        "6cca11e0",
+        "Average gas consumption per household meter in Great Britain"
+      ],
+      "ds:deuda_publica.csv": [
+        "193e2ef7",
+        "Central government gross debt: percentage of GDP and total in US dollars"
+      ],
+      "ds:dnap_cargos_provinciales.csv": [
+        "9da74693",
+        "Filled positions in the provincial public administrations"
+      ],
+      "ds:dnap_recaudacion_provincial.csv": [
+        "2d49f312",
+        "Tax revenue collected by the provinces themselves, by province and year"
+      ],
+      "ds:dnm_radicaciones.csv": [
+        "4a830f2b",
+        "Residence applications resolved by year, category and nationality"
+      ],
+      "ds:dnrpa_autos_nuevos.csv": [
+        "4488b14c",
+        "First registrations of new cars by province and month"
+      ],
+      "ds:dnrpa_motos_nuevas.csv": [
+        "561e2eb3",
+        "First registrations of new motorcycles by province and month"
+      ],
+      "ds:educ_abandono.zip": [
+        "8dc834b9",
+        "Year-to-year dropout rate by province, school level and grade"
+      ],
+      "ds:educ_escolarizacion.zip": [
+        "dc8c596f",
+        "School enrollment rates by province (education indicators)"
+      ],
+      "ds:educ_repitencia.zip": [
+        "d0fa4faa",
+        "Grade repetition rate by province, school level and grade"
+      ],
+      "ds:eia_produccion_paises.csv": [
+        "ffac2672",
+        "Oil and gas production by country (international energy statistics)"
+      ],
+      "ds:enacom_internet_accesos.csv": [
+        "715169f8",
+        "Fixed internet connections and penetration by province"
+      ],
+      "ds:enacom_internet_pais.csv": [
+        "3577264a",
+        "Fixed internet connections per 100 households and per 100 residents, nationwide"
+      ],
+      "ds:enacom_internet_velocidad.csv": [
+        "ccae3264",
+        "Average fixed internet download speed by province"
+      ],
+      "ds:enacom_telefonia_fija_pais.csv": [
+        "97476bb6",
+        "Landlines per 100 households and per 100 residents, nationwide, by quarter"
+      ],
+      "ds:enacom_telefonia_fija_provincias.csv": [
+        "5da1ee16",
+        "Landlines per 100 households and per 100 residents, by province and quarter"
+      ],
+      "ds:enacom_tv_pais.csv": [
+        "77fbfdf5",
+        "Subscription TV and satellite TV accounts per 100 households and per 100 residents, nationwide, by quarter"
+      ],
+      "ds:enacom_tv_provincias.csv": [
+        "34df811d",
+        "Subscription TV accounts per 100 households and per 100 residents, by province and quarter"
+      ],
+      "ds:enre_cuadros.json.gz": [
+        "5da28b9a",
+        "Rate schedules of the electric utilities Edenor and Edesur since 1995"
+      ],
+      "ds:enargas_gas_residencial.csv": [
+        "34986a1b",
+        "Gas delivered and residential customers by province and month"
+      ],
+      "ds:energia_emae.csv": [
+        "717673d6",
+        "Total and residential electricity demand and the Monthly Economic Activity Estimator (EMAE), as time series"
+      ],
+      "ds:eph_antiguedad_resumen.csv": [
+        "a3d3b1b0",
+        "Job tenure of wage earners, summary of four quarters of the EPH survey"
+      ],
+      "ds:eph_poblacion_aglomerados.csv": [
+        "c88149af",
+        "People represented by each urban area in the EPH survey (sum of the PONDERA weights), four-quarter average"
+      ],
+      "ds:exportaciones_provincias.xls": [
+        "a009b809",
+        "Provincial origin of exports by category, since 1993"
+      ],
+      "ds:exportaciones_semestre.xls": [
+        "f9336853",
+        "Provincial origin of exports, annex for the latest half-year"
+      ],
+      "ds:imig_mensual.csv": [
+        "0bb5c180",
+        "Monthly report on revenue and spending of the national nonfinancial public sector (cash basis)"
+      ],
+      "ds:smvm.csv": [
+        "ba67ed06",
+        "Monthly minimum wage (series from the Time Series API)"
+      ],
+      "ds:indec_canastas.xls": [
+        "02fa4573",
+        "Basic food basket and total basic basket for Greater Buenos Aires (monthly series)"
+      ],
+      "ds:indec_canastas_regiones.csv": [
+        "cdc53d1a",
+        "Basic baskets by region (from the semiannual poverty report)"
+      ],
+      "ds:indec_dotacion_apn.xlsx": [
+        "8fade1e1",
+        "Staff of the national public administration and of state-owned companies"
+      ],
+      "ds:indec_emae.xls": [
+        "e47c8a77",
+        "Monthly Economic Activity Estimator, overall index (2004 base)"
+      ],
+      "ds:indec_emae_actividad.xls": [
+        "4b0566df",
+        "Monthly Economic Activity Estimator by sector (2004 base)"
+      ],
+      "ds:indec_ica_energia.csv": [
+        "6e839aa6",
+        "Exports of fuels and energy and imports of fuels and lubricants (Argentine merchandise trade)"
+      ],
+      "ds:indec_icc.xls": [
+        "41c8ac5a",
+        "Construction Cost Index for Greater Buenos Aires"
+      ],
+      "ds:indec_indice_salarios.csv": [
+        "c7d3ce4b",
+        "Wage index"
+      ],
+      "ds:indec_ipc_divisiones.csv": [
+        "6dc48983",
+        "Consumer price index by region, division, category, and goods and services"
+      ],
+      "ds:indec_ipc_aperturas.csv": [
+        "49556766",
+        "Consumer price index by region, group and class (detailed breakdown)"
+      ],
+      "ds:indec_permisos.csv": [
+        "b40ac585",
+        "Building permits: floor area authorized each month in the municipalities covered"
+      ],
+      "ds:indec_proyecciones_provincias.csv": [
+        "6956b216",
+        "Population projections by province, sex and age, 2022 through 2040"
+      ],
+      "ds:indec_supermercados.xlsx": [
+        "a1a4d179",
+        "Supermarket Survey (sales by jurisdiction)"
+      ],
+      "ds:indec_tablas_mortalidad.csv": [
+        "21be43f2",
+        "Life tables by jurisdiction, 2020 through 2022"
+      ],
+      "ds:isac.csv": [
+        "29f68ef9",
+        "Construction Activity Index (ISAC), overall index"
+      ],
+      "ds:isac_insumos.csv": [
+        "6167c229",
+        "ISAC, apparent consumption of construction inputs"
+      ],
+      "ds:jus_sociedades_resumen.csv": [
+        "83aa80d0",
+        "Companies formed, by year of the company contract, province of the tax address and type"
+      ],
+      "ds:magyp_estimaciones_agricolas.csv": [
+        "8e6c05b4",
+        "Crop estimates: planted and harvested area, production and yield of each crop, by season and department"
+      ],
+      "ds:manual/cammesa_demanda_2014_2022.csv": [
+        "1fe45c56",
+        "Monthly electricity demand by province and type of user, 2014 through 2022"
+      ],
+      "ds:manual/censo2022_departamentos.csv": [
+        "4b4f9b5c",
+        "2022 census: housing, cooking fuel and industry of employment by department"
+      ],
+      "ds:manual/censo2022_migraciones_departamentos.csv": [
+        "3567e52d",
+        "2022 census: place and country of birth by department"
+      ],
+      "ds:manual/censo2022_cobertura.csv": [
+        "6480f948",
+        "2022 census: health coverage by type, by province and department"
+      ],
+      "ds:manual/censo2022_provincias.csv": [
+        "809ef293",
+        "2022 census: utilities, household equipment and health coverage by province"
+      ],
+      "ds:manual/censos_nacidos_otro_pais.csv": [
+        "c6e8b0be",
+        "National censuses since 1869: population born in another country (entered by hand from INDEC publications)"
+      ],
+      "ds:manual/combustibles_2004_2023.csv": [
+        "5a8de677",
+        "Prices of regular gasoline and diesel by month and province, 2004 through 2023"
+      ],
+      "ds:manual/conare_nacionalidades.csv": [
+        "68c5564a",
+        "Applications for refugee status by nationality and year (extracted from the CONARE report in PDF)"
+      ],
+      "ds:manual/conare_solicitudes.csv": [
+        "4a94ea16",
+        "Applications for refugee status by year since 1985 and people recognized as refugees (extracted from the CONARE report in PDF)"
+      ],
+      "ds:manual/diputados_nacionales.csv": [
+        "19f60e9f",
+        "National deputies since 1983: seats, blocs and terms"
+      ],
+      "ds:manual/inversion_provincias.csv": [
+        "0e4c5911",
+        "Federal public works by province (construction and capital transfers)"
+      ],
+      "ds:manual/leyes_clave.csv": [
+        "d4b0cc78",
+        "Selection of key laws and bills, with the ID of the voting record in each chamber (the law, what it changes, the outcome, whether it reaches daily life)"
+      ],
+      "ds:manual/medicos_ofethus.csv": [
+        "6c5b721e",
+        "Licensed, active doctors by province of residence, 2025"
+      ],
+      "ds:manual/establecimientos-hospitales.csv": [
+        "e786f9ed",
+        "Public hospitals with inpatient care in each province, from REFES"
+      ],
+      "ds:manual/establecimientos-escuelas.csv": [
+        "1f03b56b",
+        "Mainstream primary and secondary schools in each province, with their location"
+      ],
+      "ds:manual/ponderaciones_ipc.csv": [
+        "5589c2c7",
+        "Consumer price index (CPI) weights by region and division (CPI methodology, 2019, Annex II, table 7)"
+      ],
+      "ds:manual/ministros.csv": [
+        "56c32e91",
+        "Ministers and cabinet chiefs since 1983, with their place of birth"
+      ],
+      "ds:manual/nse_censo2022_provincias.csv": [
+        "69198e5d",
+        "2022 census: socioeconomic level by province (unmet basic needs, health coverage, education, sewers)"
+      ],
+      "ds:manual/presidenciales_provincia.csv": [
+        "6efc39dc",
+        "Presidential elections from 1983 through 2023 by province (final counts, the 2023 provisional count and the PASO primaries)"
+      ],
+      "ds:manual/presidentes.csv": [
+        "117f48fa",
+        "Presidents since 1983, with their place of birth"
+      ],
+      "ds:manual/presupuestos.csv": [
+        "e1c21710",
+        "Record of the general vote on each budget in each chamber"
+      ],
+      "ds:manual/senadores_nacionales.csv": [
+        "8fef2f68",
+        "National senators since 1983: seats, blocs and terms"
+      ],
+      "ds:manual/legisladores_sexo.csv": [
+        "395543ca",
+        "Sex of each legislator, inferred from the first name and checked by hand"
+      ],
+      "ds:manual/transferencias_provincias.csv": [
+        "947279cc",
+        "Federal transfers to provincial and municipal governments by province and type (accrued spending, millions of pesos at current prices)"
+      ],
+      "ds:manual/visitas_parques_nacionales_mensual.csv": [
+        "de25664e",
+        "Monthly visits by national park (export from the protected areas dashboard)"
+      ],
+      "ds:mapbiomas_provincias.zip": [
+        "f81e10d7",
+        "Land cover by province and class, 1985 through 2025 (Collection 3)"
+      ],
+      "ds:oede_empleo_ramas.csv": [
+        "d42fc2c1",
+        "Registered private-sector employment by province and industry (construction, oil and gas, total)"
+      ],
+      "ds:oede_empresas_provincias.xlsx": [
+        "716f53db",
+        "Employer companies, openings and closings by province"
+      ],
+      "ds:srt_empleadores_ubicacion_personal.xlsx": [
+        "5739bd3d",
+        "Employers by the jurisdiction where they report their staff, by month"
+      ],
+      "ds:srt_empleadores_domicilio_fiscal.xlsx": [
+        "3ce81887",
+        "Employers by the jurisdiction of their tax address and national total, by month"
+      ],
+      "ds:oede_remuneraciones_provincias.csv": [
+        "1f91f719",
+        "Average pay of registered private-sector employees by province and month"
+      ],
+      "ds:onu_migrantes_argentina.csv": [
+        "e639a204",
+        "International Migrant Stock 2024: people born in Argentina by destination country"
+      ],
+      "ds:pib_corriente.csv": [
+        "b29ab712",
+        "GDP at current prices, quarterly (aggregate supply and demand)"
+      ],
+      "ds:pisa_owid.csv": [
+        "85764981",
+        "PISA: Argentina's scores and OECD average (republished by Our World in Data)"
+      ],
+      "ds:potencia_instalada.csv": [
+        "a9469bae",
+        "Argentina's installed power generation capacity by technology"
+      ],
+      "ds:recaudacion_mensual.csv": [
+        "26dba43c",
+        "National tax revenue by tax, monthly"
+      ],
+      "ds:renaper_departamentos_resumen.csv": [
+        "2f296e93",
+        "Population identified by RENAPER, by department, age and country of birth (summary)"
+      ],
+      "ds:renaper_extranjeros.csv": [
+        "ca5efd51",
+        "Foreign-born population identified by RENAPER, by province of residence"
+      ],
+      "ds:renaper_nombres_frecuentes.csv": [
+        "dbe61454",
+        "Most frequent first names by year, sex and province"
+      ],
+      "ds:salud_dengue_AAAA.csv": [
+        "0cc752cb",
+        "Confirmed dengue cases by department, epidemiological week and age (one file per year, with 2019 through 2021 in Excel)"
+      ],
+      "ds:salud_dengue_ultimo.csv": [
+        "a831e4bb",
+        "Confirmed dengue cases, latest update for the current year and the previous one"
+      ],
+      "ds:salud_vacuna_triple_viral.xls": [
+        "48cd8086",
+        "Measles, mumps and rubella (MMR) vaccine coverage by jurisdiction, first and second doses, since 2009"
+      ],
+      "ds:se_centrales.csv": [
+        "71f4c052",
+        "List of power plants"
+      ],
+      "ds:se_fracturas.csv": [
+        "705a431e",
+        "Oil and gas well fracturing data (Annex IV)"
+      ],
+      "ds:se_gas_cuenca.csv": [
+        "3c4bfc4f",
+        "Natural gas production by basin and type of resource (the Chapter IV reports)"
+      ],
+      "ds:se_petroleo_cuenca.csv": [
+        "14a795b2",
+        "Oil production by basin and type of resource (the Chapter IV reports)"
+      ],
+      "ds:se_pozos_nc.csv": [
+        "18173cb7",
+        "Unconventional wells: location, company, area and production (summary of the file by unconventional well)"
+      ],
+      "ds:se_pozos_nc_cosechas.csv": [
+        "46dbc066",
+        "Cumulative production per shale well in Vaca Muerta, by the year the well started"
+      ],
+      "ds:se_pozos_resumen.csv": [
+        "6dc59e8b",
+        "Producing wells and their output by month, province and type (summary of the files by well)"
+      ],
+      "ds:se_pozos_terminados.csv": [
+        "5e5210e4",
+        "Wells completed by month, type of well and province"
+      ],
+      "ds:se_precios_combustibles.csv": [
+        "39200d15",
+        "Prices of regular gasoline and diesel by month and province (summary of the reports under Resolution 1104 of 2004)"
+      ],
+      "ds:se_produccion_areas.csv": [
+        "7bb08366",
+        "Yearly production by concession area (summary of the grouped file)"
+      ],
+      "ds:se_produccion_empresas.csv": [
+        "9b5f0034",
+        "Monthly production by company since 2018 (summary of the grouped file)"
+      ],
+      "ds:se_produccion_resumen.csv": [
+        "6f26d263",
+        "Monthly production by province and type of resource, with Vaca Muerta listed separately (summary of the file grouped by field and formation)"
+      ],
+      "ds:se_regalias_crudo.zip": [
+        "5749e1bf",
+        "Crude oil royalties by province, in US dollars"
+      ],
+      "ds:se_reservas_resumen.csv": [
+        "e472324e",
+        "Oil and gas reserves as of December 31 (summary of one ZIP file per year)"
+      ],
+      "ds:sib_areas_protegidas.json": [
+        "d83bb5a8",
+        "Protected areas with their year of creation, area and recorded species"
+      ],
+      "ds:sinta_eoh_viajeros_region.csv": [
+        "0f97c01b",
+        "Travelers staying in hotels and other lodging establishments, by region (Hotel Occupancy Survey)"
+      ],
+      "ds:sinta_eti_provincias.csv": [
+        "feabfa91",
+        "Tourists from abroad, by province visited (International Tourism Survey)"
+      ],
+      "ds:sinta_turistas_no_residentes.csv": [
+        "3c6a9010",
+        "Nonresident tourists arriving in the country, monthly since 2010"
+      ],
+      "ds:sinta_visitas_parques.csv": [
+        "6c1c268d",
+        "Monthly visits to national parks by residents and nonresidents"
+      ],
+      "ds:sipa_provincias.csv": [
+        "aa79d2a2",
+        "Registered private-sector employees by province (SIPA)"
+      ],
+      "ds:trabajo_registrado_modalidad.csv": [
+        "10b96cac",
+        "Registered workers by main type of employment, national total, monthly (Secretariat of Labor, SIPA)"
+      ],
+      "ds:indec_cgi_puestos.csv": [
+        "ac040de1",
+        "Registered wage jobs, unregistered wage jobs and non-wage jobs, national total, quarterly (INDEC, Generation of Income Account)"
+      ],
+      "ds:sneep_condenados.csv": [
+        "e6a5634b",
+        "Convicted people in prison, by prison service"
+      ],
+      "ds:sneep_poblacion.csv": [
+        "e2a7e1cc",
+        "People in prison, by prison service"
+      ],
+      "ds:snic_pais.csv": [
+        "8ddd14cd",
+        "Nationwide crime statistics by year"
+      ],
+      "ds:snic_provincias.csv": [
+        "1143bbdd",
+        "Crime statistics by province and year"
+      ],
+      "ds:sspmi_carne_vacuna.csv": [
+        "95a2acc3",
+        "Beef industry indicators"
+      ],
+      "ds:sspmi_vitivinicultura.csv": [
+        "2246b6ce",
+        "Wine industry indicators"
+      ],
+      "ds:sspmi_yerba_mate.csv": [
+        "b84b6689",
+        "Yerba mate indicators"
+      ],
+      "ds:sube_usuarios_dia.csv": [
+        "b10b650c",
+        "SUBE fare cards used per day"
+      ],
+      "ds:subsidios_energia.csv": [
+        "d646d3ec",
+        "Energy subsidies by month"
+      ],
+      "ds:exportaciones_rubros.csv": [
+        "f68023a2",
+        "Exports, total and by major category, monthly (Argentine merchandise trade)"
+      ],
+      "ds:series_sector_externo_M.csv": [
+        "49b8d76d",
+        "Argentine merchandise trade: exports, imports by economic use and balance, monthly (INDEC series in the Time Series API)"
+      ],
+      "ds:series_sector_externo_Q.csv": [
+        "a182e73a",
+        "Balance of payments: current account and its components, quarterly (INDEC series in the Time Series API)"
+      ],
+      "ds:indec_ica_cuadros.xls": [
+        "2d6f2e20",
+        "Annex tables of the Argentine merchandise trade report (cumulative imports by economic region and country)"
+      ],
+      "ds:bcra_series.csv": [
+        "1e5ed9ac",
+        "International reserves, what makes them change and key variables (Monetary Statistics API v4.0)"
+      ],
+      "ds:bcra_variables.json": [
+        "7351b992",
+        "Catalog of variables in the Monetary Statistics API (name, category, unit and latest figure)"
+      ],
+      "ds:bcra_itcrm.csv": [
+        "7510a8d6",
+        "Multilateral and bilateral real exchange rate indexes, monthly average (ITCRM)"
+      ],
+      "ds:tipo_cambio_a3500.csv": [
+        "0978c700",
+        "Reference exchange rate A3500, monthly average (BCRA series in the Time Series API)"
+      ],
+      "ds:bess_pnc.xlsx": [
+        "f51d68ad",
+        "Social Security Statistical Bulletin, chapter III: noncontributory pensions"
+      ],
+      "ds:bess_provincias_pnc.xlsx": [
+        "87898b84",
+        "Social Security Statistical Bulletin by province: noncontributory pensions"
+      ],
+      "ds:bess_aaff.xlsx": [
+        "4341b07e",
+        "Social Security Statistical Bulletin, chapter VI: family allowances"
+      ],
+      "ds:bess_provincias_aaff.xlsx": [
+        "1447b779",
+        "Social Security Statistical Bulletin by province: family allowances"
+      ],
+      "ds:riesgo_pais_bcrp.csv": [
+        "23c5bda6",
+        "Argentina's country risk (JP Morgan's EMBIG spread, in basis points), daily series republished by the Central Reserve Bank of Peru"
+      ],
+      "ds:riesgo_pais_argentinadatos.csv": [
+        "25fc9d08",
+        "Argentina's country risk (JP Morgan's EMBIG spread, in basis points), daily series from the ArgentinaDatos API, without weekends"
+      ],
+      "ds:bcra_planilla_reservas.csv": [
+        "daec7f46",
+        "International reserves and foreign currency liquidity report (IMF format), read month by month"
+      ],
+      "ds:utdt_icg.xls": [
+        "c60f6c04",
+        "Government Confidence Index, monthly since 2001 (Torcuato Di Tella University, School of Government)"
+      ],
+      "ds:utdt_icc.xls": [
+        "af28f838",
+        "Consumer Confidence Index, historical series by region and subindex (Torcuato Di Tella University, Center for Research in Finance)"
+      ],
+      "ds:utdt_expectativas.xls": [
+        "ae29c81e",
+        "Inflation Expectations Survey, national historical series (Torcuato Di Tella University, Center for Research in Finance)"
+      ],
+      "ds:bess_desempleo.xlsx": [
+        "ab604bd7",
+        "Social Security Statistical Bulletin, chapter V: unemployment benefits"
+      ],
+      "ds:bess_provincias_desempleo.xlsx": [
+        "f5368fb4",
+        "Social Security Statistical Bulletin by province: unemployment benefits"
+      ],
+      "ds:eph_ingresos_aglomerados.csv": [
+        "8fec437f",
+        "Income by urban area, summary of four quarters of the EPH survey"
+      ],
+      "ds:eph_informalidad.csv": [
+        "a9e2e818",
+        "Informal employment by urban area, type of worker, sex and age (summary of the EPH microdata)"
+      ],
+      "ds:indec_pobreza_aglomerados.csv": [
+        "c9d70214",
+        "Poverty and extreme poverty in the regions and the 31 urban areas of the EPH survey, latest half-year, with the coefficient of variation"
+      ],
+      "ds:indec_eph_aglomerados.csv": [
+        "0a095c8a",
+        "Employment and unemployment rates in the 31 urban areas of the EPH survey, by quarter since 2016"
+      ],
+      "ds:manual/corte_casos.csv": [
+        "7196d8f5",
+        "Cases that reached the Supreme Court and cases it resolved, by year, with the rulings of recent years"
+      ],
+      "ds:jus_magistrados.csv": [
+        "f09485af",
+        "Judges of the federal courts and the National Courts, one position per row"
+      ],
+      "ds:jus_magistrados_2024.zip": [
+        "884009e3",
+        "Judges, prosecutors and public defenders of the federal courts and the National Courts, April 2024"
+      ],
+      "ds:manual/justicia_provincias.csv": [
+        "ebbc77f0",
+        "Judges, prosecutors and public defenders in each province and in Buenos Aires City by year, since 2011"
+      ],
+      "ds:manual/cortes_provinciales.csv": [
+        "8dedf55f",
+        "Number of members set by law for the highest court of each province and of Buenos Aires City"
+      ],
+      "ds:indec_api_canasta_crianza.json": [
+        "4d86c1dc",
+        "Cost of the child-rearing basket (INDEC API catalog)"
+      ],
+      "ds:indec_api_ipi_manufacturero.json": [
+        "4c548860",
+        "Manufacturing production index (INDEC API catalog)"
+      ],
+      "ds:indec_api_ipi_minero.json": [
+        "3e7c4bf5",
+        "Mining production index (INDEC API catalog)"
+      ],
+      "ds:indec_api_comercio_exterior_exportacion_bienes_mes_pais.json": [
+        "5658b7e2",
+        "Goods exports by category and destination country, added up by month and country (INDEC API catalog)"
+      ],
+      "ds:indec_api_comercio_exterior_importacion_bienes_mes_pais.json": [
+        "1ab944d4",
+        "Goods imports by economic use and country of origin, added up by month and country (INDEC API catalog)"
+      ],
+      "ds:indec_api_comercio_exterior_nomenclaturas.json": [
+        "64c8721c",
+        "Foreign trade codes and names (INDEC API catalog)"
+      ],
+      "ds:indec_ipim.csv": [
+        "1de353a2",
+        "Domestic wholesale price index (IPIM)"
+      ],
+      "ds:indec_ipc_precios_promedio.xls": [
+        "25a02cfa",
+        "Average prices of selected products in the consumer price index basket"
+      ],
+      "ds:indec_api_comercio_exterior_exportacion_bienes_anio_rubro_pais.json": [
+        "83e60dc3",
+        "Goods exports by year, major category and country (INDEC API catalog)"
+      ],
+      "ds:indec_api_comercio_exterior_importacion_bienes_anio_uso_pais.json": [
+        "20c6fe85",
+        "Goods imports by year, economic use and country (INDEC API catalog)"
+      ],
+      "ds:olimpicos_ediciones.csv": [
+        "adef33db",
+        "Argentina at each Olympic Games: athletes and medals"
+      ],
+      "ds:olimpicos_medallas.csv": [
+        "13704297",
+        "Argentina's Olympic medals, with the event and who won them"
+      ],
+      "ds:deportistas_candidatas.csv": [
+        "9c6b852e",
+        "Contenders for best Argentine woman athlete: records, awards and medals, with the source of each figure"
+      ],
+      "ds:futbol_mundiales.csv": [
+        "768ddd5f",
+        "Argentina at each men's soccer World Cup: host country, whether it took part and how far it got"
+      ],
+      "ds:futbol_seleccion_partidos.csv": [
+        "7f1c4700",
+        "Matches of Argentina's senior men's national soccer team since 1902, with opponent, score and tournament"
+      ],
+      "ds:futbol_mundiales_goles.csv": [
+        "4e6c1b0a",
+        "Argentina's goals at the men's soccer World Cup, with who scored them and in what minute"
+      ],
+      "ds:futbol_mundiales_asistencias.csv": [
+        "b1c9a0f7",
+        "Argentina's assists at the men's soccer World Cup since 1966, goal by goal"
+      ],
+      "ds:futbol_titulos.csv": [
+        "1ee89350",
+        "Champions of the AFA first division since 1891, checked year by year against the RSSSF list"
+      ],
+      "ds:futbol_partidos_historia.csv": [
+        "bb568ca9",
+        "First-division matches since 1891, transcribed from the RSSSF page for each season"
+      ],
+      "ds:futbol_lpf_partidos.csv": [
+        "004b95e0",
+        "ESPN: matches in Argentina's top division (Liga Profesional de Fútbol) in the previous season and the current one, with their score and stage"
+      ],
+      "ds:futbol_lpf_goles.csv": [
+        "36549d32",
+        "ESPN: goals in Argentina's top division (Liga Profesional de Fútbol) in the previous season and the current one, with their scorer and club"
+      ],
+      "ds:futbol_lpf_zonas.csv": [
+        "a752e022",
+        "ESPN: each club's group in each tournament of Argentina's top division (Liga Profesional de Fútbol), in the previous season and the current one, from its standings"
+      ],
+      "ds:antartida_instalaciones.csv": [
+        "4c7467b1",
+        "List of Antarctic facilities, one-time copy from November 2024"
+      ],
+      "ds:antartida_bases.csv": [
+        "61cc9390",
+        "The 13 Argentine bases, with their founding date and who runs them, compiled by hand"
+      ],
+      "ds:antartida_reclamos.csv": [
+        "71750b00",
+        "Territorial claims and the legal instrument behind each one, compiled by hand"
+      ],
+      "ds:antartida_superficies.csv": [
+        "e000d3b7",
+        "Areas of the Argentine Antarctic Sector and of the country, compiled by hand"
+      ],
+      "ds:antartida_censos.csv": [
+        "d3731693",
+        "Population counted in Argentine Antarctica and the South Atlantic Islands, compiled by hand"
+      ],
+      "ds:antartida_tratado.csv": [
+        "69403ffd",
+        "Parties to the Antarctic Treaty, one-time copy"
+      ],
+      "ds:antartida_zonas.csv": [
+        "9fa26143",
+        "Protected areas and Historic Sites and Monuments, one-time copy"
+      ],
+      "ds:antartida_temperaturas.csv": [
+        "f1a041c0",
+        "Average monthly temperature at the Argentine bases, READER project, one-time copy"
+      ],
+      "ds:antartida_hielo.csv": [
+        "f5e6f12b",
+        "Sea ice extent in February and September, one-time copy"
+      ],
+      "ds:antartida_turismo.csv": [
+        "97c0dee3",
+        "Visitors by season, from the IAATO reports to the Consultative Meeting, compiled by hand"
+      ],
+      "ds:antartida_presupuesto.csv": [
+        "44086d29",
+        "Accrued spending on Antarctic programs, from Presupuesto Abierto (the open budget portal), one-time copy"
+      ],
+      "ds:antartida.topo.json": [
+        "9ddedee8",
+        "Coastline and ice shelves of Antarctica, simplified boundaries"
+      ],
+      "ds:antartida_zonas.geo.json": [
+        "47759b66",
+        "Antarctic Specially Protected Areas and Specially Managed Areas, simplified boundaries"
+      ],
+      "ds:manual/cumbres_ign.csv": [
+        "f97cba1a",
+        "Highest elevations: the highest peaks in the country"
+      ],
+      "ds:manual/relieve": [
+        "6fad3c00",
+        "Terrain around each peak (SRTM elevation model, in Terrarium tiles from AWS Terrain Tiles)"
+      ],
+      "ds:manual/relieve-glaciares": [
+        "5625bbc3",
+        "Glaciers around each peak (National Glacier Inventory, WFS service)"
+      ],
+      "ds:ingei_pais.xlsx": [
+        "51e19261",
+        "Argentina's greenhouse gas emissions and removals by sector, activity and gas, since 1990"
+      ],
+      "ds:ingei_provincias.xlsx": [
+        "9d797041",
+        "Greenhouse gas emissions and removals by jurisdiction and sector, since 2010"
+      ],
+      "ds:oms_mortalidad_argentina.csv": [
+        "2908b615",
+        "Deaths in Argentina by cause, sex and age from 1979 through 2004, from the WHO Mortality Database"
+      ],
+      "ds:indec_poblacion_edad_1979_2021.csv": [
+        "a020b101",
+        "Argentina's population by sex and age from 1979 through 2021, from INDEC estimates based on the 2001 and 2010 censuses"
+      ],
+      "ds:deis_defunciones_1914.csv": [
+        "3dc42dbb",
+        "Historical series of deaths that occurred in the country by jurisdiction, since 1914"
+      ],
+      "ds:manual/mortalidad_historica.csv": [
+        "6cb00c30",
+        "Mortality figures before 1979 transcribed from the literature, with the work and page of each one (Grushka 2014, Accinelli and Müller)"
+      ],
+      "ds:idecba_divorcios_matrimonios.xlsx": [
+        "5d4fe55b",
+        "Divorces and marriages registered in Buenos Aires City by year (IDECBA, DivMat)"
+      ],
+      "ds:pba_divorcios.csv": [
+        "0c178946",
+        "Divorces registered in Buenos Aires Province by year, since 2020"
+      ],
+      "ds:pba_matrimonios.csv": [
+        "fb59a295",
+        "Marriages registered in Buenos Aires Province by month and municipality, since 2020"
+      ],
+      "ds:pba_matrimonios_1996_2019.csv": [
+        "c204041b",
+        "Marriages registered in Buenos Aires Province by municipality, 1996 through 2019"
+      ],
+      "ds:eph_estado_conyugal.csv": [
+        "8086081c",
+        "Marital status, and children of separated parents: summary of four quarters of the EPH survey"
+      ],
+      "ds:manual/divorcios_provincias.csv": [
+        "b73427ee",
+        "Divorces by province, year and agency, transcribed one by one from the civil registries and the judiciaries, with the web address of each source"
+      ],
+      "ds:manual/divorcios_quien_registra.csv": [
+        "a3db70f4",
+        "What the civil registry and the courts of each jurisdiction report about divorces"
+      ],
+      "ds:manual/divorcios_caba_duracion.csv": [
+        "3921bd3b",
+        "Divorces in Buenos Aires City by length of the marriage in years, transcribed from the IDECBA reports"
+      ],
+      "ds:manual/divorcios_eph_historia.csv": [
+        "401b35b8",
+        "Marital status in the 31 urban areas, second quarters of 2016 through 2025, and 2016 through 2019 data on children of separated parents"
+      ],
+      "ds:manual/red_vial.csv": [
+        "d29c95aa",
+        "Kilometers of the national highway network and the provincial road networks by province and surface, transcribed from the tables of the Federal Road Council"
+      ],
+      "ds:manual/red_nacional_historia.csv": [
+        "5abc22ab",
+        "Kilometers of the national highway network by surface, 1940 through 1996, transcribed from an ECLAC study"
+      ],
+      "ds:manual/rutas_nacionales.csv": [
+        "58d574b2",
+        "Kilometers of each national highway in each province, measured on the National Highway Administration's map"
+      ],
+      "ds:manual/vias_historia.csv": [
+        "93bc995d",
+        "Kilometers of railroad track by year, transcribed from three studies, each with its web address"
+      ],
+      "ds:manual/vias_provincias.csv": [
+        "04a1d29d",
+        "Kilometers of active, abandoned and dismantled track by province, measured on the IGN map"
+      ],
+      "ds:manual/trenes_red_cargas.csv": [
+        "8b02aad9",
+        "Kilometers of track in use and out of service for each freight company, transcribed from the CNRT report"
+      ],
+      "ds:transporte.topo.json": [
+        "b2b3f990",
+        "Simplified routes of the national highways and railroad tracks, for the maps"
+      ],
+      "ds:ciam_superficie_provincias.csv": [
+        "9330c7d6",
+        "Land area of each province"
+      ],
+      "ds:cnrt_trenes_cargas.csv": [
+        "dec9f246",
+        "Metric tons carried by rail by month and company, since 1994"
+      ],
+      "ds:cnrt_trenes_amba.csv": [
+        "0199e59d",
+        "Paying passengers on each train line in the Buenos Aires metropolitan area by month, since 1993"
+      ],
+      "ds:manual/comercio_cafe_yerba.csv": ["1fb6e5c0", "Coffee and yerba mate imports and exports by year and country, in kilograms"],
+      "ds:manual/yerba_paises.csv": ["6899b7af", "Yerba mate imported and exported by Uruguay, Chile and Lebanon (United Nations, Comtrade), and the population of each country"],
+      "ds:cnrt_trenes_interurbanos.csv": [
+        "f08ec4e6",
+        "Passengers on long-distance, regional and tourist trains, since 1994"
+      ]
+    },
+    "organismos": {
+      "org:natural-earth": [
+        "ab7da737",
+        "Natural Earth"
+      ],
+      "org:usgs": [
+        "876526c3",
+        "USGS (U.S. Geological Survey)"
+      ],
+      "org:ianigla": [
+        "8c6a21ec",
+        "IANIGLA (Argentine Institute of Snow, Ice and Environmental Sciences)"
+      ]
+    },
+    "siglas": {
+      "org:educacion": "Education",
+      "org:finanzas": "Finance",
+      "org:hacienda": "Treasury",
+      "org:seguridad-social": "Social Security",
+      "org:senado": "Senate",
+      "org:transporte": "Transportation",
+      "org:onu-poblacion": "Population Division"
+    },
+    "depende": {
+      "Naciones Unidas": "United Nations",
+      "Ministerio de Economía": "Ministry of Economy",
+      "Secretaría de Energía": "Secretariat of Energy",
+      "Secretaría de Turismo y Ambiente (Jefatura de Gabinete de Ministros)": "Secretariat of Tourism and Environment (Cabinet Chief's Office)",
+      "Proyecto abierto de Rodrigo Quiroga (copia de las actas oficiales de la HCDN y del Senado)": "Open project by Rodrigo Quiroga (a copy of the official records of the Chamber of Deputies and the Senate)",
+      "Ministerio de Seguridad Nacional": "Ministry of National Security",
+      "Secretaría de Hacienda, Ministerio de Economía": "Secretariat of the Treasury, Ministry of Economy",
+      "Corte Suprema de Justicia de la Nación": "Supreme Court of Justice of the Nation",
+      "Ministerio de Salud": "Ministry of Health",
+      "Gobierno del Reino Unido": "Government of the United Kingdom",
+      "Ministerio del Interior": "Ministry of the Interior",
+      "Ministerio de Justicia": "Ministry of Justice",
+      "Ministerio de Capital Humano": "Ministry of Human Capital",
+      "Departamento de Energía de los Estados Unidos": "U.S. Department of Energy",
+      "Jefatura de Gabinete de Ministros": "Cabinet Chief's Office",
+      "Congreso de la Nación": "National Congress",
+      "Red de instituciones y organizaciones (no es un organismo oficial)": "Network of institutions and organizations (not a government agency)",
+      "Secretaría de Trabajo, Ministerio de Capital Humano": "Secretariat of Labor, Ministry of Human Capital",
+      "Administración de Parques Nacionales": "National Parks Administration",
+      "Ministerio de Capital Humano (Secretaría de Trabajo, Empleo y Seguridad Social)": "Ministry of Human Capital (Secretariat of Labor, Employment and Social Security)",
+      "Fundación Wikimedia": "Wikimedia Foundation",
+      "Programas antárticos nacionales": "National Antarctic programs",
+      "OlyMADMen (historiadores olímpicos)": "OlyMADMen (Olympic historians)",
+      "Federación Internacional de Fútbol Asociación": "Fédération Internationale de Football Association",
+      "Mart Jürisoo (base pública con licencia CC0)": "Mart Jürisoo (public database under a CC0 license)",
+      "Sporting Life (Flutter) y Opta (Stats Perform)": "Sporting Life (Flutter) and Opta (Stats Perform)",
+      "Asociación del Fútbol Argentino": "Argentine Football Association",
+      "ESPN": "ESPN",
+      "Rec.Sport.Soccer Statistics Foundation": "Rec.Sport.Soccer Statistics Foundation",
+      "Tratado Antártico": "Antarctic Treaty",
+      "Reino Unido": "United Kingdom",
+      "Universidad de Colorado y NOAA, Estados Unidos": "University of Colorado and NOAA, United States",
+      "Operadores de turismo antártico": "Antarctic tour operators",
+      "Ministerio de Defensa": "Ministry of Defense",
+      "Dominio público": "Public domain",
+      "Departamento del Interior de los Estados Unidos": "U.S. Department of the Interior",
+      "CONICET": "CONICET (National Scientific and Technical Research Council)",
+      "Subsecretaría de Ambiente (Secretaría de Turismo y Ambiente)": "Undersecretariat of Environment (Secretariat of Tourism and Environment)",
+      "Gobierno de la Ciudad Autónoma de Buenos Aires": "Government of Buenos Aires City",
+      "Ministerio de Gobierno de la provincia de Buenos Aires": "Ministry of Government of Buenos Aires Province",
+      "Gobiernos y poderes judiciales de las provincias": "Provincial governments and judiciaries",
+      "Vialidad Nacional y las vialidades de las provincias": "National Highway Administration and the provincial highway agencies",
+      "Secretaría de Transporte": "Secretariat of Transportation",
+      "Universidades y congresos": "Universities and conferences"
+    },
+    "unidades": {
+      "miles": "thousands",
+      "% de la población económicamente activa": "% of the labor force",
+      "% de las personas ocupadas": "% of employed people",
+      "miles de puestos de trabajo": "thousands of jobs",
+      "beneficiarios cada 100 asalariados privados registrados": "recipients per 100 registered private-sector employees",
+      "beneficiarios de la prestación por desempleo cada 1.000 habitantes": "recipients of unemployment benefits per 1,000 residents",
+      "personas (promedio mensual)": "people (monthly average)",
+      "dólares por habitante": "US dollars per resident",
+      "índice, diciembre de 2016 = 100": "index, December 2016 = 100",
+      "% para los doce meses siguientes": "% for the following 12 months",
+      "pesos corrientes por mes": "pesos a month, at current prices",
+      "miles de pesos": "thousands of pesos",
+      "índice, 2017 = 100": "index, 2017 = 100",
+      "índice de 0 a 100": "index from 0 to 100",
+      "empleadores": "employers",
+      "empleadores cada 1.000 habitantes": "employers per 1,000 residents",
+      "% de las empresas": "% of companies",
+      "sociedades cada 100.000 habitantes": "companies per 100,000 residents",
+      "% de personas de 0 a 17 años": "% of people ages 0 to 17",
+      "accesos cada 100 hogares": "connections per 100 households",
+      "pensiones (promedio mensual)": "pensions (monthly average)",
+      "pensiones cada 1.000 habitantes": "pensions per 1,000 residents",
+      "hijos con AUH cada 100 menores de 18 años": "children with the Universal Child Allowance (AUH) per 100 people under 18",
+      "por 1.000 nacidos vivos": "per 1,000 live births",
+      "% de personas": "% of people",
+      "casos": "cases",
+      "casos cada 100.000 habitantes": "cases per 100,000 residents",
+      "médicos cada 10.000 habitantes": "doctors per 10,000 residents",
+      "hospitales cada 100.000 habitantes": "hospitals per 100,000 residents",
+      "km": "km",
+      "personas": "people",
+      "% de las personas privadas de libertad": "% of people in prison",
+      "% de la población en edad de terminarlo": "% of the population of graduation age",
+      "% de estudiantes de 6 grado": "% of 6th-grade students",
+      "puntos": "points",
+      "escuelas primarias cada 1.000 chicos de 5 a 14 años": "primary schools per 1,000 children ages 5 to 14",
+      "escuelas secundarias cada 1.000 chicos de 12 a 17 años": "secondary schools per 1,000 children ages 12 to 17",
+      "hijos por mujer": "children per woman",
+      "aportantes por beneficio": "contributors per retirement or survivor benefit",
+      "% del salario promedio registrado": "% of the average registered wage",
+      "nacimientos por cada 1.000 mujeres de 15 a 19 años": "births per 1,000 women ages 15 to 19",
+      "divorcios": "divorces",
+      "matrimonios": "marriages",
+      "causas judiciales cada 1.000 habitantes": "court cases per 1,000 residents",
+      "divorcios cada 1.000 habitantes": "divorces per 1,000 residents",
+      "causas judiciales": "court cases",
+      "% de las personas de 14 años o más": "% of people 14 and older",
+      "solicitudes": "applications",
+      "% de los electores": "% of registered voters",
+      "% de los votos positivos": "% of affirmative votes (votes cast for candidates)",
+      "índice de 0 a 5": "index from 0 to 5",
+      "cargos de juez": "judgeships",
+      "cargos de juez cada 100.000 habitantes": "judgeships per 100,000 residents",
+      "defensorías": "public defenders' offices",
+      "fiscalías": "prosecutors' offices",
+      "personas cada 100.000 habitantes": "people per 100,000 residents",
+      "% del PBI": "% of GDP",
+      "cargos cada 1.000 habitantes": "positions per 1,000 residents",
+      "pesos por habitante": "pesos per resident",
+      "% de los ingresos totales": "% of total revenue",
+      "puntos básicos": "basis points",
+      "tarjetas": "cards",
+      "vehículos": "vehicles",
+      "kilómetros": "kilometers",
+      "pasajeros": "passengers",
+      "toneladas": "metric tons",
+      "índice, 2004 = 100": "index, 2004 = 100",
+      "pesos de 2025 por habitante": "2025 pesos per resident",
+      "asalariados registrados cada 1.000 habitantes": "registered employees per 1,000 residents",
+      "GWh": "GWh",
+      "GWh por año": "GWh a year",
+      "kWh por habitante por año": "kWh per resident a year",
+      "MW": "MW",
+      "millones de m³": "million m³",
+      "m³ por usuario por año": "m³ per customer a year",
+      "% de la producción de petróleo": "% of oil production",
+      "miles de barriles por día": "thousands of barrels a day",
+      "% de la producción de gas": "% of gas production",
+      "millones de m³ por día": "million m³ a day",
+      "etapas de fractura por año": "frac stages a year",
+      "pozos terminados por año": "wells completed a year",
+      "miles de barriles por pozo en sus primeros doce meses": "thousands of barrels per well in its first 12 months",
+      "miles de millones de m³": "billion m³",
+      "viajes de turistas": "tourist trips",
+      "viajeros": "travelers",
+      "turistas": "tourists",
+      "% de la superficie continental": "% of mainland area",
+      "m² por habitante": "m² per resident",
+      "hectáreas": "hectares",
+      "visitas": "visits",
+      "grados Celsius": "degrees Celsius",
+      "millones de toneladas de CO2 equivalente": "million metric tons of CO2 equivalent",
+      "toneladas de CO2 equivalente por habitante": "metric tons of CO2 equivalent per resident",
+      "kilos por habitante por año": "kilograms per resident a year",
+      "millones de kg": "million kilograms"
+    },
+    "origen": {
+      "Se descarga en la actualización mensual": "Downloaded in the monthly update",
+      "Se armó a mano o una sola vez con un programa del sitio": "Compiled by hand, or once with one of the site's programs"
+    }
+  }
 }

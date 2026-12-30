@@ -1,6 +1,6 @@
 // Prueba de fallas a propósito (plan de estabilización, P2-17, P2-18 y P2-19, 24 de octubre de 2026). Abre páginas del sitio armado en
 // Chrome sin ventana, corta archivos a propósito o sirve datina.js (o una de sus partes, sitio/partes/) con un error a propósito, y controla que:
-// - sin D3, el Explorador de relaciones muestre su aviso;
+// - sin D3, el Explorador de relaciones muestre su aviso (en inglés, también sin sus datos y sin sus textos);
 // - un gráfico que falla deje su aviso, los demás se dibujen y el error quede en la consola (así la prueba de páginas no deja publicar);
 // - un artículo que falla no corte la portada ni los otros artículos, y su página lo diga;
 // - "Ver tabla" vuelva a pedir la tabla después de una falla, y la comparación con la OCDE y el mapa de departamentos avisen si su archivo
@@ -67,6 +67,14 @@ r = JSON.parse(r); caso("Explorador sin D3: aviso a la vista", r.vis && /No se p
 FALLAR = [];
 await p.ir(BASE + "relaciones.html", 1500);
 r = await p.eval(`document.getElementById("rx-error").hidden`); caso("Explorador con D3: sin aviso", r === true);
+// El Explorador en inglés (30 de diciembre de 2026): sin sus datos, sin sus textos y sin D3, el aviso en inglés, y nada en castellano a la vista
+for (const [que, f, dice] of [["sin sus datos", "/en/datos/relaciones.json", /data could not be loaded/], ["sin sus textos en inglés", "/en/partes/relaciones.js", /program that draws the explorer could not be loaded/], ["sin D3", "/lib/d3", /program that draws the explorer could not be loaded/]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/relaciones.html", 1500);
+  r = JSON.parse(await p.eval(`(() => { const e = document.getElementById("rx-error"); return JSON.stringify({vis: !e.hidden, t: e.textContent, todo: document.querySelector("main").innerText}); })()`));
+  caso(`Explorador en inglés ${que}: aviso en inglés`, r.vis && dice.test(r.t) && !/[¿¡]|\b(datos|tabla|según|relaciones|cargar|archivo|organismo)\b/i.test(r.todo), r.t);
+}
+FALLAR = [];
 
 // 2. P2-17: un gráfico que falla (hogares, en energia.html)
 // desde el 25 de noviembre de 2026 (fase 5, los textos y los gráficos de cada sección) el dibujo está en la parte de Energía

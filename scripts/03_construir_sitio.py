@@ -1264,7 +1264,7 @@ print(rutas_sitio.armar_cosecha(SITIO / "datos" / "rutas_cosecha.csv", SITIO / "
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_importaciones.csv", SITIO / "datos" / "rutas_imp.json", RESUMEN["externo"]["rutas_imp"]["anio"], "imp"))
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_servicios.csv", SITIO / "datos" / "rutas_ser.json", RESUMEN["externo"]["rutas_ser"]["anio"], "ser"))
 EN_CATALOGO = sorted(re.findall(r'<li class="cat-item" id="cat-(\w+)"', _catalogo))
-for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SIN_RELACIONES*/[]": sorted(relaciones.EXCLUIDAS),
+for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SIN_RELACIONES*/[]": sorted(relaciones.SIN_MOSTRAR),
                      "/*EN_CATALOGO*/[]": EN_CATALOGO, "/*RELIEVE*/{}": RELIEVE_V}.items():
     assert marca in js, marca
     js = js.replace(marca, json.dumps(valor, ensure_ascii=False))
@@ -2798,6 +2798,7 @@ if 'property="og:title"' not in _rxh:
     _rxd = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', _rxh).group(1))
     _rxh = _rxh.replace('<meta name="description"', metadatos("relaciones", "Explorador de relaciones: ¿de dónde sale cada número?", _rxd, "website") + '\n<meta name="description"', 1)
     _rxp.write_text(_rxh, encoding="utf-8", newline="\n")
+HTML_ES["relaciones"] = _rxh  # para la edición en inglés (scripts/ingles.py), desde el 30 de diciembre de 2026
 # lastmod (plan técnico, fase 1, 11 de noviembre de 2026): la fecha de la última actualización de los datos, la misma para todas las páginas.
 # No la del día del armado: armar otro día tiene que dar los mismos archivos
 LASTMOD = "-".join(reversed(RESUMEN["actualizado"].split("/")))
@@ -2805,7 +2806,7 @@ assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
+CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download

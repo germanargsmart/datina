@@ -308,6 +308,18 @@ def _herramienta(pid, conf, T, sitio, usados):
     return t, hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
+def _relaciones(h, T, resumen, paginas_es, sitio, frec_en, frase_frecuencia, atrasos):
+    """Los datos en inglés del Explorador de relaciones (scripts/ingles_relaciones.py) y su dirección en la página, con su propia huella. Devuelve la página
+    y los avisos de inglés viejo."""
+    import ingles_relaciones
+    D = json.loads((sitio / "datos" / "relaciones.json").read_text(encoding="utf-8"))
+    datos, viejos = ingles_relaciones.datos_en(D, T, resumen, paginas_es, frec_en, frase_frecuencia, atrasos, set(T["paginas"]))
+    h, n = re.subn(r' data-datos="datos/relaciones\.json\?v=\w+"', f' data-datos="datos/relaciones.json?v={ingles_relaciones.escribir(datos, sitio)}"', h)
+    if n != 1:
+        raise FallaIngles("relaciones: la página no dice dónde están sus datos (data-datos)")
+    return h, viejos
+
+
 def _breves(T, resumen):
     """La pregunta y la descripción en inglés de las fichas de "Datos breves" (Artículos), que la página toma de la lista BREVES de datina.js."""
     js = DATINA.read_text(encoding="utf-8")
@@ -461,7 +473,15 @@ def armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, at
                 raise FallaIngles(f"{pid}: ya hay un partes/{pid}.js en inglés, y la herramienta usa ese nombre")
             t, v = _herramienta(pid, conf, T, sitio, datos_usados)
             (en / "partes" / f"{pid}.js").write_text(t, encoding="utf-8", newline="\n")
-            h = h.replace(guiones[0], f'<script src="partes/{pid}.js?v={v}" defer></script>\n{guiones[0]}', 1)
+            # (el del Explorador de relaciones corre sin esperar a que termine la página: sus textos, igual)
+            espera = "" if pid == "relaciones" else " defer"
+            h = h.replace(guiones[0], f'<script src="partes/{pid}.js?v={v}"{espera}></script>\n{guiones[0]}', 1)
+        # el Explorador de relaciones no usa datina.js, y casi todo lo que muestra son textos de sus datos: tiene los suyos en inglés
+        if pid == "relaciones":
+            h, v = _relaciones(h, T, resumen, paginas_es, sitio, frec_en, frase_frecuencia, _atrasos(atraso_es, atraso_en, frecuencia))
+            viejos += v
+            hechas.append((pid, h))
+            continue
         for p in partes:
             t, v = _js(f"partes/{p}.js", marcas_partes.get(p))
             (en / "partes" / f"{p}.js").write_text(t, encoding="utf-8", newline="\n")
@@ -531,9 +551,14 @@ def _boton_idioma(h, href, lang, nombre, bandera, sigla):
     idioma para los lectores de pantalla ("English", "Español"), en ese idioma."""
     a = (f'<a class="idioma-btn" href="{href}" hreflang="{lang}" lang="{lang}" aria-label="{nombre}">'
          f'<img src="{bandera}" alt="" width="16" height="16"><span class="idioma-sigla">{sigla}</span></a>\n      ')
-    if h.count('<button type="button" class="lupa-btn"') != 1:
+    # (la barra del Explorador de relaciones no tiene lupa: el botón va antes del que vuelve a la portada)
+    lugar = '<button type="button" class="lupa-btn"' if 'class="lupa-btn"' in h else _VOLVER
+    if h.count(lugar) != 1:
         raise FallaIngles("no se encontró la lupa, junto a la que va el botón del idioma")
-    return h.replace('<button type="button" class="lupa-btn"', a + '<button type="button" class="lupa-btn"', 1)
+    return h.replace(lugar, a + lugar, 1)
+
+
+_VOLVER = '<a class="boton chico" href="./">'
 
 
 def _hreflang(h, pid, raiz, url_sitio=""):
@@ -1040,7 +1065,7 @@ def _creditos(lista):
 def _resto(h, pid, conf, T, cruda, viejos):
     """Lo que la página tiene fuera de las fichas: la barra, los menús, las migas, el título y la bajada, "En cifras" (su silueta), "Para
     entender los datos", "Seguí explorando" y el pie. Cada texto y cada atributo que se lee (aria-label, title, placeholder, alt,
-    data-corta y, en los menús de la barra, data-etq y data-ver) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
+    data-corta, data-falla y, en los menús de la barra, data-etq y data-ver) pasa al inglés: los de la página, por la huella del castellano ("textos" de la página en textos.json), los de todas, por su
     castellano ("comun"), y los de "Para entender los datos", por _explicador. Uno que no tiene inglés frena el armado."""
     comun = T["comun"]
     titulos_art = {hu: en for hu, en in T.get("articulos", {}).values()}
@@ -1125,7 +1150,7 @@ def _resto(h, pid, conf, T, cruda, viejos):
     def atributo(m):
         en = ingles(m[2], m[1])
         return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
-    cuerpo = re.sub(r'\b(aria-label|aria-roledescription|title|placeholder|alt|data-corta)="([^"]+)"', atributo, cuerpo)
+    cuerpo = re.sub(r'\b(aria-label|aria-roledescription|title|placeholder|alt|data-corta|data-falla)="([^"]+)"', atributo, cuerpo)
     # y, en los menús de la barra, lo que menu-b.js lee de cada fila y de su columna para armar la ficha (data-ver también es una clave en otras partes)
     cuerpo = re.sub(r'<(?:a class="mn-item|aside class="mn-lado)[^>]*>', lambda m: re.sub(r'\b(data-etq|data-ver)="([^"]+)"', atributo, m[0]), cuerpo)
     if faltan:
@@ -1220,7 +1245,7 @@ if __name__ == "__main__":
         faltan = {}
         preg = {f["h2"][0] for f in T["fichas"].values() if isinstance(f, dict) and "h2" in f}
         cuerpo = re.sub(r'<button type="button" data-g="\w+"[^>]*>[^<]*</button>', "<x>", cuerpo)
-        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta|data-etq)="([^"]+)"', cuerpo):
+        for s in re.findall(r">([^<]+)<", cuerpo) + re.findall(r'\b(?:aria-label|aria-roledescription|title|placeholder|alt|data-corta|data-etq|data-falla)="([^"]+)"', cuerpo):
             t = html.unescape(s.strip())
             if t and not re.fullmatch(r"[\W\d_]*", t) and t not in _COMO_ESTA and t not in explic and t not in T["comun"] \
                     and huella(t) not in preg and huella(t) not in {hu for hu, _ in T["paginas"].get(pid, {}).get("textos", [])} and not any(re.fullmatch(p, t) for p, _ in T.get("comun_patrones", [])):

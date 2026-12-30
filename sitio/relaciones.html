@@ -40,7 +40,9 @@ w.addEventListener("pageshow",function(e){if(e.persisted&&lee()!==t)location.rel
 <!--letras--><link rel="preload" href="fuentes/roboto-flex-latin.woff2?v=772438422e" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/roboto-mono-latin.woff2?v=ede7afbe88" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:300 800;font-stretch:25% 151%;font-display:swap;src:url(fuentes/roboto-flex-latin-ext.woff2?v=5b9d3af6a2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:300 800;font-stretch:25% 151%;font-display:swap;src:url(fuentes/roboto-flex-latin.woff2?v=772438422e) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fuentes/roboto-mono-latin-ext.woff2?v=af08bbde29) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fuentes/roboto-mono-latin.woff2?v=ede7afbe88) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style><!--/letras-->
 <script src="lib/d3-7.8.5.min.js?v=a029baa963"></script>
 <link rel="stylesheet" href="datina.css?v=7159429a8d">
-<link rel="stylesheet" href="relaciones.css?v=d0510cc047">
+<link rel="stylesheet" href="relaciones.css?v=ad96b71b55">
+<link rel="alternate" hreflang="es" href="https://datina.com.ar/relaciones">
+<link rel="alternate" hreflang="en" href="https://datina.com.ar/en/relaciones">
 </head>
 <body data-pagina="relaciones">
 <a class="saltar boton principal" href="#contenido">Saltar al contenido</a>
@@ -54,18 +56,19 @@ w.addEventListener("pageshow",function(e){if(e.persisted&&lee()!==t)location.rel
       <a href="./#secciones">Temas</a><a href="provincia">Provincias</a><a href="articulos">Historias</a><a href="./#herr-titulo">Herramientas</a>
     </nav>
     <div class="barra-der"><button type="button" class="noche-btn siempre" data-noche aria-pressed="false" aria-label="Modo nocturno" title="Modo nocturno"><svg class="ico noche-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico noche-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
+      <a class="idioma-btn" href="en/relaciones" hreflang="en" lang="en" aria-label="English"><img src="img/paises/us.svg" alt="" width="16" height="16"><span class="idioma-sigla">EN</span></a>
       <a class="boton chico" href="./">Volver a Datina</a></div>
   </div>
 </header>
 <main class="envoltura" id="contenido" tabindex="-1">
-<section class="tema rx" id="relaciones" data-datos="datos/relaciones.json?v=e5ea57c3b6">
+<section class="tema rx" id="relaciones" data-datos="datos/relaciones.json?v=83631fb2d1">
   <nav class="migas" aria-label="Ubicación"><ol><li><a href="./">Datina</a></li><li><span>Herramientas</span></li></ol></nav>
   <h1>Explorador de relaciones</h1>
   <div class="tema-intro">
     <p class="pregunta">¿De dónde sale cada número?</p>
     <p>Acá se ve qué organismo publica cada dato, qué archivo baja Datina y qué fichas arma con él. Cada relación trae su evidencia: la línea del código del sitio que la confirma.</p>
   </div>
-  <p class="rx-error" id="rx-error" role="alert" hidden></p>
+  <p class="rx-error" id="rx-error" role="alert" data-falla="No se pudo cargar el programa que dibuja el explorador. Probá recargar la página." hidden></p>
   <p class="rx-aviso" id="rx-muestra" hidden>Es una muestra: todavía no están todas las fichas del sitio.</p>
 
   <div class="rx-controles" role="search" aria-label="Buscar y filtrar">
@@ -157,6 +160,6 @@ w.addEventListener("pageshow",function(e){if(e.persisted&&lee()!==t)location.rel
        sol de otra versión de la misma escena. Es decorativo (alt vacío) y se pide recién cuando el pie se acerca a la pantalla -->
   <div class="pie-paisaje"><img src="img/pie-llanura.webp?v=428617e745" width="1990" height="250" alt="" loading="lazy" decoding="async"></div>
 </footer>
-<script src="relaciones.js?v=c745701036"></script>
+<script src="relaciones.js?v=7b23512db2"></script>
 </body>
 </html>
