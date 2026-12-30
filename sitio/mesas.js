@@ -357,7 +357,7 @@ const [a, b] = [orden[0], orden[1]];
 const base = orden.reduce((s, x) => s + x[1], 0);
 const p = f.part;
 return `<tr><th scope="row"><button type="button" class="enlace ms-ir" data-${f.clave}="${esc(f.valor)}">${esc(f.nombre)}</button></th>` +
-(verMesas ? `<td class="n ms-ancho">${f.mesas == null ? "" : n0(f.mesas)}</td>` : `<td class="n ms-ancho">${f.electores == null ? TX.tabla.sinDato : n0(f.electores)}</td>`) +
+(verMesas ? `<td class="n ms-ancho">${f.mesas == null ? "" : n0(f.mesas)}</td>` : `<td class="n ms-ancho">${f.electores ? n0(f.electores) : TX.tabla.sinDato}</td>`) +
 `<td class="n">${p == null ? TX.tabla.sinDato : pct(p)}</td>` +
 `<td>${a ? celdaLista(a[0], a[1], base) : TX.tabla.sinResultado}</td><td>${b ? celdaLista(b[0], b[1], base) : ""}</td></tr>`;
 }).join("");

@@ -48,7 +48,7 @@ dinamica: `In ${EM.ult}, openings equaled ${pct(EM.te)} of all companies active 
 };
 });
 EN.anotar("empresas", () => {
-const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
+const EM = R.empresas, SOC = R.sociedades, GEM = R.grandes_empresas;
 EN.notas({
 "empresas-nota": `Here, an employer is a company or other entity with at least one person on its payroll and either a current contract with a ` +
 `workers' compensation insurer (ART) or approval to self-insure, according to the Superintendency of Occupational Risks (SRT). Government agencies are ` +
@@ -79,7 +79,22 @@ EN.notas({
 `not include civil associations, foundations, cooperatives, mutual societies or branches of foreign companies. The tax address may not be ` +
 `where the company operates. Companies that were dissolved may not be in the registry. Rates per 100,000 residents use INDEC's population ` +
 `projection for ${SOC.anio}.`,
+"grandes-empresas-nota": `This is not a ranking by size: no agency publishes how much each company sells in each province, because what companies report is confidential. A company is included if it is on the list of ` +
+`large companies kept by ARCA, the federal tax and customs agency (with additions through ${per(GEM.arca)}), and has a production site in the province, with a public source and evidence from ${GEM.anio} that it is still operating. ARCA classifies a company as ` +
+`large by its nationwide sales, not by its sales in the province. Companies with the same owner count as one group, except Mastellone, which is owned equally by Arcor and Danone and is counted separately. Datina chooses the three on the map: factories first, from different industries where possible, and only one ` +
+`per group. They are in alphabetical order. The map leaves out companies that in ${GEM.anio} halted production for four weeks or more, cut or suspended at least 10% of their staff in the province, or closed one of their plants there: they are ` +
+`listed separately, with their source. These are the ones we found, and there may be others. Banks, retailers and service companies are not included. For oil and gas, the yellow mark is based on what each company reported producing in the province, ` +
+`the same figures as in the next chart. The list does not update automatically: Datina reviews it every six months.`,
+"empresas-lideres-nota": `Each button shows a different measure, and none of them is revenue: no agency publishes how much each company sells in each province. Oil and gas: output is credited to the company that operates the area and reports what it produces. That company may have partners. ` +
+`Offshore production in federal waters is not included. Companies that merged or changed their name during those months count as one. Gasoline and diesel: cubic meters sold to the public, under the brand of the oil company that sells them, ` +
+`which does not always own the gas station. In Argentina, Pan American Energy sells under the Axion brand, Trafigura under Puma and Delta Patagonia under Gulf. Banks: the count covers branches of banks and finance companies. It does not measure deposits, loans or customers. ` +
+`New cars: the count includes pickups, trucks, trailers and other vehicles, made in Argentina or imported. Each one counts in the province of the registry office where it was registered, which may not be where it is driven. ` +
+`“Nearly tied” means that the leader is less than one percentage point ahead of the second.`,
 });
+});
+EN.anotar("TXP:empresas", () => {
+const EMR = R.empleadores, SOC = R.sociedades, GEM = R.grandes_empresas, LID = R.empresas_lideres;
+const lugar = r => esc(EN.celda("lugar", r.lugar, "f-grandes-empresas"));
 EN.textos("empresas", {
 pais: v => `Argentina ${v}`,
 empTip: d => `<b>${d.territorio}</b><br>${n1(d.cada_1000_hab)} per 1,000 residents<br>${n0(d.empleadores)} employers`,
@@ -95,6 +110,52 @@ socTodas: "Business corporations", socTodasCorto: "All", sas: "SAS",
 socProv: fp => ` ${nom(fp.territorio)} had ${n1(fp.cada_100000)} per 100,000 residents (${n0(fp.sociedades)} business corporations).`,
 socTip: d => `<b>${d.territorio}</b><br>${n0(d.sociedades)} business corporations formed in ${SOC.anio}<br>${n1(d.cada_100000)} per 100,000 ` +
 `residents<br>${pct(d.pct_sas)} SAS<br>${n0(d.sociedades_anterior)} in ${SOC.anio - 1}`,
+nomTerr: nom,
+geNinguna: "None confirmed",
+geDonde: "Where each group has production sites:",
+geElegida: "The selected province",
+geCuantas: n => n === 1 ? "One large company on the list" : `${n} large companies on the list`,
+geGrupo: r => r.empresa.includes(r.grupo) ? "" : ` (part of the ${esc(r.grupo)} group)`,
+geQue: r => `${esc(EN.val(r.actividad))}, ${lugar(r)}${TXP.empresas.geGrupo(r)}`,
+geQueMin: r => { const a = EN.val(r.actividad); return `${esc(/^(Agua|Cerro|Diadema|El|Fortín|La|Ramos|Ranger|Vaca|Veladero|Yerba)\b/.test(a) && !/^Yerba/.test(a) ? a : a.charAt(0).toLowerCase() + a.slice(1))}, ${lugar(r)}${TXP.empresas.geGrupo(r)}`; },
+gePrimera: r => `Largest share of ${EN.val(r.primera_en)}: ${pct(r.primera_pct)} in ${/petróleo|gas/.test(r.primera_en) ? `the 12 months through ${per(GEM.pet_mes)}` : r.primera_anio}`,
+geFuentes: r => `<a href="${esc(r.fuente)}" target="_blank" rel="noopener">Source</a>${r.senal_fuente === r.fuente ? "" : `, <a href="${esc(r.senal_fuente)}" target="_blank" rel="noopener">latest sign of operation, ${r.senal_fecha.length > 4 ? per(mesPer(r.senal_fecha.slice(0, 7))) : r.senal_fecha}</a>`}`,
+geOtras: "Also producing here",
+geHechos: `With a halt, cutback or closure in ${GEM.anio}`,
+geHecho: r => `<a href="${esc(r.hecho_fuente)}" target="_blank" rel="noopener">${esc(EN.val(r.hecho))}</a>`,
+geMapa: g => g ? `Map: the provinces where ${g} has production sites` : "Map: up to three large companies with production sites in each province",
+geTip: (t, xs) => `<b>${nom(t)}</b><br>${xs.map(r => esc(r.empresa)).join(", ") || "None confirmed"}`,
+geLeyFab: "At least one factory",
+geLeySin: "Only oil and gas fields, mines, farms, power plants or ports",
+geLeyPri: "Ranks first in its activity, by an official or industry measure",
+geOrden: "Names are in alphabetical order, not by size.",
+geLeyGrupo: g => `In blue, the provinces where ${esc(g)} has production sites. If it is not among the three on the map, it appears in the province's details.`,
+geTexto: (g, c, xs) => {
+const [a, b] = GEM.grupos, sig = GEM.grupos.filter(x => x !== a && x[1] === b[1]).map(x => x[0]), e = g && GEM.grupos.find(x => x[0] === g), t = xs.filter(r => r.en_el_mapa === "sí").map(r => r.empresa), otras = xs.length - t.length, p = c && nom(NOMBRES[c]);
+return (e ? `${e[0]} has production sites in ${e[1]} of the 24 jurisdictions${e[2] ? ", always with a factory" : ""}. `
+: `${a[0]} is the group with production sites in the most jurisdictions: ${a[1]} of the 24${a[2] ? ", always with a factory" : ""}. ${sig.length > 1 ? `${lista(sig)} are next, with ${b[1]} each` : `${b[0]} is next, with ${b[1]}`}. `) +
+(!c ? "" : t.length ? `In ${p}, the map names ${["", "one company", "two companies", "three companies"][t.length]}: ${lista(t)}${otras ? `. The list has ${otras} more` : ""}.` : `We could not confirm any in ${p}.`);
+},
+liNo: {petroleo: "No oil production", gas: "No gas production"},
+liPer: k => ({petroleo: "Share of each province's oil that comes from the areas each company operates", gas: "Share of each province's gas that comes from the areas each company operates",
+nafta: "Share of the gasoline and diesel sold to the public in each province, by oil company", bancos: "Share of the bank branches in each province, by bank or finance company",
+autos: "Share of the new vehicles registered in each province, by brand"})[k] + (LID[k].desde === LID[k].hasta ? `, ${per(LID[k].hasta)}` : `, ${per(LID[k].desde)} through ${per(LID[k].hasta)}`),
+liMapa: k => `Map: ${({petroleo: "the company that produces the most oil", gas: "the company that produces the most gas", nafta: "the oil company that sells the most gasoline and diesel", bancos: "the bank with the most branches", autos: "the brand with the most new car registrations"})[k]} in each province`,
+liIgual: e => `, nearly tied with ${e}`, liDespues: e => `Next, ${e}`,
+liDetalle: (k, n) => `${({petroleo: "Oil", gas: "Gas", nafta: "Gasoline and diesel", bancos: "Banks", autos: "New cars"})[k]}: ${n === 1 ? "a single company" : `the top ${["", "", "two", "three", "four", "five"][n]}`}`,
+liParte: k => ({petroleo: "Share of the province's oil production", gas: "Share of the province's gas production", nafta: "Share of gasoline and diesel sold to the public in the province",
+bancos: "Share of the province's branches", autos: "Share of the province's registrations"})[k],
+liTip: (t, xs, no) => `<b>${t}</b><br>${xs.length ? xs.map(r => `${esc(r.empresa)}, ${pct(r.pct)}`).join("<br>") : no}`,
+liLeyVeces: (e, n) => `${esc(e)} (${n})`,
+liLeyUna: "Leads in only one jurisdiction", liLeyOtras: "The rest", liLeyMas: e => `Darker means a larger share for ${esc(e)}`, liLeyMasNoche: e => `Lighter means a larger share for ${esc(e)}`,
+liTexto: (k, c, xs) => {
+const {jur, primeras: p} = LID[k], [e, n, cods] = p[0], solas = p.filter(x => x[1] === 1).length, medio = p.slice(1).filter(x => x[1] > 1);
+const que = ({petroleo: "produces the most oil", gas: "produces the most gas", nafta: "sells the most gasoline and diesel to the public", bancos: "has the most branches", autos: "has the most new car registrations"})[k];
+const donde = ({petroleo: `the ${jur} oil-producing provinces`, gas: `the ${jur} gas-producing provinces`})[k] || `the ${jur} jurisdictions`;
+return (n === jur ? `${e} ${que} in each of ${donde}.` : `${e} ${que} in ${n} of ${donde}${n < 6 ? `: ${lista(cods.map(x => nom(NOMBRES[x])))}` : ""}.` + (medio.length ? ` Next ${medio.length > 1 ? "are" : "is"} ${lista(medio.map(x => `${x[0]} with ${x[1]}`))}.` : "") +
+(solas > 1 ? ` A different ${({bancos: "bank", autos: "brand"})[k] || "company"} leads in each of the other ${solas}.` : solas ? ` In the remaining one, ${p.at(-1)[0]} leads.` : "")) +
+(!c ? "" : !xs.length ? ` ${nom(NOMBRES[c])} does not produce ${k === "gas" ? "gas" : "oil"}.` : ` In ${nom(NOMBRES[c])}, ${xs[0].empresa}'s share is ${pct(xs[0].pct)}${xs[1] ? ` and ${xs[1].empresa}'s is ${pct(xs[1].pct)}` : ""}.`);
+},
 });
 });
 })();

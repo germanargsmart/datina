@@ -41,14 +41,14 @@ Los nombres de archivos, las rutas y las líneas de código quedan en castellano
 Para el autor. El inglés dice lo correcto donde podía sin cambiar un dato.
 
 - El período de `f-meses` dice "1 a 9" y la tabla tiene los doce meses (se ordenan como texto). Otros períodos salen crudos: "1890 a 1899 a 2020 a 2026" (`f-titulos-decadas`), "1983 a 2023-paso" (`f-elecciones`), "1T2017".
-- La página dice que las fichas sobre suicidio no están, pero está `f-muertes` ("Muertes por suicidio, homicidio...").
-- La Cancillería figura como dependiente de la Dirección Nacional del Antártico: es al revés. El inglés lo copia.
+- La página dice que las fichas sobre suicidio no están, pero está `f-muertes` ("Muertes por suicidio, homicidio..."). **Corregido el 30 de diciembre de 2026, con el sí del autor.**
+- La Cancillería figura como dependiente de la Dirección Nacional del Antártico: es al revés. El inglés lo copia. **Corregido el 30 de diciembre de 2026, con el sí del autor.**
 - "Depende de" no describe a "Dominio público", "Reino Unido" ni "Universidades y congresos".
 - "Turistas extranjeros por provincia" cuenta a quienes viven afuera, también argentinos.
 - "Fija" en seis archivos de la Antártida no se entiende.
 - "% de estudiantes de 6 grado": falta el "°".
 - Espacios de más antes de un punto o de dos puntos en las notas de `f-migracion-interna`, `f-nacimientos` y `f-legisladores`, y "¿Cómo Votó?." con doble puntuación en el aviso del filtro.
-- El recuadro del detalle no tiene margen adentro y dos rótulos de la leyenda se tocan: `relaciones.css` usa `--e-5`, un espacio que ya no existe en `datina.css`. Se ve en los dos idiomas.
+- El recuadro del detalle no tiene margen adentro y dos rótulos de la leyenda se tocan: `relaciones.css` usa `--e-5`, un espacio que ya no existe en `datina.css`. Se ve en los dos idiomas. **Corregido el 30 de diciembre de 2026, con el sí del autor.**
 - El texto de ayuda del buscador no entra entero en 1440 ni en 390 píxeles (en inglés se acortó).
 - En las fichas con el dato atrasado, como `f-empleo`, la frecuencia queda dentro de la fuente.
 

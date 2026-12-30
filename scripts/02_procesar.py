@@ -9353,6 +9353,153 @@ for _dvc_k in ("casados", "conviven", "separados"):
     agregar(estado_conyugal_serie[estado_conyugal_serie.edad == "14 o más"].assign(codigo_indec="AGLO", territorio="31 aglomerados urbanos", periodo=lambda x: "2T" + x.anio.astype(str), valor=lambda x: x[_dvc_k]),
             f"estado_conyugal_{_dvc_k}_31_aglomerados", "% de las personas de 14 años o más", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
 
+# ---------------------------------------------------------------- quién lidera en cada provincia (29 de diciembre de 2026, segunda parte de
+# docs/roadmap/MICRODATOS_PROVINCIAS.md). Prefijo de este bloque: lid_. La empresa con la parte más grande de cinco rubros en cada provincia:
+# producción de petróleo y de gas, venta de nafta y gasoil al público, sucursales bancarias y vehículos nuevos inscriptos. La tabla lleva las diez
+# primeras de cada provincia y el resto junto, así que cada una suma 100. Los nombres son los que la gente conoce y al lado va el de la fuente
+LID_TOPE = 10
+# petróleo y gas: el nombre corto, y juntas las sociedades que son la misma empresa. En los doce meses de fines de 2025 a 2026, tres dejaron de
+# informar y otra siguió con las mismas áreas: CGC absorbió a CGC Energía (ex Sinopec), Petrolera Aconcagua Energía pasó a llamarse Tango Energy y
+# Petrolera El Trébol es de Phoenix. Kilwer también era de El Trébol. Sin sumarlas, la primera de Río Negro salía otra
+LID_PETROLERA = {"Compañía General de Combustibles": "CGC", "CGC Energía": "CGC", "Petrolera Aconcagua Energía": "Tango Energy", "Tango Energy Argentina": "Tango Energy",
+                 "Petrolera El Trébol": "Phoenix", "Kilwer": "Phoenix", "Phoenix Global Resources": "Phoenix", "Recursos y Energía Formo": "REFSA", "Vista Energy Argentina": "Vista",
+                 "Shell Argentina": "Shell", "Chevron Argentina": "Chevron", "Compañías Asociadas Petroleras": "CAPSA", "Petroquímica Comodoro Rivadavia": "PCR", "Pecom Servicios Energía": "Pecom",
+                 "Quintana E&P Argentina": "Quintana", "Crown Point Energía": "Crown Point",
+                 # nombre_empresa() les saca de más la forma societaria, o la fuente los escribe sin tilde
+                 "E.M.E": "EMESA", "Edhip": "EDHIPSA", "Flxs Oge": "FLXS", "Petrolera Santa Maria": "Petrolera Santa María", "Brest S.A. de Servicios Petroleros": "Brest", "Copesa Cia Constructora Petrolera": "Copesa"}
+# la petrolera que vende, con la marca de sus estaciones
+LID_NAFTA = {"YPF S.A.": "YPF", "SHELL C.A.P.S.A.": "Shell", "PAN AMERICAN ENERGY SL": "Axion", "Trafigura Argentina S.A.": "Puma", "DeltaPatagonia S.A.": "Gulf",
+             "Destilería Argentina de Petróleo S.A.": "DAPSA", "REFINERIA DEL NORTE S.A.( REFINOR)": "Refinor"}
+LID_BANCO = {"Banco de la Nacion Argentina": "Banco Nación", "Banco de la Provincia de Buenos Aires": "Banco Provincia", "Banco de Galicia y Buenos Aires": "Banco Galicia",
+             "Banco Credicoop Cooperativo Limitado": "Banco Credicoop", "BBVA Banco Frances": "BBVA", "Banco de la Provincia de Cordoba": "Bancor", "Industrial and Commercial Bank of China": "ICBC",
+             "Banco de la Ciudad de Buenos Aires": "Banco Ciudad", "Nuevo Banco de Entre Rios": "Banco Entre Ríos", "Nuevo Banco de Santa Fe": "Banco Santa Fe", "Banco de la Pampa": "Banco de La Pampa",
+             "Banco Provincia del Neuquen": "Banco Provincia del Neuquén", "Banco Provincia de Tierra del Fuego": "Banco de Tierra del Fuego", "Banco Santander": "Santander", "Montemar Compañia Financiera": "Montemar"}
+LID_MARCA = {"CITROEN": "Citroën", "MERCEDES BENZ": "Mercedes-Benz", "HYUNDAI": "Hyundai"}
+def lid_marca(m):
+    """La marca de un vehículo como se escribe: las siglas de hasta cuatro letras sin una lectura conocida quedan en mayúsculas."""
+    return LID_MARCA.get(m, m if len(m) <= 3 or m in ("BAIC", "DFSK") else " ".join(w.capitalize() for w in m.split()))
+def lid_ventana(hasta):
+    return [str(x) for x in pd.period_range(end=pd.Period(hasta, "M"), periods=12, freq="M")]
+def lid_partes(d, rubro, unidad, meses):
+    """De una fila por provincia, empresa y nombre de la fuente (columnas lugar, empresa, fuente y valor), las diez primeras de cada provincia."""
+    # el Banco Central escribe a su modo el nombre largo de Tierra del Fuego
+    d = d.assign(codigo_indec=d.lugar.map(lambda t: "94" if norm(t).startswith("tierra del fuego") else codigo(t)))
+    assert d.codigo_indec.notna().all(), f"quién lidera, {rubro}: un lugar sin código: {sorted(set(d[d.codigo_indec.isna()].lugar))}"
+    d = d.groupby(["codigo_indec", "empresa"]).agg(valor=("valor", "sum"), fuente=("fuente", lambda x: " y ".join(sorted(set(x))))).reset_index()
+    filas = []
+    for c, g in d[d.valor > 0].groupby("codigo_indec"):
+        g, total = g.sort_values(["valor", "empresa"], ascending=[False, True], kind="stable"), g.valor.sum()
+        # lo que la fuente trae sin marca no es una empresa: va con el resto
+        # y la que no llega ni a 0,05% se vería como 0%
+        con = g[(g.empresa != "") & (g.valor >= total * .0005)].head(LID_TOPE)
+        filas += [(c, CORTO[c], rubro, meses[0], meses[-1], i, x.empresa, x.fuente, x.valor, unidad, x.valor / total * 100) for i, x in enumerate(con.itertuples(), 1)]
+        resto = total - con.valor.sum()
+        if resto > total * 1e-9:
+            filas.append((c, CORTO[c], rubro, meses[0], meses[-1], None, "Otras", "Otras", resto, unidad, resto / total * 100))
+    return pd.DataFrame(filas, columns=["codigo_indec", "territorio", "rubro", "desde", "hasta", "puesto", "empresa", "empresa_en_la_fuente", "cantidad", "unidad", "pct"])
+
+# petróleo y gas: los mismos doce meses que las fichas de Energía. "Estado Nacional" es el mar a más de 12 millas: no es de ninguna provincia
+lid_p = pd.read_csv(CRUDO / "se_produccion_provincia_empresa.csv")
+lid_p["periodo"] = lid_p.anio.astype(str) + "-" + lid_p.mes.astype(str).str.zfill(2)
+lid_p = lid_p[lid_p.periodo.isin(VENTANA)].copy()
+# las dos planillas salen del mismo archivo: si no suman lo mismo, una quedó vieja. La Secretaría corrige meses hacia atrás: hasta 0,5% pasa
+assert lid_p.periodo.nunique() == 12 and all(abs(lid_p[k].sum() / _eh[k].sum() - 1) < .005 for k in ("prod_pet", "prod_gas")), \
+    "quién lidera: el petróleo o el gas por provincia no suman lo mismo que por empresa"
+lid_p = lid_p[lid_p.provincia.map(norm) != "estado nacional"]
+lid_p = lid_p.assign(lugar=lid_p.provincia, fuente=lid_p.empresa.str.strip(), empresa=lid_p.empresa.map(nombre_empresa).map(lambda n: LID_PETROLERA.get(n, n)))
+
+# nafta y gasoil: las petroleras informan con demora. El último mes que se usa es el más reciente en el que informaron todas las que venden al
+# menos el 0,5% del país, con la mitad o más de lo que venden en un mes normal
+lid_v = pd.read_csv(CRUDO / "se_ventas_combustibles_empresas.csv")
+_lid_m = lid_v.pivot_table(index="periodo", columns="empresa", values="m3", aggfunc="sum").fillna(0)
+_lid_g = _lid_m.loc[:, _lid_m.sum() >= .005 * _lid_m.values.sum()]
+_lid_ok = (_lid_g >= .5 * _lid_g.median()).all(axis=1)
+lid_vm = lid_ventana(_lid_ok[_lid_ok].index.max())
+assert set(lid_vm) <= set(_lid_ok[_lid_ok].index), "quién lidera: falta un mes completo de ventas de nafta y gasoil"
+lid_v = lid_v[lid_v.periodo.isin(lid_vm)]
+lid_v = lid_v.assign(lugar=lid_v.provincia, fuente=lid_v.empresa.str.split().str.join(" "), valor=lid_v.m3)
+lid_v["empresa"] = lid_v.fuente.map(lambda n: LID_NAFTA.get(n, nombre_empresa(n)))
+
+# sucursales: el último mes que publica el Banco Central, bancos y compañías financieras
+lid_b = pd.read_csv(CRUDO / "bcra_sucursales.csv")
+lid_bm = [lid_b.periodo.max()]
+lid_b = lid_b.assign(lugar=lid_b.provincia, fuente=lid_b.entidad, empresa=lid_b.entidad.map(lambda n: LID_BANCO.get(n, n)), valor=lid_b.sucursales)
+
+# vehículos: los últimos doce meses que están también en la serie oficial por provincia, con la que tienen que coincidir
+lid_a = pd.read_csv(CRUDO / "dnrpa_marcas.csv")
+_lid_au = au.assign(periodo=au.anio.astype(str) + "-" + au.mes.astype(str).str.zfill(2))
+lid_am = lid_ventana(min(lid_a.periodo.max(), _lid_au.periodo.max()))
+lid_a = lid_a[lid_a.periodo.isin(lid_am)]
+_lid_c = pd.DataFrame({"marcas": lid_a.assign(c=lid_a.provincia.map(codigo)).groupby("c").inscripciones.sum(), "serie": _lid_au[_lid_au.periodo.isin(lid_am)].groupby("codigo_indec").autos.sum()})
+assert lid_a.periodo.nunique() == 12 and len(_lid_c) == 24 and (_lid_c.marcas / _lid_c.serie - 1).abs().max() < .02, \
+    f"quién lidera: las inscripciones por marca no coinciden con la serie oficial: {(_lid_c.marcas / _lid_c.serie - 1).abs().nlargest(3).to_dict()}"
+lid_a = lid_a.assign(lugar=lid_a.provincia, fuente=lid_a.marca, empresa=lid_a.marca.map(lambda m: "" if m == "SIN MARCA" else lid_marca(m)), valor=lid_a.inscripciones)
+
+empresas_lideres = pd.concat([
+    lid_partes(lid_p.assign(valor=lid_p.prod_pet), "petróleo", "m3", VENTANA), lid_partes(lid_p.assign(valor=lid_p.prod_gas), "gas", "miles de m3", VENTANA),
+    lid_partes(lid_v, "nafta y gasoil", "m3", lid_vm), lid_partes(lid_b, "bancos", "sucursales", lid_bm), lid_partes(lid_a, "autos nuevos", "inscripciones", lid_am)], ignore_index=True)
+empresas_lideres["puesto"] = empresas_lideres.puesto.astype("Int64")
+LID_CLAVES = {"petróleo": "petroleo", "gas": "gas", "nafta y gasoil": "nafta", "bancos": "bancos", "autos nuevos": "autos"}
+assert (empresas_lideres.groupby(["rubro", "codigo_indec"]).pct.sum() - 100).abs().max() < 1e-6 and all(
+    empresas_lideres[empresas_lideres.rubro == k].codigo_indec.nunique() == 24 for k in ("nafta y gasoil", "bancos", "autos nuevos")), "quién lidera: una provincia no suma 100 o falta"
+resumen_lid = {}
+for _lid_k, _lid_c in LID_CLAVES.items():
+    _lid_r = empresas_lideres[empresas_lideres.rubro == _lid_k]
+    _lid_1 = _lid_r[_lid_r.puesto == 1]
+    _lid_n = _lid_1.groupby("empresa").agg(n=("codigo_indec", "size"), cods=("codigo_indec", list)).reset_index().sort_values(["n", "empresa"], ascending=[False, True], kind="stable")
+    resumen_lid[_lid_c] = {"desde": _mes_per(_lid_r.desde.iloc[0]), "hasta": _mes_per(_lid_r.hasta.iloc[0]), "jur": int(_lid_r.codigo_indec.nunique()),
+                           "primeras": [[x.empresa, int(x.n), x.cods] for x in _lid_n.itertuples()]}
+resumen_lid["desde"], resumen_lid["hasta"] = _mes_per(empresas_lideres.desde.min()), _mes_per(empresas_lideres.hasta.max())
+
+# ---------------------------------------------------------------- las grandes empresas de cada provincia (28 de diciembre de 2026,
+# docs/roadmap/GRANDES_EMPRESAS.md). Prefijo de este bloque: gem_. Ningún organismo publica las ventas de cada empresa por provincia: la tabla
+# dice qué grandes empresas producen en cada una, no cuál vende más. Está armada a mano en datos/manual/grandes_empresas.csv: una empresa entra si
+# está en la lista de empresas grandes de ARCA y tiene ahí un establecimiento productivo con una fuente pública y una señal del año de la revisión.
+# mapa = 1 son las que llevan su nombre en el mapa: las elige Datina, y acá se controla que la elección cumpla sus reglas
+GEM_ARCA, GEM_REVISADO = "2026-09", "2026-12"  # la lista de ARCA que se usó y el mes de la última revisión: se cambian al volver a revisar
+GEM_TIPOS = ["fábrica", "yacimiento", "mina", "campo", "central o parque", "puerto"]
+gem_d = pd.read_csv(RAIZ / "datos" / "manual" / "grandes_empresas.csv", dtype=str, keep_default_na=False)
+assert not gem_d.duplicated(["codigo_indec", "empresa"]).any() and (gem_d.territorio == gem_d.codigo_indec.map(CORTO)).all(), "grandes empresas: una repetida o una provincia mal escrita"
+assert gem_d.tipo.isin(GEM_TIPOS).all() and gem_d.mapa.isin(["", "1"]).all() and (gem_d[["grupo", "industria", "actividad", "lugar", "razon_social"]] != "").all().all(), "grandes empresas: falta un dato"
+# los CUIT que empiezan con 2 son de personas: acá solo van empresas
+assert gem_d.cuit.str.fullmatch(r"3[034]\d{9}").all(), "grandes empresas: un CUIT que no es de una empresa"
+assert gem_d.fuente.str.startswith("http").all() and gem_d.senal_fuente.str.startswith("http").all() and (gem_d.senal_fecha.str[:4] == GEM_REVISADO[:4]).all(), \
+    "grandes empresas: una sin fuente o sin una señal del año de la revisión"
+assert ((gem_d.hecho != "") == (gem_d.hecho_fuente != "")).all() and ((gem_d.hecho != "") == (gem_d.hecho_fecha != "")).all(), "grandes empresas: un hecho sin fuente o sin fecha"
+gem_m = gem_d[gem_d.mapa == "1"]
+for _gem_c, _gem_g in gem_d.groupby("codigo_indec"):
+    _gem_e = gem_m[gem_m.codigo_indec == _gem_c]
+    _gem_l = _gem_g[_gem_g.hecho == ""]
+    assert len(_gem_e) == min(3, _gem_l.grupo.nunique()), f"grandes empresas, {_gem_c}: en el mapa van tres, o todas si hay menos"
+    assert not _gem_e.grupo.duplicated().any() and (_gem_e.hecho == "").all(), f"grandes empresas, {_gem_c}: un grupo dos veces o una con una parada, un recorte o un cierre"
+    assert (_gem_e.tipo == "fábrica").any() or not (_gem_l.tipo == "fábrica").any(), f"grandes empresas, {_gem_c}: tiene fábricas y ninguna va en el mapa"
+# la primera en su actividad: en petróleo o en gas (lo que dice su actividad) sale de la misma cuenta que quién lidera en cada provincia (arriba), y
+# en las demás, de la fuente anotada a mano
+for _gem_i, _gem_f in gem_d.iterrows():
+    if _gem_f.tipo != "yacimiento" and "yacimientos" not in _gem_f.actividad:
+        continue
+    _gem_k = "gas" if "gas" in _gem_f.actividad and "petróleo" not in _gem_f.actividad else "petróleo"
+    _gem_s = empresas_lideres[(empresas_lideres.rubro == _gem_k) & (empresas_lideres.codigo_indec == _gem_f.codigo_indec)]
+    # con una sola empresa en la provincia no hay a quién ganarle
+    if len(_gem_s) > 1 and _gem_s[_gem_s.puesto == 1].empresa.iloc[0] == _gem_f.empresa:
+        gem_d.loc[_gem_i, ["primera_en", "primera_pct", "primera_anio", "primera_fuente"]] = [
+            f"producción de {_gem_k} de la provincia", str(round(float(_gem_s.pct.max()), 4)), VENTANA[-1][:4],
+            "http://datos.energia.gob.ar/dataset/produccion-de-petroleo-y-gas-por-pozo"]
+assert ((gem_d.primera_en != "") == (gem_d.primera_pct != "")).all(), "grandes empresas: una primera sin su parte"
+grandes_empresas = gem_d.assign(en_el_mapa=gem_d.mapa.map({"1": "sí", "": "no"}))[
+    ["codigo_indec", "territorio", "empresa", "grupo", "industria", "tipo", "actividad", "lugar", "en_el_mapa", "primera_en", "primera_pct", "primera_anio", "primera_fuente",
+     "hecho", "hecho_fecha", "hecho_fuente", "fuente", "fuente_fecha", "senal_fuente", "senal_fecha"]].copy()
+for _gem_k in ("primera_pct", "primera_anio"):
+    grandes_empresas[_gem_k] = pd.to_numeric(grandes_empresas[_gem_k].replace("", None))
+grandes_empresas["primera_anio"] = grandes_empresas.primera_anio.astype("Int64")
+grandes_empresas = grandes_empresas.replace("", None).sort_values(["codigo_indec", "empresa"], key=lambda s: s.str.lower() if s.name == "empresa" else s, kind="stable").reset_index(drop=True)
+_gem_gr = gem_d.groupby("grupo").agg(n=("codigo_indec", "nunique"), fab=("tipo", lambda s: bool((s == "fábrica").all()))).reset_index()
+_gem_gr = _gem_gr[_gem_gr.n > 1].sort_values(["n", "grupo"], ascending=[False, True], kind="stable")
+resumen_gem = {"arca": f"{MES[int(GEM_ARCA[5:]) - 1]} de {GEM_ARCA[:4]}", "revisado": f"{MES[int(GEM_REVISADO[5:]) - 1]} de {GEM_REVISADO[:4]}", "anio": int(GEM_REVISADO[:4]),
+               "pet_mes": resumen_lid["petroleo"]["hasta"], "n": len(gem_d), "grupos_n": int(gem_d.grupo.nunique()), "jur": int(gem_d.codigo_indec.nunique()),
+               "fab": int((gem_d.tipo == "fábrica").sum()), "fab_jur": int(gem_d[gem_d.tipo == "fábrica"].codigo_indec.nunique()), "hechos": int((gem_d.hecho != "").sum()),
+               "grupos": [[g.grupo, int(g.n), g.fab] for g in _gem_gr.itertuples()]}
+
 # ---------------------------------------------------------------- rutas y trenes (23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md)
 # Dos capítulos de Movilidad, pedido del autor. Prefijo de este bloque: tyr_. Las tablas se llaman vial_* y trenes_*: rutas_* es de Rutas comerciales
 # - la red vial, nacional y provincial, del Consejo Vial Federal (los mismos cuadros y la misma fecha para las dos), transcripta
@@ -10579,6 +10726,8 @@ tablas = {
     "escuelas_secundarias_provincias": escuelas_secundarias_provincias,
     "privadas_aprender_departamentos": privadas_aprender,
     "sociedades_provincias": sociedades_provincias,
+    "grandes_empresas": grandes_empresas,
+    "empresas_lideres": empresas_lideres,
     "sociedades_pais": sociedades_pais,
     "puestos_provincias": puestos_provincias,
     "pobreza_provincias": pobreza_provincias,
@@ -11178,6 +11327,8 @@ resumen["escuelas_primarias"] = ESCP_RES
 resumen["escuelas_secundarias"] = ESCS_RES
 resumen["privadas_aprender"] = PAP_RES
 resumen["sociedades"] = SOC_RES
+resumen["grandes_empresas"] = resumen_gem
+resumen["empresas_lideres"] = resumen_lid
 resumen["censos"] = CZ_RES
 resumen["inflacion_personal"] = INFP_RES
 if CAL_RES:

@@ -147,16 +147,19 @@ def contexto_con_intermedios(url):
     _INTERMEDIOS[host] = ctx
     return ctx
 
-def leer(url, timeout=180):
-    """Baja una direccion con un manejo de cookies nuevo en cada llamada.
+def leer(url, timeout=180, ultimos=None):
+    """Baja una direccion con un manejo de cookies nuevo en cada llamada. Con ultimos, solo los últimos bytes del archivo.
     Los archivos de Aprender estan en un OneDrive del Ministerio que exige cookies propias por archivo."""
     def abrir(contexto=None):
         manejadores = [urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())]
         if contexto:
             manejadores.append(urllib.request.HTTPSHandler(context=contexto))
         abridor = urllib.request.build_opener(*manejadores)
-        abridor.addheaders = list(UA.items())
+        abridor.addheaders = list(UA.items()) + ([("Range", f"bytes=-{ultimos}")] if ultimos else [])
         with abridor.open(url, timeout=timeout) as r:
+            # un servidor que ignora el pedido mandaría el archivo entero
+            if ultimos and r.status != 206:
+                raise ValueError(f"{url.split('/')[2]} no deja bajar solo una parte del archivo")
             return r.read()
     try:
         return abrir()
@@ -1314,6 +1317,14 @@ def oede_empresas():
     return url
 
 
+def produccion_provincia_empresa(ag):
+    """La producción de petróleo y gas por mes, provincia y empresa, de este año y del anterior (29 de diciembre de 2026), para la ficha de quién
+    lidera en cada provincia. No sale de se_produccion_areas.csv, que le da toda el área del año a la empresa que más produjo en ella: con un
+    área que cambia de manos en el año, las partes de cada empresa quedaban mal."""
+    d = ag[ag.anio >= ag.anio.max() - 1].groupby(["anio", "mes", "provincia", "empresa"], as_index=False)[["prod_pet", "prod_gas"]].sum()
+    d.query("prod_pet > 0 or prod_gas > 0").round(3).to_csv(CRUDO / "se_produccion_provincia_empresa.csv", index=False)
+
+
 def hidrocarburos():
     """Producción de petróleo y gas (Capítulo IV de la Resolución SE 319/1993, Secretaría de Energía): las empresas declaran cada
     mes la producción de cada pozo. Los archivos son grandes (unos 125 MB el agrupado por yacimiento y formación, y unos 300 MB cada
@@ -1321,6 +1332,7 @@ def hidrocarburos():
     - se_produccion_resumen.csv: producción por mes, provincia y tipo de recurso (convencional, shale, tight u otro), separando la
       formación Vaca Muerta, desde 2006 (archivo agrupado por yacimiento y formación productiva).
     - se_produccion_empresas.csv: producción por mes y empresa desde 2018.
+    - se_produccion_provincia_empresa.csv: lo mismo por provincia, de este año y el anterior (quién lidera en cada provincia).
     - se_produccion_areas.csv: producción por año y área de concesión, con su provincia, cuenca y la empresa que más produjo.
     - se_pozos_resumen.csv: pozos que produjeron petróleo o gas y su producción, por mes, provincia y tipo, de los archivos por pozo
       del año en curso y del anterior (los meses más viejos quedan del resumen anterior).
@@ -1358,6 +1370,7 @@ def hidrocarburos():
      .round(3).to_csv(CRUDO / "se_produccion_resumen.csv", index=False))
     (ag[ag.anio >= 2018].groupby(["anio", "mes", "empresa"], as_index=False)[["prod_pet", "prod_gas"]].sum()
      .query("prod_pet > 0 or prod_gas > 0").round(3).to_csv(CRUDO / "se_produccion_empresas.csv", index=False))
+    produccion_provincia_empresa(ag)
     ag["nc"] = ag.tipo.isin(["shale", "tight"])
     ag["pet_nc"], ag["gas_nc"] = ag.prod_pet.where(ag.nc, 0), ag.prod_gas.where(ag.nc, 0)
     claves = ["anio", "idareapermisoconcesion"]
@@ -1751,6 +1764,7 @@ def owid_electricidad():
     return url
 
 
+SE_REFINACION = "refinacion-y-comercializacion-de-petroleo-gas-y-derivados-tablas-dinamicas"  # ventas de cada petrolera
 SE_EESS = "708f9ab4-829b-4f02-b507-f303c5bc4800"  # precios y volúmenes de las estaciones de servicio (Resolución 1104/2004)
 
 
@@ -1795,6 +1809,108 @@ def precios_combustibles(urls=None):
         nuevo = pd.concat([nuevo, viejo[~viejo.periodo.isin(nuevo.periodo)]])
     nuevo[["periodo", "producto", "provincia", "estaciones", "mediana"]].sort_values(["periodo", "producto", "provincia"]).round({"mediana": 2}).to_csv(f, index=False)
     return urls[-1]
+
+
+def ventas_combustibles_empresas():
+    """Nafta y gasoil vendidos al público por mes, provincia y petrolera (Secretaría de Energía, ventas de combustibles de las empresas que
+    refinan y comercializan, 29 de diciembre de 2026). El archivo pesa más de 750 MB y va, casi todo, en el orden en que cada empresa informó:
+    se piden solo los últimos 45 MB, que traen más de un año, y se guardan los 14 meses más recientes. Los anteriores quedan del resumen que
+    ya estaba. Suma los tres grados de nafta y los tres de gasoil del canal "Al Público", en metros cúbicos."""
+    import io, pandas as pd
+    recursos = json.loads(leer(f"{SE}/api/3/action/package_show?id={SE_REFINACION}", 60))["result"]["resources"]
+    u = next(x["url"] for x in recursos if x["name"].lower().startswith("ventas, (excluye ventas a empresas del sector")).replace("https://", "http://")
+    datos = leer(u, 600, ultimos=45_000_000).decode("utf-8", "ignore")
+    columnas = ["anio", "mes", "empresa", "tipo", "canal", "producto", "unidad", "provincia", "cantidad", "pais", "periodo"]
+    # el primer renglón llega cortado. Un renglón con otra cantidad de columnas frena: no se saltea nada en silencio
+    d = pd.read_csv(io.StringIO(datos[datos.index("\n") + 1:]), header=None, dtype=str, keep_default_na=False)
+    if d.shape[1] != len(columnas):
+        raise ValueError(f"el archivo de ventas de combustibles trae {d.shape[1]} columnas y se esperaban {len(columnas)}")
+    d.columns = columnas
+    if not d.periodo.str.fullmatch(r"\d{4}-\d{2}").all():
+        raise ValueError("el archivo de ventas de combustibles cambió el orden de sus columnas")
+    meses = [str(p) for p in pd.period_range(end=d.periodo.max(), periods=14, freq="M")]
+    filas = d.groupby("periodo").size().reindex(meses).fillna(0)
+    if (filas.iloc[:-1] < .6 * filas.max()).any():
+        raise ValueError("los últimos 45 MB del archivo de ventas de combustibles no traen enteros los 14 meses más recientes")
+    v = d[d.periodo.isin(meses) & d.canal.eq("Al Público") & d["producto"].str.contains("^(?:Nafta|Gasoil) Grado")]
+    if set(v.unidad) != {"(m3)"} or v["producto"].nunique() > 6:
+        raise ValueError("el archivo de ventas de combustibles cambió los productos o las unidades")
+    nuevo = v.assign(m3=pd.to_numeric(v.cantidad)).groupby(["periodo", "provincia", "empresa"], as_index=False).m3.sum()
+    nuevo = nuevo[nuevo.m3 != 0]
+    f = CRUDO / "se_ventas_combustibles_empresas.csv"
+    if f.exists():
+        viejo = pd.read_csv(f)
+        nuevo = pd.concat([viejo[~viejo.periodo.isin(meses)], nuevo])
+    nuevo.sort_values(["periodo", "provincia", "empresa"]).round({"m3": 3}).to_csv(f, index=False)
+    return u
+
+
+def dnrpa_marcas():
+    """Vehículos nuevos inscriptos por mes, provincia y marca (Registro de la Propiedad del Automotor, DNRPA, 29 de diciembre de 2026). La fuente
+    publica un renglón por inscripción, con datos del titular: se leen en memoria solo el mes, la provincia del registro, y la marca, y se guarda
+    la cantidad. Nada del titular pasa a datos/crudo/. Los años van en un ZIP cada uno y el último mes, suelto: el año anterior se baja
+    solo si faltan meses suyos en el resumen."""
+    import io, zipfile, pandas as pd
+    recursos = json.loads(leer("https://datos.jus.gob.ar/api/3/action/package_show?id=inscripciones-iniciales-de-autos", 60))["result"]["resources"]
+    urls = {m.group(1): x["url"] for x in recursos if (m := re.search(r"iniciales-autos-(\d{4,6})\.(?:zip|csv)$", x["url"]))}
+    if not urls:
+        raise ValueError("no se encontraron las inscripciones de autos por marca en el catálogo del Ministerio de Justicia")
+    f = CRUDO / "dnrpa_marcas.csv"
+    viejo = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=["periodo", "provincia", "marca", "inscripciones"])
+    ult = max(k[:4] for k in urls)
+    # el año en curso, que se corrige hacia atrás, y el anterior si le falta algún mes
+    pide = [k for k in sorted(urls) if len(k) == 4 and (k == ult or (int(k) == int(ult) - 1 and viejo.periodo.astype(str).str.startswith(k).pipe(lambda s: viejo.periodo[s].nunique()) < 12))]
+    if ult not in urls:  # en enero, el año nuevo todavía no tiene su ZIP
+        pide += [k for k in sorted(urls) if len(k) == 6 and k[:4] == ult]
+        if str(int(ult) - 1) in urls and str(int(ult) - 1) not in pide:
+            pide.insert(0, str(int(ult) - 1))
+    COLS = ["tramite_fecha", "registro_seccional_codigo", "registro_seccional_provincia", "automotor_marca_descripcion"]
+    partes, bajado = [], []
+    for k in pide:
+        datos = leer(urls[k], 600)
+        if urls[k].endswith(".zip"):
+            z = zipfile.ZipFile(io.BytesIO(datos))
+            archivos = [z.read(n) for n in z.namelist() if n.endswith(".csv")]
+        else:
+            archivos = [datos]
+        for a in archivos:
+            partes.append(pd.read_csv(io.BytesIO(a), usecols=COLS, dtype=str, encoding="utf-8-sig"))
+        bajado.append(urls[k])
+    d = pd.concat(partes)
+    # algunos meses traen registros sin su provincia (menos del 2% de las filas, sobre todo de Neuquén y de Río Negro): se completa con la que
+    # llevan las demás filas del mismo registro
+    de = d.dropna(subset=["registro_seccional_provincia"]).drop_duplicates(["registro_seccional_codigo", "registro_seccional_provincia"])
+    if de.registro_seccional_codigo.duplicated().any():
+        raise ValueError("un registro del automotor figura en dos provincias")
+    d["registro_seccional_provincia"] = d.registro_seccional_provincia.fillna(d.registro_seccional_codigo.map(de.set_index("registro_seccional_codigo").registro_seccional_provincia))
+    # las que no se pueden ubicar quedan afuera (11 de más de un millón, de principios de 2025). Si son más de una cada mil, algo cambió
+    sin = d[COLS].isna().any(axis=1)
+    if sin.mean() > .001:
+        raise ValueError(f"hay {sin.sum()} inscripciones de autos sin fecha, sin provincia o sin marca")
+    d = d[~sin]
+    nuevo = (d.assign(periodo=d.tramite_fecha.str[:7], provincia=d.registro_seccional_provincia.str.strip(), marca=d.automotor_marca_descripcion.str.strip())
+             .groupby(["periodo", "provincia", "marca"]).size().rename("inscripciones").reset_index())
+    pd.concat([viejo[~viejo.periodo.isin(nuevo.periodo)], nuevo]).sort_values(["periodo", "provincia", "marca"]).to_csv(f, index=False)
+    return " ".join(bajado)
+
+
+def bcra_sucursales():
+    """Sucursales bancarias por entidad y provincia, del último mes que publica el Banco Central (puntos de acceso a servicios financieros, 29 de
+    diciembre de 2026). La planilla trae todos los meses y todos los tipos de punto de acceso: se guardan solo las sucursales del último."""
+    import io, pandas as pd
+    url = "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/inclusion-financiera/inclusion-financiera-puntos-acceso-entidad-tipo-provincia.xlsx"
+    hoja = pd.read_excel(io.BytesIO(leer(url, 180)), sheet_name="1.2.2", header=None)
+    fila = hoja.index[hoja[1].astype(str).str.startswith("Tipo PDA")][0]
+    fechas = pd.to_datetime(hoja.loc[fila, 5:], errors="coerce").dropna()
+    d = hoja.loc[fila + 1:]
+    d = d[d[1].astype(str).str.strip().eq("Sucursales / Branches")]
+    d = pd.DataFrame({"periodo": fechas.max().strftime("%Y-%m"), "grupo": d[2].str.split(" / ").str[0].str.strip(), "entidad": d[3].str.strip(), "provincia": d[4].str.strip(),
+                      "sucursales": pd.to_numeric(d[fechas.idxmax()], errors="coerce")})
+    if d.isna().any().any() or d.provincia.nunique() != 24 or not 3000 < d.sucursales.sum() < 7000:
+        raise ValueError("la planilla de sucursales del BCRA cambió de formato")
+    d = d[d.sucursales > 0].groupby(["periodo", "grupo", "entidad", "provincia"], as_index=False).sucursales.sum()
+    d.astype({"sucursales": int}).to_csv(CRUDO / "bcra_sucursales.csv", index=False)
+    return url
 
 
 def cammesa_demanda():
@@ -3020,6 +3136,7 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
                   "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
                   "cnrt_trenes_cargas.csv": cnrt_trenes,
+                  "se_ventas_combustibles_empresas.csv": ventas_combustibles_empresas, "dnrpa_marcas.csv": dnrpa_marcas, "bcra_sucursales.csv": bcra_sucursales,
                   "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO)}
 # las tablas de la API del INDEC (2 de noviembre de 2026, scripts/indec_api.py y docs/deploy/INDEC_API.md), una por una
 SOLO_FUNCIONES.update({indec_api.archivo(t): (lambda t=t: indec_api.bajar(CRUDO, [t])) for t in indec_api.TABLAS})
@@ -3056,7 +3173,8 @@ ARCHIVOS_DEL_REGISTRO = {
                                     "eph_tenencia_aglomerados.csv", "eph_informalidad.csv", "eph_estado_conyugal.csv"],
     "EPH, pobreza y mercado de trabajo por aglomerado": ["indec_eph_aglomerados.csv", "indec_pobreza_aglomerados.csv"],
     "empresas por provincia (OEDE)": ["oede_empresas_provincias.xlsx"],
-    "petróleo y gas (resúmenes del Capítulo IV)": ["se_pozos_resumen.csv", "se_produccion_areas.csv", "se_produccion_empresas.csv", "se_produccion_resumen.csv"],
+    "petróleo y gas (resúmenes del Capítulo IV)": ["se_pozos_resumen.csv", "se_produccion_areas.csv", "se_produccion_empresas.csv", "se_produccion_resumen.csv",
+                                                     "se_produccion_provincia_empresa.csv"],
     "reservas de petróleo y gas": ["se_reservas_resumen.csv"],
     "empleo por rama y provincia (OEDE)": ["oede_empleo_ramas.csv"],
     "producción de petróleo y gas por país (EIA)": ["eia_produccion_paises.csv"],
@@ -3162,6 +3280,9 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("calendario de difusión (INDEC)", indec_calendario),
                     # los trenes de la CNRT, tres archivos en una sola fila, con el nombre del primero, como --solo
                     ("cnrt_trenes_cargas.csv", cnrt_trenes),
+                    # quién lidera en cada provincia (docs/roadmap/MICRODATOS_PROVINCIAS.md), con el nombre del archivo, como --solo
+                    ("se_ventas_combustibles_empresas.csv", ventas_combustibles_empresas), ("dnrpa_marcas.csv", dnrpa_marcas),
+                    ("bcra_sucursales.csv", bcra_sucursales),
                     # los partidos y los goles de la Liga Profesional de este año y del anterior (API de ESPN, scripts/futbol_lpf.py), con el nombre
                     # del archivo, como --solo. Si algo no cierra, quedan los archivos anteriores
                     ("futbol_lpf_partidos.csv", lambda: futbol_lpf.bajar(CRUDO)),
