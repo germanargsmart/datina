@@ -1071,6 +1071,18 @@
    "ficha": null
   },
   {
+   "variable": "consumo_cafe_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "INDEC, comercio exterior y población",
+   "desde": "2002",
+   "hasta": "2025",
+   "filas": 24,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba"
+  },
+  {
    "variable": "consumo_carne_vacuna_por_habitante",
    "unidad": "kilos por habitante por año",
    "fuente": "Ministerio de Economía, SSPMI",
@@ -1081,6 +1093,18 @@
     "00"
    ],
    "ficha": "https://datina.com.ar/curiosidades#f-carne"
+  },
+  {
+   "variable": "consumo_yerba_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "Ministerio de Economía, SSPMI, e INDEC",
+   "desde": "2005",
+   "hasta": "2025",
+   "filas": 21,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba"
   },
   {
    "variable": "corte_casos_ingresados",
@@ -7385,6 +7409,18 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/politica#f-elecciones"
+  },
+  {
+   "variable": "yerba_mate_exportada",
+   "unidad": "millones de kg",
+   "fuente": "INDEC, comercio exterior",
+   "desde": "2002",
+   "hasta": "2025",
+   "filas": 24,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba-exportacion"
   },
   {
    "variable": "yerba_mate_salida_de_molino",

@@ -1674,6 +1674,30 @@
    "tabla": "trenes_cargas",
    "columna": "toneladas",
    "columna_periodo": "anio"
+  },
+  {
+   "variable": "yerba_mate_salida_de_molino",
+   "tabla": "cafe_yerba",
+   "columna": "yerba_millones_kg",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "consumo_yerba_por_habitante",
+   "tabla": "cafe_yerba",
+   "columna": "yerba_kg_por_habitante",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "consumo_cafe_por_habitante",
+   "tabla": "cafe_yerba",
+   "columna": "cafe_kg_por_habitante",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "yerba_mate_exportada",
+   "tabla": "yerba_exportacion",
+   "columna": "millones_kg",
+   "columna_periodo": "anio"
   }
  ]
 }
