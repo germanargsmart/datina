@@ -1,17 +1,133 @@
 (() => {
 "use strict";
+const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
+const enLista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + yE(a[a.length - 1]);
+const flujoEs = (t, mas) => ({
+todo: t.todo, grupo: t.grupo, mapa: t.mapa, socios: t.socios, prods: t.prods, Socio: t.Socio, Prod: t.Prod, pais: t.pais, que: t.que, buscar: t.buscar, prod: t.prod,
+hecho: (anio, vias) => `${t.hecho} en ${anio}${vias}`,
+parte: (p, nombre) => `${p} de ${t.lo}${nombre ? " en " + nombre : ""}`,
+compro: anio => `${t.compro} en ${anio}`,
+elegido: n => `${t.prod}: ${n}`,
+nada: anio => `No hay ${t.nombre} con estos filtros en ${anio}.`,
+total: (anio, monto, nombre, vias) => `En ${anio} la Argentina ${t.verbo} ${monto}${nombre ? " en " + nombre : ""}${vias}. `,
+primero: (pais, p) => `El ${t.primero} fue ${pais}, con ${p} del total. `,
+tabla: (nombre, anio) => `${t.tabla}${nombre ? " de " + nombre : ""} ${t.porPais}, ${anio}`,
+...mas
+});
+const ES = {
+idioma: "es-AR",
+lista: enLista,
+mayuscula: s => s.charAt(0).toUpperCase() + s.slice(1),
+minuscula: s => s.toLowerCase(),
+plata: {miles: n => `${n} mil millones de dólares`, millones: n => `${n} millones de dólares`},
+corto: {miles: n => `US$ ${n} mil M`, millones: n => `US$ ${n} M`},
+toneladas: {millones: n => `${n} millones de toneladas`, miles: n => `${n} mil toneladas`, una: n => `${n} toneladas`, corto: n => `${n} mil t`},
+km: n => `${n} km`,
+via: {mar: "Por mar", tierra: "Por tierra", "avión": "En avión"},
+viaMedio: {mar: "por mar", tierra: "por tierra", "avión": "en avión"},
+ruta: {mar: "Ruta por mar", tierra: "Ruta por tierra", "avión": "Ruta en avión", "": "Ruta "},
+soloVias: (l, suyas) => ` (solo ${l.join(" y ")})`,
+salida: {"Ducto a Chile y Uruguay": "Ducto a Chile y Uruguay", "Línea a Brasil y Uruguay": "Línea a Brasil y Uruguay", "Por sus propios medios": "Por sus propios medios"},
+flujos: {
+exp: flujoEs({nombre: "exportaciones", todo: "Todas las exportaciones", verbo: "exportó", hecho: "Exportado", lo: "lo exportado", primero: "primer destino", Socio: "Principal destino",
+Prod: "Principal producto", prods: "Principales productos", socios: "Principales destinos", pais: "País de destino", compro: "Compró", que: "Qué compra", buscar: "Buscar un producto",
+prod: "Producto", tabla: "Exportaciones", porPais: "por país de destino", grupo: "Rubro", mapa: "Mapa de las rutas"}, {
+via: (nombre, p, si) => `${nombre}: ${p} de lo exportado. ${si ? "Prendido" : "Apagado"}`,
+porDonde: "Por dónde sale", nodo: "Puerto de salida", salio: anio => `Salió en ${anio}`, adonde: "Adónde va", queAca: "Qué sale por acá", toca: "Tocá para ver qué sale por acá", llega: "Llega a",
+sinPais: (p, sp) => `El mapa dibuja el ${p}: el ${sp} salió sin país informado (lo que el INDEC publica como confidencial) y el resto va a países fuera de la tabla de destinos o sin un camino que se pueda dibujar.`}),
+imp: flujoEs({nombre: "importaciones", todo: "Todas las importaciones", verbo: "importó", hecho: "Importado", lo: "lo importado", primero: "primer origen", Socio: "Principal origen",
+Prod: "Principal categoría", prods: "Principales categorías", socios: "Principales orígenes", pais: "País de origen", compro: "Le vendió", que: "Qué vende", buscar: "Buscar una categoría",
+prod: "Categoría", tabla: "Importaciones", porPais: "por país de origen", grupo: "Grupo", mapa: "Mapa de las rutas"}, {
+via: (nombre, p, si) => `${nombre}: ${p} de lo importado. ${si ? "Prendido" : "Apagado"}`,
+porDonde: "Por dónde entra", nodo: "Puerto de entrada", salio: anio => `Entró en ${anio}`, adonde: "De dónde viene", queAca: "Qué entra por acá", toca: "Tocá para ver qué entra por acá", llega: "Sale de",
+total: (anio, monto, nombre, vias) => `En ${anio} la Argentina importó ${monto} (con el flete y el seguro)${nombre ? " en " + nombre : ""}${vias}. `,
+sinPais: (p, sp) => `El mapa dibuja el ${p}: el ${sp} llegó sin país informado y el resto viene de países fuera de la tabla de destinos (como Japón o Taiwán) o no tiene categoría.`}),
+ser: flujoEs({nombre: "exportaciones de servicios", todo: "Todos los servicios", verbo: "vendió en servicios", hecho: "Vendido en servicios", lo: "lo vendido", primero: "primer comprador",
+Socio: "Principal comprador", Prod: "Principal servicio", prods: "Principales servicios", socios: "Principales compradores", pais: "País que compra", compro: "Compró", que: "Qué compra",
+buscar: "Buscar un servicio", prod: "Servicio", tabla: "Exportaciones de servicios", porPais: "por país", grupo: "Tipo de servicio", mapa: "Mapa de los países que compran"}, {
+sinPais: (p, sp) => `El ${sp} no tiene país informado (país confidencial, indeterminado, regiones u organismos internacionales).`})
+},
+dibuja: p => `El mapa dibuja el ${p}.`,
+todoRubro: "Todo",
+cortoRubro: {pp: "Primarios", moa: "Agroindustria", moi: "Industria", ce: "Energía"},
+cortoGrupo: {ins: "Insumos", con: "Consumo"},
+sinCategoria: "Sin categoría informada",
+sinRubro: "Sin rubro informado",
+sinPaisInformado: "Sin país informado",
+sub: (que, anio, hay) => `${que}, ${anio}. ${hay ? "Los caminos son simulados" : "Sin caminos: los servicios no viajan"}`,
+sinDatos: "Sin datos",
+primerAnio: "Primer año de la serie",
+frente: (v, anio) => `${v} frente a ${anio}`,
+porVia: "Por vía de transporte",
+sinCaminoEn: p => `${p} sin camino en el mapa`,
+compraron: "Países que compraron",
+compraronSub: "Con dato propio: los demás son confidenciales",
+nadaFiltros: "Nada con estos filtros.",
+cols: ["País", "Millones de dólares", "% del total", "Camino principal"],
+sinCamino: "Sin camino dibujado",
+enAvion: s => `En avión desde ${s}`,
+porTierra: d => `Por tierra, por ${d}`,
+porMar: (a, b) => `Por mar, de ${a} a ${b}`,
+deA: (a, b) => `${a} a ${b}`,
+parteTotal: "Parte del total",
+puesto: "Puesto",
+puestoDe: (i, n) => `${i} de ${n}`,
+paso: "Paso de frontera",
+aeropuerto: "Aeropuerto de salida",
+pasoEn: anio => `Pasó en ${anio}`,
+cruza: "Cruza por",
+saleDe: "Sale de",
+llegaA: "Llega a",
+distancia: "Distancia simulada",
+lleva: "Qué lleva",
+cosecha: {
+nombre: {106: "cereales", 107: "semillas oleaginosas"},
+sub: (que, camp, anio) => `${que.charAt(0).toUpperCase() + que.slice(1)}, campaña ${camp}, la que termina en ${anio}. Es lo cosechado, no lo exportado`,
+cargando: "Cargando la cosecha por departamento.",
+falla: "No se pudo cargar la cosecha por departamento. La tabla se puede descargar abajo.",
+sinCampania: anio => `No hay una campaña cosechada para ${anio}.`,
+frase: (camp, ton, que, n, provs, mitad, deProvs) => `En la campaña ${camp} se cosecharon ${ton} de ${que} en ${n} departamentos. `
++ (provs.length < 2 ? "" : `Por provincia, ${provs[0][0]} reunió el ${provs[0][1]} de la cosecha del país${provs.length > 2 ? `, ${provs[1][0]} el ${provs[1][1]}` : ""} ${yE(provs[provs.length - 1][0])} el ${provs[provs.length - 1][1]}. `)
++ `La mitad se cosechó en ${mitad} departamentos, de ${enLista(deProvs)}.`,
+caption: (que, camp) => `Cosecha de ${que} por departamento, campaña ${camp}`,
+cols: ["Departamento", "Provincia", "Toneladas", "% del país"],
+sinDep: "Sin departamento informado",
+sinDepDe: prov => `${prov}, sin departamento informado`,
+dep: (d, prov) => `${d} (${prov})`,
+leyenda: "Parte de la cosecha del país:",
+tramos: ["Menos de 0,25%", "0,25% a 0,5%", "0,5% a 1%", "1% a 2%", "2% o más"],
+deProv: prov => `Departamento de ${prov}`,
+en: camp => `Cosechado en ${camp}`,
+parte: "Parte del país",
+nota: (que, puerto) => `Es lo cosechado, no lo exportado.${puerto ? ` Por mar, ${{cereales: "los", "semillas oleaginosas": "las"}[que]} ${que} salen sobre todo por ${puerto}.` : ""} Nadie publica por qué puerto sale la cosecha de cada departamento.`,
+tip: (ton, que) => `${ton} de ${que}`,
+tipParte: (p, camp) => `${p} de la cosecha del país, ${camp}`
+},
+verTabla: "Ver tabla",
+ocultarTabla: "Ocultar tabla",
+reproducir: "Reproducir",
+pausa: "Pausa",
+mover: "Poner en movimiento",
+quieto: "Pausar el movimiento",
+oceanos: ["Océano Atlántico", "Océano Pacífico", "Océano Índico"],
+gestos: {windows: "Para acercar, Ctrl y la rueda del mouse", mac: "Para acercar, ⌘ y la rueda del mouse", celular: "Para mover el mapa, dos dedos"},
+cargando: "Cargando los datos.",
+falla: "No se pudieron cargar los datos."
+};
+const H = document.documentElement.lang === "en" ? window.DATINA_HERR?.usar("rutas", ES) : {TX: ES, dato: s => s, RAIZ: ""};
 const raiz = document.getElementById("rt");
 if (!raiz) return;
 const $ = id => document.getElementById(id);
+if (!H) { raiz.removeAttribute("aria-busy"); $("rt-falla").hidden = false; $("rt-estado").textContent = ""; return; }
+const {TX, dato, RAIZ} = H;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const dec = (v, n) => (Math.round(v * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});
-const pct = v => dec(v, 1).replace(/,0$/, "") + "%";
-const plata = v => v >= 1000 ? `${dec(v / 1000, 1)} mil millones de dólares` : v >= 10 ? `${dec(v, 0)} millones de dólares` : `${dec(v, 1)} millones de dólares`;
-const corto = v => v >= 1000 ? `US$ ${dec(v / 1000, 1)} mil M` : `US$ ${dec(v, v >= 10 ? 0 : 1)} M`;
+const dec = (v, n) => (Math.round(v * 10 ** n + 1e-9) / 10 ** n).toLocaleString(TX.idioma, {minimumFractionDigits: n, maximumFractionDigits: n});
+const pct = v => dec(v, 1).replace(/[.,]0$/, "") + "%";
+const plata = v => v >= 1000 ? TX.plata.miles(dec(v / 1000, 1)) : TX.plata.millones(dec(v, v >= 10 ? 0 : 1));
+const corto = v => v >= 1000 ? TX.corto.miles(dec(v / 1000, 1)) : TX.corto.millones(dec(v, v >= 10 ? 0 : 1));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const tono = (c, ...a) => window.tono ? window.tono(c, ...a) : c;
 const VIAS = ["mar", "tierra", "avión"];
-const NOMBRE_VIA = {mar: "Por mar", tierra: "Por tierra", "avión": "En avión"};
 const COLOR = {mar: css("--rt-mar"), tierra: css("--rt-tierra"), "avión": css("--rt-avion")};
 const TOP = 10;
 const MUNDO = [[-126, -56], [152, 66]], AIRE = {top: 8, bottom: 64, left: 8, right: 56};
@@ -27,31 +143,15 @@ const EMOJI = {101: "🐴", 102: "🦐", 103: "🍯", 104: "🥕", 105: "🍋", 
 405: "💡", 499: "🏭"};
 const emojiDe = c => (flujo === "imp" ? EMOJI_IMP : flujo === "ser" ? EMOJI_SER : EMOJI)[c] || "📦";
 const emoji = c => `<span class="rt-emoji" aria-hidden="true">${emojiDe(c)}</span>`;
-const bandera = c => D.banderas.includes(c) ? `<img class="rt-flag" src="${raiz.dataset.banderas}${c.toLowerCase()}.svg" alt="" width="20" height="20">`
+const bandera = c => D.banderas.includes(c) ? `<img class="rt-flag" src="${RAIZ}${raiz.dataset.banderas}${c.toLowerCase()}.svg" alt="" width="20" height="20">`
 : `<span class="rt-flag rt-flag-sin" aria-hidden="true"></span>`;
 const EMOJI_IMP = {111: "🌾", 112: "🍎", 121: "🫙", 122: "🥫", 210: "🪨", 220: "🧪", 310: "🔥", 320: "⛽", 410: "🏗️", 420: "⚙️", 510: "🚗", 521: "🚜", 522: "🛵",
 530: "🔩", 610: "📺", 620: "👕", 630: "💊", u1: "🏗️", u2: "🧪", u3: "⛽", u4: "⚙️", u5: "🛍️", u6: "🚗"};
 const EMOJI_SER = {1: "🏭", 2: "🔧", 3: "🚢", 4: "🧳", 5: "🏗️", 6: "🛡️", 7: "🏦", 8: "📜", 9: "💻", 10: "💼", 11: "🎬", 12: "🏛️", otro: "🔒"};
-const TXT = {
-exp: {nombre: "exportaciones", todo: "Todas las exportaciones", verbo: "exportó", hecho: "Exportado", lo: "lo exportado", socio: "destino", Socio: "Principal destino",
-Prod: "Principal producto", prods: "Principales productos", socios: "Principales destinos", pais: "País de destino", compro: "Compró", porDonde: "Por dónde sale",
-que: "Qué compra", nodo: "Puerto de salida", salio: "Salió", adonde: "Adónde va", queAca: "Qué sale por acá", buscar: "Buscar un producto", prod: "Producto",
-llega: "Llega a", tabla: "Exportaciones", porPais: "por país de destino", sinPais: "salió sin país informado (lo que el INDEC publica como confidencial)",
-fuera: "va a países fuera de la tabla de destinos o sin un camino que se pueda dibujar"},
-imp: {nombre: "importaciones", todo: "Todas las importaciones", verbo: "importó", hecho: "Importado", lo: "lo importado", socio: "origen", Socio: "Principal origen",
-Prod: "Principal categoría", prods: "Principales categorías", socios: "Principales orígenes", pais: "País de origen", compro: "Le vendió", porDonde: "Por dónde entra",
-que: "Qué vende", nodo: "Puerto de entrada", salio: "Entró", adonde: "De dónde viene", queAca: "Qué entra por acá", buscar: "Buscar una categoría", prod: "Categoría",
-llega: "Sale de", tabla: "Importaciones", porPais: "por país de origen", sinPais: "llegó sin país informado",
-fuera: "viene de países fuera de la tabla de destinos (como Japón o Taiwán) o no tiene categoría"},
-ser: {nombre: "exportaciones de servicios", todo: "Todos los servicios", verbo: "vendió en servicios", hecho: "Vendido en servicios", lo: "lo vendido",
-socio: "comprador", Socio: "Principal comprador", Prod: "Principal servicio", prods: "Principales servicios", socios: "Principales compradores",
-pais: "País que compra", compro: "Compró", que: "Qué compra", buscar: "Buscar un servicio", prod: "Servicio", tabla: "Exportaciones de servicios",
-porPais: "por país", sinPais: "no tiene país informado (país confidencial, indeterminado, regiones u organismos internacionales)"}
-};
-const CORTO_RUBRO = {pp: "Primarios", moa: "Agroindustria", moi: "Industria", ce: "Energía"};
 let flujo = "exp";
-const T = () => TXT[flujo];
+const T = () => TX.flujos[flujo];
 const sinAvion = s => s.replace(" (avión)", "");
+const pais = c => dato(D.paises[c]), puerto = c => dato(D.puertos[c]), lugarSalida = s => TX.salida[s] || sinAvion(s);
 const emojiSalida = id => D.pasos[id] ? "🛂" : id.includes("avión") ? "🛫" : "⚓";
 const REDUCIR_MOV = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CELULAR = matchMedia("(max-width: 767px)");
@@ -59,18 +159,17 @@ let D = null, mapa = null, jugando = null;
 const DATOS = {};
 const estado = {anio: 0, rubro: "", sub: "", vias: new Set(VIAS), sel: null, capas: {vehiculos: true, salidas: true, etiquetas: true, secundarias: true}};
 let vista = null;
-const COSECHA = {106: ["cereales", "los cereales"], 107: ["semillas oleaginosas", "las semillas oleaginosas"]};
+const COSECHA = TX.cosecha.nombre;
 const CORTES_COS = [0.25, 0.5, 1, 2];
 const tramoCos = p => CORTES_COS.filter(c => p >= c).length;
 const colorCos = p => css(`--rt-cos-${tramoCos(p) + 1}`);
 let C = null, cosechaPedida = false;
 const conCosecha = () => flujo === "exp" && !!COSECHA[estado.sub];
-const toneladas = t => t >= 1e6 ? `${dec(t / 1e6, 1)} millones de toneladas` : t >= 1e3 ? `${dec(t / 1e3, 0)} mil toneladas` : `${dec(t, 0)} toneladas`;
-const milT = t => `${dec(t / 1e3, 0)} mil t`;
-const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
-const enLista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + yE(a[a.length - 1]);
+const toneladas = t => t >= 1e6 ? TX.toneladas.millones(dec(t / 1e6, 1)) : t >= 1e3 ? TX.toneladas.miles(dec(t / 1e3, 0)) : TX.toneladas.una(dec(t, 0));
+const milT = t => TX.toneladas.corto(dec(t / 1e3, 0));
 const sinDep = c => c.endsWith("000");
-const nombreDep = c => C && C.deps[c] ? (sinDep(c) ? `${C.deps[c][1]}, sin departamento informado` : `${C.deps[c][0]} (${C.deps[c][1]})`) : c;
+const provDe = c => dato(C.deps[c][1]);
+const nombreDep = c => C && C.deps[c] ? (sinDep(c) ? TX.cosecha.sinDepDe(provDe(c)) : TX.cosecha.dep(C.deps[c][0], provDe(c))) : c;
 function cosechaDe() {
 const l = C && conCosecha() && C.cosecha[estado.sub] && C.cosecha[estado.sub][estado.anio];
 return l ? {l, tot: l.reduce((s, x) => s + x[1], 0), camp: C.campanias[estado.anio], de: new Map(l)} : null;
@@ -78,24 +177,23 @@ return l ? {l, tot: l.reduce((s, x) => s + x[1], 0), camp: C.campanias[estado.an
 function pedirCosecha() {
 if (cosechaPedida) return;
 cosechaPedida = true;
-fetch(raiz.dataset.cosecha).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+fetch(RAIZ + raiz.dataset.cosecha).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
 .then(d => { C = d; pintarCosecha(); if (mapa) mapa.cosecha(); })
 .catch(() => { C = false; pintarCosecha(); });
 }
 function pintarCosecha() {
-const si = conCosecha(), k = si ? cosechaDe() : null, que = si ? COSECHA[estado.sub] : null;
+const si = conCosecha(), k = si ? cosechaDe() : null, que = si ? COSECHA[estado.sub] : null, tx = TX.cosecha;
 $("rt-cosecha").hidden = !si;
 $("rt-cos-ver").hidden = true;
 if (!si) return;
 if (C === null) pedirCosecha();
-$("rt-cos-sub").textContent = k ? `${que[0].charAt(0).toUpperCase() + que[0].slice(1)}, campaña ${k.camp}, la que termina en ${estado.anio}. Es lo cosechado, no lo exportado` : "";
+$("rt-cos-sub").textContent = k ? tx.sub(que, k.camp, estado.anio) : "";
 $("rt-cos-ley").hidden = !k;
 if (!k) {
 $("rt-cos-lista").innerHTML = "";
 $("rt-cos-ver-tabla").hidden = true; $("rt-cos-tabla-caja").hidden = true;
-$("rt-cos-ver-tabla").setAttribute("aria-expanded", "false"); $("rt-cos-ver-tabla").textContent = "Ver tabla";
-$("rt-cos-frase").textContent = C === null ? "Cargando la cosecha por departamento." : C === false ? "No se pudo cargar la cosecha por departamento. La tabla se puede descargar abajo."
-: `No hay una campaña cosechada para ${estado.anio}.`;
+$("rt-cos-ver-tabla").setAttribute("aria-expanded", "false"); $("rt-cos-ver-tabla").textContent = TX.verTabla;
+$("rt-cos-frase").textContent = C === null ? tx.cargando : C === false ? tx.falla : tx.sinCampania(estado.anio);
 return;
 }
 const porProv = new Map();
@@ -106,16 +204,13 @@ while (n < k.l.length && ac < k.tot / 2) ac += k.l[n++][1];
 const enMitad = new Set(k.l.slice(0, n).map(([c]) => C.deps[c][1]));
 const provs = provOrden.map(([p]) => p).filter(p => enMitad.has(p));
 const conDep = k.l.filter(([c]) => !sinDep(c)).length;
-const pp = provOrden.slice(0, 3).map(([p, t]) => `${p} el ${pct(100 * t / k.tot)}`);
-const frProv = pp.length < 2 ? "" : `Por provincia, ${pp[0].replace(" el ", " reunió el ")} de la cosecha del país${pp.length > 2 ? ", " + pp[1] : ""} ${yE(pp[pp.length - 1])}. `;
-$("rt-cos-frase").textContent = `En la campaña ${k.camp} se cosecharon ${toneladas(k.tot)} de ${que[0]} en ${conDep} departamentos. ${frProv}`
-+ `La mitad se cosechó en ${n} departamentos, de ${enLista(provs)}.`;
-$("rt-cos-tabla").innerHTML = `<caption class="solo-lector">Cosecha de ${esc(que[0])} por departamento, campaña ${esc(k.camp)}</caption>`
-+ `<thead><tr><th scope="col">Departamento</th><th scope="col">Provincia</th><th scope="col" class="n">Toneladas</th><th scope="col" class="n">% del país</th></tr></thead><tbody>`
-+ k.l.map(([c, t]) => `<tr><th scope="row">${esc(sinDep(c) ? "Sin departamento informado" : C.deps[c][0])}</th><td>${esc(C.deps[c][1])}</td><td class="n">${dec(t, 0)}</td><td class="n">${pct(100 * t / k.tot)}</td></tr>`).join("")
+$("rt-cos-frase").textContent = tx.frase(k.camp, toneladas(k.tot), que, conDep, provOrden.slice(0, 3).map(([p, t]) => [dato(p), pct(100 * t / k.tot)]), n, provs.map(dato));
+$("rt-cos-tabla").innerHTML = `<caption class="solo-lector">${esc(tx.caption(que, k.camp))}</caption>`
++ `<thead><tr>${tx.cols.map((n, i) => `<th scope="col"${i > 1 ? ' class="n"' : ""}>${n}</th>`).join("")}</tr></thead><tbody>`
++ k.l.map(([c, t]) => `<tr><th scope="row">${esc(sinDep(c) ? tx.sinDep : C.deps[c][0])}</th><td>${esc(provDe(c))}</td><td class="n">${dec(t, 0)}</td><td class="n">${pct(100 * t / k.tot)}</td></tr>`).join("")
 + `</tbody>`;
 $("rt-cos-ver-tabla").hidden = false;
-$("rt-cos-ley").innerHTML = `<span>Parte de la cosecha del país:</span>` + ["Menos de 0,25%", "0,25% a 0,5%", "0,5% a 1%", "1% a 2%", "2% o más"]
+$("rt-cos-ley").innerHTML = `<span>${tx.leyenda}</span>` + tx.tramos
 .map((t, i) => `<span><i style="background:var(--rt-cos-${i + 1})"></i>${t}</span>`).join("");
 const max = k.l[0][1];
 $("rt-cos-lista").innerHTML = k.l.slice(0, TOP).map(([c, t]) => `<li><button type="button"${sinDep(c) ? "" : ` data-dep="${esc(c)}"`}>
@@ -125,7 +220,7 @@ $("rt-cos-lista").innerHTML = k.l.slice(0, TOP).map(([c, t]) => `<li><button typ
       <span class="rt-b-d">${esc(milT(t))}</span></button></li>`).join("");
 }
 const sinPais = f => D.paises[f.pais_cod] === "Sin país informado";
-const nombreSub = c => D.subrubros[c] ? D.subrubros[c][0] : flujo === "imp" ? "Sin categoría informada" : "Sin rubro informado";
+const nombreSub = c => D.subrubros[c] ? dato(D.subrubros[c][0]) : flujo === "imp" ? TX.sinCategoria : TX.sinRubro;
 const viasDe = () => VIAS.filter(m => D.caminos.some(c => c[4] === m));
 function filasDe(anio) {
 return (D.valores[anio] || []).map(([i, v]) => {
@@ -160,11 +255,10 @@ const viaTot = Object.fromEntries(VIAS.map(m => [m, suma(base.filter(f => f.modo
 vista = {base, fs, tot, prev, totBase: suma(base), viaTot, sinCamino: suma(base.filter(f => !f.modo)), destinos, rango, rutas: [...rutas.values()],
 productos: agrupar(fs, f => f.sub || null), corredores, sinPaisTot: suma(fs.filter(sinPais))};
 }
-const nombreFiltro = () => estado.sub ? nombreSub(estado.sub).toLowerCase() : estado.rubro ? D.rubros[estado.rubro].toLowerCase() : "";
-const viasTexto = () => todasLasVias() ? "" : ` (solo ${[...estado.vias].map(m => NOMBRE_VIA[m].toLowerCase()).join(" y ")})`;
-const camino = r => r.m === "avión" ? `En avión desde ${r.s.replace(" (avión)", "")}` : r.m === "tierra" ? `Por tierra, por ${r.d}` : flujo === "imp" ? `Por mar, de ${r.d} a ${r.s}` : `Por mar, de ${r.s} a ${r.d}`;
-const tramo = (s, c, marca) => flujo === "imp" ? `${marca ? `<span>${bandera(c)}${esc(D.paises[c])}</span>` : esc(D.paises[c])} a ${esc(sinAvion(s))}`
-: `${esc(sinAvion(s))} a ${marca ? `<span>${bandera(c)}${esc(D.paises[c])}</span>` : esc(D.paises[c])}`;
+const nombreFiltro = () => estado.sub ? TX.minuscula(nombreSub(estado.sub)) : estado.rubro ? TX.minuscula(dato(D.rubros[estado.rubro])) : "";
+const viasTexto = () => todasLasVias() ? "" : TX.soloVias([...estado.vias].map(m => TX.viaMedio[m]), viasDe().filter(m => estado.vias.has(m)).map(m => TX.viaMedio[m]));
+const camino = r => r.m === "avión" ? TX.enAvion(sinAvion(r.s)) : r.m === "tierra" ? TX.porTierra(r.d) : flujo === "imp" ? TX.porMar(dato(r.d), r.s) : TX.porMar(r.s, dato(r.d));
+const tramo = (s, c) => { const p = `<span>${bandera(c)}${esc(pais(c))}</span>`, q = esc(lugarSalida(s)); return flujo === "imp" ? TX.deA(p, q) : TX.deA(q, p); };
 function pintarVias() {
 const hay = viasDe();
 raiz.querySelector(".rt-vias").hidden = !hay.length || !mapa;
@@ -174,17 +268,17 @@ b.hidden = !hay.includes(m);
 b.setAttribute("aria-pressed", String(estado.vias.has(m)));
 b.querySelector("b").textContent = pct(p);
 if (!b.querySelector(".rt-ico")) b.querySelector("i").innerHTML = icono(m);
-b.setAttribute("aria-label", `${NOMBRE_VIA[m]}: ${pct(p)} de ${T().lo}. ${estado.vias.has(m) ? "Prendido" : "Apagado"}`);
+if (T().via) b.setAttribute("aria-label", T().via(TX.via[m], pct(p), estado.vias.has(m)));
 });
 }
 function opcionesProducto() {
-const subs = Object.entries(D.subrubros).filter(([, [, r]]) => !estado.rubro || r === estado.rubro).sort((a, b) => a[1][0].localeCompare(b[1][0], "es"));
-$("rt-prods").innerHTML = subs.map(([, [n]]) => `<option value="${esc(n)}"></option>`).join("");
+const subs = Object.values(D.subrubros).filter(([, r]) => !estado.rubro || r === estado.rubro).map(([n]) => dato(n)).sort((a, b) => a.localeCompare(b, TX.idioma.slice(0, 2)));
+$("rt-prods").innerHTML = subs.map(n => `<option value="${esc(n)}"></option>`).join("");
 }
 function pintarProducto() {
 const p = $("rt-prod-elegido");
 p.hidden = !estado.sub;
-p.querySelector("span").textContent = estado.sub ? `${T().prod}: ${nombreSub(estado.sub)}` : "";
+p.querySelector("span").textContent = estado.sub ? T().elegido(nombreSub(estado.sub)) : "";
 if (!estado.sub) $("rt-prod").value = "";
 }
 function barras(el, items, total, nombre, marca, attr) {
@@ -192,52 +286,49 @@ const max = items.length ? items[0][1] : 1;
 el.innerHTML = items.length ? items.map(([k, v]) => `<li><button type="button" ${attr}="${esc(k)}">${marca(k)}
       <span class="rt-b-n">${esc(nombre(k))}</span><span class="rt-b-x">${pct(100 * v / total)}</span>
       <span class="rt-b-barra" aria-hidden="true"><i style="width:${(100 * v / max).toFixed(2)}%"></i></span>
-      <span class="rt-b-d">${esc(corto(v))}</span></button></li>`).join("") : `<li class="rt-nada">Nada con estos filtros.</li>`;
+      <span class="rt-b-d">${esc(corto(v))}</span></button></li>`).join("") : `<li class="rt-nada">${TX.nadaFiltros}</li>`;
 }
 const VUELTA = 2 * Math.PI * 19;
 const anillo = (m, p) => `<span class="rt-anillo rt-an-${LETRA[m]}"><span class="rt-an-o"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/>${p > 0 ? `<circle class="v" cx="24" cy="24" r="19"
-    stroke-dasharray="${(VUELTA * p / 100).toFixed(2)} ${VUELTA.toFixed(2)}" transform="rotate(-90 24 24)"/>` : ""}</svg>${icono(m)}</span><span class="rt-an-t"><b>${pct(p)}</b> ${NOMBRE_VIA[m].toLowerCase()}</span></span>`;
+    stroke-dasharray="${(VUELTA * p / 100).toFixed(2)} ${VUELTA.toFixed(2)}" transform="rotate(-90 24 24)"/>` : ""}</svg>${icono(m)}</span><span class="rt-an-t"><b>${pct(p)}</b> ${TX.viaMedio[m]}</span></span>`;
 function pintarTarjetas() {
 const {tot, prev, destinos, productos, corredores, viaTot, totBase, sinCamino} = vista;
 const nombre = nombreFiltro();
 const varia = prev ? (tot / prev - 1) * 100 : null;
 const pd = destinos[0], pp = productos[0];
 const t = T(), hay = viasDe();
-$("rt-mapa-sub").textContent = `${nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : t.todo}, ${estado.anio}. ${hay.length ? "Los caminos son simulados" : "Sin caminos: los servicios no viajan"}`;
+$("rt-mapa-sub").textContent = TX.sub(nombre ? TX.mayuscula(nombre) : t.todo, estado.anio, hay.length > 0);
 $("rt-kpis").innerHTML = `
-      <div class="rt-kpi"><p class="rt-k-tit">${t.hecho} en ${estado.anio}${esc(viasTexto())}</p><p class="rt-k-cifra">${tot ? esc(corto(tot)) : "Sin datos"}</p>
-        <p class="rt-k-sub">${varia == null ? "Primer año de la serie" : `${varia >= 0 ? "+" : "−"}${pct(Math.abs(varia))} frente a ${estado.anio - 1}`}</p></div>
-      ${hay.length ? `<div class="rt-kpi rt-kpi-vias"><p class="rt-k-tit">Por vía de transporte</p><p class="rt-k-anillos">${hay.map(m => anillo(m, totBase ? 100 * viaTot[m] / totBase : 0)).join("")}</p>
-        ${sinCamino ? `<p class="rt-k-sub">${pct(100 * sinCamino / totBase)} sin camino en el mapa</p>` : ""}</div>`
-: `<div class="rt-kpi"><p class="rt-k-tit">Países que compraron</p><p class="rt-k-cifra">${destinos.length}</p><p class="rt-k-sub">Con dato propio: los demás son confidenciales</p></div>`}
-      <div class="rt-kpi"><p class="rt-k-tit">${t.Socio}</p><p class="rt-k-cifra rt-k-txt">${pd ? `${bandera(pd[0])}<span>${esc(D.paises[pd[0]])}</span>` : "Sin datos"}</p>
-        <p class="rt-k-sub">${pd ? `${pct(100 * pd[1] / tot)} de ${t.lo}${nombre ? " en " + esc(nombre) : ""}` : ""}</p></div>
-      <div class="rt-kpi"><p class="rt-k-tit">${t.Prod}</p><p class="rt-k-cifra rt-k-txt">${pp ? `${emoji(pp[0])}<span>${esc(nombreSub(pp[0]))}</span>` : "Sin datos"}</p>
-        <p class="rt-k-sub">${pp ? `${pct(100 * pp[1] / tot)} de ${t.lo}` : ""}</p></div>`;
+      <div class="rt-kpi"><p class="rt-k-tit">${esc(t.hecho(estado.anio, viasTexto()))}</p><p class="rt-k-cifra">${tot ? esc(corto(tot)) : TX.sinDatos}</p>
+        <p class="rt-k-sub">${varia == null ? TX.primerAnio : TX.frente((varia >= 0 ? "+" : "−") + pct(Math.abs(varia)), estado.anio - 1)}</p></div>
+      ${hay.length ? `<div class="rt-kpi rt-kpi-vias"><p class="rt-k-tit">${TX.porVia}</p><p class="rt-k-anillos">${hay.map(m => anillo(m, totBase ? 100 * viaTot[m] / totBase : 0)).join("")}</p>
+        ${sinCamino ? `<p class="rt-k-sub">${TX.sinCaminoEn(pct(100 * sinCamino / totBase))}</p>` : ""}</div>`
+: `<div class="rt-kpi"><p class="rt-k-tit">${TX.compraron}</p><p class="rt-k-cifra">${destinos.length}</p><p class="rt-k-sub">${TX.compraronSub}</p></div>`}
+      <div class="rt-kpi"><p class="rt-k-tit">${t.Socio}</p><p class="rt-k-cifra rt-k-txt">${pd ? `${bandera(pd[0])}<span>${esc(pais(pd[0]))}</span>` : TX.sinDatos}</p>
+        <p class="rt-k-sub">${pd ? esc(t.parte(pct(100 * pd[1] / tot), nombre)) : ""}</p></div>
+      <div class="rt-kpi"><p class="rt-k-tit">${t.Prod}</p><p class="rt-k-cifra rt-k-txt">${pp ? `${emoji(pp[0])}<span>${esc(nombreSub(pp[0]))}</span>` : TX.sinDatos}</p>
+        <p class="rt-k-sub">${pp ? esc(t.parte(pct(100 * pp[1] / tot), "")) : ""}</p></div>`;
 $("rt-dest-tit").textContent = t.socios;
 $("rt-prod-tit").textContent = t.prods;
 $("rt-corr-tit").closest("section").hidden = !hay.length;
-barras($("rt-destinos"), destinos.slice(0, TOP), tot, c => D.paises[c], bandera, "data-pais");
+barras($("rt-destinos"), destinos.slice(0, TOP), tot, pais, bandera, "data-pais");
 barras($("rt-productos"), productos.slice(0, TOP), tot, nombreSub, emoji, "data-sub");
 const cmax = corredores.length ? corredores[0][1] : 1;
 $("rt-corredores").innerHTML = corredores.length ? corredores.slice(0, TOP).map(([k, v]) => {
 const [s, c, m] = k.split("|"), lider = agrupar(vista.fs.filter(f => f.salida === s && f.pais_cod === c && f.modo === m), f => f.sub)[0];
-return `<li><button type="button" data-corr="${esc(k)}">${sello(m)}<span class="rt-c-ruta">${tramo(s, c, true)}</span>
-        <span class="rt-c-v">${esc(corto(v))}</span><span class="rt-c-prod"><span class="solo-lector">${NOMBRE_VIA[m]}.</span> ${lider ? `${emoji(lider[0])} ${esc(nombreSub(lider[0]))}` : ""}</span>
+return `<li><button type="button" data-corr="${esc(k)}">${sello(m)}<span class="rt-c-ruta">${tramo(s, c)}</span>
+        <span class="rt-c-v">${esc(corto(v))}</span><span class="rt-c-prod"><span class="solo-lector">${TX.via[m]}.</span> ${lider ? `${emoji(lider[0])} ${esc(nombreSub(lider[0]))}` : ""}</span>
         <span class="rt-c-barra rt-an-${LETRA[m]}" aria-hidden="true"><i style="width:${(100 * v / cmax).toFixed(2)}%"></i></span></button></li>`;
-}).join("") : `<li class="rt-nada">Nada con estos filtros.</li>`;
+}).join("") : `<li class="rt-nada">${TX.nadaFiltros}</li>`;
 const sp = vista.sinPaisTot, dib = suma(vista.fs.filter(f => f.modo));
-const unidad = flujo === "imp" ? " (con el flete y el seguro)" : "";
-$("rt-frase").textContent = !tot ? `No hay ${t.nombre} con estos filtros en ${estado.anio}.` :
-`En ${estado.anio} la Argentina ${t.verbo} ${plata(tot)}${unidad}${nombre ? " en " + nombre : ""}${viasTexto()}. ` + (pd ? `El ${t.socio === "comprador" ? "primer comprador" : "primer " + t.socio} fue ${D.paises[pd[0]]}, con ${pct(100 * pd[1] / tot)} del total. ` : "") +
-(hay.length ? `El mapa dibuja el ${pct(100 * dib / tot)}` + (sp ? `: el ${pct(100 * sp / tot)} ${t.sinPais} y el resto ${t.fuera}.` : ".")
-: sp ? `El ${pct(100 * sp / tot)} ${t.sinPais}.` : "");
-const col = hay.length ? `<th scope="col">Camino principal</th>` : "";
-$("rt-tabla").innerHTML = `<caption class="solo-lector">${t.tabla}${nombre ? " de " + esc(nombre) : ""} ${t.porPais}, ${estado.anio}</caption>` +
-`<thead><tr><th scope="col">País</th><th scope="col" class="n">Millones de dólares</th><th scope="col" class="n">% del total</th>${col}</tr></thead><tbody>` +
+$("rt-frase").textContent = !tot ? t.nada(estado.anio) : t.total(estado.anio, plata(tot), nombre, viasTexto()) + (pd ? t.primero(pais(pd[0]), pct(100 * pd[1] / tot)) : "")
++ (sp ? t.sinPais(pct(100 * dib / tot), pct(100 * sp / tot)) : hay.length ? TX.dibuja(pct(100 * dib / tot)) : "");
+const cols = hay.length ? TX.cols : TX.cols.slice(0, 3);
+$("rt-tabla").innerHTML = `<caption class="solo-lector">${esc(t.tabla(nombre, estado.anio))}</caption>` +
+`<thead><tr>${cols.map((n, i) => `<th scope="col"${i === 1 || i === 2 ? ' class="n"' : ""}>${n}</th>`).join("")}</tr></thead><tbody>` +
 destinos.map(([c, v]) => { const r = vista.rutas.filter(x => x.c === c).sort((a, b) => b.v - a.v)[0];
-return `<tr><th scope="row">${esc(D.paises[c])}</th><td class="n">${dec(v, 1)}</td><td class="n">${pct(100 * v / tot)}</td>${hay.length ? `<td>${r ? esc(camino(r)) : "Sin camino dibujado"}</td>` : ""}</tr>`; }).join("") +
-(sp ? `<tr><th scope="row">Sin país informado</th><td class="n">${dec(sp, 1)}</td><td class="n">${pct(100 * sp / tot)}</td>${hay.length ? "<td>Sin camino dibujado</td>" : ""}</tr>` : "") + `</tbody>`;
+return `<tr><th scope="row">${esc(pais(c))}</th><td class="n">${dec(v, 1)}</td><td class="n">${pct(100 * v / tot)}</td>${hay.length ? `<td>${esc(r ? camino(r) : TX.sinCamino)}</td>` : ""}</tr>`; }).join("") +
+(sp ? `<tr><th scope="row">${TX.sinPaisInformado}</th><td class="n">${dec(sp, 1)}</td><td class="n">${pct(100 * sp / tot)}</td>${hay.length ? `<td>${TX.sinCamino}</td>` : ""}</tr>` : "") + `</tbody>`;
 $("rt-vacio").hidden = tot > 0;
 }
 function lista(items, nombre, total, marca) {
@@ -249,34 +340,34 @@ const cabFicha = (marca, que, tit) => `<div class="rt-f-cab">${marca}<div><h3 id
 function fichaHTML(sel) {
 const fs = vista.fs, tot = vista.tot || 1;
 if (sel.tipo === "dep") {
-const k = cosechaDe(), i = k.l.findIndex(([c]) => c === sel.id), t = k.l[i][1], p = 100 * t / k.tot, que = COSECHA[estado.sub];
+const k = cosechaDe(), i = k.l.findIndex(([c]) => c === sel.id), t = k.l[i][1], p = 100 * t / k.tot, tx = TX.cosecha;
 const sale = agrupar(fs.filter(f => f.modo === "mar"), f => f.salida)[0];
-return cabFicha(emoji(estado.sub), `Departamento de ${C.deps[sel.id][1]}`, C.deps[sel.id][0])
-+ datosFicha([[`Cosechado en ${k.camp}`, toneladas(t)], ["Parte del país", pct(p)], ["Puesto", `${i + 1} de ${k.l.length}`]]) + parte(p)
-+ `<p class="rt-f-nota">Es lo cosechado, no lo exportado.${sale ? ` Por mar, ${que[1]} salen sobre todo por ${esc(sinAvion(sale[0]))}.` : ""} Nadie publica por qué puerto sale la cosecha de cada departamento.</p>`;
+return cabFicha(emoji(estado.sub), tx.deProv(provDe(sel.id)), C.deps[sel.id][0])
++ datosFicha([[tx.en(k.camp), toneladas(t)], [tx.parte, pct(p)], [TX.puesto, TX.puestoDe(i + 1, k.l.length)]]) + parte(p)
++ `<p class="rt-f-nota">${esc(tx.nota(COSECHA[estado.sub], sale ? sinAvion(sale[0]) : ""))}</p>`;
 }
 if (sel.tipo === "pais") {
 const de = fs.filter(f => f.pais_cod === sel.id), v = suma(de), p = 100 * v / tot;
 const t = T();
-return cabFicha(bandera(sel.id), t.pais, D.paises[sel.id])
-+ datosFicha([[`${t.compro} en ${estado.anio}`, corto(v)], ["Parte del total", pct(p)], ["Puesto", vista.rango.has(sel.id) ? `${vista.rango.get(sel.id)} de ${vista.destinos.length}` : ""], t.llega ? [t.llega, D.puertos[sel.id] || ""] : null]) + parte(p)
-+ (viasDe().length ? `<h4>${t.porDonde}</h4>${lista(agrupar(de, f => f.modo ? `${f.modo}|${f.modo === "tierra" ? f.destino : sinAvion(f.salida)}` : "|Sin camino dibujado").slice(0, 5), k => k.split("|")[1], v || 1, k => k[0] === "|" ? "" : sello(k.split("|")[0]))}` : "")
+return cabFicha(bandera(sel.id), t.pais, pais(sel.id))
++ datosFicha([[t.compro(estado.anio), corto(v)], [TX.parteTotal, pct(p)], [TX.puesto, vista.rango.has(sel.id) ? TX.puestoDe(vista.rango.get(sel.id), vista.destinos.length) : ""], t.llega ? [t.llega, puerto(sel.id) || ""] : null]) + parte(p)
++ (viasDe().length ? `<h4>${t.porDonde}</h4>${lista(agrupar(de, f => f.modo ? `${f.modo}|${f.modo === "tierra" ? f.destino : sinAvion(f.salida)}` : "|" + TX.sinCamino).slice(0, 5), k => k.split("|")[1], v || 1, k => k[0] === "|" ? "" : sello(k.split("|")[0]))}` : "")
 + `<h4>${t.que}</h4>${lista(agrupar(de, f => f.sub || null).slice(0, 5), nombreSub, v || 1, emoji)}`;
 }
 if (sel.tipo === "salida") {
 const de = fs.filter(f => f.modo && salidaDe(f) === sel.id || (f.modo === "tierra" && f.destino === sel.id)), v = suma(de), p = 100 * v / tot;
 const t = T();
-return cabFicha(`<span class="rt-emoji" aria-hidden="true">${emojiSalida(sel.id)}</span>`, D.pasos[sel.id] ? "Paso de frontera" : sel.id.includes("avión") ? "Aeropuerto de salida" : t.nodo, sinAvion(sel.id))
-+ datosFicha([[`${t.salio} en ${estado.anio}`, corto(v)], ["Parte del total", pct(p)]]) + parte(p)
-+ `<h4>${t.adonde}</h4>${lista(agrupar(de, f => f.pais_cod).slice(0, 5), c => D.paises[c], v || 1, bandera)}
+return cabFicha(`<span class="rt-emoji" aria-hidden="true">${emojiSalida(sel.id)}</span>`, D.pasos[sel.id] ? TX.paso : sel.id.includes("avión") ? TX.aeropuerto : t.nodo, sinAvion(sel.id))
++ datosFicha([[t.salio(estado.anio), corto(v)], [TX.parteTotal, pct(p)]]) + parte(p)
++ `<h4>${t.adonde}</h4>${lista(agrupar(de, f => f.pais_cod).slice(0, 5), pais, v || 1, bandera)}
         <h4>${t.queAca}</h4>${lista(agrupar(de, f => f.sub || null).slice(0, 5), nombreSub, v || 1, emoji)}`;
 }
 const de = sel.tipo === "linea" ? fs.filter(f => f.linea === sel.id) : fs.filter(f => `${f.salida}|${f.pais_cod}|${f.modo}` === sel.id);
 const v = suma(de), f0 = de[0] || {}, p = 100 * v / tot, km = f0.linea && D.km[f0.linea];
-const imp = flujo === "imp", tit = imp ? `${D.paises[f0.pais_cod] || ""} a ${sinAvion(f0.salida || "")}` : `${sinAvion(f0.salida || "")} a ${D.paises[f0.pais_cod] || ""}`;
-return cabFicha(f0.modo ? sello(f0.modo) : "", `Ruta ${f0.modo ? NOMBRE_VIA[f0.modo].toLowerCase() : ""}`, tit)
-+ datosFicha([[`Pasó en ${estado.anio}`, corto(v)], ["Parte del total", pct(p)], f0.modo === "tierra" ? ["Cruza por", f0.destino] : [imp ? "Sale de" : "Llega a", D.puertos[f0.pais_cod] || D.paises[f0.pais_cod]], km ? ["Distancia simulada", `${dec(km, 0)} km`] : null]) + parte(p)
-+ `<h4>Qué lleva</h4>${lista(agrupar(de, f => f.sub || null).slice(0, 5), nombreSub, v || 1, emoji)}`;
+const imp = flujo === "imp", lugar = [pais(f0.pais_cod) || "", lugarSalida(f0.salida || "")], tit = imp ? TX.deA(...lugar) : TX.deA(lugar[1], lugar[0]);
+return cabFicha(f0.modo ? sello(f0.modo) : "", TX.ruta[f0.modo || ""], tit)
++ datosFicha([[TX.pasoEn(estado.anio), corto(v)], [TX.parteTotal, pct(p)], f0.modo === "tierra" ? [TX.cruza, f0.destino] : [imp ? TX.saleDe : TX.llegaA, puerto(f0.pais_cod) || pais(f0.pais_cod)], km ? [TX.distancia, TX.km(dec(km, 0))] : null]) + parte(p)
++ `<h4>${TX.lleva}</h4>${lista(agrupar(de, f => f.sub || null).slice(0, 5), nombreSub, v || 1, emoji)}`;
 }
 function abrirFicha(sel, desdeTeclado) {
 estado.sel = sel;
@@ -372,8 +463,7 @@ container: "rt-lienzo", attributionControl: {compact: true, customAttribution: "
 style: {version: 8, sources: {}, layers: [{id: "oceano", type: "background", paint: {"background-color": fondo}}]},
 bounds: MUNDO, fitBoundsOptions: {padding: AIRE}, minZoom: 0, maxZoom: 7, dragRotate: false, pitchWithRotate: false, touchPitch: false,
 cooperativeGestures: true, renderWorldCopies: true,
-locale: {"CooperativeGesturesHandler.WindowsHelpText": "Para acercar, Ctrl y la rueda del mouse", "CooperativeGesturesHandler.MacHelpText": "Para acercar, ⌘ y la rueda del mouse",
-"CooperativeGesturesHandler.MobileHelpText": "Para mover el mapa, dos dedos"}
+locale: {"CooperativeGesturesHandler.WindowsHelpText": TX.gestos.windows, "CooperativeGesturesHandler.MacHelpText": TX.gestos.mac, "CooperativeGesturesHandler.MobileHelpText": TX.gestos.celular}
 });
 m.touchZoomRotate.disableRotation();
 const vacio = {type: "FeatureCollection", features: []};
@@ -403,9 +493,9 @@ paint: {"circle-radius": 21, "circle-color": ["match", ["get", "m"], "tierra", C
 m.addLayer({id: "flota", type: "symbol", source: "flota", layout: {"icon-image": ["concat", "v-", ["get", "m"]], "icon-allow-overlap": true, "icon-ignore-placement": true,
 "icon-size": ["interpolate", ["linear"], ["zoom"], 0, ["case", ["==", ["get", "s"], 1], 1, 0.74], 3, ["case", ["==", ["get", "s"], 1], 1.2, 1]]},
 paint: {"icon-opacity": ["get", "o"]}});
-for (const [n, p] of [["Océano Atlántico", [-47, 35]], ["Océano Pacífico", [-103, -48]], ["Océano Índico", [84, -33]]]) {
+for (const [i, p] of [[-47, 35], [-103, -48], [84, -33]].entries()) {
 const el = document.createElement("span");
-el.className = "rt-oceano"; el.textContent = n; el.setAttribute("aria-hidden", "true");
+el.className = "rt-oceano"; el.textContent = TX.oceanos[i]; el.setAttribute("aria-hidden", "true");
 nombres.push(new maplibregl.Marker({element: el, opacityWhenCovered: "0"}).setLngLat(p).addTo(m));
 }
 listo = true;
@@ -463,13 +553,13 @@ return {tipo: "linea", id: p.k};
 const tipHTML = sel => {
 if (sel.tipo === "dep") {
 const k = cosechaDe(), t = k && k.de.get(sel.id);
-return t ? `<strong>${esc(nombreDep(sel.id))}</strong><span>${esc(toneladas(t))} de ${esc(COSECHA[estado.sub][0])}</span><span>${pct(100 * t / k.tot)} de la cosecha del país, ${esc(k.camp)}</span>` : "";
+return t ? `<strong>${esc(nombreDep(sel.id))}</strong><span>${esc(TX.cosecha.tip(toneladas(t), COSECHA[estado.sub]))}</span><span>${esc(TX.cosecha.tipParte(pct(100 * t / k.tot), k.camp))}</span>` : "";
 }
-if (sel.tipo === "pais") { const v = suma(vista.fs.filter(f => f.pais_cod === sel.id)); return `<strong>${bandera(sel.id)}${esc(D.paises[sel.id])}</strong><span>${esc(corto(v))}, ${pct(100 * v / (vista.tot || 1))}</span>`; }
-if (sel.tipo === "salida") return `<strong>${emojiSalida(sel.id)} ${esc(sinAvion(sel.id))}</strong><span>Tocá para ver ${T().queAca.toLowerCase()}</span>`;
+if (sel.tipo === "pais") { const v = suma(vista.fs.filter(f => f.pais_cod === sel.id)); return `<strong>${bandera(sel.id)}${esc(pais(sel.id))}</strong><span>${esc(corto(v))}, ${pct(100 * v / (vista.tot || 1))}</span>`; }
+if (sel.tipo === "salida") return `<strong>${emojiSalida(sel.id)} ${esc(sinAvion(sel.id))}</strong><span>${T().toca}</span>`;
 const r = vista.rutas.find(x => x.k === sel.id);
 const lider = r && [...r.prods].sort((a, b) => b[1] - a[1])[0];
-return r ? `<strong>${bandera(r.c)}${esc(D.paises[r.c])}</strong><span>${esc(camino(r))}</span><span>${esc(corto(r.v))}, ${pct(100 * r.v / (vista.tot || 1))}</span>${lider && lider[0] ? `<span>${emojiDe(lider[0])} ${esc(nombreSub(lider[0]))}</span>` : ""}` : "";
+return r ? `<strong>${bandera(r.c)}${esc(pais(r.c))}</strong><span>${esc(camino(r))}</span><span>${esc(corto(r.v))}, ${pct(100 * r.v / (vista.tot || 1))}</span>${lider && lider[0] ? `<span>${emojiDe(lider[0])} ${esc(nombreSub(lider[0]))}</span>` : ""}` : "";
 };
 m.on("mousemove", e => {
 if (!listo) return;
@@ -522,7 +612,7 @@ const k = cosechaDe();
 if (k && !deptos) {
 if (!deptosPedido) {
 deptosPedido = true;
-fetch(raiz.dataset.deptos).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+fetch(RAIZ + raiz.dataset.deptos).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
 .then(t => { deptos = topojson.feature(t, t.objects.departamentos).features; api.cosecha(); })
 .catch(() => { deptos = []; });
 }
@@ -544,7 +634,7 @@ if (!etiquetas.has(c)) {
 const el = document.createElement("span"), s = c[0] === "⚓" ? c.slice(1) : "";
 const izq = !s && ["CL", "PE", "EC", "MX", ...(flujo === "exp" ? [] : ["PY"])].includes(c);
 el.className = s ? "rt-etiq-salida" : izq ? "rt-etiq rt-izq" : "rt-etiq"; el.setAttribute("aria-hidden", "true");
-el.innerHTML = s ? esc(sinAvion(s)) : `${bandera(c)}<span>${esc(D.paises[c])}</span>`;
+el.innerHTML = s ? esc(sinAvion(s)) : `${bandera(c)}<span>${esc(pais(c))}</span>`;
 etiquetas.set(c, {el, mk: new maplibregl.Marker({element: el, anchor: izq ? "right" : "left", offset: [s ? 9 : izq ? 10 : -10, 0], opacityWhenCovered: "0"}).setLngLat(s ? D.salidas[s] || D.pasos[s] : D.lugares[c]).addTo(m)});
 }
 etiquetas.get(c).el.classList.toggle("rt-sola", !con);
@@ -560,7 +650,7 @@ m.setPaintProperty("tierra", "fill-color", ["match", ["get", "c"], "AR", arPinta
 },
 mover(si) {
 quieto = !si;
-const b = raiz.querySelector('[data-z="mover"]'), t = quieto ? "Poner en movimiento" : "Pausar el movimiento";
+const b = raiz.querySelector('[data-z="mover"]'), t = quieto ? TX.mover : TX.quieto;
 b.classList.toggle("rt-quieto", quieto);
 b.setAttribute("aria-label", t); b.title = t;
 andar();
@@ -627,10 +717,10 @@ mapa: m
 return api;
 }
 function armarRubros() {
-const g = [["", "Todo"], ...Object.entries(D.rubros).filter(([k]) => k !== "otro").map(([k, n]) => [k, CORTO_RUBRO[k] || n])];
+const g = [["", TX.todoRubro], ...Object.entries(D.rubros).filter(([k]) => k !== "otro").map(([k, n]) => [k, D.flujo === "imp" && TX.cortoGrupo[k] || TX.cortoRubro[k] || dato(n)])];
 const c = raiz.querySelector(".rt-rubros");
 c.style.setProperty("--n", g.length);
-c.setAttribute("aria-label", flujo === "ser" ? "Tipo de servicio" : flujo === "imp" ? "Grupo" : "Rubro");
+c.setAttribute("aria-label", T().grupo);
 c.innerHTML = g.map(([k, n]) => `<button type="button" data-r="${k}" aria-pressed="${k === ""}">${esc(n)}</button>`).join("");
 $("rt-prod").placeholder = T().buscar;
 $("rt-prod").closest("label").querySelector(".solo-lector").textContent = T().prod;
@@ -654,22 +744,22 @@ pintar();
 });
 raiz.querySelector(".rt-rubros").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b || !D) return; elegirRubro(b.dataset.r); pintar(); });
 $("rt-prod").addEventListener("change", e => {
-const t = e.target.value.trim().toLowerCase();
-const hit = Object.entries(D.subrubros).find(([, [n]]) => n.toLowerCase() === t) || (t ? Object.entries(D.subrubros).find(([, [n]]) => n.toLowerCase().includes(t)) : null);
+const t = e.target.value.trim().toLowerCase(), subs = Object.entries(D.subrubros).map(([k, [n, r]]) => [k, dato(n), r]);
+const hit = subs.find(([, n]) => n.toLowerCase() === t) || (t ? subs.find(([, n]) => n.toLowerCase().includes(t)) : null);
 if (!hit) return;
 estado.sub = hit[0];
-if (estado.rubro && hit[1][1] !== estado.rubro) elegirRubro(""), (estado.sub = hit[0]);
-e.target.value = hit[1][0];
+if (estado.rubro && hit[2] !== estado.rubro) elegirRubro(""), (estado.sub = hit[0]);
+e.target.value = hit[1];
 pintar();
 });
 $("rt-prod-quitar").addEventListener("click", () => { estado.sub = ""; pintar(); $("rt-prod").focus(); });
 $("rt-anio").addEventListener("input", e => { estado.anio = +e.target.value; ocultarTip(); pintar(); });
-function parar() { clearInterval(jugando); jugando = null; $("rt-play").setAttribute("aria-pressed", "false"); $("rt-play").textContent = "Reproducir"; }
+function parar() { clearInterval(jugando); jugando = null; $("rt-play").setAttribute("aria-pressed", "false"); $("rt-play").textContent = TX.reproducir; }
 $("rt-play").addEventListener("click", () => {
 if (jugando) return parar();
 const r = $("rt-anio");
 if (+r.value >= +r.max) { r.value = r.min; estado.anio = +r.min; pintar(); }
-$("rt-play").setAttribute("aria-pressed", "true"); $("rt-play").textContent = "Pausa";
+$("rt-play").setAttribute("aria-pressed", "true"); $("rt-play").textContent = TX.pausa;
 jugando = setInterval(() => {
 if (+r.value >= +r.max) return parar();
 r.value = +r.value + 1; estado.anio = +r.value; pintar();
@@ -693,7 +783,7 @@ $("rt-cos-ver-tabla").addEventListener("click", e => {
 const t = $("rt-cos-tabla-caja"), abrir = t.hidden;
 t.hidden = !abrir;
 e.currentTarget.setAttribute("aria-expanded", String(abrir));
-e.currentTarget.textContent = abrir ? "Ocultar tabla" : "Ver tabla";
+e.currentTarget.textContent = abrir ? TX.ocultarTabla : TX.verTabla;
 });
 $("rt-cos-ver").addEventListener("click", () => { if (!mapa) return; mapa.verArgentina(); $("rt-mapa-caja").scrollIntoView({behavior: REDUCIR_MOV ? "auto" : "smooth", block: "nearest"}); });
 raiz.querySelectorAll("[data-restablecer]").forEach(b => b.addEventListener("click", restablecer));
@@ -718,11 +808,11 @@ $("rt-ver-tabla").addEventListener("click", e => {
 const t = $("rt-tabla-caja"), abrir = t.hidden;
 t.hidden = !abrir;
 e.currentTarget.setAttribute("aria-expanded", String(abrir));
-e.currentTarget.textContent = abrir ? "Ocultar tabla" : "Ver tabla";
+e.currentTarget.textContent = abrir ? TX.ocultarTabla : TX.verTabla;
 });
 function sinMapa() { $("rt-lienzo").hidden = true; raiz.querySelector(".rt-ctrl").hidden = true; raiz.querySelector(".rt-vias").hidden = true; $("rt-sin-mapa").hidden = false; }
 const ARCHIVO = {exp: raiz.dataset.datos, imp: raiz.dataset.datosImp, ser: raiz.dataset.datosSer};
-const cargar = f => DATOS[f] ? Promise.resolve(DATOS[f]) : fetch(ARCHIVO[f]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DATOS[f] = d));
+const cargar = f => DATOS[f] ? Promise.resolve(DATOS[f]) : fetch(RAIZ + ARCHIVO[f]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DATOS[f] = d));
 function usar(f, d) {
 if (jugando) parar();
 flujo = f; D = d;
@@ -733,7 +823,7 @@ $("rt-play").disabled = false; $("rt-prod").disabled = false;
 raiz.querySelectorAll("[data-flujo-btn]").forEach((b, i) => { const si = b.dataset.flujoBtn === f; b.setAttribute("aria-pressed", String(si)); if (si) b.parentNode.style.setProperty("--i", i); });
 raiz.querySelectorAll("[data-flujo]").forEach(el => { el.hidden = !el.dataset.flujo.split(" ").includes(f); });
 raiz.dataset.flujo = f;
-$("rt-mapa-tit").textContent = f === "ser" ? "Mapa de los países que compran" : "Mapa de las rutas";
+$("rt-mapa-tit").textContent = T().mapa;
 raiz.querySelector('[data-z="mover"]').hidden = f === "ser";
 raiz.querySelector('[data-capa="vehiculos"]').closest("label").hidden = raiz.querySelector('[data-capa="salidas"]').closest("label").hidden = f === "ser";
 armarRubros();
@@ -745,28 +835,28 @@ pintar();
 raiz.querySelector(".rt-flujos").addEventListener("click", e => {
 const b = e.target.closest("[data-flujo-btn]"); if (!b || b.dataset.flujoBtn === flujo) return;
 const f = b.dataset.flujoBtn;
-$("rt-estado").textContent = "Cargando los datos.";
+$("rt-estado").textContent = TX.cargando;
 raiz.setAttribute("aria-busy", "true");
 cargar(f).then(d => {
 usar(f, d);
 const u = new URL(location.href);
 if (f === "exp") u.searchParams.delete("flujo"); else u.searchParams.set("flujo", f);
 history.replaceState(null, "", u);
-}).catch(() => { raiz.removeAttribute("aria-busy"); $("rt-estado").textContent = "No se pudieron cargar los datos."; $("rt-falla").hidden = false; });
+}).catch(() => { raiz.removeAttribute("aria-busy"); $("rt-estado").textContent = TX.falla; $("rt-falla").hidden = false; });
 });
 const pedido = new URLSearchParams(location.search).get("flujo");
 const inicial = ARCHIVO[pedido] && pedido !== "exp" ? pedido : "exp";
 cargar(inicial).then(d => {
 usar(inicial, d);
 if (!window.maplibregl || !window.topojson) return sinMapa();
-fetch(raiz.dataset.mundo).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(mundo => {
+fetch(RAIZ + raiz.dataset.mundo).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(mundo => {
 try { mapa = armarMapa(mundo); } catch (_) { mapa = null; return sinMapa(); }
 mapa.mapa.on("error", ev => { if (/webgl/i.test(String(ev && ev.error && ev.error.message))) sinMapa(); });
 pintarVias();
 }).catch(sinMapa);
 }).catch(() => {
 raiz.removeAttribute("aria-busy");
-$("rt-estado").textContent = "No se pudieron cargar los datos.";
+$("rt-estado").textContent = TX.falla;
 $("rt-falla").hidden = false;
 sinMapa();
 });

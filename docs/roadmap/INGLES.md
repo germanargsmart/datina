@@ -213,7 +213,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
 - **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
 - `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
 
-El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio, la Corte Suprema, Cruces, Sobre nosotros, Usar los datos, Contacto, la 404, la lista de Artículos, el Catálogo de datos y la página de Consultas con IA (que contesta en castellano). Siguen en castellano los 26 artículos, las demás herramientas (el Explorador de relaciones, Rutas comerciales, Migración interna, Elecciones por mesa y el consultor de pobreza), Gobiernos y los resultados de la lupa que llevan a esas páginas.
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio, la Corte Suprema, Cruces, Sobre nosotros, Usar los datos, Contacto, la 404, la lista de Artículos, el Catálogo de datos, la página de Consultas con IA (que contesta en castellano), Salud democrática, el Mapa de creencias, Gobiernos, Migración interna y Rutas comerciales. Siguen en castellano los 26 artículos, el Explorador de relaciones, Elecciones por mesa, el consultor de pobreza y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -481,7 +481,15 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **Las pruebas**: `scripts/recorrido_tableros.mjs` recorre las dos páginas (cada época, gobierno y pestaña, y cada provincia, par, medida y tabla). `prueba_ingles_paginas.mjs` compara las cifras de cada estado con el castellano, con los meses y las cantidades en letras pasados a números, así que ve también una fecha mal traducida. `prueba_fallas.mjs` tiene cuatro casos de Migración interna y dos de Gobiernos en inglés.
 - El agente `editor-ingles` revisó unos 1.600 textos (`docs/roadmap/ingles/revision_editor_29.md`).
 
-**Cómo se pasa la próxima herramienta** (Rutas comerciales y Elecciones por mesa):
+**Rutas comerciales (29 de diciembre de 2026, rama `claude/ingles-rutas`)**: `sitio/en/rutas` entera en inglés (exportaciones, importaciones, servicios, la cosecha, el mapa y las tablas), con el mismo mecanismo. El castellano no cambia: se compararon los textos y los nombres accesibles de 2.963 estados.
+
+- **Los nombres** de productos, categorías y servicios están en `"datos"` de `textos.json`. No se encontró una lista oficial en inglés de los subrubros del INDEC: qué sale de cada fuente y qué es traducción nuestra, en `docs/roadmap/ingles/revision_editor_30.md`. El buscador encuentra por el nombre en inglés.
+- **Buenos Aires, puerto y provincia**: en `"datos"`, "Buenos Aires" es "Buenos Aires Province". Por eso los puertos argentinos nunca pasan por `dato()`, y las salidas que no son un puerto (el ducto, la línea eléctrica) tienen su nombre en `salida` de `ES`.
+- **Un año o una cantidad que cambia con los datos** en un texto fijo va en `"comun_patrones"` y no en los textos de la página, que se buscan por su huella exacta.
+- **Las pruebas**: el recorrido de `scripts/recorrido_tableros.mjs` toca también el mapa (guarda la instancia de MapLibre al crearse). `prueba_fallas.mjs` tiene cinco casos de Rutas en inglés.
+- El agente `editor-ingles` revisó unos 600 textos y marcó 26 puntos.
+
+**Cómo se pasa la próxima herramienta** (Elecciones por mesa):
 
 1. Antes de tocar nada, guardar lo que muestra la página castellana en todos sus estados, para comparar después. El recorrido queda en un archivo como `scripts/recorrido_encuestas.mjs`, que después usa la prueba.
 2. En su programa, juntar todos los textos en `const ES = {...}`, y debajo la línea de `H` de `scripts/salud.js`. Usar `TX.` donde había un texto, `dato()` donde se muestra uno de los datos y `RAIZ + "datos/..."` en cada pedido. El programa tiene que pedir sus textos antes de buscar su lugar en la página. Comparar: el castellano tiene que dar 0 diferencias.
@@ -493,7 +501,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 **El Explorador de relaciones, sin empezar**: es más texto distinto que las otras tres páginas juntas y pide otro mecanismo.
 
 - **El tamaño**: 255 descripciones de archivos (3.107 palabras), 84 nombres de organismos (503), 46 "depende de" (229) y unos 100 textos de la interfaz: unas 4.000 palabras nuevas. Las preguntas y las fuentes de las fichas ya están en inglés, y los nombres de 81 organismos salen de `"organismos"`.
-- **El mecanismo**: la página no usa `datina.js` ni `nucleo.js`, no pasa por el armado del inglés y pide sola `datos/relaciones.json` (559 puntos y 710 uniones). Hace falta que `ingles.py` arme páginas con programa propio, que su código tome los textos de un objeto con el inglés al lado (como `scripts/consulta_ia.js` desde esta tanda) y un `sitio/en/datos/relaciones.json` con las descripciones en inglés, que frene si falta una. Es la única así: Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa cargan `datina.js`, ya pasan por el armado común y usan el mecanismo de Salud democrática y Mapa de creencias (arriba). Orden: primero esas cuatro (Gobiernos y Migración interna ya están) y al final el Explorador. Solo `relaciones.json` justifica una copia.
+- **El mecanismo**: la página no usa `datina.js` ni `nucleo.js`, no pasa por el armado del inglés y pide sola `datos/relaciones.json` (559 puntos y 710 uniones). Hace falta que `ingles.py` arme páginas con programa propio, que su código tome los textos de un objeto con el inglés al lado (como `scripts/consulta_ia.js` desde esta tanda) y un `sitio/en/datos/relaciones.json` con las descripciones en inglés, que frene si falta una. Es la única así: Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa cargan `datina.js`, ya pasan por el armado común y usan el mecanismo de Salud democrática y Mapa de creencias (arriba). Orden: primero esas cuatro (falta Elecciones por mesa) y al final el Explorador. Solo `relaciones.json` justifica una copia.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

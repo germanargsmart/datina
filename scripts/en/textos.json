@@ -3498,6 +3498,354 @@
           "g.*.est.cor.j.*.0"
         ]
       }
+    },
+    "rutas": {
+      "titulo": "Trade routes",
+      "titulo_google": "Argentina's exports and imports by product and country | Datina",
+      "descripcion": "Trade routes: What does Argentina sell to and buy from the world? Exports, imports and services by country and product, on a map with simulated routes and in tables.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "js": [],
+      "textos": [
+        [
+          "1fe4d946",
+          "What names do parents give their babies in each province?"
+        ],
+        [
+          "a38d3be1",
+          "Which provinces do people move to from other provinces?"
+        ],
+        [
+          "5e92cf75",
+          "Which candidate won each province in each presidential election?"
+        ],
+        [
+          "0380d946",
+          "How much does a salary buy today compared with other years?"
+        ],
+        [
+          "69e26800",
+          "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "b08850e8",
+          "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
+        ],
+        [
+          "51d3e479",
+          "Services"
+        ],
+        [
+          "dbcf4f73",
+          "Filters"
+        ],
+        [
+          "91acde29",
+          "Done"
+        ],
+        [
+          "ae1fc036",
+          "Primary"
+        ],
+        [
+          "bb466710",
+          "Agro-industry"
+        ],
+        [
+          "9c1c6f04",
+          "Industry"
+        ],
+        [
+          "9d2d6bed",
+          "Product"
+        ],
+        [
+          "f4653c36",
+          "Clear the selection"
+        ],
+        [
+          "315fba09",
+          "Loading the data."
+        ],
+        [
+          "229427f0",
+          "The data could not be loaded. The table can be downloaded below."
+        ],
+        [
+          "0858b13f",
+          "Map of the routes"
+        ],
+        [
+          "d1a18873",
+          "Play"
+        ],
+        [
+          "8e1df635",
+          "Year"
+        ],
+        [
+          "c4ba0822",
+          "Sea"
+        ],
+        [
+          "07ae49ba",
+          "Land"
+        ],
+        [
+          "5acf7a52",
+          "Air"
+        ],
+        [
+          "58afc8b5",
+          "Map layers"
+        ],
+        [
+          "932475c4",
+          "Ships, trucks and planes"
+        ],
+        [
+          "55e9cf5f",
+          "Ports and border crossings"
+        ],
+        [
+          "646f06bd",
+          "Flags of the top 10 countries"
+        ],
+        [
+          "88a2a09c",
+          "Routes for the other countries"
+        ],
+        [
+          "0c98438e",
+          "No data matches these filters."
+        ],
+        [
+          "0a25a0dd",
+          "Reset the filters"
+        ],
+        [
+          "3b3ceaf2",
+          "This browser cannot draw the map. The cards and “View table” contain the same data."
+        ],
+        [
+          "39359f0a",
+          "Top destinations"
+        ],
+        [
+          "cebe6ac6",
+          "A thicker line means more money, and a bluer country means more trade. The ships, trucks and planes show the path of each route: they are drawings, not real trips. Select a route, a flag or a port to see its details. To zoom in, use the buttons, two fingers or Ctrl and the mouse wheel."
+        ],
+        [
+          "30012ddd",
+          "Services do not travel by ship or truck: the map draws no routes, and the more services a country buys from Argentina, the bluer it is. Select a flag to see its details. To zoom in, use the buttons, two fingers or Ctrl and the mouse wheel."
+        ],
+        [
+          "99037a43",
+          "Where the crops are harvested"
+        ],
+        [
+          "bfec889b",
+          "Show on the map"
+        ],
+        [
+          "274857d8",
+          "View table"
+        ],
+        [
+          "cd8d489b",
+          "Top products"
+        ],
+        [
+          "ce2c42d5",
+          "Top trade corridors"
+        ],
+        [
+          "e153e80e",
+          "Sources: exports by subcategory and destination country, INDEC (National Institute of Statistics and Censuses). Exit point of each product: official agencies, trade associations and the press, listed one by one in the table of exit points. Sea routes: searoute library, on Eurostat's maritime network. Map: Natural Earth. Flags: circle-flags"
+        ],
+        [
+          "8c59db60",
+          "Download table (CSV)"
+        ],
+        [
+          "8979d6a0",
+          "Download the harvest by department (CSV)"
+        ],
+        [
+          "9f3a3bc2",
+          "Sources: imports by economic category (or by economic use) and country of origin, INDEC (National Institute of Statistics and Censuses). Entry point of each category: official agencies and the press, listed one by one in the table of entry points. Sea routes: searoute library, on Eurostat's maritime network. Map: Natural Earth. Flags: circle-flags"
+        ],
+        [
+          "5dcc2228",
+          "Source: service exports by type and partner country, INDEC (National Institute of Statistics and Censuses), experimental estimate from the balance of payments. Map: Natural Earth. Flags: circle-flags"
+        ],
+        [
+          "cc4c3796",
+          "Limits of this data"
+        ],
+        [
+          "e6f1c76c",
+          "INDEC, the national statistics institute, does not publish where each shipment leaves the country or which route it takes. Each product is drawn from its main exit point, according to official agencies, trade associations and the press, and the downloadable table shows how solid the evidence is for each one. Shipments that leave from another port are still drawn from the main one."
+        ],
+        [
+          "b3ce948f",
+          "The sea route is the shortest one on Eurostat's maritime network, without the Panama Canal and, toward Asia and Oceania, around southern Africa. A real ship may make stops or take another route."
+        ],
+        [
+          "f10274e9",
+          "Each country is drawn with a single port, in most cases the one that handles the most cargo, even if it receives goods at several. Routes to neighboring countries go by land, through a single border crossing, except for shipments to Brazil by sea."
+        ],
+        [
+          "ffec7fce",
+          "The country is the destination declared at customs, which is not always where the goods are consumed: what a trading company based in Switzerland buys may end up in another country."
+        ],
+        [
+          "0c544e71",
+          "A thicker line means more money, not more metric tons: a kilogram of gold is worth much more than a kilogram of soybeans."
+        ],
+        [
+          "c31f2c99",
+          "When cereals or oilseeds are selected, the map shows how much was harvested in each department, according to the Secretariat of Agriculture, not how much was exported: no one publishes which department each export comes from, and part of the grain is consumed or processed in the country. Soybeans are exported mostly as meal and oil, which are counted as other products. Each year shows the season that ends in that year."
+        ],
+        [
+          "c30f2bd5",
+          "Departments, which are similar to counties and are called partidos in Buenos Aires Province, vary widely in size: Córdoba has a small number of large ones, and Buenos Aires Province has many smaller ones. That is why more of the departments with the largest harvests are in Córdoba, even though Buenos Aires Province harvests more in total, as the text on the harvest card says."
+        ],
+        [
+          "bbb6a63f",
+          "The flat map enlarges the land near the poles, so routes in the far south look longer than they are. The globe view shows them without that distortion."
+        ],
+        [
+          "88db6397",
+          "Every year is drawn with today's exit points and ports: what changes from year to year is how much was exported, not which way it went. Since 2018, INDEC has published some exports as confidential, with no product or country. Before that year the figures by country include more, so comparing those years with later ones exaggerates the declines."
+        ],
+        [
+          "d13b9587",
+          "INDEC does not publish where each shipment enters the country. Each category is drawn to its main entry port (cars at Zárate, containers at Buenos Aires and liquefied natural gas at Escobar, near Zárate-Campana), and the downloadable table shows how solid the evidence is for each one."
+        ],
+        [
+          "338fec31",
+          "Imports are measured with freight and insurance (CIF) and exports without them (FOB): they should not be added together or subtracted to calculate a trade balance."
+        ],
+        [
+          "e9e4b26d",
+          "INDEC groups imports by economic use or by economic category, not by product: a cell phone and a T-shirt are both in consumer goods."
+        ],
+        [
+          "28e75f1b",
+          "The sea route is the same as for exports, in the opposite direction. Apart from the neighboring countries, only those that already have a port in the table of export destinations have a route: Japan, Taiwan and others that sell a lot to Argentina count in the totals but have no route."
+        ],
+        [
+          "3b9e0688",
+          "Everything from the five neighboring countries is drawn by land, through a single border crossing, even though some of it arrives by ship or, like soybeans from Paraguay, by barge on the Paraná River. Gas from Bolivia, which used to arrive by pipeline, no longer does: in earlier years it is drawn through the Salvador Mazza crossing."
+        ],
+        [
+          "87c45e83",
+          "The country is the country of origin declared at customs."
+        ],
+        [
+          "1fa16f1f",
+          "Every year is drawn with today's entry points: what changes from year to year is how much was imported, not where it came in."
+        ],
+        [
+          "889b72cf",
+          "This is an experimental estimate by INDEC, the national statistics institute, using the methodology of the balance of payments. Many figures are confidential: each country's confidential amount appears as “Other services (confidential),” and amounts with no country (confidential or undetermined countries, regions and international organizations) are shown separately."
+        ],
+        [
+          "bb19c8bb",
+          "Services are not shipped: the country is that of whoever pays for them. “Travel” is what tourists and other travelers from that country spend in Argentina."
+        ],
+        [
+          "94f5264a",
+          "These are only the services that Argentina sells. What it buys from other countries, such as Argentines' trips abroad, is not in this view."
+        ],
+        [
+          "cdbf34da",
+          "Services are measured in dollars, like goods, but the figures come from another source: they should not be added to the exports of goods on this page."
+        ],
+        [
+          "ae913fd8",
+          "What to show"
+        ],
+        [
+          "4ddda9e1",
+          "Category"
+        ],
+        [
+          "6299133d",
+          "Search for a product"
+        ],
+        [
+          "1ed9b91a",
+          "World map with the simulated routes of Argentina's trade. The cards and “View table” contain the same data"
+        ],
+        [
+          "080d23a6",
+          "Modes of transport: each can be turned on or off"
+        ],
+        [
+          "cb7e5b80",
+          "Map controls"
+        ],
+        [
+          "54f92229",
+          "Show the whole map"
+        ],
+        [
+          "ef9af07a",
+          "Globe view"
+        ],
+        [
+          "bacf4805",
+          "Pause the animation"
+        ],
+        [
+          "34979037",
+          "Close and show everything"
+        ],
+        [
+          "9244bad0",
+          "Harvest by department"
+        ],
+        [
+          "c660946c",
+          "Trade by country"
+        ]
+      ],
+      "programas": [
+        "rutas"
+      ],
+      "datos": {
+        "rutas.json": [
+          "flujo",
+          "campos.*",
+          "caminos.*",
+          "subrubros.*.1",
+          "banderas.*",
+          "iso.*"
+        ],
+        "rutas_imp.json": [
+          "flujo",
+          "campos.*",
+          "caminos.*",
+          "subrubros.*.1",
+          "banderas.*",
+          "iso.*"
+        ],
+        "rutas_ser.json": [
+          "flujo",
+          "campos.*",
+          "caminos.*",
+          "subrubros.*.1",
+          "banderas.*",
+          "iso.*"
+        ],
+        "rutas_cosecha.json": [
+          "deps.*.0",
+          "campanias.*"
+        ]
+      }
     }
   },
   "js_comun": [
@@ -4866,6 +5214,14 @@
     [
       "Constituciones, leyes de ministerios y decretos, hasta el (\\d{1,2}/\\d{1,2}/\\d{4})\\.",
       "Constitutions, ministry laws and decrees, through [[$1]]."
+    ],
+    [
+      "Lo exportado y lo importado cada año desde (\\d{4}) hasta (\\d{4}) por país y por producto, con el camino simulado desde o hasta el puerto o el paso por el que pasa cada carga, y los servicios que se venden a cada país\\.",
+      "What Argentina exported and imported each year from $1 through $2, by country and by product, with the simulated route to or from the port, airport or border crossing that each shipment goes through, and the services sold to each country."
+    ],
+    [
+      "Solo se dibujan los (\\d+) países que más compran\\. Los demás, y lo que el INDEC publica como confidencial, sin rubro ni país, cuentan en los totales y no tienen camino\\.",
+      "The map draws routes to only $1 countries, most of them among the largest buyers. The others, and what INDEC publishes as confidential, with no product or country, count in the totals and have no route."
     ]
   ],
   "comun": {
@@ -19007,7 +19363,371 @@
     "Domingo Faustino Sarmiento en Gobierno, Rufino de Elizalde en Hacienda y Juan Andrés Gelly y Obes en Guerra y Marina": "Domingo Faustino Sarmiento in Government, Rufino de Elizalde in Treasury and Juan Andrés Gelly y Obes in War and Navy",
     "Sin dato": "No data",
     "Los ministros de Buenos Aires autorizaban los actos nacionales: Eduardo Costa (Gobierno), Norberto de la Riestra (Hacienda) y Juan Andrés Gelly y Obes (Guerra y Marina)": "The ministers of Buenos Aires countersigned national acts: Eduardo Costa (Government), Norberto de la Riestra (Treasury) and Juan Andrés Gelly y Obes (War and Navy)",
-    "Veintiuno: los veinte de la ley 13.529 más Asuntos Económicos, que sumó la ley 14.121 de junio de 1952. La misma ley cambió Economía por Comercio Exterior. Entre los que asumieron en 1952: Ángel Borlenghi en Interior, Jerónimo Remorino en Relaciones Exteriores, Pedro Bonanni en Hacienda, Alfredo Gómez Morales en Asuntos Económicos, Antonio Cafiero en Comercio Exterior, Armando Méndez San Martín en Educación, Ramón Carrillo en Salud Pública, José María Freire en Trabajo y Previsión, y Humberto Sosa Molina en Defensa Nacional": "Twenty-one: the 20 set by Law 13,529 plus Economic Affairs, added by Law 14,121 of June 1952. The same law replaced Economy with Foreign Trade. Among those who took office in 1952: Ángel Borlenghi in Interior, Jerónimo Remorino in Foreign Affairs, Pedro Bonanni in Treasury, Alfredo Gómez Morales in Economic Affairs, Antonio Cafiero in Foreign Trade, Armando Méndez San Martín in Education, Ramón Carrillo in Public Health, José María Freire in Labor and Social Security, and Humberto Sosa Molina in National Defense"
+    "Veintiuno: los veinte de la ley 13.529 más Asuntos Económicos, que sumó la ley 14.121 de junio de 1952. La misma ley cambió Economía por Comercio Exterior. Entre los que asumieron en 1952: Ángel Borlenghi en Interior, Jerónimo Remorino en Relaciones Exteriores, Pedro Bonanni en Hacienda, Alfredo Gómez Morales en Asuntos Económicos, Antonio Cafiero en Comercio Exterior, Armando Méndez San Martín en Educación, Ramón Carrillo en Salud Pública, José María Freire en Trabajo y Previsión, y Humberto Sosa Molina en Defensa Nacional": "Twenty-one: the 20 set by Law 13,529 plus Economic Affairs, added by Law 14,121 of June 1952. The same law replaced Economy with Foreign Trade. Among those who took office in 1952: Ángel Borlenghi in Interior, Jerónimo Remorino in Foreign Affairs, Pedro Bonanni in Treasury, Alfredo Gómez Morales in Economic Affairs, Antonio Cafiero in Foreign Trade, Armando Méndez San Martín in Education, Ramón Carrillo in Public Health, José María Freire in Labor and Social Security, and Humberto Sosa Molina in National Defense",
+    "Afganistán": "Afghanistan",
+    "Albania": "Albania",
+    "Alemania": "Germany",
+    "Alimentos": "Food",
+    "Alimentos básicos para el hogar": "Primary foods for households",
+    "Alimentos básicos para la industria": "Primary foods for industry",
+    "Alimentos elaborados para la industria": "Processed foods for industry",
+    "Alimentos y bebidas elaborados para el hogar": "Processed foods and beverages for households",
+    "Ambarlı (Estambul)": "Ambarlı (Istanbul)",
+    "Andorra": "Andorra",
+    "Angola": "Angola",
+    "Animales vivos": "Live animals",
+    "Antigua y Barbuda": "Antigua and Barbuda",
+    "Antillas Holandesas (territorio vinculado a Países Bajos)": "Netherlands Antilles (Dutch territory)",
+    "Antillas Neerlandesas": "Netherlands Antilles",
+    "Arabia Saudita": "Saudi Arabia",
+    "Argel": "Algiers",
+    "Argelia": "Algeria",
+    "Armenia": "Armenia",
+    "Aruba": "Aruba",
+    "Ashdod": "Ashdod",
+    "Australia": "Australia",
+    "Austria": "Austria",
+    "Autos": "Passenger cars",
+    "Azerbaiyán": "Azerbaijan",
+    "Azúcar, cacao y artículos de confitería": "Sugar, cocoa and confectionery",
+    "Bahamas": "Bahamas",
+    "Bahrein": "Bahrain",
+    "Bahía de Algeciras": "Algeciras",
+    "Bangladesh": "Bangladesh",
+    "Barbados": "Barbados",
+    "Bebidas, líquidos alcohólicos y vinagre": "Beverages, spirits and vinegar",
+    "Belarús": "Belarus",
+    "Belice": "Belize",
+    "Benin": "Benin",
+    "Bermudas": "Bermuda",
+    "Bienes de capital": "Capital goods",
+    "Bienes de consumo duraderos": "Durable consumer goods",
+    "Bienes de consumo no duraderos": "Nondurable consumer goods",
+    "Bienes de consumo semiduraderos": "Semidurable consumer goods",
+    "Bolivia": "Bolivia",
+    "Bonaire, San Eustaquio y Saba": "Bonaire, Sint Eustatius and Saba",
+    "Bosnia y Herzegovina": "Bosnia and Herzegovina",
+    "Botswana": "Botswana",
+    "Brasil": "Brazil",
+    "Brunei": "Brunei",
+    "Brunei Darussalam": "Brunei",
+    "Bulgaria": "Bulgaria",
+    "Burkina Faso": "Burkina Faso",
+    "Burundi": "Burundi",
+    "Busan": "Busan",
+    "Bélgica": "Belgium",
+    "Cabo Verde": "Cape Verde",
+    "Café, té, yerba mate y especias": "Coffee, tea, yerba mate and spices",
+    "Callao": "Callao",
+    "Calzado y sus partes componentes": "Footwear and footwear parts",
+    "Camboya": "Cambodia",
+    "Camerún": "Cameroon",
+    "Canadá": "Canada",
+    "Carburantes": "Refined fuels",
+    "Carnes y sus preparados": "Meat and meat preparations",
+    "Cartagena": "Cartagena",
+    "Caucho y sus manufacturas": "Rubber and rubber products",
+    "Cereales": "Cereals",
+    "Chad": "Chad",
+    "Chile": "Chile",
+    "China": "China",
+    "Chipre": "Cyprus",
+    "Chittagong": "Chittagong",
+    "Ciudad Ho Chi Minh": "Ho Chi Minh City",
+    "Colombia": "Colombia",
+    "Combustibles básicos": "Primary fuels",
+    "Combustibles elaborados": "Processed fuels",
+    "Combustibles y energía": "Fuels and energy",
+    "Comoras": "Comoros",
+    "Congo": "Republic of the Congo",
+    "Conocimiento": "Knowledge-based services",
+    "Construcción": "Construction",
+    "Consumo": "Consumer goods",
+    "Corea del Norte": "North Korea",
+    "Corea del Sur": "South Korea",
+    "Costa Rica": "Costa Rica",
+    "Costa de Marfil": "Ivory Coast",
+    "Croacia": "Croatia",
+    "Cuba": "Cuba",
+    "Curazao": "Curaçao",
+    "Curaçao": "Curaçao",
+    "Dinamarca": "Denmark",
+    "Djibouti": "Djibouti",
+    "Dominica": "Dominica",
+    "Dublín": "Dublin",
+    "Ecuador": "Ecuador",
+    "Egipto": "Egypt",
+    "El Salvador": "El Salvador",
+    "Emiratos Árabes Unidos": "United Arab Emirates",
+    "Energía": "Energy",
+    "Energía eléctrica": "Electricity",
+    "Eritrea": "Eritrea",
+    "Eslovaquia": "Slovakia",
+    "Eslovenia": "Slovenia",
+    "España": "Spain",
+    "Estados Unidos": "United States",
+    "Estonia": "Estonia",
+    "Eswatini (ex Swazilandia hasta abril de 2018)": "Eswatini (Swaziland until April 2018)",
+    "Etiopia": "Ethiopia",
+    "Etiopía": "Ethiopia",
+    "Exportaciones e Importaciones Simplificadas": "Simplified exports and imports",
+    "Extractos curtientes y tintóreos": "Tanning and dyeing extracts",
+    "Fibras de algodón": "Cotton fibers",
+    "Fiji": "Fiji",
+    "Filipinas": "Philippines",
+    "Finlandia": "Finland",
+    "Francia": "France",
+    "Frutas frescas": "Fresh fruit",
+    "Frutas secas o procesadas": "Dried or processed fruit",
+    "Gabón": "Gabon",
+    "Gambia": "Gambia",
+    "Gas de petróleo y otros hidrocarburos gaseosos": "Petroleum gas and other gaseous hydrocarbons",
+    "Gdańsk": "Gdańsk",
+    "Georgia": "Georgia",
+    "Ghana": "Ghana",
+    "Gibraltar": "Gibraltar",
+    "Granada": "Grenada",
+    "Grasas y aceites": "Fats and oils",
+    "Grasas y aceites lubricantes": "Lubricating oils and greases",
+    "Grecia": "Greece",
+    "Guatemala": "Guatemala",
+    "Guayana Francesa": "French Guiana",
+    "Guayaquil": "Guayaquil",
+    "Guernsey": "Guernsey",
+    "Guinea": "Guinea",
+    "Guinea Bissau": "Guinea-Bissau",
+    "Guinea Ecuatorial": "Equatorial Guinea",
+    "Guyana": "Guyana",
+    "Génova": "Genoa",
+    "Haití": "Haiti",
+    "Hamburgo": "Hamburg",
+    "Honduras": "Honduras",
+    "Hong Kong": "Hong Kong",
+    "Hortalizas y legumbres sin elaborar": "Unprocessed vegetables and legumes",
+    "Houston": "Houston",
+    "Hungría": "Hungary",
+    "India": "India",
+    "Indonesia": "Indonesia",
+    "Insumos": "Industrial supplies",
+    "Insumos industriales básicos": "Primary industrial supplies",
+    "Insumos industriales elaborados": "Processed industrial supplies",
+    "Iraq": "Iraq",
+    "Irlanda": "Ireland",
+    "Irán": "Iran",
+    "Isla Bouvet": "Bouvet Island",
+    "Isla de Man": "Isle of Man",
+    "Islandia": "Iceland",
+    "Islas Caimán": "Cayman Islands",
+    "Islas Malvinas": "Malvinas Islands",
+    "Islas Marianas del Norte": "Northern Mariana Islands",
+    "Islas Marshall": "Marshall Islands",
+    "Islas Salomón": "Solomon Islands",
+    "Islas Vírgenes Británicas": "British Virgin Islands",
+    "Islas Vírgenes de Estados Unidos": "US Virgin Islands",
+    "Israel": "Israel",
+    "Italia": "Italy",
+    "Jamaica": "Jamaica",
+    "Japón": "Japan",
+    "Jersey": "Jersey",
+    "Jordania": "Jordan",
+    "Kazajstán": "Kazakhstan",
+    "Kenia": "Kenya",
+    "Kenya": "Kenya",
+    "Kirguistán": "Kyrgyzstan",
+    "Kuwait": "Kuwait",
+    "Laem Chabang": "Laem Chabang",
+    "Lanas elaboradas": "Processed wool",
+    "Lanas sucias": "Greasy wool",
+    "Laos": "Laos",
+    "Le Havre (HAROPA)": "Le Havre (HAROPA)",
+    "Lesotho": "Lesotho",
+    "Letonia": "Latvia",
+    "Liberia": "Liberia",
+    "Libia": "Libya",
+    "Liechtenstein": "Liechtenstein",
+    "Lituania": "Lithuania",
+    "Londres": "London",
+    "Luxemburgo": "Luxembourg",
+    "Líbano": "Lebanon",
+    "Macao": "Macau",
+    "Macedonia del Norte": "North Macedonia",
+    "Madagascar": "Madagascar",
+    "Malasia": "Malaysia",
+    "Malawi": "Malawi",
+    "Maldivas": "Maldives",
+    "Malta": "Malta",
+    "Malí": "Mali",
+    "Manila": "Manila",
+    "Mantenimiento y reparación": "Maintenance and repair",
+    "Manufactura sobre insumos de otros": "Manufacturing on inputs owned by others",
+    "Manufacturas de cuero, marroquinería": "Leather goods",
+    "Manufacturas de origen agropecuario": "Manufactures of agricultural origin",
+    "Manufacturas de origen industrial": "Manufactures of industrial origin",
+    "Manufacturas de piedra, yeso, vidrio": "Stone, plaster and glass products",
+    "Manzanillo": "Manzanillo",
+    "Maquinaria": "Machinery",
+    "Marruecos": "Morocco",
+    "Material de transporte terrestre": "Land transportation equipment",
+    "Materias plásticas y sus manufacturas": "Plastics and plastic products",
+    "Mauricio": "Mauritius",
+    "Mauritania": "Mauritania",
+    "Melbourne": "Melbourne",
+    "Metales comunes y sus manufacturas": "Base metals and base metal products",
+    "Miel": "Honey",
+    "Minerales metalíferos, escorias y cenizas": "Metal ores, slag and ash",
+    "Moldavia": "Moldova",
+    "Mongolia": "Mongolia",
+    "Montenegro": "Montenegro",
+    "Montevideo": "Montevideo",
+    "Mozambique": "Mozambique",
+    "Mundra": "Mundra",
+    "Myanmar": "Myanmar",
+    "Máquinas y aparatos, material eléctrico": "Machinery, appliances and electrical equipment",
+    "México": "Mexico",
+    "Mónaco": "Monaco",
+    "Namibia": "Namibia",
+    "Nepal": "Nepal",
+    "Nicaragua": "Nicaragua",
+    "Nigeria": "Nigeria",
+    "Ningbo-Zhoushan": "Ningbo-Zhoushan",
+    "Noruega": "Norway",
+    "Novorossiysk": "Novorossiysk",
+    "Nueva Caledonia": "New Caledonia",
+    "Nueva Zelanda": "New Zealand",
+    "Nueva Zelandia": "New Zealand",
+    "Níger": "Niger",
+    "Omán": "Oman",
+    "Otros": "Other",
+    "Otros productos de origen animal": "Other products of animal origin",
+    "Otros servicios (confidencial)": "Other services (confidential)",
+    "Otros vehículos": "Other vehicles",
+    "Pakistán": "Pakistan",
+    "Palau": "Palau",
+    "Palestina": "Palestine",
+    "Panamá": "Panama",
+    "Papel, cartón, impresos y publicaciones": "Paper, cardboard, printed matter and publications",
+    "Papua Nueva Guinea": "Papua New Guinea",
+    "Paquistán": "Pakistan",
+    "Paraguay": "Paraguay",
+    "Países Bajos": "Netherlands",
+    "Perú": "Peru",
+    "Pescados y mariscos elaborados": "Processed fish and seafood",
+    "Pescados y mariscos sin elaborar": "Unprocessed fish and seafood",
+    "Petróleo crudo": "Crude oil",
+    "Piedras, metales preciosos y sus manufacturas": "Precious stones and metals and their products",
+    "Pieles y cueros": "Hides and skins",
+    "Piezas para bienes de capital": "Parts for capital goods",
+    "Piezas para vehículos": "Vehicle parts",
+    "Pitcairn": "Pitcairn",
+    "Polonia": "Poland",
+    "Port Klang": "Port Klang",
+    "Port Said": "Port Said",
+    "Portugal": "Portugal",
+    "Preparados de hortalizas, legumbres y frutas": "Vegetable, legume and fruit preparations",
+    "Productos de molinería y sus preparaciones": "Milling products and preparations",
+    "Productos lácteos": "Dairy products",
+    "Productos primarios": "Primary products",
+    "Productos químicos y conexos": "Chemicals and related products",
+    "Propiedad intelectual (licencias y marcas)": "Intellectual property (licenses and trademarks)",
+    "Puerto Cabello": "Puerto Cabello",
+    "Puerto Rico": "Puerto Rico",
+    "Puerto Rico (Estado Asociado)": "Puerto Rico (US commonwealth)",
+    "Qatar": "Qatar",
+    "Reino Unido": "United Kingdom",
+    "República Centroafricana": "Central African Republic",
+    "República Checa": "Czech Republic",
+    "República Democrática del Congo": "Democratic Republic of the Congo",
+    "República Dominicana": "Dominican Republic",
+    "República del Congo": "Republic of the Congo",
+    "Residuos y desperdicios de la industria alimentaria": "Residues and waste from the food industry",
+    "Resto de MOA": "Other manufactures of agricultural origin",
+    "Resto de MOI": "Other manufactures of industrial origin",
+    "Resto de combustibles": "Other fuels",
+    "Resto de productos primarios": "Other primary products",
+    "Rotterdam": "Rotterdam",
+    "Rumania": "Romania",
+    "Rusia": "Russia",
+    "Rwanda": "Rwanda",
+    "Río Haina": "Río Haina",
+    "Samoa Americana": "American Samoa",
+    "San Antonio": "San Antonio",
+    "San Cristóbal y Nieves": "Saint Kitts and Nevis",
+    "San Marino": "San Marino",
+    "San Martin (Parte holandesa)": "Sint Maarten (Dutch part)",
+    "San Martín (FR)": "Saint Martin (French part)",
+    "San Martín (PB)": "Sint Maarten (Dutch part)",
+    "San Vicente y Las Granadinas": "Saint Vincent and the Grenadines",
+    "San Vicente y las Granadinas": "Saint Vincent and the Grenadines",
+    "Santa Elena, Ascensión y Tristán de Acuña": "Saint Helena, Ascension and Tristan da Cunha",
+    "Santa Lucía": "Saint Lucia",
+    "Santa Sede (Vaticano)": "Holy See (Vatican City)",
+    "Santo Tomé y Príncipe": "São Tomé and Príncipe",
+    "Santos": "Santos",
+    "Seguros y pensiones": "Insurance and pensions",
+    "Semillas y frutos oleaginosos": "Oilseeds and oleaginous fruits",
+    "Senegal": "Senegal",
+    "Serbia": "Serbia",
+    "Servicios empresariales y profesionales": "Business and professional services",
+    "Servicios financieros": "Financial services",
+    "Servicios personales, culturales y recreativos": "Personal, cultural and recreational services",
+    "Seychelles": "Seychelles",
+    "Sierra Leona": "Sierra Leone",
+    "Sin país informado": "No country reported",
+    "Singapur": "Singapore",
+    "Siria": "Syria",
+    "Somalia": "Somalia",
+    "Sri Lanka": "Sri Lanka",
+    "Sudan del Sur": "South Sudan",
+    "Sudáfrica": "South Africa",
+    "Sudán": "Sudan",
+    "Suecia": "Sweden",
+    "Suiza": "Switzerland",
+    "Surinam": "Suriname",
+    "Suriname": "Suriname",
+    "Swazilandia": "Eswatini",
+    "Tabaco sin elaborar": "Unprocessed tobacco",
+    "Tailandia": "Thailand",
+    "Taiwan": "Taiwan",
+    "Taiwán": "Taiwan",
+    "Tanger Med": "Tanger Med",
+    "Tanjung Priok (Yakarta)": "Tanjung Priok (Jakarta)",
+    "Tanzania": "Tanzania",
+    "Tanzania, República Unida de": "Tanzania",
+    "Tayikistán": "Tajikistan",
+    "Telecomunicaciones, informática e información": "Telecommunications, computer and information services",
+    "Territorios Vinculados a España": "Spanish territories",
+    "Territorios vinculados a Estados Unidos": "US territories",
+    "Territorios vinculados a Francia (América)": "French territories (Americas)",
+    "Territorios vinculados a Francia (Oceanía)": "French territories (Oceania)",
+    "Territorios vinculados a Francia (África)": "French territories (Africa)",
+    "Territorios vinculados al Reino Unido (América)": "British territories (Americas)",
+    "Territorios vinculados al Reino Unido (Europa)": "British territories (Europe)",
+    "Textiles y confecciones": "Textiles and clothing",
+    "Togo": "Togo",
+    "Tonga": "Tonga",
+    "Trinidad y Tobago": "Trinidad and Tobago",
+    "Turkmenistán": "Turkmenistan",
+    "Turquía": "Turkey",
+    "Tuvalu": "Tuvalu",
+    "Túnez": "Tunisia",
+    "Ucrania": "Ukraine",
+    "Uganda": "Uganda",
+    "Uruguay": "Uruguay",
+    "Uzbekistán": "Uzbekistan",
+    "Vancouver": "Vancouver",
+    "Vanuatu": "Vanuatu",
+    "Vehículos": "Vehicles",
+    "Vehículos de carga": "Freight vehicles",
+    "Vehículos de navegación aérea, marítima y fluvial": "Aircraft, ships and boats",
+    "Venezuela": "Venezuela",
+    "Viajes": "Travel",
+    "Viajes (turismo)": "Travel (tourism)",
+    "Vietnam": "Vietnam",
+    "Yeda": "Jeddah",
+    "Yemen": "Yemen",
+    "Zambia": "Zambia",
+    "Zimbabwe": "Zimbabwe",
+    "Áqaba": "Aqaba"
   },
   "datos_patrones": [
     [

@@ -6,7 +6,11 @@
 // Migración interna: las tres vistas, las medidas con y sin la tasa, cada orden de la tabla, cada jurisdicción en cada vista, sus flujos y los 30 del país,
 // cada motivo, cada departamento, y el cuadro de cada línea, bandera, provincia y departamento del mapa.
 // Gobiernos: cada época con su tabla y su "¿Qué pasó?", y cada gobierno con sus tres pestañas, el detalle de las tres tarjetas y los tres gráficos.
-export const HERRAMIENTAS_TABLERO = {"migracion-interna": "mu", gobiernos: "gb"};
+//
+// Rutas comerciales: los tres flujos con sus años, sus grupos, cada producto (por el buscador), las vías prendidas y apagadas, la ficha de cada país, camino,
+// corredor, salida, paso y departamento, el cuadro del mouse de cada uno y la cosecha de cada campaña. Lo que se elige en el mapa se elige con el mapa de
+// verdad (ESPIA_MAPA lo deja a mano) y diciéndole qué hay debajo del mouse.
+export const HERRAMIENTAS_TABLERO = {"migracion-interna": "mu", gobiernos: "gb", rutas: "rt"};
 
 // lo común a las dos: los textos y los nombres accesibles de una parte, a la vista o no, y la huella de su HTML
 const COMUN = `
@@ -79,8 +83,97 @@ const GOBIERNOS = parte => `(async () => {
   return estados;
 })()`;
 
+// antes de que cargue la página: deja a mano en window.__rt el mapa de MapLibre que arma rutas.js
+export const ESPIA_MAPA = `(() => { let v; Object.defineProperty(window, "maplibregl", {configurable: true, get: () => v,
+  set(x) { v = Object.create(x, {Map: {value: class extends x.Map { constructor(o) { super(o); window.__rt = this; } }}}); }}); })()`;
+const RUTAS = `(async () => {
+  ${COMUN}
+  const R = document.getElementById("rt"), $ = id => document.getElementById("rt-" + id), q = s => R.querySelector(s), qa = s => [...R.querySelectorAll(s)], M = window.__rt;
+  const hasta = async (f, n = 120) => { for (let k = 0; k < n && !f(); k++) await pausa(100); if (!f()) throw new Error("el recorrido de Rutas esperó de más: " + f); };
+  // qué hay debajo del mouse, y el mouse encima o el clic
+  let debajo = null; const deVerdad = M.queryRenderedFeatures.bind(M); M.queryRenderedFeatures = (...a) => debajo ? [debajo] : deVerdad(...a);
+  const CAPA = {pais: ["nodos", id => ({t: "destino", id})], salida: ["nodos", id => ({t: "salida", id})], linea: ["rutas", k => ({k})], dep: ["cosecha", id => ({id})]};
+  const enMapa = (k, tipo, id) => {
+    debajo = {layer: {id: CAPA[tipo][0]}, properties: CAPA[tipo][1](id)};
+    M.fire("mousemove", {point: {x: 500, y: 200}, originalEvent: {target: M.getCanvas()}}); if (!$("tip").hidden) anotar(k + " cuadro " + tipo + " " + id, $("tip"));
+    M.fire("click", {point: {x: 500, y: 200}, originalEvent: {target: M.getCanvas()}}); if (!$("ficha").hidden) anotar(k + " ficha " + tipo + " " + id, $("ficha"));
+    debajo = null;
+  };
+  const cerrar = () => { if (!$("ficha").hidden) $("ficha-cerrar").click(); };
+  const mueve = () => [q(".rt-mapa-cab"), q(".rt-vias"), $("vacio"), $("kpis"), q(".rt-lado"), $("frase"), $("prod-elegido"), $("cosecha"), q(".rt-grid"), $("tabla-caja").firstElementChild];
+  const fijas = () => [q(".rt-barra"), $("estado"), q(".rt-ctrl"), $("ver-tabla"), ...qa(".rt-ayuda"), ...qa(".rt-pie"), q(".rt-limites > summary"), ...qa(".rt-limites > ul")];
+  const lienzo = k => estados.push({k, h: 0, textos: qa("#rt-lienzo .rt-etiq, #rt-lienzo .rt-etiq-salida, #rt-lienzo .rt-oceano, #rt-lienzo .maplibregl-ctrl-attrib-inner, #rt-lienzo .maplibregl-cooperative-gesture-screen > *").map(e => e.textContent.trim()).sort()});
+  const anio = y => { $("anio").value = y; $("anio").dispatchEvent(new Event("input", {bubbles: true})); };
+  await hasta(() => M.getLayer("flota") && q("#rt-lienzo .rt-etiq"));
+  const vista = {center: M.getCenter(), zoom: M.getZoom()};
+  for (const f of ["exp", "imp", "ser"]) {
+    if (f !== "exp") { q('[data-flujo-btn="' + f + '"]').click(); await hasta(() => R.dataset.flujo === f && !R.hasAttribute("aria-busy")); }
+    const D = await (await fetch("/datos/rutas" + (f === "exp" ? "" : "_" + f) + ".json")).json(), ult = D.anio, usados = (D.valores[ult] || []).map(([i]) => D.caminos[i]);
+    M.jumpTo(vista);
+    anotar(f + " inicio", ...mueve(), ...fijas()); lienzo(f + " mapa");
+    estados.push({k: f + " buscador", h: 0, textos: [$("prod").placeholder, ...[...$("prods").options].map(o => o.value)]});
+    M.jumpTo({center: [-60, -36], zoom: 4}); lienzo(f + " mapa de cerca"); M.jumpTo(vista);
+    for (const y of D.anios) { anio(y); anotar(f + " " + y, ...mueve()); }
+    for (const c of new Set(usados.map(x => x[0]))) enMapa(f, "pais", c);
+    if (f !== "ser") {
+      for (const l of new Set(usados.map(x => x[6]).filter(Boolean))) enMapa(f, "linea", l);
+      for (const s of [...Object.keys(D.salidas), ...Object.keys(D.pasos)]) enMapa(f, "salida", s);
+    }
+    cerrar();
+    const corredores = async k => { for (const c of qa("#rt-corredores [data-corr]").map(b => b.dataset.corr)) { q('#rt-corredores [data-corr="' + CSS.escape(c) + '"]').click(); anotar(k + " corredor " + c, $("ficha")); } cerrar(); };
+    await corredores(f);
+    // las vías: cada una apagada, cada una sola y ninguna
+    const vias = qa(".rt-via:not([hidden])").map(b => b.dataset.via), via = m => q('.rt-via[data-via="' + m + '"]').click();
+    if (f !== "ser") {
+      for (const m of vias) { via(m); anotar(f + " sin " + m, ...mueve()); via(m); }
+      for (const m of vias) { vias.filter(x => x !== m).forEach(via); anotar(f + " solo " + m, ...mueve()); vias.filter(x => x !== m).forEach(via); }
+      ["mar", "tierra", "avión"].forEach(via); anotar(f + " sin vías", ...mueve()); q("#rt-vacio [data-restablecer]").click();
+    }
+    for (const r of qa(".rt-rubros button").map(b => b.dataset.r).reverse()) {
+      q('.rt-rubros [data-r="' + r + '"]').click(); anotar(f + " grupo " + r, ...mueve()); if (r) await corredores(f + " grupo " + r);
+    }
+    // cada producto se busca con su nombre en el idioma de la página. Uno sin datos en el último año se mira en el primero que los tenga
+    let sin = 0;
+    for (const n of [...$("prods").options].map(o => o.value)) {
+      $("prod").value = n; $("prod").dispatchEvent(new Event("change", {bubbles: true}));
+      if ($("prod").value !== n) throw new Error("el buscador cambió " + n + " por " + $("prod").value);
+      const s = q("#rt-productos [data-sub]"), k = f + " producto " + (s ? s.dataset.sub : "sin datos " + ++sin);
+      anotar(k, ...mueve());
+      if (!s) for (const y of D.anios) { anio(y); const s2 = q("#rt-productos [data-sub]"); if (s2) { anotar(f + " producto " + s2.dataset.sub + " " + y, ...mueve()); break; } }
+      anio(ult);
+    }
+    $("prod-quitar").click();
+    $("prod").value = "zzqx"; $("prod").dispatchEvent(new Event("change", {bubbles: true})); anotar(f + " búsqueda sin resultado", ...mueve()); $("prod").value = "";
+  }
+  // dónde se cosecha: cada campaña y cada departamento de la última
+  q('[data-flujo-btn="exp"]').click(); await hasta(() => R.dataset.flujo === "exp" && !R.hasAttribute("aria-busy"));
+  const C = await (await fetch("/datos/rutas_cosecha.json")).json(), ult = $("anio").value;
+  const opciones = [...$("prods").options].map(o => o.value);
+  for (const n of opciones) {
+    $("prod").value = n; $("prod").dispatchEvent(new Event("change", {bubbles: true}));
+    const sub = q("#rt-productos [data-sub]")?.dataset.sub; if (!C.cosecha[sub]) continue;
+    await hasta(() => !$("cos-ver").hidden && $("cos-lista").children.length);
+    for (let y = +$("anio").min; y <= +$("anio").max; y++) { anio(y); anotar("cosecha " + sub + " " + y, $("cosecha")); }
+    anio(ult);
+    for (const [c] of C.cosecha[sub][ult] || []) enMapa("cosecha " + sub, "dep", c);
+    $("cos-ver-tabla").click(); anotar("cosecha " + sub + " tabla", $("cosecha")); $("cos-ver-tabla").click();
+  }
+  cerrar(); q('.rt-rubros [data-r=""]').click();
+  $("ver-tabla").click(); anotar("tabla abierta", $("ver-tabla"), $("tabla-caja")); $("ver-tabla").click();
+  q('[data-z="mover"]').click(); anotar("en movimiento", q(".rt-ctrl")); q('[data-z="mover"]').click();
+  $("play").click(); anotar("reproduciendo", q(".rt-anio")); $("play").click(); anotar("en pausa", q(".rt-anio")); anio(ult);
+  delete M.queryRenderedFeatures;
+  return estados;
+})()`;
+
 // parte: [k, n], una de n partes de los gobiernos, para que cada una tarde poco
 export async function recorrerTablero(p, raiz, parte = [1, 1]) {
+  if (raiz === "rt") {
+    const {identifier} = await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ESPIA_MAPA});
+    await p.ir(await p.eval("location.href"), 1500); await p.send("Page.removeScriptToEvaluateOnNewDocument", {identifier});
+    for (let k = 0; k < 80 && await p.eval(`!window.__rt || document.getElementById("rt").hasAttribute("aria-busy")`); k++) await new Promise(r => setTimeout(r, 250));
+    return p.eval(RUTAS);
+  }
   for (let k = 0; k < 40 && await p.eval(`document.getElementById("${raiz}").getAttribute("aria-busy") !== "false"`); k++) await new Promise(r => setTimeout(r, 250));
   // el mapa se dibuja apenas llegan sus archivos
   if (raiz === "mu") for (let k = 0; k < 40 && await p.eval(`!document.querySelector("#mu-lienzo svg .mu-nodo") && document.getElementById("mu-sin-mapa").hidden`); k++) await new Promise(r => setTimeout(r, 250));
@@ -106,5 +199,7 @@ const meses = (t, l) => l.reduce((s, m, i) => s.replace(new RegExp(`(?<!\\p{L})$
 const comun = t => t.replace(/(?<!\S)[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/\S*/g, "").replace(/\b(\d{4}) a \1\b/g, "$1").replace(/\bCC\sBY(-SA)?\s\d\.\d(\s\w\w)?(?!\w)/g, "").replace(/(\d)[-–/](?=\d)/g, "$1 ");
 export const IGUAL_TABLERO = {
   mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\b(three|four|five|six|seven|eight|nine) (?=departments|partidos|comunas)/g, (x, n) => NUM_EN.indexOf(n) + 2 + " ")},
-  gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)}
+  gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)},
+  // Rutas comerciales: "US$ 62,3 mil M" es "US$62.3 billion", y los años de una campaña ("2024/25") no son un número negativo
+  rt: {es: t => t.replace(/\smil\sM(?!\p{L})/gu, " mil millones").replace(/\bdiez primeros\b/g, "10 primeros").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")}
 };
