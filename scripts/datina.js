@@ -3055,7 +3055,7 @@ function dispersion(el, cfg) {
   data.filter(d => etiq.has(d.codigo_indec)).sort((p, q) => prio(q) - prio(p)).forEach(d => {
     const px = x(d[cfg.x]), der = px > iw * .8;
     const t = g.append("text").attr("class", d.codigo_indec === prov ? "etq-fuerte lab" : "etq lab").attr("x", px + (der ? -8 : 8))
-      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(d.territorio);
+      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(angosto && d.corto ? d.corto : d.territorio);
     const c = t.node().getBBox();
     if (cajas.some(o => c.x < o.x + o.width + 6 && o.x < c.x + c.width + 6 && c.y < o.y + o.height && o.y < c.y + c.height)) t.remove();
     else cajas.push(c);

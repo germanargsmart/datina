@@ -41,7 +41,7 @@ Una lectura del agente `editor-ingles`, contra el castellano: las oraciones comu
 
 ## Errores y rarezas del castellano, sin corregir
 
-1. **El más serio: "En síntesis" da una mediana y no lo dice.** "Pobreza en las 12 capitales con más desocupación: 34,7% de las personas" se lee como la pobreza del conjunto. La oración que lo explica (`CR.mitades`) no sale en ninguno de los nueve. El inglés tiene lo mismo, porque lleva los mismos párrafos.
+1. **El más serio: "En síntesis" da una mediana y no lo dice.** "Pobreza en las 12 capitales con más desocupación: 34,7% de las personas" se lee como la pobreza del conjunto. La oración que lo explica (`CR.mitades`) no sale en ninguno de los nueve. El inglés tiene lo mismo, porque lleva los mismos párrafos. **Corregido el 30 de diciembre de 2026, aprobado por el autor:** ahora dice "una mediana de 34,7% de las personas", y en inglés, "a median of 34.7% of people". Cambia también en la tarjeta de cada cruce en la página Artículos.
 2. En `a-cobertura-esperanza`, los dos botones "Abrir en Cruces" dicen lo mismo y llevan a cruces distintos. En inglés nombran el segundo dato.
 3. "Bajó en k jurisdicciones" (mortalidad infantil y falta de cobertura) cuenta como bajas a las que quedaron iguales.
 4. "La cantidad de accesos fijos subió": la medida es cada 100 hogares.

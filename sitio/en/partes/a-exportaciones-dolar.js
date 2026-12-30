@@ -67,7 +67,7 @@ txt: ["Brazil is one of the country's main trading partners and one of the main 
 },
 rot: {
 "export-partes": {rubros: CORTO, tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} of exports in the 12 months through ${per(R.exportaciones_dolar.doce_hasta)}`},
-"export-cantidades": {rubros: CORTO, primariosCorto: "Primary", combustiblesCorto: "Fuels"},
+"export-cantidades": {rubros: CORTO, primariosCorto: "Primary", moaCorto: CORTO.moa, moiCorto: CORTO.moi, combustiblesCorto: "Fuels"},
 "export-tcr": {real: "Real exchange rate", realCorto: "Exchange rate", brasil: "With Brazil"},
 "export-dolar": {ejeX: "Change in the real exchange rate, half a year earlier", ejeY: "Change in export volumes"},
 "export-rubros": {rubros: {total: "Total", ...CORTO}, tip: d => `<b>${d.territorio}</b><br>Correlation of ${rTxt(d.v)}, ${relacion(d.v)}`},

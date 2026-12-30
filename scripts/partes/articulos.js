@@ -299,7 +299,7 @@ const CR = textosDe("cruce", {
   corto: (v, u) => v + partesU(u)[0],
   minusc: t => minusc(t),
   respuesta: (r, contraria) => contraria ? "No: la relación va en sentido contrario." : respuestaR(r),
-  frase: ({p, U, h, menos, v1, v2, sin, r2}) => `${mayusc(p.ly)} en las ${h} ${U.pl} con ${menos ? "menos" : "más"} ${p.lx}: ${v1}. En las ${h} con ${menos ? "más" : "menos"}: ${v2}.` +
+  frase: ({p, U, h, menos, v1, v2, sin, r2}) => `${mayusc(p.ly)} en las ${h} ${U.pl} con ${menos ? "menos" : "más"} ${p.lx}: una mediana de ${v1}. En las ${h} con ${menos ? "más" : "menos"}: ${v2}.` +
     (sin ? ` Sin ${sin}, la relación pasa a ser ${fuerza(r2)}.` : ""),
   // los dos extremos del primer dato y lo que tienen en el segundo, en el sentido del título. xc y yc: la cifra corta
   gancho: ({p, U, menos, A, B, xA, xcB, yA, ycB}) => `${A} es la ${U.s} con ${menos ? "menos" : "más"} ${p.lx} (${xA}) y ${B}, la que ${menos ? "más" : "menos"} (${xcB}). ` +
@@ -1474,8 +1474,7 @@ const ART_SERIE = [{
       `En ${S.mes}, el del sector público compraba ${mm(S.vs_base_pub)} que en ${S.base}, y el de todos los asalariados registrados, ${mm(S.vs_base_reg)}.`;
     // 2. el último año: salarios y precios
     const s2 = `Entre ${S.mes_ant} y ${S.mes}, los salarios privados registrados subieron ${pct(S.nom_priv)} y los públicos, ${pct(S.nom_pub)}. Los precios ` +
-      `subieron ${pct(S.ipc)}. Descontada la inflación, el salario real privado ${cambioPct(S.real_priv)} y el público ${cambioPct(S.real_pub)}. ` +
-      "Cuando la inflación es alta, unos pocos puntos de diferencia entre los aumentos y los precios cambian mucho lo que se puede comprar.";
+      `subieron ${pct(S.ipc)}. Descontada la inflación, el salario real privado ${cambioPct(S.real_priv)} y el público ${cambioPct(S.real_pub)}.`;
     // 3. cuántas veces le ganó al año anterior
     const [maxM, maxV] = S.ia_max_priv, [minM, minV] = S.ia_min_priv;
     const s3 = `Desde ${S.ia_desde}, en ${S.ia_pos_priv} de los ${S.ia_n} meses el salario real privado compraba más que en el mismo mes del año anterior. ` +
@@ -2339,7 +2338,7 @@ const ART_SERIE = [{
     ]};
   },
   rot: {
-    "dolar-espejo": {real: "Dólar real", realCorto: "Dólar real", construir: "Construir en dólares", construirCorto: "Construir en dólares"},
+    "dolar-espejo": {real: "Dólar real", realCorto: "Dólar real", construir: "Construir en dólares", construirCorto: "Construir"},
     "inv-partes": {construccion: "Construcción", importado: "Equipos importados", importadoCorto: "Importados", nacional: "Equipos nacionales", nacionalCorto: "Nacionales"},
     "dolar-equipos": {ejeX: "Dólar real (índice del Banco Central)", ejeY: "Equipos importados, % de la inversión"},
     "inv-var": {ejeX: "Cambio del dólar real", ejeY: "Cambio de la inversión"},
@@ -2593,7 +2592,7 @@ const ART_SERIE = [{
         vf: L.millones, yf: L.eje, data, series: [{k: "balanza_12m", lab: L.balanza, corto: L.balanzaCorto, c: NAR}]});
     },
     "turismo-salidas": (el, a, L) => {
-      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_salen != null && r.var_tcr_itcrm != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes)}));
+      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_salen != null && r.var_tcr_itcrm != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes), corto: mesCorto(r.mes)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_itcrm", y: "var_salen", yAuto: true, marcar: [data.at(-1).mes],
         xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
         vx: masPct, vy: masPct});
@@ -2606,7 +2605,7 @@ const ART_SERIE = [{
         series: [{k: "llegan_brasil", lab: L.brasil, c: NAR}, {k: "llegan_chile", lab: L.chile, c: FRI}, {k: "llegan_uruguay", lab: L.uruguay, c: css("--azul-hondo")}]});
     },
     "turismo-brasil": (el, a, L) => {
-      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_llegan_brasil != null && r.var_tcr_brasil != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes)}));
+      const data = T.turismo_dolar_mensual.filter(r => r.var_valida && r.var_llegan_brasil != null && r.var_tcr_brasil != null).map(r => ({...r, codigo_indec: r.mes, territorio: SER.mes(r.mes), corto: mesCorto(r.mes)}));
       return dispersion(el, {anim: a, data, x: "var_tcr_brasil", y: "var_llegan_brasil", yAuto: true, marcar: [data.at(-1).mes],
         xLab: L.ejeX, yLab: L.ejeY, fx: ejePct, fy: ejePct,
         vx: masPct, vy: masPct});
@@ -2819,7 +2818,7 @@ const ART_SERIE = [{
   rot: {
     "export-partes": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
       tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} de las exportaciones de los doce meses hasta ${R.exportaciones_dolar.doce_hasta}`},
-    "export-cantidades": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"}, primariosCorto: "Productos primarios", combustiblesCorto: "Combustibles"},
+    "export-cantidades": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"}, primariosCorto: "Primarios", moaCorto: "Agropecuarias", moiCorto: "Industriales", combustiblesCorto: "Combustibles"},
     "export-tcr": {real: "Dólar real", realCorto: "Dólar real", brasil: "Con Brasil"},
     "export-dolar": {ejeX: "Cambio del dólar real, medio año antes", ejeY: "Cambio de las cantidades exportadas"},
     "export-rubros": {rubros: {total: "Total", primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
@@ -2833,8 +2832,8 @@ const ART_SERIE = [{
         l: 190, lAngosto: 180, tip: L.tip});
     },
     "export-cantidades": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
-      series: [{k: "primarios", lab: L.rubros.primarios, corto: L.primariosCorto, c: NAR}, {k: "moa", lab: L.rubros.moa, c: FRI},
-        {k: "moi", lab: L.rubros.moi, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, corto: L.combustiblesCorto, c: css("--sol-borde")}]}),
+      series: [{k: "primarios", lab: L.rubros.primarios, corto: L.primariosCorto, c: NAR}, {k: "moa", lab: L.rubros.moa, corto: L.moaCorto, c: FRI},
+        {k: "moi", lab: L.rubros.moi, corto: L.moiCorto, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, corto: L.combustiblesCorto, c: css("--sol-borde")}]}),
     "export-tcr": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
       data: T.exportaciones_dolar_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
       series: [{k: "tcr", lab: L.real, corto: L.realCorto, c: NAR}, {k: "tcr_brasil", lab: L.brasil, c: FRI}]}),
@@ -2846,7 +2845,7 @@ const ART_SERIE = [{
     },
     "export-rubros": (el, a, L) => {
       const X = R.exportaciones_dolar;
-      return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.rs[k]})), k: "v", vf: rTxt, af: n1,
+      return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.rs[k]})), k: "v", vf: rTxt, af: n2,
         l: 190, lAngosto: 180, marcar: new Set(["total"]), tip: L.tip});
     },
     "export-brasil": (el, a, L) => {

@@ -862,42 +862,42 @@
   },
   "a-pobreza-desocupacion": {
     "articulo": "472f8f2f",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-exportaciones-empleo": {
     "articulo": "a1b65b66",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-alquiler-pobreza": {
     "articulo": "fb637fae",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-viviendas-alquiler": {
     "articulo": "ee079118",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-atn-presupuesto": {
     "articulo": "7c29a857",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-cloacas-mortalidad": {
     "articulo": "e97cdd4d",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-cobertura-esperanza": {
     "articulo": "0e964fbd",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-internet-aprender": {
     "articulo": "aea56240",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-inversion-aprender": {
     "articulo": "b3032d8e",
-    "cruce": "482097e0"
+    "cruce": "0c82881b"
   },
   "a-salario-real": {
-    "articulo": "18f3ea65",
+    "articulo": "c8042ca4",
     "serie": "e3d13f9e"
   },
   "a-canasta-regiones": {
@@ -905,7 +905,7 @@
     "serie": "e3d13f9e"
   },
   "a-dolar-inversion": {
-    "articulo": "2327aa22",
+    "articulo": "6c74aff3",
     "serie": "e3d13f9e"
   },
   "a-compras-dolares": {
@@ -913,7 +913,7 @@
     "serie": "e3d13f9e"
   },
   "a-turismo-dolar": {
-    "articulo": "f31e98d5",
+    "articulo": "891145ab",
     "serie": "e3d13f9e"
   },
   "a-nafta-dolares": {
@@ -921,7 +921,7 @@
     "serie": "e3d13f9e"
   },
   "a-exportaciones-dolar": {
-    "articulo": "e6425a22",
+    "articulo": "5f25e06a",
     "serie": "e3d13f9e"
   },
   "a-paises-ricos": {

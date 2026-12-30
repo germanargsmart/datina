@@ -75,13 +75,13 @@ def _de(dic, k, que):
 
 
 def _cruce(m):
-    """"Pobreza en las 12 capitales con más desocupación: 34,7% de las personas. En las 12 con menos: 34,5%." """
+    """"Pobreza en las 12 capitales con más desocupación: una mediana de 34,7% de las personas. En las 12 con menos: 34,5%." """
     ly, h, u, d1, lx, v1, py, uy, h2, d2, v2, py2, resto, fza = (m[k] for k in ("ly", "h", "u", "d1", "lx", "v1", "py", "uy", "h2", "d2", "v2", "py2", "resto", "fza"))
     if h != h2 or py != py2 or d1 == d2:
         raise FallaIngles(f"artículos: la comparación de las dos mitades no cierra: {m[0]}")
     x = _de(_LX, lx, "el dato")
     a, b = (x[0], x[3]) if d1 == "más" else (x[1], x[2])
-    s = (f"{_de(_LY, ly[0].lower() + ly[1:], 'el dato')} in the {h} {_UNIDADES[u]} with {a}: {num(v1)}{py} {_de(_UY, uy, 'la unidad')}. "
+    s = (f"{_de(_LY, ly[0].lower() + ly[1:], 'el dato')} in the {h} {_UNIDADES[u]} with {a}: a median of {num(v1)}{py} {_de(_UY, uy, 'la unidad')}. "
          f"In the {h} with {b}: {num(v2)}{py}.")
     return s + (f" Without {_nom(resto)}, the relationship becomes {_FUERZA[fza]}." if resto else "")
 
@@ -93,7 +93,7 @@ def _pesos(s):
     return f"{num(m[1])} {'thousand' if m[2] == 'mil pesos' else 'million'} pesos"
 
 
-_CRUCE = (rf"(?P<ly>[^:.]+) en las (?P<h>\d+) (?P<u>capitales|jurisdicciones) con (?P<d1>más|menos) (?P<lx>[^:]+): (?P<v1>{_N})(?P<py>%?) (?P<uy>[^.]+(?:\.000[^.]+)?)\. "
+_CRUCE = (rf"(?P<ly>[^:.]+) en las (?P<h>\d+) (?P<u>capitales|jurisdicciones) con (?P<d1>más|menos) (?P<lx>[^:]+): una mediana de (?P<v1>{_N})(?P<py>%?) (?P<uy>[^.]+(?:\.000[^.]+)?)\. "
           rf"En las (?P<h2>\d+) con (?P<d2>más|menos): (?P<v2>{_N})(?P<py2>%?)\.(?: Sin (?P<resto>[^,]+), la relación pasa a ser (?P<fza>fuerte|moderada|débil|casi nula)\.)?")
 _FZA = "(fuerte|moderada|débil|casi nula)"
 _mas = lambda s, mas="more", menos="fewer": mas if s == "más" else menos

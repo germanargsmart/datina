@@ -66,7 +66,7 @@ EN.anotar("TXP:cruce", () => EN.textos("cruce", {
   // (las palabras de _RESP en ingles_listas.py)
   respuesta: (r, contraria) => contraria ? "No: the relationship runs the other way." : ({strong: "Yes.", moderate: "In part.", weak: "Only slightly.", "nearly nonexistent": "There is no clear pattern."})[fuerza(r)],
   frase: ({p, U, h, menos, v1, v2, sin, r2}) => { const [a, b] = mitad(p, menos);
-    return `${de(LY, p.ly, "el dato")} in the ${h} ${U.pl} with ${a}: ${v1}. In the ${h} with ${b}: ${v2}.` + (sin ? ` Without ${sin}, the relationship becomes ${fuerza(r2)}.` : ""); },
+    return `${de(LY, p.ly, "el dato")} in the ${h} ${U.pl} with ${a}: a median of ${v1}. In the ${h} with ${b}: ${v2}.` + (sin ? ` Without ${sin}, the relationship becomes ${fuerza(r2)}.` : ""); },
   gancho: ({p, U, menos, A, B, xA, xcB, yA, ycB}) => { const [a, b] = mitad(p, menos).map(sup);
     return `${A} is the ${U.s} with ${a} (${xA}), and ${B} is the one with ${b} (${xcB}). ` + (EXTREMOS[p.ly]?.(A, yA, B, ycB) ?? `${Mayus(dato(p.ly))} is ${yA} in ${A} and ${ycB} in ${B}.`); },
   vecinas: ({p, U, P, Q, xP, yP, xQ, yQ}) => `Two ${U.pl} that are close in ${elDato(p.lx)} can be far apart in ${elDato(p.ly)}. ${Mayus(dato(p.lx))}: ${xP} in ${P} and ${xQ} in ${Q}. ${Mayus(dato(p.ly))}: ${yP} in ${P} and ${yQ} in ${Q}.`,

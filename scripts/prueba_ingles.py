@@ -485,8 +485,8 @@ def articulos_catalogo_ia(problemas):
         else:
             hechos += 1
     # las formas que hoy no salen y pueden salir con otros datos: el signo de un cruce, un aglomerado, el singular y el empate
-    for x, y in [("No: la relación va en sentido contrario. Pobreza en las 12 capitales con menos desocupación: 34,7% de las personas. En las 12 con más: 30%. Sin Gran Mendoza, la relación pasa a ser débil.",
-                  "No: the relationship runs the other way. Poverty in the 12 capitals with lower unemployment: 34.7% of people. In the 12 with higher unemployment: 30%. "
+    for x, y in [("No: la relación va en sentido contrario. Pobreza en las 12 capitales con menos desocupación: una mediana de 34,7% de las personas. En las 12 con más: 30%. Sin Gran Mendoza, la relación pasa a ser débil.",
+                  "No: the relationship runs the other way. Poverty in the 12 capitals with lower unemployment: a median of 34.7% of people. In the 12 with higher unemployment: 30%. "
                   "Without Greater Mendoza, the relationship becomes weak."),
                  ("La Pampa y CABA votaron a la fórmula más votada del país en las 12 vueltas desde 1983.",
                   "La Pampa and Buenos Aires City voted for the ticket with the most votes nationwide in all 12 rounds since 1983."),

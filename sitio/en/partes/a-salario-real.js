@@ -37,7 +37,7 @@ txt: [`Adjusted for inflation, private-sector wages peaked in ${m(S.max_priv_mes
 tit: `Private-sector wages rose ${pct(S.nom_priv)} in a year and prices ${pct(S.ipc)}`,
 pie: `% increase between ${m(S.mes_ant)} and ${m(S.mes)}, not adjusted for inflation.`,
 txt: [`Between ${m(S.mes_ant)} and ${m(S.mes)}, registered private-sector wages rose ${pct(S.nom_priv)} and public-sector wages ${pct(S.nom_pub)}. Prices rose ${pct(S.ipc)}. Adjusted for inflation, private-sector ` +
-`wages ${cambioP(S.real_priv)} and public-sector wages ${cambioP(S.real_pub)}. The gap between raises and prices is what changes how much a wage can buy.`]},
+`wages ${cambioP(S.real_priv)} and public-sector wages ${cambioP(S.real_pub)}.`]},
 {preg: "How often did wages buy more than a year earlier?",
 tit: `In ${S.ia_pos_priv} of the ${S.ia_n} months, private-sector wages bought more than a year earlier`,
 pie: "% change in wages, adjusted for inflation, from the same month a year earlier. Above the zero line, they bought more than a year earlier.",
