@@ -492,6 +492,11 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
   // nombre de la misma computadora. Los títulos llegan en castellano y se aceptan solo ahí, marcados con su idioma en la página en inglés
   if (await p.eval(`!!document.getElementById("tendencias")`)) {
     const leido = "2026-12-29T14:58:00Z", TODO = "#tend-estado, #tend-linea :not(.tend-q, a, a *)";
+    // el reloj queda en la hora de lo leído: la página agrega el día a las búsquedas que no son de hoy, y con la hora de verdad las dos ediciones no daban lo
+    // mismo cuando la medianoche caía entre una y otra (pasó el 30 de diciembre de 2026)
+    const {identifier} = await p.send("Page.addScriptToEvaluateOnNewDocument", {source: `(() => { const D = Date, T = D.parse("${leido}");
+      const F = function (...a) { return new.target ? (a.length ? new D(...a) : new D(T)) : new D(T).toString(); };
+      F.prototype = D.prototype; F.now = () => T; F.UTC = D.UTC; F.parse = D.parse; window.Date = F; })()`});
     for (const [nombre, d] of [["varias", {items: BUSQUEDAS, leido}], ["respaldo", {items: BUSQUEDAS, leido, respaldo: true}], ["una", {items: BUSQUEDAS.slice(0, 1), leido}], ["ninguna", {items: []}], ["error", null]]) {
       tendencias = d;
       await p.ir(url.replace("127.0.0.1", "datina.localhost"), 1200); await p.eval(`document.getElementById("tendencias").scrollIntoView()`); await espera(300);
@@ -499,11 +504,14 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       // (con innerText: la hora y el día van en dos renglones y con textContent se pegan, "09:1028 de diciembre")
       if (completo !== "sin-cifras") cifras[`tendencias-${nombre}`] = {clave: "", graf: [], tabla: await p.eval(`[...document.querySelectorAll(${JSON.stringify(TODO)})].map(e => e.innerText)`)};
       const t = await p.eval(`(() => { const x = [...document.querySelectorAll("#tend-linea .tend-q, #tend-linea a")]; return {n: document.querySelectorAll("#tend-linea .tend-q").length, sin: x.filter(e => e.lang !== "es").length, todos: x.length}; })()`);
+      const dias = await p.eval(`[...document.querySelectorAll("#tend-linea .tend-hora")].map(e => !!e.querySelector("br"))`);
+      if (dias.some((x, i) => x !== !BUSQUEDAS[i].fecha.startsWith("2026-12-29"))) errores.push(`búsquedas (${nombre}): el día va solo en las que no son de hoy`);
       if (t.n !== (d?.items.length || 0)) errores.push(`búsquedas (${nombre}): ${t.n} a la vista y no ${d?.items.length || 0}`);
       if (idioma === "en" ? t.sin : t.sin !== t.todos) errores.push(`búsquedas (${nombre}): los títulos en castellano se marcan con lang="es" en inglés y solo en inglés`);
       // (sin respuesta de Google el navegador anota el pedido fallido: es lo que se prueba)
       errores.push(...p.errores.filter(e => d || !/503/.test(e)));
     }
+    await p.send("Page.removeScriptToEvaluateOnNewDocument", {identifier});
     tendencias = null;
   }
   return {vistos, rotos, errores, cifras, extra};
