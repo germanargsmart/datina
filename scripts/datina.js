@@ -2165,7 +2165,8 @@ function marcasLog([a, b]) {
 const marcasAnio = (tv, iw) => { const k = Math.ceil(40 / (iw / Math.max(1, tv.length - 1))); return k > 1 ? tv.filter((_, i) => i % k === 0) : tv; };
 function lineas(el, cfg) {
   const angosto = el.clientWidth < 520;
-  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : 128, b:30, l:44});
+  // con cfg.entero (30 de diciembre de 2026, pedido del autor), el nombre corto de cada línea va solo en el celular: en la computadora va entero, con ese margen
+  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : cfg.entero || 128, b:30, l:44});
   const {g, iw, ih} = C, data = cfg.data;
   const lec = d3.select(el).insert("p", "svg").attr("class", "lectura-serie").attr("aria-hidden", "true");
   const x = d3.scaleLinear().domain(d3.extent(data, d => d[cfg.x])).range([0, iw]);
@@ -2218,7 +2219,7 @@ function lineas(el, cfg) {
   // el nombre va en el color de su línea, o en s.ct si ese color no llega a 4,5 a 1 sobre el blanco (como en areasApiladas)
   etiquetas.forEach(l => {
     const t = fin.append("text").attr("x", iw + 10).attr("y", l.y - 4).attr("class","etq-fuerte").style("fill", l.s.ct ? css(l.s.ct) : l.s.c);
-    t.append("tspan").text(l.s.corto || l.s.lab);
+    t.append("tspan").text(cfg.entero && !angosto ? l.s.lab : l.s.corto || l.s.lab);
     t.append("tspan").attr("x", iw + 10).attr("dy", 15).attr("class","etq-suave").text((cfg.vf || n0)(l.v));
   });
   if (cfg.anim) aparecer(fin, 800);

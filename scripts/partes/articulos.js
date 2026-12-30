@@ -2346,7 +2346,7 @@ const ART_SERIE = [{
   },
   // los gráficos de cada sección, con las tablas del artículo ya cargadas
   dib: {
-    "dolar-espejo": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
+    "dolar-espejo": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, entero: 160, vf: n0, yf: n0, xl: SER.tri,
       data: T.dolar_inversion_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
       series: [{k: "indice_dolar_real", lab: L.real, corto: L.realCorto, c: NAR}, {k: "indice_construccion_usd", lab: L.construir, corto: L.construirCorto, c: FRI}]}),
     "inv-partes": (el, a, L) => {
@@ -2831,7 +2831,7 @@ const ART_SERIE = [{
       return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({codigo_indec: k, territorio: n, v: X.pct[k]})), k: "v", vf: pct, af: ejePct,
         l: 190, lAngosto: 180, tip: L.tip});
     },
-    "export-cantidades": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
+    "export-cantidades": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, entero: 196, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
       series: [{k: "primarios", lab: L.rubros.primarios, corto: L.primariosCorto, c: NAR}, {k: "moa", lab: L.rubros.moa, corto: L.moaCorto, c: FRI},
         {k: "moi", lab: L.rubros.moi, corto: L.moiCorto, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, corto: L.combustiblesCorto, c: css("--sol-borde")}]}),
     "export-tcr": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
