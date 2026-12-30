@@ -244,20 +244,74 @@ const META_CX = Object.fromEntries(R.cruces.map(m => [m.id, m]));
 const codA = f => String(f.codigo_indec).padStart(2, "0");
 const aprPais = () => {
 const d = (T.aprender_diagnostico || []).find(r => codA(r) === "00");
-return d ? `En el país, ${pct(d.mat_logra_privado)} de los chicos de escuelas privadas llega al nivel satisfactorio o avanzado, frente a ${pct(d.mat_logra_estatal)} en las ` +
-`estatales. En las escuelas rurales, ${pct(d.mat_logra_rural)}.` : "";
+return d ? CR.aprPais(pct(d.mat_logra_privado), pct(d.mat_logra_estatal), pct(d.mat_logra_rural)) : "";
 };
 const aprEstatal = (c, x) => {
 const D = new Map((T.aprender_diagnostico || []).map(r => [codA(r), r.mat_logra_estatal])), F = c.F.filter(f => D.get(codA(f)) != null);
 return F.length > 20 ? CX.spearman(F.map(f => f[x]), F.map(f => D.get(codA(f)))) : null;
 };
 const tablaArt = a => a.tabla || "cruces_provincias";
-const META_TAB = {cruces_provincias: META_CX, capitales: Object.fromEntries(R.capitales.map(m => [m.id, m])),
-capitales_eph: Object.fromEntries(R.capitales_eph.map(m => [m.id, m]))};
-const CASOS_ART = {
+const CR = textosDe("cruce", {
+meta: m => m,
+lugar: s => s,
+casos: {
 cruces_provincias: {s: "jurisdicción", pl: "jurisdicciones", prom: "Son promedios de cada jurisdicción: no dicen qué pasa con cada persona ni con los municipios de una misma provincia."},
 capitales: {s: "capital", pl: "capitales", prom: "Son promedios de cada ciudad: no dicen qué pasa con cada persona ni con los barrios de una misma ciudad."},
-capitales_eph: {s: "capital", pl: "capitales", prom: "Son promedios de cada aglomerado: no dicen qué pasa con cada persona ni con los barrios de una misma ciudad."}};
+capitales_eph: {s: "capital", pl: "capitales", prom: "Son promedios de cada aglomerado: no dicen qué pasa con cada persona ni con los barrios de una misma ciudad."}},
+valor: (v, u) => { const [px, resto] = partesU(u); return `${v}${px} ${resto}`; },
+corto: (v, u) => v + partesU(u)[0],
+minusc: t => minusc(t),
+respuesta: (r, contraria) => contraria ? "No: la relación va en sentido contrario." : respuestaR(r),
+frase: ({p, U, h, menos, v1, v2, sin, r2}) => `${mayusc(p.ly)} en las ${h} ${U.pl} con ${menos ? "menos" : "más"} ${p.lx}: ${v1}. En las ${h} con ${menos ? "más" : "menos"}: ${v2}.` +
+(sin ? ` Sin ${sin}, la relación pasa a ser ${fuerza(r2)}.` : ""),
+gancho: ({p, U, menos, A, B, xA, xcB, yA, ycB}) => `${A} es la ${U.s} con ${menos ? "menos" : "más"} ${p.lx} (${xA}) y ${B}, la que ${menos ? "más" : "menos"} (${xcB}). ` +
+`En ${p.ly}, ${A} tiene ${yA} y ${B}, ${ycB}.`,
+vecinas: ({p, U, P, Q, xP, yP, xQ, yQ}) => `Dos ${U.pl} vecinas en ${p.lx} pueden estar lejos en ${p.ly}: ${P}, con ${xP} y ${yP}, y ${Q}, con ${xQ} y ${yQ}.`,
+aparta: ({p, L, n, px, py, x, y}) => `La que más se aparta del orden general es ${L}: es la ${px}.ª de las ${n} con más ${p.lx} (${x}) y la ${py}.ª con más ${p.ly} (${y}).`,
+mitades: (n, h, U) => `Las dos mitades ordenan las ${n} ${U.pl} por el primer dato: las ${h} con más y las ${h} con menos. De cada mitad se muestra la ` +
+`mediana del segundo dato, el valor que deja a la mitad de esas ${U.pl} por encima y a la otra mitad por debajo.`,
+spearman: (n, U) => `La relación se mide con la correlación de Spearman, que compara el orden de las ${n} ${U.pl} en los dos datos. Va de −1 a 1: cuanto más lejos ` +
+`está de 0, más marcada es la relación, y un valor negativo quiere decir que cuando un dato sube, el otro tiende a bajar. Desde 0,60 la relación es ` +
+"fuerte, desde 0,40 moderada, desde 0,20 débil y por debajo, casi nula. La línea punteada de cada gráfico es la recta que mejor se acerca a los puntos.",
+correlacion: (p, varias, r) => `${varias ? mayusc(p.lx) + " y " + p.ly + ": la" : "Acá la"} correlación es de ${rTxt(r)}, una relación ${fuerza(r)}.`,
+pesa: (lugar, U) => `${lugar} es la ${U.s} que más pesa en el resultado.`,
+sinElla: ({r, r2, casi, igual, cambia}) => casi ? `Sin ella, la correlación ${igual ? "no cambia" : "casi no cambia"}: da ${rTxt(r2)}.`
+: `Sin ella, pasa de ${rTxt(r)} a ${rTxt(r2)}` + (cambia ? `, una relación ${fuerza(r2)}.` : "."),
+pearson: r => `La correlación de Pearson, que pesa más los valores extremos, da ${rTxt(r)}: que las dos den tan distinto indica que unos pocos casos influyen mucho.`,
+casualidad: (n, p, varias) => `Con ${n} casos y una relación casi nula${varias ? ` entre ${p.lx} y ${p.ly}` : ""}, la diferencia entre las dos mitades puede ser casualidad.`,
+debil: (n, p, varias) => `Con ${n} casos, una relación débil como esta${varias ? ` entre ${p.lx} y ${p.ly}` : ""} puede aparecer por casualidad.`,
+periodos: (p, Mx, My) => `Los datos son de períodos distintos: el de ${p.lx} es ${delPer(Mx.periodo)} y el de ${p.ly}, ${delPer(My.periodo)}.`,
+leer: (n, U) => `Son ${n} ${U.pl}: con tan pocos casos, una o dos pueden cambiar el resultado. Que dos datos vayan juntos no ` +
+`prueba que uno cause el otro: los dos pueden responder a otras cosas que el cruce no mide. ${U.prom}`,
+datoValores: ({alto, bajo, vAlto, vBajo, n, U, med}) => `${alto} tiene el valor más alto, ${vAlto}, y ${bajo}, el más bajo, ${vBajo}. ` +
+`La mediana de las ${n} ${U.pl} es ${med}: la mitad está por encima y la otra mitad, por debajo.`,
+datoRango: (M, vBajo, bajo, vAlto, alto) => `${M.nombre}: de ${vBajo} en ${bajo} a ${vAlto} en ${alto}.`,
+datoUnidad: (M, yaPer, prom4) => `${M.nombre}: ${minusc(M.unidad).replace(/, promedio de cuatro trimestres$/, "")}` + (yaPer ? "." : `, ${prom4 ? "promedio " : ""}${delPer(M.periodo)}.`),
+datoTitulo: (alto, vAlto, bajo, vBajo) => `${alto} tiene ${vAlto}, y ${bajo}, ${vBajo}`,
+datoPie: (M, yaPer, n, U) => `${mayusc(M.unidad)}${yaPer ? "" : ", " + M.periodo}. La línea marca la mediana de las ${n} ${U.pl}.`,
+mediana: v => `Mediana ${v}`,
+conU: (v, u) => u ? `${v} ${u}` : v,
+serieTxt: ({M, S, r, v0, v1, k}) => `Entre ${r.ini} y ${r.fin}, la mediana de las jurisdicciones pasó de ${v0} a ${v1}. ${S.dato || M.nombre} ${S.baja ? "bajó" : "subió"} ` +
+`${k === r.n ? `en las ${r.n}` : k === 0 ? "en ninguna" : `en ${k} de las ${r.n}`}.`,
+serieTitulo: ({r, v0, v1}) => `La mediana pasó de ${v0} en ${r.ini} a ${v1} en ${r.fin}`,
+seriePie: ({M, S, r, U, pesas}) => pesas ? `${mayusc(S.unidad || M.unidad)}. El círculo claro marca ${r.ini} y el lleno, ${r.fin}.`
+: `${mayusc(S.unidad || M.unidad)}, por año. La línea es la mediana de las ${U.pl} y la franja abarca a la mitad de ellas que queda en el medio.`,
+puntos: " puntos",
+banda: "La mitad del medio:",
+medianaSerie: "Mediana",
+cruceTitulo: (Mx, My, r) => `${Mx.nombre} y ${minusc(My.nombre)}: una relación ${fuerza(r)}`,
+crucePie: (U, Mx, My) => `Cada punto es una ${U.s}. ${Mx.nombre}: ${Mx.unidad}. ${My.nombre}: ${My.unidad}. La línea punteada muestra la tendencia.`,
+aprPais: (privado, estatal, rural) => `En el país, ${privado} de los chicos de escuelas privadas llega al nivel satisfactorio o avanzado, frente a ${estatal} en las ` +
+`estatales. En las escuelas rurales, ${rural}.`,
+fuentes: fts => `${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.`,
+abrir: (p, varias) => `Abrir en Cruces${varias ? `: ${p.lx}` : ""}`,
+});
+TXP.cuentas = {codA, rTxt: r => rTxt(r), aprPais, aprEstatal};
+const CASOS_ART = CR.casos;
+const metaDe = lista => lista.reduce((o, m) => { let hecho = null;
+return Object.defineProperty(o, m.id, {enumerable: true, get: () => hecho ||= {...CR.meta(m), yaPer: m.unidad.includes(m.periodo),
+prom4: /^los cuatro trimestres/.test(m.periodo), fuentePer: m.fuente.includes(m.periodo)}}); }, {});
+const META_TAB = {cruces_provincias: metaDe(Object.values(META_CX)), capitales: metaDe(R.capitales), capitales_eph: metaDe(R.capitales_eph)};
 const delPer = p => /^(primer|segundo|tercer|cuarto) /.test(p) ? "del " + p : "de " + p;
 const rTxt = r => n2(r).replace(/[-−]/, "−");
 const minusc = t => /^(Aprender|PISA|ATN|Asignación Universal)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
@@ -277,52 +331,43 @@ return {F, n, h, rs, rp: CX.pearson(xs, ys), rs2: CX.spearman(sinC.map(f => f[p.
 lejos: F.reduce((m, f) => desvio(f) > desvio(m) ? f : m, F[0]), mas: ordX[0], menos: ordX[n - 1],
 medMas: d3.median(ordX.slice(0, h), f => f[p.y]), medMenos: d3.median(ordX.slice(n - h), f => f[p.y])};
 }
-const leerCruce = (c, U) => `Son ${c.n} ${U.pl}: con tan pocos casos, una o dos pueden cambiar el resultado. Que dos datos vayan juntos no ` +
-`prueba que uno cause el otro: los dos pueden responder a otras cosas que el cruce no mide. ${U.prom}`;
 function textoArt(a, c, p = a, varias = false) {
 const Mx = META_TAB[tablaArt(a)][p.x], My = META_TAB[tablaArt(a)][p.y], U = CASOS_ART[tablaArt(a)];
-const [px, rx] = partesU(p.ux), [py, ry] = partesU(p.uy);
+const [px] = partesU(p.ux), [py] = partesU(p.uy);
 const fx = v => (px === "%" ? sin0 : String)(loc.format(`,.${Mx.dec}f`)(v)), fy = v => (py === "%" ? sin0 : String)(loc.format(`,.${My.dec}f`)(v));
-const vx = f => `${fx(f[p.x])}${px} ${rx}`, vy = f => `${fy(f[p.y])}${py} ${ry}`;
-const ab = Math.abs(c.rs), mismo = Math.sign(c.rs) === p.espera, entre = varias ? ` entre ${p.lx} y ${p.ly}` : "";
-const respuesta = ab >= .2 && !mismo ? "No: la relación va en sentido contrario." : respuestaR(c.rs);
+const vx = f => CR.valor(fx(f[p.x]), p.ux), vy = f => CR.valor(fy(f[p.y]), p.uy), lugar = f => CR.lugar(f.territorio);
+const cx = f => CR.corto(fx(f[p.x]), p.ux), cy = v => CR.corto(fy(v), p.uy);
+const ab = Math.abs(c.rs), mismo = Math.sign(c.rs) === p.espera, cambia = fuerza(c.rs2) !== fuerza(c.rs);
+const respuesta = CR.respuesta(c.rs, ab >= .2 && !mismo);
 const menos = p.desde === "menos", [A, B] = menos ? [c.menos, c.mas] : [c.mas, c.menos];
-const [m1, m2] = menos ? [c.medMenos, c.medMas] : [c.medMas, c.medMenos], [d1, d2] = menos ? ["menos", "más"] : ["más", "menos"];
-const frase = `${mayusc(p.ly)} en las ${c.h} ${U.pl} con ${d1} ${p.lx}: ${fy(m1)}${py} ${ry}. En las ${c.h} con ${d2}: ${fy(m2)}${py}.` +
-(ab >= .2 && fuerza(c.rs2) !== fuerza(c.rs) ? ` Sin ${c.cook.territorio}, la relación pasa a ser ${fuerza(c.rs2)}.` : "");
-const gancho = `${A.territorio} es la ${U.s} con ${d1} ${p.lx} (${vx(A)}) y ${B.territorio}, la que ${d2} (${fx(B[p.x])}${px}). ` +
-`En ${p.ly}, ${A.territorio} tiene ${vy(A)} y ${B.territorio}, ${fy(B[p.y])}${py}.`;
+const [m1, m2] = menos ? [c.medMenos, c.medMas] : [c.medMas, c.medMenos];
+const frase = CR.frase({p, U, h: c.h, menos, v1: CR.valor(fy(m1), p.uy), v2: cy(m2), sin: ab >= .2 && cambia ? lugar(c.cook) : "", r2: c.rs2});
+const gancho = CR.gancho({p, U, n: c.n, menos, A: lugar(A), B: lugar(B), xA: vx(A), xcA: cx(A), xcB: cx(B), yA: vy(A), ycB: cy(B[p.y])});
 const [P, Q] = c.par, L = c.lejos;
-const caso = ab < .2
-? `Dos ${U.pl} vecinas en ${p.lx} pueden estar lejos en ${p.ly}: ${P.territorio}, con ${vx(P)} y ${vy(P)}, y ${Q.territorio}, con ${vx(Q)} y ${vy(Q)}.`
-: `La que más se aparta del orden general es ${L.territorio}: es la ${c.px.get(L)}.ª de las ${c.n} con más ${p.lx} (${vx(L)}) y la ` +
-`${c.py.get(L)}.ª con más ${p.ly} (${vy(L)}).`;
-const comun = [`Las dos mitades ordenan las ${c.n} ${U.pl} por el primer dato: las ${c.h} con más y las ${c.h} con menos. De cada mitad se muestra la ` +
-`mediana del segundo dato, el valor que deja a la mitad de esas ${U.pl} por encima y a la otra mitad por debajo.`,
-`La relación se mide con la correlación de Spearman, que compara el orden de las ${c.n} ${U.pl} en los dos datos. Va de −1 a 1: cuanto más lejos ` +
-`está de 0, más marcada es la relación, y un valor negativo quiere decir que cuando un dato sube, el otro tiende a bajar. Desde 0,60 la relación es ` +
-"fuerte, desde 0,40 moderada, desde 0,20 débil y por debajo, casi nula. La línea punteada de cada gráfico es la recta que mejor se acerca a los puntos."];
-const propio = `${varias ? mayusc(p.lx) + " y " + p.ly + ": la" : "Acá la"} correlación es de ${rTxt(c.rs)}, una relación ${fuerza(c.rs)}. ` +
-`${c.cook.territorio} es la ${U.s} que más pesa en el resultado. ` + (Math.abs(c.rs2 - c.rs) < .05
-? `Sin ella, la correlación ${rTxt(c.rs2) === rTxt(c.rs) ? "no cambia" : "casi no cambia"}: da ${rTxt(c.rs2)}.`
-: `Sin ella, pasa de ${rTxt(c.rs)} a ${rTxt(c.rs2)}` + (fuerza(c.rs2) !== fuerza(c.rs) ? `, una relación ${fuerza(c.rs2)}.` : ".")) +
-(Math.abs(c.rs - c.rp) > .2 ? ` La correlación de Pearson, que pesa más los valores extremos, da ${rTxt(c.rp)}: que las dos den tan distinto indica ` +
-"que unos pocos casos influyen mucho." : "");
+const caso = ab < .2 ? CR.vecinas({p, U, P: lugar(P), Q: lugar(Q), xP: vx(P), yP: vy(P), xQ: vx(Q), yQ: vy(Q)})
+: CR.aparta({p, U, L: lugar(L), n: c.n, px: c.px.get(L), py: c.py.get(L), x: vx(L), y: vy(L)});
+const comun = [CR.mitades(c.n, c.h, U), CR.spearman(c.n, U)], correlacion = CR.correlacion(p, varias, c.rs);
+const propio = [correlacion, CR.pesa(lugar(c.cook), U),
+CR.sinElla({r: c.rs, r2: c.rs2, casi: Math.abs(c.rs2 - c.rs) < .05, igual: rTxt(c.rs2) === rTxt(c.rs), cambia}),
+...(Math.abs(c.rs - c.rp) > .2 ? [CR.pearson(c.rp)] : [])].join(" ");
 const lim = [
-...(ab < .2 ? [`Con ${c.n} casos y una relación casi nula${entre}, la diferencia entre las dos mitades puede ser casualidad.`]
-: ab < .4 ? [`Con ${c.n} casos, una relación débil como esta${entre} puede aparecer por casualidad.`] : []),
+...(ab < .2 ? [CR.casualidad(c.n, p, varias)] : ab < .4 ? [CR.debil(c.n, p, varias)] : []),
 ...(p.limites || []),
-...(Mx.periodo !== My.periodo ? [`Los datos son de períodos distintos: el de ${p.lx} es ${delPer(Mx.periodo)} y el de ${p.ly}, ${delPer(My.periodo)}.`] : [])];
-return {respuesta, frase, gancho, caso, comun, propio, lim, leer: leerCruce(c, U), vx, vy, Mx, My};
+...(Mx.periodo !== My.periodo ? [CR.periodos(p, Mx, My)] : [])];
+return {respuesta, frase, gancho, caso, comun, propio, correlacion, lim, leer: CR.leer(c.n, U), vx, vy, Mx, My};
 }
-const fuenteArt = m => m.fuente.includes(m.periodo) ? m.fuente : `${m.fuente} (${m.periodo})`;
+const fuenteArt = m => m.fuentePer ? m.fuente : `${m.fuente} (${m.periodo})`;
 const tarjetaHome = a => `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-caja">${icono(a.icono)}</span><span class="pb-historia__txt">` +
 `<span class="pb-etq pb-etq--azul">${nombreSec(a.sec)}</span><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${a.frec.replace(/\.$/, "")}</small></span></a>`;
 const HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"];
 const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]) => [id, {titulo, icono, sec}]));
+const NOTA = textosDe("nota", {titulo: a => a.titulo, meta: a => `${nombreSec(a.sec)}. ${a.frec}`});
+const enPagina = a => IDIOMA !== "en" || !!document.getElementById(a.id);
+const conTextos = (...ks) => { if (IDIOMA === "en") for (const k of ks) if (!window.DATINA_EN?.["TXP:" + k]) throw new Error(`faltan los textos en inglés de ${k}`); };
 ART.forEach(a => {
 Object.assign(a, DAT_ART[a.id]);
-try { a.c = partesArt(a).map(p => calcularArt(a, p)); a.t = partesArt(a).map((p, i) => textoArt(a, a.c[i], p, partesArt(a).length > 1)); }
+if (!enPagina(a)) return;
+try { conTextos("nota", "cruce", "art:" + a.id); textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a).map(p => calcularArt(a, p)); a.t = partesArt(a).map((p, i) => textoArt(a, a.c[i], p, partesArt(a).length > 1)); }
 catch (e) { a.c = a.t = null; console.error(`Datina: no se pudo armar el artículo ${a.id}.`, e); }
 });
 function artNuevo(a) {
@@ -332,21 +377,19 @@ const fichas = [...new Map(a.t.flatMap(t => [[t.Mx.ficha, t.Mx.nombre], [t.My.fi
 const fts = [...new Set(a.t.flatMap(t => [fuenteArt(t.Mx), fuenteArt(t.My)]))];
 const key = i => "art-" + a.id + (i ? "-" + i : "");
 const nota = document.getElementById(a.id); if (!nota) return;
-const vars = [], fmt = w => x => (w.pre === "%" ? sin0 : String)(loc.format(`,.${w.M.dec}f`)(x)) + w.pre;
+const vars = [], num = w => x => (w.pre === "%" ? sin0 : String)(loc.format(`,.${w.M.dec}f`)(x)), fmt = w => x => num(w)(x) + w.pre;
 P.forEach((p, i) => [[p.x, a.t[i].Mx, a.t[i].vx, p.ux], [p.y, a.t[i].My, a.t[i].vy, p.uy]].forEach(([id, M, v, u]) => {
 if (vars.some(w => w.id === id)) return;
 const F = T[tabla].filter(f => f[id] != null), ord = [...F].sort((q, r) => r[id] - q[id]), med = d3.median(F, f => f[id]);
-vars.push({id, M, v, pre: partesU(u)[0], F, alto: ord[0], bajo: ord.at(-1), med, j: vars.length});
+vars.push({id, M, v, u, pre: partesU(u)[0], F, alto: ord[0], bajo: ord.at(-1), med, j: vars.length});
 }));
-const vtxt = w => `${w.alto.territorio} tiene el valor más alto, ${w.v(w.alto)}, y ${w.bajo.territorio}, el más bajo, ${w.v(w.bajo)}. ` +
-`La mediana de las ${w.F.length} ${U.pl} es ${w.v({[w.id]: w.med})}: la mitad está por encima y la otra mitad, por debajo.`;
+const lugar = f => CR.lugar(f.territorio);
+const vtxt = w => CR.datoValores({alto: lugar(w.alto), bajo: lugar(w.bajo), vAlto: w.v(w.alto), vBajo: w.v(w.bajo), n: w.F.length, U, med: w.v({[w.id]: w.med})});
 const sintesis = [...a.t.map(t => `<mark>${t.respuesta}</mark> ${t.frase}`),
-...(P.length > 1 ? [] : vars.map(w => `${w.M.nombre}: de ${w.v(w.bajo)} en ${w.bajo.territorio} a ${w.v(w.alto)} en ${w.alto.territorio}.`))];
-const yaPer = w => w.M.unidad.includes(w.M.periodo);
-const medimos = [...(a.medimos || []), ...vars.map(w => `${w.M.nombre}: ${minusc(w.M.unidad).replace(/, promedio de cuatro trimestres$/, "")}` +
-(yaPer(w) ? "." : `, ${/^los cuatro trimestres/.test(w.M.periodo) ? "promedio " : ""}${delPer(w.M.periodo)}.`))];
-const corto = (w, f) => w.pre ? fmt(w)(f[w.id]) : w.v(f);
-const notas = [...(a.notas || []), ...t0.comun.slice(1), ...a.t.map(t => P.length > 1 ? t.propio.split(/(?<=\.) /)[0] : t.propio)];
+...(P.length > 1 ? [] : vars.map(w => CR.datoRango(w.M, w.v(w.bajo), lugar(w.bajo), w.v(w.alto), lugar(w.alto))))];
+const medimos = [...(a.medimos || []), ...vars.map(w => CR.datoUnidad(w.M, w.M.yaPer, w.M.prom4))];
+const corto = (w, f) => w.pre ? CR.corto(num(w)(f[w.id]), w.u) : w.v(f);
+const notas = [...(a.notas || []), ...t0.comun.slice(1), ...a.t.map(t => P.length > 1 ? t.correlacion : t.propio)];
 const sec = (preg, tit, graf, pie, txt) => `<div class="nota-sec"><h2>${preg}</h2><div class="nota-graf"><h3>${tit}</h3>${graf}` +
 `<p class="nota-pie-graf">${pie}</p></div>${txt.map(x => `<p>${x}</p>`).join("")}</div>`;
 const resSerie = (w, S) => {
@@ -360,42 +403,38 @@ return {ini: M.ini, fin: M.fin, m0: M.med_ini, m1: M.med_fin, sube: M.sube, n: M
 const preS = (w, S) => S.pre ?? w.pre, fmtS = (w, S) => x => (preS(w, S) === "%" ? sin0 : String)(loc.format(`,.${S.dec ?? w.M.dec}f`)(x)) + preS(w, S);
 const secSerie = w => {
 const S = a.serie?.[w.id]; if (!S) return "";
-const r = resSerie(w, S), f = x => fmtS(w, S)(x) + (S.u ? " " + S.u : ""), k = S.baja ? r.n - r.sube : r.sube;
-const en = k === r.n ? `en las ${r.n}` : k === 0 ? "en ninguna" : `en ${k} de las ${r.n}`;
-const txt = `Entre ${r.ini} y ${r.fin}, la mediana de las jurisdicciones pasó de ${f(r.m0)} a ${f(r.m1)}. ${S.dato || w.M.nombre} ${S.baja ? "bajó" : "subió"} ${en}.` +
-(S.txt ? " " + (typeof S.txt === "function" ? S.txt(r) : S.txt) : "");
-return sec(S.preg || `¿Cómo cambió con los años?`, `La mediana pasó de ${f(r.m0)} en ${r.ini} a ${f(r.m1)} en ${r.fin}`,
-`<div class="grafico" data-g="${key(0)}-s${w.j}" data-forma="${S.tipo === "pesas" ? "barras" : "lineas"}"></div>`,
-S.pie || (S.tipo === "pesas" ? `${mayusc(S.unidad || w.M.unidad)}. El círculo claro marca ${r.ini} y el lleno, ${r.fin}.` :
-`${mayusc(S.unidad || w.M.unidad)}, por año. La línea es la mediana de las ${U.pl} y la franja abarca a la mitad de ellas que queda en el medio.`), [txt]);
+const r = resSerie(w, S), f = x => CR.conU(fmtS(w, S)(x), S.u), pesas = S.tipo === "pesas";
+const d = {M: w.M, S, r, U, pesas, v0: f(r.m0), v1: f(r.m1), k: S.baja ? r.n - r.sube : r.sube};
+const extra = typeof S.txt === "function" ? S.txt(r) : S.txt;
+return sec(S.preg, CR.serieTitulo(d), `<div class="grafico" data-g="${key(0)}-s${w.j}" data-forma="${pesas ? "barras" : "lineas"}"></div>`, S.pie || CR.seriePie(d),
+[CR.serieTxt(d) + (S.txt ? " " + extra : "")]);
 };
 yaEscrito(nota).innerHTML =
-`<div class="nota-cab"><span class="nota-ico">${icono(a.icono)}</span><div><p class="nota-meta">${nombreSec(a.sec)}. ${a.frec}</p><h1 class="nota-tit" style="view-transition-name:t-${a.id}">${a.titulo}</h1></div></div>` +
+`<div class="nota-cab"><span class="nota-ico">${icono(a.icono)}</span><div><p class="nota-meta">${NOTA.meta(a)}</p><h1 class="nota-tit" style="view-transition-name:t-${a.id}">${a.titulo}</h1></div></div>` +
 `<p class="nota-bajada">${t0.gancho}</p>` +
-`<div class="nota-frase nota-sintesis"><h2>En síntesis</h2><ul>${sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` +
-`<p>${a.contexto}</p><div class="nota-medimos"><h2>Qué medimos</h2>${medimos.map(x => `<p>${x}</p>`).join("")}</div>` +
-vars.map(w => sec(a.preg?.[w.id] || `¿Cómo cambia ${minusc(w.M.nombre)} entre las ${U.pl}?`, `${w.alto.territorio} tiene ${w.v(w.alto)}, y ${w.bajo.territorio}, ${corto(w, w.bajo)}`,
-`<div class="grafico" data-g="${key(0)}-v${w.j}" data-forma="barras"></div>`,
-`${mayusc(w.M.unidad)}${yaPer(w) ? "" : ", " + w.M.periodo}. La línea marca la mediana de las ${w.F.length} ${U.pl}.`,
+`<div class="nota-frase nota-sintesis"><h2>${tr("En síntesis")}</h2><ul>${sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` +
+`<p>${a.contexto}</p><div class="nota-medimos"><h2>${tr("Qué medimos")}</h2>${medimos.map(x => `<p>${x}</p>`).join("")}</div>` +
+vars.map(w => sec(a.preg[w.id], CR.datoTitulo(lugar(w.alto), w.v(w.alto), lugar(w.bajo), corto(w, w.bajo)),
+`<div class="grafico" data-g="${key(0)}-v${w.j}" data-forma="barras"></div>`, CR.datoPie(w.M, w.M.yaPer, w.F.length, U),
 [vtxt(w), ...[typeof a.txtVar?.[w.id] === "function" ? a.txtVar[w.id](w) : a.txtVar?.[w.id]].filter(Boolean)]) + secSerie(w)).join("") +
 P.map((p, i) => { const t = a.t[i];
-return sec((typeof p.preg === "string" && p.preg) || a.titulo, `${t.Mx.nombre} y ${minusc(t.My.nombre)}: una relación ${fuerza(a.c[i].rs)}`,
+return sec((typeof p.preg === "string" && p.preg) || a.titulo, CR.cruceTitulo(t.Mx, t.My, a.c[i].rs),
 `<div class="grafico" data-g="${key(i)}" data-forma="puntos"></div>`,
-`Cada punto es una ${U.s}. ${t.Mx.nombre}: ${t.Mx.unidad}. ${t.My.nombre}: ${t.My.unidad}. La línea punteada muestra la tendencia.`,
+CR.crucePie(U, t.Mx, t.My),
 [t.caso, ...[typeof p.txt === "function" ? p.txt(a.c[i]) : p.txt].filter(Boolean)]); }).join("") +
-`<div class="nota-leer"><h3>Cómo leer un cruce</h3><p>${t0.leer}</p></div>` +
-`<div class="nota-fuentes"><h2>Fuentes y metodología</h2><ol class="nota-notas">${notas.map(x => `<li>${x}</li>`).join("")}</ol>` + detLimites([...a.t.flatMap(t => t.lim), ...(P.length > 1 ? a.limites || [] : [])]) +
-`<p>${fts.length > 1 ? "Fuentes" : "Fuente"}: ${listaY(fts)}.</p><div class="acciones">` +
-fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${minusc(nom)}</a>`).join("") +
-(tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="cruces?cx=${p.x}&cy=${p.y}">Abrir en Cruces${P.length > 1 ? `: ${p.lx}` : ""}</a>`).join("") : "") +
-`<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>Descargar CSV</a></div></div>`;
+`<div class="nota-leer"><h3>${tr("Cómo leer un cruce")}</h3><p>${t0.leer}</p></div>` +
+`<div class="nota-fuentes"><h2>${tr("Fuentes y metodología")}</h2><ol class="nota-notas">${notas.map(x => `<li>${x}</li>`).join("")}</ol>` + detLimites([...a.t.flatMap(t => t.lim), ...(P.length > 1 ? a.limites || [] : [])]) +
+`<p>${CR.fuentes(fts)}</p><div class="acciones">` +
+fichas.map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">${tr("Ficha:")} ${CR.minusc(nom)}</a>`).join("") +
+(tabla === "cruces_provincias" ? P.map(p => `<a class="boton chico accion" href="${urlPagina("cruces", `?cx=${p.x}&cy=${p.y}`)}">${CR.abrir(p, P.length > 1)}</a>`).join("") : "") +
+`<a class="boton chico accion" href="${RAIZ}datos/${tabla}.csv" download>${tr("Descargar CSV")}</a></div></div>`;
 vars.forEach(w => { DIB[`${key(0)}-v${w.j}`] = anim => barrasH(G(`${key(0)}-v${w.j}`), {anim, data: w.F, k: w.id, vf: fmt(w),
-af: x => n0(x) + w.pre, ref: w.med, refLab: `Mediana ${fmt(w)(w.med)}`, tip: d => `<b>${d.territorio}</b><br>${w.v(d)}`}); });
+af: x => n0(x) + w.pre, ref: w.med, refLab: CR.mediana(CR.corto(num(w)(w.med), w.u)), tip: d => `<b>${d.territorio}</b><br>${w.v(d)}`}); });
 vars.filter(w => a.serie?.[w.id]).forEach(w => {
 const S = a.serie[w.id], g = `${key(0)}-s${w.j}`;
 if (S.tipo === "pesas") {
 DIB[g] = anim => pesas(G(g), {anim, data: S.filas().filter(f => f.a != null && f.b != null), a: "a", b: "b", la: String(S.la), lb: String(S.lb),
-vf: fmtS(w, S), af: x => n0(x) + preS(w, S), mejor: S.mejor, uDif: preS(w, S) === "%" ? " puntos" : ""});
+vf: fmtS(w, S), af: x => n0(x) + preS(w, S), mejor: S.mejor, uDif: preS(w, S) === "%" ? CR.puntos : ""});
 return;
 }
 const cargar = () => S.tabla ? cargarTabla(S.tabla).then(F => { const o = {}; F.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); if (c !== "00") (o[c] ||= {})[r.anio] = r[S.col]; }); return o; })
@@ -408,8 +447,8 @@ const anios = [...new Set(Object.values(o).flatMap(x => Object.keys(x).map(Numbe
 const data = anios.map(an => { const v = Object.values(o).map(x => x[an]).filter(x => x != null).sort(d3.ascending);
 return {anio: an, med: d3.median(v), lo: d3.quantile(v, .25), hi: d3.quantile(v, .75)}; });
 el.removeAttribute("aria-busy");
-lineas(el, {anim, x: "anio", y0: 0, vf: fmtS(w, S), yf: x => n0(x) + preS(w, S), data, banda: {lo: "lo", hi: "hi", lab: "La mitad del medio:"}, series: [{k: "med", lab: "Mediana", c: NAR}]});
-}).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
+lineas(el, {anim, x: "anio", y0: 0, vf: fmtS(w, S), yf: x => n0(x) + preS(w, S), data, banda: {lo: "lo", hi: "hi", lab: CR.banda}, series: [{k: "med", lab: CR.medianaSerie, c: NAR}]});
+}).catch(() => sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")));
 };
 });
 P.forEach((p, i) => {
@@ -420,7 +459,7 @@ fx: v => n0(v) + px, fy: v => n0(v) + py, vx: v => t.vx({[p.x]: v}), vy: v => t.
 });
 }
 ART.forEach(a => {
-if (!a.t) { const nota = document.getElementById(a.id); if (nota) nota.innerHTML = '<p class="nota">No se pudo armar este artículo. Probá recargar la página.</p>'; return; }
+if (!a.t) { const nota = document.getElementById(a.id); if (nota) nota.innerHTML = `<p class="nota">${tr("No se pudo armar este artículo. Probá recargar la página.")}</p>`; return; }
 if (a.nuevo) { artNuevo(a); return; }
 const P = partesArt(a), tabla = tablaArt(a), U = CASOS_ART[tabla], t0 = a.t[0];
 const ficha = id => id && paginaDe(id) ? urlPagina(paginaDe(id), "#" + id) : null;
@@ -2365,19 +2404,20 @@ vx: v => (v > 0 ? "+" : "") + pct(v), vy: v => (v > 0 ? "+" : "") + pct(v)});
 ART_SERIE.forEach(a => {
 Object.assign(a, DAT_ART[a.id]);
 const nota = document.getElementById(a.id); if (!nota) return;
+textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a);
 const t = a.texto(), ficha = id => id && paginaDe(id) ? urlPagina(paginaDe(id), "#" + id) : null;
 yaEscrito(nota).innerHTML =
-`<div class="nota-cab"><span class="nota-ico">${icono(a.icono)}</span><div><p class="nota-meta">${nombreSec(a.sec)}. ${a.frec}</p><h1 class="nota-tit" style="view-transition-name:t-${a.id}">${a.titulo}</h1></div></div>` +
+`<div class="nota-cab"><span class="nota-ico">${icono(a.icono)}</span><div><p class="nota-meta">${NOTA.meta(a)}</p><h1 class="nota-tit" style="view-transition-name:t-${a.id}">${a.titulo}</h1></div></div>` +
 `<p class="nota-bajada"><mark>${t.respuesta}</mark> ${t.bajada}</p>` +
-(t.sintesis ? `<div class="nota-frase nota-sintesis"><h2>En síntesis</h2><ul>${t.sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "") +
-`<p>${t.contexto}</p>` + (t.medimos ? `<div class="nota-medimos"><h2>Qué medimos</h2>${t.medimos.map(x => `<p>${x}</p>`).join("")}</div>` : "") +
+(t.sintesis ? `<div class="nota-frase nota-sintesis"><h2>${tr("En síntesis")}</h2><ul>${t.sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "") +
+`<p>${t.contexto}</p>` + (t.medimos ? `<div class="nota-medimos"><h2>${tr("Qué medimos")}</h2>${t.medimos.map(x => `<p>${x}</p>`).join("")}</div>` : "") +
 t.secciones.map(s => (s.preg ? `<div class="nota-sec"><h2>${s.preg}</h2>` : "") + `<div class="nota-graf"><h${s.preg ? 3 : 2}>${s.tit}</h${s.preg ? 3 : 2}>` +
 (s.html || (s.antes || "") + `<div class="grafico" data-g="art-${s.g}" data-forma="${s.forma}"${s.alto ? ` style="--alto:${s.alto}"` : ""}></div>` + (s.despues || "")) +
 `<p class="nota-pie-graf">${s.pie}</p></div>` + s.txt.map(p => `<p>${p}</p>`).join("") + (s.preg ? "</div>" : "")).join("") +
-`<div class="nota-fuentes">` + (t.notas ? `<h2>Fuentes y metodología</h2><ol class="nota-notas">${t.notas.map(x => `<li>${x}</li>`).join("")}</ol>` : "") +
+`<div class="nota-fuentes">` + (t.notas ? `<h2>${tr("Fuentes y metodología")}</h2><ol class="nota-notas">${t.notas.map(x => `<li>${x}</li>`).join("")}</ol>` : "") +
 detLimites(t.lim) +
-`<p>Fuentes: ${a.fuentes}.</p><div class="acciones">` +
-a.fichas.filter(([id]) => ficha(id)).map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">Ficha: ${nom}</a>`).join("") +
+`<p>${tr("Fuentes")}: ${a.fuentes}.</p><div class="acciones">` +
+a.fichas.filter(([id]) => ficha(id)).map(([id, nom]) => `<a class="boton chico accion" href="${ficha(id)}">${tr("Ficha:")} ${nom}</a>`).join("") +
 a.csv.map(([n, lab]) => `<a class="boton chico accion" href="${RAIZ}datos/${n}.csv" download>${lab}</a>`).join("") + `</div></div>`;
 Object.entries(a.dib).forEach(([g, f]) => { DIB["art-" + g] = conTablas("art-" + g, a.tablas, anim => f(G("art-" + g), anim)); });
 a.iniciar?.(nota);

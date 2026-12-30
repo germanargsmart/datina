@@ -903,7 +903,10 @@ def _huellas_articulo(pid, conf, t=None):
     i = t.find(f'id: "{pid}"')
     if i < 0 or t.count(f'id: "{pid}"') != 1:
         raise FallaIngles(f"{pid}: no se encontró su entrada en scripts/partes/articulos.js")
-    ini = max(t.rfind(x, 0, i) for x in ("\n  {id: ", "\n}, {", "= [{"))
+    # (hasta el fin de "id: ", que es parte de la marca con la que empieza una entrada de ART)
+    ini = max(t.rfind(x, 0, i + len("id: ")) for x in ("\n  {id: ", "\n}, {", "= [{"))
+    if ini < 0:
+        raise FallaIngles(f"{pid}: no se encontró dónde empieza su entrada en scripts/partes/articulos.js")
     fin = min(j for j in (t.find(x, i) for x in ("\n  {id: ", "\n}, {", "\n}];", "\n];")) if j > 0)
     out = {"articulo": limpio(t[ini:fin])}
     if "cruce" in conf.get("partes_en", []):

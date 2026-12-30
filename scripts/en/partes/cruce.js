@@ -10,7 +10,7 @@ const de = (O, k, que) => O[k] ?? (() => { throw new Error(`datina, inglés: ${q
 // el segundo dato en medio de una oración
 const DATO = {"pobreza": "poverty", "hogares que alquilan": "share of households that rent", "apoyo al presupuesto": "support for the budget",
   "empleo privado registrado": "registered private-sector employment", "mortalidad infantil": "infant mortality", "esperanza de vida": "life expectancy",
-  "maternidad adolescente": "share of births to teenage mothers", "chicos con nivel satisfactorio o avanzado en matemática": "share of 6th graders at a satisfactory or advanced level in math"};
+  "maternidad adolescente": "share of births to teenage mothers", "chicos con nivel satisfactorio o avanzado en matemática": "share of children at a satisfactory or advanced level in math"};
 const dato = k => k in DATO ? DATO[k] : de(LX, k, "el dato")[0].replace(/^(a )?(higher|more) /, "");
 // en una oración: "the share of households that rent", "poverty"
 const elDato = k => dato(k).replace(/^(?:share|employment rate)\b/, "the $&");
