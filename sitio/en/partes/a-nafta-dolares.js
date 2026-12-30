@@ -55,7 +55,7 @@ txt: [`In pesos, the change in the price of gasoline from the same month a year 
 ],
 }),
 rot: {
-"nafta-dolares": {nafta: "Regular gasoline", brent: "Brent crude"},
+"nafta-dolares": {nafta: "Regular gasoline", naftaCorto: "Gasoline", brent: "Brent crude"},
 "nafta-veces": {veces: "Ratio"},
 "nafta-dif": {dif: "On top of the price of oil", difCorto: "Gap"},
 "nafta-cambios": {ejeX: "Change in Brent", ejeY: "Change in gasoline in dollars"},

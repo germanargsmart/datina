@@ -536,6 +536,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **Lo compartido** (`SER` en `articulos.js`): las oraciones sobre dos relaciones, los límites, los trimestres y los meses. Su inglés está en `scripts/en/partes/serie.js`, con las ayudas que usan los siete (dólares, "less than in", el sentido de un cambio, la respuesta corta). Tiene su propia huella, `serie`.
 - **El control de la forma** se hace en cada estado: si una sección en inglés tiene más o menos piezas que la castellana, el artículo avisa en vez de salir mal.
 - **Qué frases no salen nunca en la prueba**: `node scripts/recorrido_articulos.mjs --ramas sitio a-<id>` lo mide en Chrome. En los siete no queda ninguna (sí el error interno de una edad que no se entiende, en la calculadora).
+- **El tiempo en GitHub**: con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, la parte más larga de `ingles (k/5)` pasa de 27 minutos y medio a unos 31 (Deportes e Instituciones políticas son 19 de esos). Sigue en cinco partes. Con los diez que faltan pasaría de 32: esa tanda suma una sexta parte en `pruebas.yml`, que la baja a unos 21. El tope es 45.
 - **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_34.md`.
 
 **Cómo se pasa un artículo nuevo**:

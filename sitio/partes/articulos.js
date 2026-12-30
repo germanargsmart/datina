@@ -2011,7 +2011,7 @@ pie: `Cada punto es un trimestre: lo que costaba construir en dólares (promedio
 ]};
 },
 rot: {
-"dolar-espejo": {real: "Dólar real", construir: "Construir en dólares"},
+"dolar-espejo": {real: "Dólar real", realCorto: "Dólar real", construir: "Construir en dólares", construirCorto: "Construir en dólares"},
 "inv-partes": {construccion: "Construcción", importado: "Equipos importados", importadoCorto: "Importados", nacional: "Equipos nacionales", nacionalCorto: "Nacionales"},
 "dolar-equipos": {ejeX: "Dólar real (índice del Banco Central)", ejeY: "Equipos importados, % de la inversión"},
 "inv-var": {ejeX: "Cambio del dólar real", ejeY: "Cambio de la inversión"},
@@ -2020,7 +2020,7 @@ rot: {
 dib: {
 "dolar-espejo": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
 data: T.dolar_inversion_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
-series: [{k: "indice_dolar_real", lab: L.real, c: NAR}, {k: "indice_construccion_usd", lab: L.construir, c: FRI}]}),
+series: [{k: "indice_dolar_real", lab: L.real, corto: L.realCorto, c: NAR}, {k: "indice_construccion_usd", lab: L.construir, corto: L.construirCorto, c: FRI}]}),
 "inv-partes": (el, a, L) => {
 const ks = ["construccion", "equipo_importado", "equipo_nacional"];
 const data = d3.groups(T.dolar_inversion_trimestral.filter(r => r.inversion_total != null), r => r.anio).filter(([, rs]) => rs.length === 4)
@@ -2341,7 +2341,7 @@ pie: "Cada punto es un mes, frente al mismo mes del año anterior. Arriba de la 
 ]};
 },
 rot: {
-"nafta-dolares": {nafta: "Nafta súper", brent: "Petróleo Brent"},
+"nafta-dolares": {nafta: "Nafta súper", naftaCorto: "Nafta súper", brent: "Petróleo Brent"},
 "nafta-veces": {veces: "Veces"},
 "nafta-dif": {dif: "Por encima del petróleo", difCorto: "Diferencia"},
 "nafta-cambios": {ejeX: "Cambio del Brent", ejeY: "Cambio de la nafta en dólares"},
@@ -2350,7 +2350,7 @@ rot: {
 dib: {
 "nafta-dolares": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => SER.mes(r.mes), mensual: true,
 data: T.nafta_dolares_mensual.map(r => ({...r, t: tPer(r.mes)})),
-series: [{k: "nafta_usd", lab: L.nafta, c: NAR}, {k: "brent_litro", lab: L.brent, c: FRI}]}),
+series: [{k: "nafta_usd", lab: L.nafta, corto: L.naftaCorto, c: NAR}, {k: "brent_litro", lab: L.brent, c: FRI}]}),
 "nafta-veces": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n1, yf: n0, data: T.nafta_dolares_anual,
 series: [{k: "veces", lab: L.veces, c: NAR}]}),
 "nafta-dif": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n2, yf: n1, xl: r => SER.mes(r.mes), mensual: true,
@@ -2459,8 +2459,8 @@ pie: "Cada punto es un trimestre: el cambio del tipo de cambio real con Brasil d
 rot: {
 "export-partes": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
 tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} de las exportaciones de los doce meses hasta ${R.exportaciones_dolar.doce_hasta}`},
-"export-cantidades": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"}},
-"export-tcr": {real: "Dólar real", brasil: "Con Brasil"},
+"export-cantidades": {rubros: {primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"}, primariosCorto: "Productos primarios", combustiblesCorto: "Combustibles"},
+"export-tcr": {real: "Dólar real", realCorto: "Dólar real", brasil: "Con Brasil"},
 "export-dolar": {ejeX: "Cambio del dólar real, medio año antes", ejeY: "Cambio de las cantidades exportadas"},
 "export-rubros": {rubros: {total: "Total", primarios: "Productos primarios", moa: "Manufacturas agropecuarias", moi: "Manufacturas industriales", combustibles: "Combustibles"},
 tip: d => `<b>${d.territorio}</b><br>Correlación de ${rTxt(d.v)}, una relación ${fz(d.v)}`},
@@ -2473,11 +2473,11 @@ return barrasH(el, {anim: a, data: Object.entries(L.rubros).map(([k, n]) => ({co
 l: 190, lAngosto: 180, tip: L.tip});
 },
 "export-cantidades": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, data: T.exportaciones_cantidades_anual,
-series: [{k: "primarios", lab: L.rubros.primarios, c: NAR}, {k: "moa", lab: L.rubros.moa, c: FRI},
-{k: "moi", lab: L.rubros.moi, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, c: css("--sol-borde")}]}),
+series: [{k: "primarios", lab: L.rubros.primarios, corto: L.primariosCorto, c: NAR}, {k: "moa", lab: L.rubros.moa, c: FRI},
+{k: "moi", lab: L.rubros.moi, c: css("--azul-hondo")}, {k: "combustibles", lab: L.rubros.combustibles, corto: L.combustiblesCorto, c: css("--sol-borde")}]}),
 "export-tcr": (el, a, L) => lineas(el, {anim: a, x: "t", y0: 0, vf: n0, yf: n0, xl: SER.tri,
 data: T.exportaciones_dolar_trimestral.map(r => ({...r, t: r.anio + (r.trimestre - 1) / 4})),
-series: [{k: "tcr", lab: L.real, c: NAR}, {k: "tcr_brasil", lab: L.brasil, c: FRI}]}),
+series: [{k: "tcr", lab: L.real, corto: L.realCorto, c: NAR}, {k: "tcr_brasil", lab: L.brasil, c: FRI}]}),
 "export-dolar": (el, a, L) => {
 const data = T.exportaciones_dolar_trimestral.filter(r => r.var_tcr_antes != null && r.var_total != null).map(r => ({...r, codigo_indec: r.periodo, territorio: SER.tri(r)}));
 return dispersion(el, {anim: a, data, x: "var_tcr_antes", y: "var_total", yAuto: true, marcar: [data.at(-1).periodo],

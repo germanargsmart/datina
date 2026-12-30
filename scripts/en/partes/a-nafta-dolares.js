@@ -57,7 +57,7 @@ EN.articulo("a-nafta-dolares", () => { const {per, fuerza} = EN, {relacion, tamb
     ],
   }),
   rot: {
-    "nafta-dolares": {nafta: "Regular gasoline", brent: "Brent crude"},
+    "nafta-dolares": {nafta: "Regular gasoline", naftaCorto: "Gasoline", brent: "Brent crude"},
     "nafta-veces": {veces: "Ratio"},
     "nafta-dif": {dif: "On top of the price of oil", difCorto: "Gap"},
     "nafta-cambios": {ejeX: "Change in Brent", ejeY: "Change in gasoline in dollars"},

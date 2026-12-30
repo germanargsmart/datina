@@ -37,6 +37,10 @@ El castellano no nombra el cepo, el blue ni el MEP, y el inglés tampoco: habla 
 8. **Las manufacturas industriales y Brasil**: se leía que el dato era lo exportado a Brasil. Es la cantidad exportada a todos los países, y ahora lo dice.
 9. **"Since 2010, it is moderate"**, cuando ya era moderada, parecía anunciar un cambio: "also moderate".
 
+## Nombres cortos en el celular
+
+En 390 píxeles, "Real exchange rate" y el eje del gráfico con Brasil se cortaban en el borde de la pantalla. En el celular, la punta de cada línea dice "Real rate", "Building", "Gasoline", "Primary" y "Fuels", y el nombre entero sigue en la leyenda de arriba. En ese eje, "real rate". El código admite ahora el nombre corto en esos gráficos. En castellano es el mismo texto largo de antes, sin cambio a la vista (abajo, el error 13).
+
 ## No aplicadas como las pidió
 
 - **31, los ceros en palabras** ("none of the 3" por "0 of the 3"): solo donde la frase no lleva cifra. En las demás queda el cero, como en castellano, donde la prueba compara las cifras de los dos idiomas.
@@ -57,3 +61,4 @@ El castellano no nombra el cepo, el blue ni el MEP, y el inglés tampoco: habla 
 10. `a-salario-real`: "2,9 veces más" es 2,9 veces. No dice que la mejora y la caída más grandes son del sector privado, ni que las dos provincias son la más alta y la más baja. Si nada bajara, diría "bajó en 0 de los 3".
 11. Verbos fijos que quedan mal si cambia el signo: canasta ("subió -0,3%"), compras ("compraron -300 millones", "Entre enero y enero") y nafta (con el dólar oficial, y "cuesta más" que el petróleo).
 12. `a-exportaciones-dolar`, "los productos primarios exportaron un 93,6% más": los productos no exportan. Y la sección 6 no aclara que la cantidad exportada es a todos los países, no a Brasil.
+13. **De diseño, en el celular (390 píxeles), también en castellano**: `a-exportaciones-dolar` corta "Manufacturas agropecuarias", "Manufacturas industriales" y "Productos primarios" en el borde de la pantalla (hasta 79 píxeles fuera de la tarjeta), `a-dolar-inversion`, "Construir en dólares", y `a-turismo-dolar`, "diciembre de 2025". Se arregla con nombres cortos, como en inglés: cambia lo que se ve y lo decide el autor. Por su efecto, va segundo en la lista.

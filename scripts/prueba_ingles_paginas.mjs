@@ -646,6 +646,8 @@ for (const pid of PAGS) {
   // Deportes: los nombres de las personas y de los clubes, uno por uno (en las tablas van juntos, "Arturo Kenny · Guillermo Naylor"), los de los goles
   // y las asistencias de los Mundiales, que ninguna ficha ofrece en su pie, los de quienes tienen un apodo en la fuente, los clubes del historial y
   // los nombres cortos de los gráficos
+  // el salario real: los presidentes que marca su gráfico, por el apellido
+  if (pid === "a-salario-real") for (const g of RESUMEN.economia.salarios.gobiernos) lugares.add(g.corto);
   const INICIALES = new Set();
   if (pid === "deportes") {
     for (const l of [...lugares]) if (l.includes(" · ")) l.split(" · ").forEach(x => lugares.add(x.replace(/ \(no jugó\)$/, "")));

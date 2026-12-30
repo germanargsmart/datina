@@ -168,7 +168,7 @@ const cifras = (t, idioma) => { const es = idioma === "es";
   // (el nombre del indicador de Aprender lleva el grado en inglés y en castellano no)
   // los de series: el rótulo de un trimestre ("2.º trim. 2025" y "Q2 2025"), y lo que en castellano no es una cifra ("la segunda, débil", "en el tercio de trimestres")
   // y los miles cortos ("1.785 mil", que en inglés va entero, "1,785,000")
-  if (es) t = t.replace(/[1-4]\.(?:er|º) trim\./g, " ").replace(/(\d{1,3}(?:\.\d{3})*) mil(?!\p{L}| mill)/gu, "$1.000");
+  if (es) t = t.replace(/[1-4]\.(?:er|º) trim\.|\bde (?:-|menos )1 a 1\b/g, " ").replace(/(\d{1,3}(?:\.\d{3})*) mil(?!\p{L}| mill)/gu, "$1.000");
   else t = t.replace(/-US\$/g, "US$-").replace(/\bsold US\$(?=[\d,]+ million more than they bought)/g, "US$-").replace(/\b(?:second|third|fourth) quarter(?= of \d{4})|\bfrom -1 to 1\b|Updated every six months/g, " ").replace(/\bthe second, (?=strong|moderate|weak|nearly)|\bthe third (?=of quarters|when it was|with the highest)|\b(?:middle|expensive) third\b/g, " ");
   if (!es) { t = t.replace(/\ba third\b|6th-grade math \(Aprender\)/g, " ");
     // "the third-lowest" de 24 es la 22.ª con más
