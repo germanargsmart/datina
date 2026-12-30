@@ -1,5 +1,5 @@
 # Lo que las notas y las fuentes de Elecciones por mesa citan en castellano dentro del inglés: títulos de libros, diarios y publicaciones, organismos,
-# personas y palabras entre comillas de un documento. Leídos uno por uno el 30 de diciembre de 2026. scripts/prueba_ingles.py y
+# personas y palabras entre comillas de un documento. La lista salió de un programa y se leyó entera el 30 de diciembre de 2026. scripts/prueba_ingles.py y
 # scripts/prueba_ingles_paginas.mjs los sacan antes de buscar castellano: si una nota nueva cita otro, se suma acá después de leerlo
 19 de Abril
 1930 (Taller de Impresiones Oficiales, 1930)
@@ -125,6 +125,7 @@ Hipólito Yrigoyen. Pueblo y Gobierno. Intervención a Jujuy
 Historia de Entre Ríos
 Historia institucional de Mendoza
 Historia institucional de Mendoza (Google Books)
+Independents (Peña)
 Instituto de Estadística y Censos
 José Manuel de la Sota
 Juan José de Caminos (UCRP)
@@ -173,7 +174,7 @@ Movimiento Evita, Tierra, Techo y Trabajo
 Movimiento de Recuperación de Jujuy
 Movimiento de Solidaridad y Unidad Popular
 Movimiento de Unidad Santacruceña
-Más Obras y Justicia para Jujuy (465)
+Más Obras y Justicia para Jujuy
 Nace Una Esperanza
 Noemí Argañarás
 Norberto Folino, Barceló, Ruggierito y el populismo oligárquico (Ediciones de la Flor, 1983)
@@ -193,6 +194,7 @@ Registro de Electores Residentes en el Exterior
 Ricardo J. G. Harvey, Acerca de la elección del doctor Pedro Numa Soto
 Ricardo de Aparici
 Riera - del Río
+Rio de Janeiro
 Rodolfo Acuña (Partido Demócrata Nacional)
 Rugido de la Libertad
 SOCIALISTA AUT. DEL CHUBUT
@@ -239,7 +241,7 @@ Tribunal Electoral del Chaco
 Tribunal Superior de Justicia
 U.CE.DE
 U.Ce.De
-UCR Formoseña (946)
+UCR Formoseña
 UCR de La Rioja
 UCR de Tucumán
 Universidad Católica de Santiago del Estero
@@ -252,6 +254,8 @@ Universidad de San Martín
 Universidad de Sevilla
 Unión Cívica Radical (Y)
 Unión Cívica Radical de Salta
+Unión Cívica Radical del Pueblo
+Unión del Pueblo Argentino
 Urtubey - Isa (Fte. Justicialista Renovador para la Victoria)
 Uñac (Frente Todos)
 Villafañe - Navea
@@ -260,10 +264,7 @@ Votos en Blanco de Río Negro
 Zink, Orden institucional y construcción de ciudadanía en La Pampa (1946-1966)
 compensación de diferencias de actas
 consulta provisoria de totales
-de Janeiro
 de facto
-de lemas
-del Pueblo
 elecciones.gov.ar, Formosa_19_de_octubre_2003.pdf
 elecciones.gov.ar, Formosa_28_Oct_07.pdf
 elecciones.gov.ar, resultados_nacionales_2011_formosa.pdf
@@ -272,6 +273,7 @@ elecciones.gov.ar/estadistica/archivos/2003/Entre_Rios/EntreRios23-11-03.pdf
 elecciones.gov.ar/estadistica/archivos/2007_NO_SIMULTANEAS/EntreRios_18 Mar_07.pdf
 elecciones2011
 elecciones2021.corrientes.gob.ar/escrutinio
+ley de lemas
 mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1987.pdf
 mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1991.pdf
 mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1995.pdf

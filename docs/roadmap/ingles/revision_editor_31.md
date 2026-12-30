@@ -43,6 +43,15 @@ Los partidos, las alianzas, las listas, las personas, los lugares, los títulos 
 - **"Los nulos suman 1.674 nulos..."**: el editor propuso tres formas. Va una: "The null total is the sum of...".
 - **"Desde la nube"** (15 notas que cuentan que un archivo "no se pudo abrir desde la nube") no va en inglés: habla de cómo se hizo el trabajo y no del dato.
 
+## Escrito después de la lectura del editor
+
+Cuatro cambios chicos, al mirar la página armada, que el editor no leyó:
+
+- **"The results cover all 24 jurisdictions since 1983 and, before that, from 1912 on, the provinces that existed at the time."** Antes repetía 1983.
+- **"No polling stations"** en el buscador por número: la frase entera no entraba en el celular.
+- **"No data"** en los selectores de circuito y de mesa, por lo mismo.
+- **"and other parties in 2"**: lo que no es un nombre propio va en minúscula en el medio de una frase.
+
 ## Del castellano, sin tocar
 
 - **Nota de Córdoba 1998 (gobernador)**: tiene puntos donde van comas ("del Juzgado Electoral. que está incompleto", "Kammerath. 793.916").
