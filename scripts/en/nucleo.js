@@ -141,7 +141,8 @@ window.EN = {
   nac,
   frente,
   mes: mesN,
-  corto: s => CORTO[s] || s,
+  // (y la de un departamento con su provincia, "Comuna 13 (Buenos Aires City)")
+  corto: s => CORTO[s] || String(s).replace("(Buenos Aires City)", "(BA City)").replace("(Buenos Aires Province)", "(BA Prov.)"),
   // una región de la EPH dentro de una oración (REG_ART en datina.js): en las barras y las tablas va sin artículo (nom)
   reg: r => ({"Gran Buenos Aires": "Greater Buenos Aires", "Pampeana": "the Pampas region", "Noreste": "the Northeast", "Noroeste": "the Northwest",
     "Cuyo": "Cuyo", "Patagonia": "Patagonia"})[r] ?? falta("regiones de la EPH (EN.reg en nucleo.js)", r),
@@ -160,7 +161,7 @@ window.EN = {
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v, ficha) => talCual(ficha).includes(c) ? (v in VAL && !COL_CLUB.test(c) ? VAL[v] : v) : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v, ficha) => talCual(ficha).some(x => x === c || (x[0] === "^" && new RegExp(x).test(c))) ? (v in VAL && !COL_CLUB.test(c) ? VAL[v] : v) : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
     // (un día escrito 23/10/2026, que en Estados Unidos se lee mes y día)

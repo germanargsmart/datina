@@ -2335,7 +2335,7 @@
     "articulos": {
       "titulo": "Articles",
       "titulo_google": "Data stories about Argentina and its provinces | Datina",
-      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English. Some of the full articles are in Spanish.",
+      "descripcion": "Articles: What do the figures show when you put them together? The short answer of each Datina article, in English.",
       "fichas": [],
       "tablas": [],
       "resumen": [],
@@ -2365,7 +2365,7 @@
         ],
         [
           "ff3b3778",
-          "Each article answers a question with public data: it compares the 24 jurisdictions or their capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. Some of the articles are in Spanish. This page gives the question and the short answer of each one in English."
+          "Each article answers a question with public data: it compares the 24 jurisdictions or their capitals, follows nationwide series over time or explains how something works, such as coparticipación, Argentina's federal revenue sharing. It says what it found, where the data comes from and what cannot be concluded. The figures change when each source is updated. This page gives the question and the short answer of each one."
         ],
         [
           "f8216f8d",
@@ -4517,6 +4517,160 @@
         "articulo",
         "serie",
         "a-exportaciones-dolar"
+      ],
+      "textos": []
+    },
+    "a-paises-ricos": {
+      "titulo": "How far has Argentina fallen behind the rich countries?",
+      "descripcion": "How far has Argentina fallen behind the rich countries? This article compares long-run historical estimates and explains where they come from and what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "maddison"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-paises-ricos"
+      ],
+      "textos": []
+    },
+    "a-empleo-mujeres": {
+      "titulo": "Where do women have the most jobs?",
+      "descripcion": "Where do women have the most jobs? This article compares provinces and departments using the national census and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "empleo_mujeres"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-empleo-mujeres"
+      ],
+      "textos": []
+    },
+    "a-nombres-provincias": {
+      "titulo": "What names do parents give their babies in each province?",
+      "descripcion": "What names do parents give their babies in each province? This article uses the national registry's lists of the most common names and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "curiosidades.nom_*",
+        "curiosidades.varon*",
+        "curiosidades.nena*",
+        "curiosidades.lionel_*"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-nombres-provincias"
+      ],
+      "textos": []
+    },
+    "a-vaca-muerta": {
+      "titulo": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it?",
+      "descripcion": "How much has output from the Vaca Muerta shale formation grown, and how much does Neuquén get from it? This article compares official well-by-well output and royalties and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "petroleo"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-vaca-muerta"
+      ],
+      "textos": []
+    },
+    "a-migracion-interna": {
+      "titulo": "Which provinces do people move to from other provinces?",
+      "descripcion": "Which provinces do people move to from other provinces? This article compares the 24 jurisdictions using the national census and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "migraciones"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-migracion-interna"
+      ],
+      "textos": []
+    },
+    "a-ganador-provincias": {
+      "titulo": "Which candidate won each province in each presidential election?",
+      "descripcion": "Which candidate won each province in each presidential election? This article compares official results since 1983 and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-ganador-provincias"
+      ],
+      "textos": []
+    },
+    "a-aportantes": {
+      "titulo": "How many workers pay into the pension system for each retirement benefit?",
+      "descripcion": "How many workers pay into the pension system for each retirement benefit? This article compares official yearly series and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "jubilaciones",
+        "haberes"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-aportantes"
+      ],
+      "textos": []
+    },
+    "a-madres-adolescentes": {
+      "titulo": "How much did teenage motherhood fall in each province?",
+      "descripcion": "How much did teenage motherhood fall in each province? This article compares vital statistics by province and explains what they cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "nacimientos"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-madres-adolescentes"
+      ],
+      "textos": []
+    },
+    "a-peso-voto": {
+      "titulo": "How much does one resident's vote weigh in Congress, province by province?",
+      "descripcion": "How much does one resident's vote weigh in Congress, province by province? This article compares seats and population and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "transferencias"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-peso-voto"
+      ],
+      "textos": []
+    },
+    "a-coparticipacion": {
+      "titulo": "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get?",
+      "descripcion": "What is coparticipación, Argentina's federal revenue sharing, and how much does each province get? This article compares the accounts of the 24 jurisdictions and explains what the data cannot show.",
+      "fichas": [],
+      "tablas": [],
+      "resumen": [
+        "coparticipacion",
+        "fiscal",
+        "transferencias"
+      ],
+      "partes_en": [
+        "articulo",
+        "serie",
+        "a-coparticipacion"
       ],
       "textos": []
     }
@@ -8271,7 +8425,14 @@
       "consumo_valor": "Consumption",
       "consumo_unidad": "Unit of consumption"
     },
-    "f-cruces": "f-indice"
+    "f-cruces": "f-indice",
+    "a-nombres-provincias": {
+      "nombre_de_nena": "Girls",
+      "nombre_de_varón": "Boys"
+    },
+    "a-ganador-provincias": {
+      "como_el_país": "Rounds matching the national result"
+    }
   },
   "tal_cual": {
     "_": "Las columnas de una ficha con nombres propios (personas, partidos, bloques, lugares), que en \"Ver tabla\" quedan como están.",
@@ -8425,6 +8586,13 @@
     "f-nombres": [
       "nombre",
       "mostrar"
+    ],
+    "a-nombres-provincias": [
+      "nombre_de_nena",
+      "nombre_de_varón"
+    ],
+    "a-ganador-provincias": [
+      "^\\d{4}_"
     ]
   },
   "leyes": {
@@ -8738,6 +8906,14 @@
     [
       "bosque_ha_(\\d{4})",
       "Forests, $1 (hectares)"
+    ],
+    [
+      "(\\d{4})_segunda_vuelta",
+      "$1 runoff"
+    ],
+    [
+      "(\\d{4})_",
+      "$1"
     ]
   ],
   "valores": {

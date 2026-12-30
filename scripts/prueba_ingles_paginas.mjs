@@ -38,7 +38,7 @@ const filasCsv = t => t.split(/\r?\n/).filter(Boolean).map(l => [...l.matchAll(/
 // Antártida y las Malvinas, y Chaco, la que revisa la prueba de páginas). Las copias no están en "paginas": usan la entrada de "provincia"
 const COPIAS_PROV = ["provincia-caba", "provincia-tierra-del-fuego", "provincia-chaco"];
 const TODAS = Object.keys(TEXTOS.paginas).concat("provincia" in TEXTOS.paginas ? COPIAS_PROV : []);
-// --parte 2/5: una de cinco partes que no se pisan y entre todas suman todas las páginas (pruebas.yml las corre a la vez, desde el 28 de
+// --parte 2/5: una de varias partes que no se pisan y entre todas suman todas las páginas (pruebas.yml las corre a la vez, desde el 28 de
 // diciembre de 2026). Van de la que más fichas tiene a la que menos, repartidas de a una, para que ninguna parte se lleve todas las largas
 const parteDe = arg => {
   const m = /^(\d+)\/(\d+)$/.exec(arg || ""), k = m && +m[1], n = m && +m[2];
@@ -620,7 +620,7 @@ for (const pid of PAGS) {
     filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
   }
   // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
-  if (pid === "provincia" || pid.startsWith("provincia-") || pid === "departamentos") {
+  if (pid === "provincia" || pid.startsWith("provincia-") || ["departamentos", "a-empleo-mujeres", "a-migracion-interna"].includes(pid)) {
     const topo = JSON.parse(readFileSync(join(SITIO, "datos", "departamentos.topo.json"), "utf8"));
     Object.values(topo.objects).forEach(o => (o.geometries || []).forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && /\p{L}/u.test(v) && v.length > 2 && lugares.add(v.normalize("NFC")))));
   }
@@ -648,6 +648,8 @@ for (const pid of PAGS) {
   // los nombres cortos de los gráficos
   // el salario real: los presidentes que marca su gráfico, por el apellido
   if (pid === "a-salario-real") for (const g of RESUMEN.economia.salarios.gobiernos) lugares.add(g.corto);
+  // la fórmula más votada: los candidatos, por el apellido, y las alianzas que quedan con su nombre
+  if (pid === "a-ganador-provincias") ["Cambiemos", "Juntos por el Cambio", ...RESUMEN.elecciones.flatMap(e => [e.ganador, ...Object.values(e.gan_prov || {})])].forEach(x => x && lugares.add(x));
   const INICIALES = new Set();
   if (pid === "deportes") {
     for (const l of [...lugares]) if (l.includes(" · ")) l.split(" · ").forEach(x => lugares.add(x.replace(/ \(no jugó\)$/, "")));

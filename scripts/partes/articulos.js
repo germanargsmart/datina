@@ -617,6 +617,9 @@ const calcCanasta = ({calc: L}) => `<div class="calc" id="calc-canasta"><label c
   `<label class="selector-ficha calc-ingreso"><span>${L.ingreso}</span><input type="number" min="0" step="1000" inputmode="numeric" class="calc-ingreso-in"></label>` +
   `<p class="calc-res" aria-live="polite"></p></div>`;
 const textoSerie = a => { const t = a.oraciones(a.cuentas()); return {...t, secciones: t.secciones.map((s, i) => ({...a.graficos[i], ...s}))}; };
+// una tabla de un artículo con su propio título: tablaDatos lo toma de la ficha, y un artículo no lo es
+const tablaTitulada = (filas, id, titulo) => tablaDatos(filas, id).replace(`aria-label="${tr("Tabla: ")}${tr("Datos")}"`, `aria-label="${tr("Tabla: ")}${titulo}"`)
+  .replace(`>${tr("Datos")}</caption>`, `>${mayusc(titulo)}</caption>`);
 const ART_SERIE = [{
   // 1 de diciembre de 2026 (pedido del autor: "un artículo en Historias", después de ver los informes con la versión 2023 de Maddison): cuánto se
   // alejó la Argentina de los países ricos, con la Maddison Project Database, una base académica (excepción declarada a la fuente nacional,
@@ -628,8 +631,12 @@ const ART_SERIE = [{
     ["maddison_crisis", "Descargar CSV de las caídas"], ["maddison_fuentes", "Descargar CSV de las fuentes de cada país"]],
   fuentes: "Maddison Project Database 2023, de Jutta Bolt y Jan Luiten van Zanden (Universidad de Groningen), " +
     "con los trabajos originales de cada país que reúne",
-  texto: () => {
-    const M = R.maddison, P = M.per, F = M.periodo_final, U = M.ultimo, E = M.etapas, C = M.caidas, AL = M.al, K = M.pasaron.casos;
+  graficos: [{g: "mpd-ricos", forma: "lineas"}, {g: "mpd-niveles", forma: "lineas"}, {g: "mpd-caidas", forma: "barras"}, {g: "mpd-pasaron", forma: "barras"},
+    {g: "mpd-vecinos", forma: "lineas"}, {g: "mpd-region", forma: "barras"}],
+  cuentas: () => { const M = R.maddison; return {M, P: M.per, F: M.periodo_final, U: M.ultimo, E: M.etapas, C: M.caidas, AL: M.al, K: M.pasaron.casos,
+    // las caídas de 15% o más que terminan después de 1913 (la de 1912 a 1917 empieza en los años con más margen, pero cae casi entera después)
+    grandesC: M.crisis.filter(c => c[1] >= 1913 && c[2] <= -15), ch: M.al.pasaron.find(p => p[0] === "Chile"), uy: M.al.pasaron.find(p => p[0] === "Uruguay")}; },
+  oraciones: ({M, P, F, U, E, C, AL, K, grandesC, ch, uy}) => {
     const p0 = v => n0(v) + "%";
     // el ritmo de una etapa en palabras, y si fue más rápido o más lento que otro (la diferencia que no llega a una décima es el mismo ritmo)
     const ritmo = v => v < 0 ? `bajó ${pct(-v)} por año` : `creció ${pct(v)} por año`;
@@ -669,8 +676,6 @@ const ART_SERIE = [{
       `y de 2010 a ${U}, ${ritmo(e(`2010-${U}`).argentina)}. ` +
       `El PBI por habitante que la Argentina tuvo en ${U} lo alcanzaron ${listaY(M.llegaron.map(([n, a]) => `${n} en ${a}`))}.`;
     // 3. las caídas
-    // las caídas de 15% o más que terminan después de 1913 (la de 1912 a 1917 empieza en los años con más margen, pero cae casi entera después)
-    const grandesC = M.crisis.filter(c => c[1] >= 1913 && c[2] <= -15);
     const grandes = grandesC.map(c => `De ${c[0]} a ${c[1]} bajó ${pct(-c[2])}` +
       (c[3] ? ` y volvió a ese nivel en ${c[3]}.` : ` y en ${U} seguía debajo.`));
     const s3 = `Entre 1951 y ${U} hubo ${C.arg} años en que el PBI por habitante de la Argentina bajó frente al año anterior. Entre los ${C.paises} países con datos de todos esos años, ` +
@@ -685,7 +690,6 @@ const ART_SERIE = [{
       `España pasó del ${p0(K["España"][0])} al ${p0(K["España"][1])}, e Italia, del ${p0(K["Italia"][0])} al ${p0(K["Italia"][1])}.` +
       (ab.length ? ` En el camino contrario, ${listaY(ab)} ${ab.length > 1 ? "tenían" : "tenía"} más PBI por habitante que la Argentina en 1950-1952 y menos en ${F}.` : "");
     // 5. los vecinos
-    const ch = AL.pasaron.find(p => p[0] === "Chile"), uy = AL.pasaron.find(p => p[0] === "Uruguay");
     const s5 = `En 1911-1913 el PBI por habitante de la Argentina era el ${p0(AL.frente_al7_inicio)} del de siete países grandes de la región juntos: Brasil, Chile, ` +
       `Colombia, México, Perú, Uruguay y Venezuela. En ${F} era el ${p0(AL.frente_al7_final)}.` +
       (ch ? ` Chile tiene más PBI por habitante que la Argentina desde ${ch[1]}` + (uy ? `, y Uruguay, desde ${uy[1]}.` : ".") : "");
@@ -709,48 +713,56 @@ const ART_SERIE = [{
       "Puestos y comparaciones por período: promedios de cada período. Sin la URSS, Yugoslavia ni Checoslovaquia, que la base mantiene junto a los países que salieron de ellas. Quién pasó a la Argentina en la región: con promedios de tres años, para que un año malo no cuente como un cruce.",
       "Parte de la Argentina en el PBI de América Latina y el Caribe: con los promedios regionales de la base, que antes de 1950 se arman con menos países."];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Qué tan cerca estuvo de los países ricos?", g: "mpd-ricos", forma: "lineas",
+      {preg: "¿Qué tan cerca estuvo de los países ricos?",
         tit: `Del ${p0(P["1911-1913"].eu)} de Europa occidental en 1911-1913 al ${p0(P[F].eu)} en ${F}`,
         pie: "PBI por habitante de la Argentina como % del de cada país o grupo, en dólares de 2011. En la línea de 100, el mismo nivel. Arriba del gráfico, cada año. El título y el texto usan promedios de cada período.", txt: [s1, s1b]},
-      {preg: "¿En qué etapas se alejó?", g: "mpd-niveles", forma: "lineas",
+      {preg: "¿En qué etapas se alejó?",
         tit: `De 1973 a 1990 su PBI por habitante ${ritmo(e("1973-1990").argentina)}`,
         pie: "PBI por habitante en dólares de 2011, en escala logarítmica: una misma pendiente es un mismo ritmo de crecimiento.", txt: [s2, s2b]},
-      {preg: "¿Cuántas veces cayó el PBI por habitante?", g: "mpd-caidas", forma: "barras",
+      {preg: "¿Cuántas veces cayó el PBI por habitante?",
         tit: `${C.arg} años con caída entre 1951 y ${U}, el puesto ${C.puesto} entre ${C.paises} países`,
         pie: `Años en que el PBI por habitante bajó frente al año anterior, de 1951 a ${U}. Países elegidos de la región y de fuera.`, txt: [s3, s3b]},
-      {preg: "¿Qué países la pasaron desde 1950?", g: "mpd-pasaron", forma: "barras",
+      {preg: "¿Qué países la pasaron desde 1950?",
         tit: `${M.pasaron.n} países tenían menos PBI por habitante en 1950-1952 y más en ${F}`,
         pie: `PBI por habitante de cada país como % del argentino: el punto vacío es 1950-1952 y el lleno, ${F}. La línea es la Argentina (100).`, txt: [s4]},
-      {preg: "¿Y frente a sus vecinos?", g: "mpd-vecinos", forma: "lineas",
+      {preg: "¿Y frente a sus vecinos?",
         tit: `Del ${p0(AL.frente_al7_inicio)} de siete países grandes de la región en 1911-1913 al ${p0(AL.frente_al7_final)} en ${F}`,
         pie: "PBI por habitante de la Argentina como % del de cada país o grupo, en dólares de 2011. Siete países: Brasil, Chile, Colombia, México, Perú, Uruguay y Venezuela, pesados por población.", txt: [s5, s5b]},
-      {preg: "¿Qué puesto ocupa en América Latina?", g: "mpd-region", forma: "barras",
+      {preg: "¿Qué puesto ocupa en América Latina?",
         tit: `En ${U}, el puesto ${AL.puesto} entre ${AL.paises} países de América Latina y el Caribe`,
         pie: `PBI por habitante en dólares de 2011, ${U}. América Latina y el Caribe, como los agrupa la base.`, txt: [s6]},
     ]};
   },
+  rot: {
+    "mpd-ricos": {europa: "Europa occidental", eeuu: "Estados Unidos"},
+    "mpd-niveles": {europa: "Europa occidental", eeuu: "Estados Unidos"},
+    "mpd-caidas": {pais: s => s, tip: d => `<b>${d.territorio}</b><br>${d.v} años con caída de 1951 a ${R.maddison.ultimo}`},
+    "mpd-pasaron": {pais: s => s, antes: "1950-1952", despues: () => R.maddison.periodo_final},
+    "mpd-vecinos": {siete: "Siete países"},
+    "mpd-region": {pais: s => s, tip: d => `<b>${d.territorio}</b><br>${n0(d.v)} dólares de 2011 por habitante en ${R.maddison.ultimo}`},
+  },
   dib: {
-    "mpd-ricos": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
-      series: [{k: "argentina_frente_europa_occidental", lab: "Europa occidental", c: NAR}, {k: "argentina_frente_estados_unidos", lab: "Estados Unidos", c: FRI},
+    "mpd-ricos": (el, a, L) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
+      series: [{k: "argentina_frente_europa_occidental", lab: L.europa, c: NAR}, {k: "argentina_frente_estados_unidos", lab: L.eeuu, c: FRI},
         {k: "argentina_frente_australia", lab: "Australia", c: GRIS}]}),
-    "mpd-niveles": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", log: true, vf: n0, yf: n0,
-      series: [{k: "pbi_argentina", lab: "Argentina", c: NAR}, {k: "pbi_europa_occidental", lab: "Europa occidental", c: FRI},
-        {k: "pbi_estados_unidos", lab: "Estados Unidos", c: GRIS}]}),
-    "mpd-caidas": (el, a) => {
+    "mpd-niveles": (el, a, L) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", log: true, vf: n0, yf: n0,
+      series: [{k: "pbi_argentina", lab: "Argentina", c: NAR}, {k: "pbi_europa_occidental", lab: L.europa, c: FRI},
+        {k: "pbi_estados_unidos", lab: L.eeuu, c: GRIS}]}),
+    "mpd-caidas": (el, a, L) => {
       const ELEG = ["ARG", "URY", "CHL", "BRA", "MEX", "PER", "COL", "ESP", "ITA", "USA", "AUS", "CAN", "KOR", "JPN"];
       return barrasH(el, {anim: a, k: "v", vf: n0, af: n0, l: 130, lAngosto: 110, marcar: new Set(["ARG"]),
-        data: T.maddison_paises.filter(r => ELEG.includes(r.codigo) && r.anios_con_caida != null).map(r => ({codigo_indec: r.codigo, territorio: r.pais, v: r.anios_con_caida})),
-        tip: d => `<b>${d.territorio}</b><br>${d.v} años con caída de 1951 a ${R.maddison.ultimo}`});
+        data: T.maddison_paises.filter(r => ELEG.includes(r.codigo) && r.anios_con_caida != null).map(r => ({codigo_indec: r.codigo, territorio: L.pais(r.pais), v: r.anios_con_caida})),
+        tip: L.tip});
     },
-    "mpd-pasaron": (el, a) => pesas(el, {anim: a, a: "a", b: "b", la: "1950-1952", lb: R.maddison.periodo_final, vf: v => n0(v) + "%", ref: 100,
+    "mpd-pasaron": (el, a, L) => pesas(el, {anim: a, a: "a", b: "b", la: L.antes, lb: L.despues(), vf: v => n0(v) + "%", ref: 100,
       refLab: "Argentina", refC: "--ink", sinProv: true, ntAngosto: 3,
-      data: T.maddison_paises.filter(r => r.grupo === "La pasaron").map(r => ({codigo_indec: r.codigo, territorio: r.pais, a: r.frente_argentina_inicio, b: r.frente_argentina_final}))}),
-    "mpd-vecinos": (el, a) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
-      series: [{k: "argentina_frente_america_latina", lab: "Siete países", c: NAR}, {k: "argentina_frente_chile", lab: "Chile", c: FRI},
+      data: T.maddison_paises.filter(r => r.grupo === "La pasaron").map(r => ({codigo_indec: r.codigo, territorio: L.pais(r.pais), a: r.frente_argentina_inicio, b: r.frente_argentina_final}))}),
+    "mpd-vecinos": (el, a, L) => lineas(el, {anim: a, data: T.maddison_argentina.filter(r => r.anio >= 1875), x: "anio", y0: 0, huecos: true, ref: 100, vf: v => n0(v) + "%", yf: v => n0(v) + "%",
+      series: [{k: "argentina_frente_america_latina", lab: L.siete, c: NAR}, {k: "argentina_frente_chile", lab: "Chile", c: FRI},
         {k: "argentina_frente_uruguay", lab: "Uruguay", c: GRIS}]}),
-    "mpd-region": (el, a) => barrasH(el, {anim: a, k: "v", vf: n0, af: n0, l: 150, lAngosto: 118, marcar: new Set(["ARG"]),
-      data: T.maddison_paises.filter(r => r.region === "América Latina" && r.pbi_ultimo != null).map(r => ({codigo_indec: r.codigo, territorio: r.pais, v: r.pbi_ultimo})),
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.v)} dólares de 2011 por habitante en ${R.maddison.ultimo}`}),
+    "mpd-region": (el, a, L) => barrasH(el, {anim: a, k: "v", vf: n0, af: n0, l: 150, lAngosto: 118, marcar: new Set(["ARG"]),
+      data: T.maddison_paises.filter(r => r.region === "América Latina" && r.pbi_ultimo != null).map(r => ({codigo_indec: r.codigo, territorio: L.pais(r.pais), v: r.pbi_ultimo})),
+      tip: L.tip}),
   },
 }, {
   // 25 de noviembre de 2026 (pedido del autor, la versión argentina de un mapa de Guadalajara): qué parte de las mujeres de 25 a 54 años está
@@ -761,10 +773,15 @@ const ART_SERIE = [{
   csv: [["empleo_mujeres_departamentos", "Descargar CSV por departamento"], ["empleo_mujeres_provincias", "Descargar CSV por provincia"],
     ["empleo_mujeres_edad", "Descargar CSV por edad"]],
   fuentes: "INDEC, Censo Nacional de Población, Hogares y Viviendas, características económicas y nivel de instrucción, y Encuesta Permanente de Hogares, tasas del mercado de trabajo",
-  texto: () => {
-    const E = R.empleo_mujeres, nom = ([t, v]) => `${t} (${pct(v)})`, dep = ([d, p]) => `${d} (${p})`;
-    const [pt, pb] = [E.prov_top, E.prov_bajas], difP = pt[0][1] - pb[0][1], difD = E.top[0][2] - E.bajos[0][2];
-    const enCaba = E.top.filter(x => x[1] === "CABA").length, [pm, nm] = E.menos_mitad_prov[0], chico = (E.n_muj / 1e6);
+  graficos: [{g: "em-provincias", forma: "barras"},
+    {g: "em-mapa", forma: "barras", html: `<div class="grafico mp-mapa" data-g="art-em-mapa" data-forma="barras" style="--filas:25"></div>`},
+    {g: "em-departamentos", forma: "barras"}, {g: "em-brecha", forma: "barras"}, {g: "em-edad", forma: "lineas"}, {g: "em-amba", forma: "barras"},
+    {g: "em-secundario", forma: "puntos"}],
+  cuentas: () => { const E = R.empleo_mujeres, pt = E.prov_top, pb = E.prov_bajas, ed = d => E.edad.find(x => x[0] === d), [pm, nm] = E.menos_mitad_prov[0];
+    return {E, pt, pb, difP: pt[0][1] - pb[0][1], difD: E.top[0][2] - E.bajos[0][2], enCaba: E.top.filter(x => x[1] === "CABA").length, pm, nm, bx: E.brecha_max[0], mx: E.edad_max,
+      e20: ed("20 a 24"), e60: ed("60 a 64"), provBajas: [...new Set(E.bajos.map(x => x[1]))]}; },
+  oraciones: ({E, pt, pb, difP, difD, enCaba, pm, nm, bx, mx, e20, e60, provBajas}) => {
+    const nom = ([t, v]) => `${t} (${pct(v)})`, dep = ([d, p]) => `${d} (${p})`;
     const respuesta = `En ${pt[0][0]}: el ${pct(pt[0][1])} de las mujeres de 25 a 54 años tiene empleo, frente al ${pct(pb[0][1])} en ${pb[0][0]}.`;
     const bajada = `En todo el país es el ${pct(E.m)}, según el censo de ${E.anio}. Por departamento, entre los de ${n0(E.min_pob)} habitantes o más, ` +
       `va del ${pct(E.bajos[0][2])} en ${dep(E.bajos[0])} al ${pct(E.top[0][2])} en la ${dep(E.top[0])}.`;
@@ -776,7 +793,7 @@ const ART_SERIE = [{
       "trabajo del que estuvo ausente. Cuenta igual un empleo formal, una changa o la ayuda en un negocio de la familia, y no cuenta lo que se " +
       "produce solo para la propia casa.",
       "Se toman las mujeres de 25 a 54 años, la edad en que la mayoría ya no estudia y todavía no se jubila. Así un lugar con muchas estudiantes o " +
-      `con muchas jubiladas no da más bajo solo por eso. De los ${n1(chico)} millones de mujeres de esa edad que viven en viviendas particulares, ` +
+      `con muchas jubiladas no da más bajo solo por eso. De los ${n1(E.n_muj / 1e6)} millones de mujeres de esa edad que viven en viviendas particulares, ` +
       `${n1(E.n_ocu / 1e6)} millones están ocupadas.`];
     const s1 = `${listaY(pt.map(nom))} tienen las partes más altas. Las más bajas son las de ${listaY(pb.map(nom))}. Entre los dos extremos hay ` +
       `${n1(difP)} puntos. La mediana de las 24 jurisdicciones es del ${pct(E.mediana)}. Si se cuentan todas las mujeres de 14 años o más, la parte ` +
@@ -786,17 +803,15 @@ const ART_SERIE = [{
       `En ${E.menos_mitad} de los ${E.n_grandes} departamentos de ${n0(E.min_pob)} habitantes o más, menos de la mitad de las mujeres de esa edad tiene empleo: ` +
       `${nm} están en ${pm}. Los ${n0(E.n_dep - E.n_grandes)} departamentos más chicos están en el mapa, pero el artículo no los nombra porque pocas personas cambian mucho el porcentaje.`;
     const s3 = `${enCaba} de los 10 departamentos con la parte más alta son comunas de CABA. Los más bajos están en ` +
-      `${listaY([...new Set(E.bajos.map(x => x[1]))])}. Entre el primero y el último hay ${n1(difD)} puntos. En los lugares donde menos mujeres tienen ` +
+      `${listaY(provBajas)}. Entre el primero y el último hay ${n1(difD)} puntos. En los lugares donde menos mujeres tienen ` +
       `empleo también suele haber menos varones con empleo: en ${dep(E.bajos[0])}, el ${pct(E.bajos[0][3])}, frente al ${pct(E.v)} de todo el país. ` +
       "El censo no cuenta como ocupado a quien produce solo para su propia casa, y estos datos no dicen cuánto pesa eso en cada lugar.";
-    const bx = E.brecha_max[0];
     const s4 = `En todas las jurisdicciones hay más varones ocupados que mujeres. En el país la distancia es de ${n1(E.brecha)} puntos: ${pct(E.v)} de los varones y ` +
       `${pct(E.m)} de las mujeres. La más grande es la de ${bx[0]}, ${n1(bx[1])} puntos (${pct(bx[3])} y ${pct(bx[2])}), y la más chica, la de ` +
       `${E.brecha_min[0][0]}, ${n1(E.brecha_min[0][1])}. Entre las jurisdicciones, la parte de los varones va del ${pct(E.rango_v[0])} al ${pct(E.rango_v[1])}, y la de las ` +
       `mujeres, del ${pct(E.rango_m[0])} al ${pct(E.rango_m[1])}: las diferencias entre lugares son mayores entre las mujeres.`;
-    const ed = d => E.edad.find(x => x[0] === d), mx = E.edad_max, j = ed("60 a 64");
-    const s5 = `La parte más alta es la de las mujeres de ${mx[0]} años, ${pct(mx[1])}. En las de 20 a 24 es del ${pct(ed("20 a 24")[1])}, y en las de 60 a 64, del ` +
-      `${pct(j[1])}, frente al ${pct(j[2])} de los varones: la edad para jubilarse en el régimen general es de 60 años para las mujeres y de 65 para los varones.`;
+    const s5 = `La parte más alta es la de las mujeres de ${mx[0]} años, ${pct(mx[1])}. En las de 20 a 24 es del ${pct(e20[1])}, y en las de 60 a 64, del ` +
+      `${pct(e60[1])}, frente al ${pct(e60[2])} de los varones: la edad para jubilarse en el régimen general es de 60 años para las mujeres y de 65 para los varones.`;
     const s6 = `En CABA tiene empleo el ${pct(E.caba.m)} de las mujeres de 25 a 54 años, y en los 24 partidos del Gran Buenos Aires, el ${pct(E.gba.m)}. Dentro de CABA, ` +
       `el valor va del ${pct(E.caba.min[2])} en la ${E.caba.min[0]} al ${pct(E.caba.max[2])} en la ${E.caba.max[0]}. Entre los partidos, del ` +
       `${pct(E.gba.min[2])} en ${E.gba.min[0]} al ${pct(E.gba.max[2])} en ${E.gba.max[0]}. ${E.comunas_sobre_gba} de las 15 comunas superan al partido más alto.`;
@@ -823,63 +838,69 @@ const ART_SERIE = [{
       `La relación con el secundario se mide con la correlación de Spearman, de menos 1 a 1: ${rTxt(E.sec.rs)}. Entre las jurisdicciones, la parte de las mujeres de 25 a 54 años y la de 14 años o más dan ${rTxt(E.spearman_14)}. Entre los departamentos de ${n0(E.min_pob)} habitantes o más, la parte de las mujeres y la de los varones dan ${rTxt(E.corr_mv)}.`,
       `Secundario completo: adultos de 25 años o más, Censo ${E.anio}. Tasa de empleo de la encuesta: INDEC, EPH, segundo trimestre de ${E.anio}, ocupados sobre el total de la población.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿En qué provincias tienen más empleo las mujeres?", g: "em-provincias", forma: "barras",
+      {preg: "¿En qué provincias tienen más empleo las mujeres?",
         tit: `En ${pt[0][0]} tiene empleo el ${pct(pt[0][1])} de las mujeres de 25 a 54 años`,
         pie: `% de las mujeres de 25 a 54 años ocupadas en viviendas particulares, censo de ${E.anio}. La línea marca el total del país.`, txt: [s1]},
-      {preg: "¿Y en cada departamento?", g: "em-mapa", forma: "barras",
-        html: `<div class="grafico mp-mapa" data-g="art-em-mapa" data-forma="barras" style="--filas:25"></div>`,
+      {preg: "¿Y en cada departamento?",
         tit: `En ${E.menos_mitad} departamentos, menos de la mitad de las mujeres tiene empleo`,
         pie: `% de las mujeres de 25 a 54 años ocupadas, censo de ${E.anio}, los ${E.n_dep} departamentos, partidos y comunas en cinco grupos del mismo tamaño. ` +
           `La cuenta del título es de los de ${n0(E.min_pob)} habitantes o más. Con una provincia elegida, el mapa la muestra de cerca.`, txt: [s2]},
-      {preg: "¿En qué departamentos es más alta y más baja?", g: "em-departamentos", forma: "barras",
+      {preg: "¿En qué departamentos es más alta y más baja?",
         tit: `De ${pct(E.top[0][2])} en la ${E.top[0][0]} de CABA a ${pct(E.bajos[0][2])} en ${E.bajos[0][0]}`,
         pie: `% de las mujeres de 25 a 54 años ocupadas, los diez departamentos con la parte más alta y los diez con la más baja, censo de ${E.anio}. Solo los de ${n0(E.min_pob)} habitantes o más.`, txt: [s3]},
-      {preg: "¿Qué distancia hay con los varones?", g: "em-brecha", forma: "barras",
+      {preg: "¿Qué distancia hay con los varones?",
         tit: `Hay ${n1(E.brecha)} puntos de distancia en el país y hasta ${n1(bx[1])} en ${bx[0]}`,
         pie: `Puntos porcentuales entre la parte de los varones y la de las mujeres de 25 a 54 años ocupadas, censo de ${E.anio}. La línea marca el total del país.`, txt: [s4]},
-      {preg: "¿A qué edad tienen más empleo las mujeres?", g: "em-edad", forma: "lineas",
+      {preg: "¿A qué edad tienen más empleo las mujeres?",
         tit: `La parte más alta es la de las mujeres de ${mx[0]} años: ${pct(mx[1])}`,
         pie: `% ocupado de cada grupo de cinco años de edad, país, censo de ${E.anio}. El eje marca el comienzo de cada grupo.`, txt: [s5]},
-      {preg: "¿Y en CABA y en el Gran Buenos Aires?", g: "em-amba", forma: "barras",
+      {preg: "¿Y en CABA y en el Gran Buenos Aires?",
         tit: `En CABA tiene empleo el ${pct(E.caba.m)}, y en los 24 partidos, el ${pct(E.gba.m)}`,
         pie: `% de las mujeres de 25 a 54 años ocupadas en las 15 comunas de CABA y los 24 partidos del Gran Buenos Aires, censo de ${E.anio}. En azul más oscuro, las comunas.`, txt: [s6]},
-      {preg: "¿Tienen más empleo donde más adultos terminaron el secundario?", g: "em-secundario", forma: "puntos",
+      {preg: "¿Tienen más empleo donde más adultos terminaron el secundario?",
         tit: `Secundario completo y empleo de las mujeres: una relación ${fuerza(E.sec.rs)}`,
         pie: `Cada punto es una jurisdicción, censo de ${E.anio}. Secundario: % de los adultos de 25 años o más que lo completó. Empleo: % de las mujeres de 25 a 54 años. La línea punteada muestra la tendencia.`, txt: [s7]},
     ]};
   },
+  rot: {
+    "em-provincias": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}`},
+    "em-mapa": {nombre: "Mujeres de 25 a 54 años ocupadas", extra: r => `<br>Varones: ${pct(r.pct_varones)}<br>${n0(r.mujeres)} mujeres de esa edad`},
+    "em-departamentos": {dep: (d, p) => `${d} (${p})`, tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}<br>${n0(d.mujeres)} mujeres de 25 a 54 años`},
+    "em-brecha": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${n1(d.brecha)} puntos<br>Varones ${pct(d.pct_varones)}, mujeres ${pct(d.pct_mujeres)}`},
+    "em-edad": {varones: "Varones", mujeres: "Mujeres", edad: s => `${s} años`},
+    "em-amba": {comuna: d => `${d} (CABA)`, tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}`},
+    "em-secundario": {ejeX: "Adultos con secundario completo", ejeY: "Mujeres ocupadas", vx: v => `${pct(v)} de los adultos de 25 años o más`, vy: v => `${pct(v)} de las mujeres de 25 a 54 años`},
+  },
   dib: {
-    "em-provincias": (el, a) => barrasH(el, {anim: a, data: T.empleo_mujeres_provincias.filter(r => r.codigo_indec !== "00"), k: "pct_mujeres", vf: pct, af: v => n0(v) + "%",
-      ref: R.empleo_mujeres.m, refLab: `País ${pct(R.empleo_mujeres.m)}`,
-      tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}`}),
-    "em-mapa": (el, a) => {
+    "em-provincias": (el, a, L) => barrasH(el, {anim: a, data: T.empleo_mujeres_provincias.filter(r => r.codigo_indec !== "00"), k: "pct_mujeres", vf: pct, af: v => n0(v) + "%",
+      ref: R.empleo_mujeres.m, refLab: L.pais(pct(R.empleo_mujeres.m)), tip: L.tip}),
+    "em-mapa": (el, a, L) => {
       const D = new Map(T.empleo_mujeres_departamentos.map(r => [r.codigo_dep, r]));
-      return mapaDep(el, {anim: a, filas: T.empleo_mujeres_departamentos, k: "pct_mujeres", nombre: "Mujeres de 25 a 54 años ocupadas", vf: v => n0(v) + "%", tf: pct,
-        extra: id => { const r = D.get(id); return r ? `<br>Varones: ${pct(r.pct_varones)}<br>${n0(r.mujeres)} mujeres de esa edad` : ""; }});
+      return mapaDep(el, {anim: a, filas: T.empleo_mujeres_departamentos, k: "pct_mujeres", nombre: L.nombre, vf: v => n0(v) + "%", tf: pct,
+        extra: id => { const r = D.get(id); return r ? L.extra(r) : ""; }});
     },
-    "em-departamentos": (el, a) => {
+    "em-departamentos": (el, a, L) => {
       const F = T.empleo_mujeres_departamentos.filter(r => r.poblacion_vp >= R.empleo_mujeres.min_pob).sort((p, q) => q.pct_mujeres - p.pct_mujeres);
-      const data = [...F.slice(0, 10), ...F.slice(-10)].map(r => ({...r, codigo_indec: r.codigo_dep, territorio: `${r.departamento} (${NOMBRES[r.codigo_indec] || r.codigo_indec})`}));
+      const data = [...F.slice(0, 10), ...F.slice(-10)].map(r => ({...r, codigo_indec: r.codigo_dep, territorio: L.dep(r.departamento, NOMBRES[r.codigo_indec] || r.codigo_indec)}));
       return barrasH(el, {anim: a, data, k: "pct_mujeres", vf: pct, af: v => n0(v) + "%", l: 260, lAngosto: 175,
-        tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}<br>${n0(d.mujeres)} mujeres de 25 a 54 años`});
+        tip: L.tip});
     },
-    "em-brecha": (el, a) => barrasH(el, {anim: a, data: T.empleo_mujeres_provincias.filter(r => r.codigo_indec !== "00"), k: "brecha", vf: n1, af: n0,
-      ref: R.empleo_mujeres.brecha, refLab: `País ${n1(R.empleo_mujeres.brecha)}`,
-      tip: d => `<b>${d.territorio}</b><br>${n1(d.brecha)} puntos<br>Varones ${pct(d.pct_varones)}, mujeres ${pct(d.pct_mujeres)}`}),
-    "em-edad": (el, a) => lineas(el, {anim: a, data: T.empleo_mujeres_edad, x: "desde", y0: 0, y1: 100, vf: pct, yf: v => n0(v) + "%", xl: d => `${d.edad} años`,
-      series: [{k: "pct_varones", lab: "Varones", c: NAR}, {k: "pct_mujeres", lab: "Mujeres", c: FRI}]}),
-    "em-amba": (el, a) => {
+    "em-brecha": (el, a, L) => barrasH(el, {anim: a, data: T.empleo_mujeres_provincias.filter(r => r.codigo_indec !== "00"), k: "brecha", vf: n1, af: n0,
+      ref: R.empleo_mujeres.brecha, refLab: L.pais(n1(R.empleo_mujeres.brecha)), tip: L.tip}),
+    "em-edad": (el, a, L) => lineas(el, {anim: a, data: T.empleo_mujeres_edad, x: "desde", y0: 0, y1: 100, vf: pct, yf: v => n0(v) + "%", xl: d => L.edad(d.edad),
+      series: [{k: "pct_varones", lab: L.varones, c: NAR}, {k: "pct_mujeres", lab: L.mujeres, c: FRI}]}),
+    "em-amba": (el, a, L) => {
       const G = new Set(R.empleo_mujeres.gba_codigos);
       const data = T.empleo_mujeres_departamentos.filter(r => r.codigo_indec === "02" || G.has(r.codigo_dep)).map(r => ({...r, codigo_indec: r.codigo_dep,
-        territorio: r.codigo_dep.startsWith("02") ? `${r.departamento} (CABA)` : r.departamento}));
+        territorio: r.codigo_dep.startsWith("02") ? L.comuna(r.departamento) : r.departamento}));
       return barrasH(el, {anim: a, data, k: "pct_mujeres", vf: pct, af: v => n0(v) + "%", l: 190, lAngosto: 150,
         color: d => d.codigo_indec.startsWith("02") ? css("--celeste-fuerte") : css("--celeste"),
-        tip: d => `<b>${d.territorio}</b><br>Mujeres ocupadas: ${pct(d.pct_mujeres)}<br>Varones ocupados: ${pct(d.pct_varones)}`});
+        tip: L.tip});
     },
-    "em-secundario": (el, a) => {
+    "em-secundario": (el, a, L) => {
       const F = T.empleo_mujeres_provincias.filter(r => r.codigo_indec !== "00");
-      dispersion(el, {anim: a, data: F, x: "pct_secundario", y: "pct_mujeres", xLab: "Adultos con secundario completo", yLab: "Mujeres ocupadas",
-        fx: v => n0(v) + "%", fy: v => n0(v) + "%", vx: v => `${pct(v)} de los adultos de 25 años o más`, vy: v => `${pct(v)} de las mujeres de 25 a 54 años`});
+      dispersion(el, {anim: a, data: F, x: "pct_secundario", y: "pct_mujeres", xLab: L.ejeX, yLab: L.ejeY,
+        fx: v => n0(v) + "%", fy: v => n0(v) + "%", vx: L.vx, vy: L.vy});
     },
   },
 }, {
@@ -889,7 +910,11 @@ const ART_SERIE = [{
   fichas: [["f-nombres", "nombres de los bebés"]],
   csv: [["nombres_top", "Descargar CSV de los nombres"], ["nombres_serie", "Descargar CSV de los nombres del país por año"]],
   fuentes: "Registro Nacional de las Personas (RENAPER), nombres más frecuentes por provincia, y Dirección de Estadísticas e Información en Salud (DEIS), nacimientos",
-  texto: () => {
+  graficos: [{html: a => { const L = a.rot["nombres-tabla"], filas = a.cuentas().filas.map(f => ({...f, orden: L.lugar(f.territorio)})).sort((x, y) => x.orden.localeCompare(y.orden));
+      return `<div class="nota-tabla">${tablaTitulada(filas.map(f => ({codigo_indec: f.codigo_indec, territorio: f.territorio, "nombre_de_nena": f.nena, "nombre_de_varón": f.varon})), a.id, L.encabezado)}</div>`; }},
+    {g: "nombres-ganan", forma: "barras"}, {g: "nombres-nenas", forma: "barras"}, {g: "nombres-varones", forma: "barras"},
+    {g: "nombres-anios", forma: "lineas"}, {g: "nombres-repetidos", forma: "barras"}],
+  cuentas: () => {
     const cu = R.curiosidades, N = T.nombres_top, cods = Object.keys(NOMBRES);
     const primero = (c, s) => N.filter(r => r.codigo_indec === c && r.sexo === s).sort((a, b) => b.cantidad - a.cantidad)[0];
     const filas = cods.map(c => ({codigo_indec: c, territorio: NOMBRES[c], nena: primero(c, "F")?.mostrar, varon: primero(c, "M")?.mostrar}))
@@ -903,6 +928,14 @@ const ART_SERIE = [{
     N.filter(r => r.codigo_indec !== "00").forEach(r => { (enProv[r.mostrar + "|" + r.sexo] ||= {nombre: r.mostrar, sexo: r.sexo, n: 0}).n++; });
     const rep = Object.values(enProv).sort((a, b) => b.n - a.n), unaSola = rep.filter(r => r.n === 1);
     const todas = rep.filter(r => r.n === cods.length);
+    const tramos = s => cu.nom_primeros.reduce((t, f) => { const n = s === "F" ? f[1] : f[2], u = t.at(-1); if (u && u.n === n) u.fin = f[0]; else t.push({n, ini: f[0], fin: f[0]}); return t; }, []);
+    // los lugares donde gana otro nombre y en cuántos se reparte el primer puesto: el texto los recibe hechos
+    const ganan = k => new Set(filas.map(f => f[k])).size, otros = k => filas.filter(f => f[k] !== cu[k]);
+    return {cu, filas, nF, nM, distintos, dF, dM, sumF, sumM, rep, unaSola, todas, nCods: cods.length, tF: tramos("F"), tM: tramos("M"), nA: cu.nom_primeros.length,
+      ganaF: ganan("nena"), ganaM: ganan("varon"), otrosF: otros("nena"), otrosM: otros("varon"),
+      siguen: rep.filter(r => r.n < (todas.length ? cods.length : rep[0].n + 1)).slice(todas.length ? 0 : 1, todas.length ? 3 : 4)};
+  },
+  oraciones: ({cu, filas, nF, nM, distintos, dF, dM, sumF, sumM, rep, unaSola, todas, nCods, tF, tM, nA, ganaF, ganaM, otrosF, otrosM, siguen}) => {
     const respuesta = `${cu.varon} para los varones ${yE(cu.nena)} para las nenas, en todo el país en ${cu.nom_anio}.`;
     const bajada = `Pero cambia de una provincia a otra: ${cu.varon} es el más elegido para los varones en ${nM} de las ${filas.length} jurisdicciones, ` +
       `${yE(cu.nena)}, para las nenas, en ${nF}. Entre las ${filas.length}, los más elegidos son ${distintos} nombres distintos.`;
@@ -917,10 +950,10 @@ const ART_SERIE = [{
       "tilde que llevan casi siempre. Cada nombre se cuenta en la provincia que informa el registro."];
     // 1. el más elegido de cada provincia
     const s1 = `En ${cu.nom_anio}, ${cu.varon} fue el nombre más inscripto para los varones en ${nM} jurisdicciones ${yE(cu.nena)} para las nenas en ${nF}. ` +
-      `Las nenas reparten más el primer puesto que los varones: ${new Set(filas.map(f => f.nena)).size} nombres distintos ganan en alguna jurisdicción, ` +
-      `frente a ${new Set(filas.map(f => f.varon)).size} de los varones. Las jurisdicciones donde gana otro nombre de nena son ` +
-      `${listaY(filas.filter(f => f.nena !== cu.nena).map(f => `${f.territorio} (${f.nena})`))}.` +
-      (nM < filas.length ? ` Entre los varones, donde no gana ${cu.varon}: ${listaY(filas.filter(f => f.varon !== cu.varon).map(f => `${f.territorio} (${f.varon})`))}.` : "");
+      `Las nenas reparten más el primer puesto que los varones: ${ganaF} nombres distintos ganan en alguna jurisdicción, ` +
+      `frente a ${ganaM} de los varones. Las jurisdicciones donde gana otro nombre de nena son ` +
+      `${listaY(otrosF.map(f => `${f.territorio} (${f.nena})`))}.` +
+      (nM < filas.length ? ` Entre los varones, donde no gana ${cu.varon}: ${listaY(otrosM.map(f => `${f.territorio} (${f.varon})`))}.` : "");
     // 2. en cuántas gana cada nombre
     const s2 = `En ${cu.nom_ini}, el primer año de la serie, los más inscriptos del país habían sido ${cu.nena0} para las nenas ${yE(cu.varon0)} para los varones.` +
       (cu.lionel_anio ? ` En ${cu.lionel_anio}, después del Mundial de 2022, se inscribieron ${n0(cu.lionel_max)} bebés llamados Lionel, ${veces(cu.lionel_max, cu.lionel_prev)} veces los del año anterior.` : "");
@@ -934,16 +967,15 @@ const ART_SERIE = [{
       `${sumM > sumF ? "los nombres de varón se concentran más en pocos nombres" : "los nombres de nena se concentran más en pocos nombres"}.` +
       (nac.anio_ult === cu.nom_anio ? ` Para tener una escala, ese año las estadísticas vitales registraron ${n0(nac.n_ult)} nacimientos en todo el país.` : "");
     // 5. año por año: los primeros de cada año, en tramos seguidos
-    const tramos = s => cu.nom_primeros.reduce((t, f) => { const n = s === "F" ? f[1] : f[2], u = t.at(-1); if (u && u.n === n) u.fin = f[0]; else t.push({n, ini: f[0], fin: f[0]}); return t; }, []);
-    const rango = t => t.ini === t.fin ? `en ${t.ini}` : `de ${t.ini} a ${t.fin}`, tF = tramos("F"), tM = tramos("M"), nA = cu.nom_primeros.length;
+    const rango = t => t.ini === t.fin ? `en ${t.ini}` : `de ${t.ini} a ${t.fin}`;
     const s6 = (tM.length === 1 ? `${tM[0].n} fue el nombre más inscripto para los varones en los ${nA} años de la serie, de ${cu.nom_ini} a ${cu.nom_anio}. ` :
       `Para los varones, el primer puesto fue de ${listaY(tM.map(t => `${t.n} ${rango(t)}`))}. `) +
       `Para las nenas cambió más: fue de ${listaY(tF.map(t => `${t.n} ${rango(t)}`))}. ` +
       "Un nombre que llega al primer puesto suele quedarse varios años: las modas de los nombres cambian despacio.";
     // 6. los nombres compartidos
-    const s5 = (todas.length ? `${listaY(todas.map(r => r.nombre))} ${todas.length === 1 ? "está" : "están"} entre los diez más elegidos en las ${cods.length} jurisdicciones. ` :
+    const s5 = (todas.length ? `${listaY(todas.map(r => r.nombre))} ${todas.length === 1 ? "está" : "están"} entre los diez más elegidos en las ${nCods} jurisdicciones. ` :
       `El nombre que más se repite es ${rep[0].nombre}, entre los diez más elegidos de ${rep[0].n} jurisdicciones. `) +
-      `Le siguen ${listaY(rep.filter(r => r.n < (todas.length ? cods.length : rep[0].n + 1)).slice(todas.length ? 0 : 1, todas.length ? 3 : 4).map(r => `${r.nombre}, en ${r.n}`))}. En el otro extremo, ${unaSola.length} nombres aparecen entre los diez primeros de una sola jurisdicción, como ${listaY(unaSola.slice(0, 3).map(r => r.nombre))}. ` +
+      `Le siguen ${listaY(siguen.map(r => `${r.nombre}, en ${r.n}`))}. En el otro extremo, ${unaSola.length} nombres aparecen entre los diez primeros de una sola jurisdicción, como ${listaY(unaSola.slice(0, 3).map(r => r.nombre))}. ` +
       "En las provincias chicas alcanzan pocas inscripciones para entrar en la lista, y ahí aparecen los nombres más locales.";
     const sintesis = [`${cu.varon} ${yE(cu.nena)} fueron los nombres más inscriptos del país en ${cu.nom_anio}.`,
       `${cu.varon} ganó en ${nM} jurisdicciones ${yE(cu.nena)}, en ${nF}.`,
@@ -951,8 +983,6 @@ const ART_SERIE = [{
       `${unaSola.length} nombres aparecen entre los diez primeros de una sola jurisdicción.`,
       tM.length === 1 ? `${tM[0].n} fue el primero de los varones en los ${nA} años desde ${cu.nom_ini}, y las nenas tuvieron ${tF.length} nombres distintos en el primer puesto.` :
         `Desde ${cu.nom_ini}, el primer puesto cambió ${tM.length - 1} veces en los varones y ${tF.length - 1} en las nenas.`];
-    const tabla = tablaDatos(filas.map(f => ({codigo_indec: f.codigo_indec, territorio: f.territorio, "nombre_de_nena": f.nena, "nombre_de_varón": f.varon})), "a-nombres-provincias")
-      .replace('aria-label="Tabla: Datos"', 'aria-label="Tabla: el nombre más elegido en cada provincia"').replace(">Datos</caption>", ">El nombre más elegido en cada provincia</caption>");
     const lim = ["Son las inscripciones de nombres de pila en el RENAPER de cada año: cuentan cuántas veces se eligió cada nombre, no cuántas personas viven con ese nombre.",
       "En las provincias chicas, pocas inscripciones alcanzan para cambiar el primer puesto: dos nombres pueden quedar casi empatados.",
       "Los nombres que se escriben de dos formas cuentan por separado, como dos nombres distintos.",
@@ -963,41 +993,48 @@ const ART_SERIE = [{
       "Nacimientos: estadísticas vitales de la DEIS, Ministerio de Salud."];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
       {preg: "¿Cuál es el nombre más elegido en cada provincia?", tit: `${cu.varon} es el más elegido para los varones en ${nM} de las ${filas.length} jurisdicciones`,
-        html: `<div class="nota-tabla">${tabla}</div>`, pie: `Último año publicado: ${cu.nom_anio}. Ordenadas por nombre.`, txt: [s1]},
-      {preg: "¿En cuántas jurisdicciones gana cada nombre?", g: "nombres-ganan", forma: "barras",
+        pie: `Último año publicado: ${cu.nom_anio}. Ordenadas por nombre.`, txt: [s1]},
+      {preg: "¿En cuántas jurisdicciones gana cada nombre?",
         tit: `Entre las ${filas.length} jurisdicciones, los más elegidos son ${distintos} nombres distintos`,
         pie: `Cantidad de jurisdicciones en las que cada nombre fue el más inscripto en ${cu.nom_anio}.`, txt: [s2]},
-      {preg: "¿Cuáles son los diez nombres más elegidos para las nenas?", g: "nombres-nenas", forma: "barras",
+      {preg: "¿Cuáles son los diez nombres más elegidos para las nenas?",
         tit: `${cu.nena} fue el nombre de ${n0(cu.nena_n)} nenas`,
         pie: `Inscripciones de cada nombre en todo el país, ${cu.nom_anio}.`, txt: [s3]},
-      {preg: "¿Y para los varones?", g: "nombres-varones", forma: "barras",
+      {preg: "¿Y para los varones?",
         tit: `${cu.varon} fue el nombre de ${n0(cu.varon_n)} varones`,
         pie: `Inscripciones de cada nombre en todo el país, ${cu.nom_anio}.`, txt: [s4]},
-      {preg: `¿Cómo cambiaron los nombres más elegidos desde ${cu.nom_ini}?`, g: "nombres-anios", forma: "lineas",
+      {preg: `¿Cómo cambiaron los nombres más elegidos desde ${cu.nom_ini}?`,
         tit: tM.length === 1 ? `${tM[0].n} fue el primero de los varones en todos los años, y las nenas tuvieron ${tF.length} nombres distintos en el primer puesto` :
           `El primer puesto cambió ${tM.length - 1} veces en los varones y ${tF.length - 1} en las nenas`,
         pie: `Inscripciones de cada año en todo el país. Los tres nombres de nena más elegidos de ${cu.nom_anio} y el primero de ${cu.nom_ini}. La línea se corta en los años en que el nombre no estuvo entre los diez primeros.`, txt: [s6]},
-      {preg: "¿Qué nombres se eligen en más provincias?", g: "nombres-repetidos", forma: "barras",
+      {preg: "¿Qué nombres se eligen en más provincias?",
         tit: `${rep[0].nombre} está entre los diez más elegidos de ${rep[0].n} jurisdicciones`,
         pie: `Cantidad de jurisdicciones en las que cada nombre está entre los diez más inscriptos de su sexo, ${cu.nom_anio}. Los 12 que más se repiten.`, txt: [s5]},
     ]};
   },
+  rot: {
+    "nombres-tabla": {lugar: s => s, encabezado: "el nombre más elegido en cada provincia"},
+    "nombres-ganan": {nombre: (n, s) => `${n} (${s === "F" ? "nena" : "varón"})`, tip: d => `<b>${d.territorio}</b><br>El más elegido en ${d.n} ${d.n === 1 ? "jurisdicción" : "jurisdicciones"}`},
+    "nombres-nenas": {tip: d => `<b>${d.territorio}</b><br>${n0(d.cantidad)} inscripciones`},
+    "nombres-varones": {tip: d => `<b>${d.territorio}</b><br>${n0(d.cantidad)} inscripciones`},
+    "nombres-repetidos": {nombre: (n, s) => `${n} (${s === "F" ? "nena" : "varón"})`, tip: d => `<b>${d.territorio}</b><br>Entre los diez primeros de ${d.n} ${d.n === 1 ? "jurisdicción" : "jurisdicciones"}`},
+  },
   dib: {
-    "nombres-ganan": (el, a) => {
+    "nombres-ganan": (el, a, L) => {
       const N = T.nombres_top, cods = Object.keys(NOMBRES), cuenta = {};
       cods.forEach(c => ["F", "M"].forEach(s => {
         const p = N.filter(r => r.codigo_indec === c && r.sexo === s).sort((x, y) => y.cantidad - x.cantidad)[0];
-        if (p) (cuenta[p.mostrar + "|" + s] ||= {codigo_indec: p.mostrar + s, territorio: `${p.mostrar} (${s === "F" ? "nena" : "varón"})`, n: 0}).n++;
+        if (p) (cuenta[p.mostrar + "|" + s] ||= {codigo_indec: p.mostrar + s, territorio: L.nombre(p.mostrar, s), n: 0}).n++;
       }));
       barrasH(el, {anim: a, data: Object.values(cuenta), k: "n", vf: n0, af: n0, l: 170, lAngosto: 140, cambiaConProv: true,
-        tip: d => `<b>${d.territorio}</b><br>El más elegido en ${d.n} ${d.n === 1 ? "jurisdicción" : "jurisdicciones"}`});
+        tip: L.tip});
     },
-    "nombres-nenas": (el, a) => barrasH(el, {anim: a, k: "cantidad", vf: n0, af: n0, l: 150, lAngosto: 128,
+    "nombres-nenas": (el, a, L) => barrasH(el, {anim: a, k: "cantidad", vf: n0, af: n0, l: 150, lAngosto: 128,
       data: T.nombres_top.filter(r => r.codigo_indec === "00" && r.sexo === "F").sort((p, q) => q.cantidad - p.cantidad).slice(0, 10)
-        .map(r => ({...r, codigo_indec: "F-" + r.nombre, territorio: r.mostrar})), tip: d => `<b>${d.territorio}</b><br>${n0(d.cantidad)} inscripciones`}),
-    "nombres-varones": (el, a) => barrasH(el, {anim: a, k: "cantidad", vf: n0, af: n0, l: 150, lAngosto: 128,
+        .map(r => ({...r, codigo_indec: "F-" + r.nombre, territorio: r.mostrar})), tip: L.tip}),
+    "nombres-varones": (el, a, L) => barrasH(el, {anim: a, k: "cantidad", vf: n0, af: n0, l: 150, lAngosto: 128,
       data: T.nombres_top.filter(r => r.codigo_indec === "00" && r.sexo === "M").sort((p, q) => q.cantidad - p.cantidad).slice(0, 10)
-        .map(r => ({...r, codigo_indec: "M-" + r.nombre, territorio: r.mostrar})), tip: d => `<b>${d.territorio}</b><br>${n0(d.cantidad)} inscripciones`}),
+        .map(r => ({...r, codigo_indec: "M-" + r.nombre, territorio: r.mostrar})), tip: L.tip}),
     "nombres-anios": (el, a) => {
       // las tres nenas más elegidas del último año y la primera del primer año, una columna por nombre y una fila por año
       const S = T.nombres_serie.filter(r => r.sexo === "F"), anios = [...new Set(S.map(r => r.anio))].sort();
@@ -1007,11 +1044,11 @@ const ART_SERIE = [{
       const data = anios.map(an => Object.fromEntries([["anio", an], ...noms.map(n => [n, S.find(r => r.anio === an && r.mostrar === n)?.cantidad ?? null])]));
       return lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: ejeMil, huecos: true, data, series: noms.map((n, i) => ({k: n, lab: n, c: cols[i]}))});
     },
-    "nombres-repetidos": (el, a) => {
+    "nombres-repetidos": (el, a, L) => {
       const en = {};
-      T.nombres_top.filter(r => r.codigo_indec !== "00").forEach(r => { (en[r.mostrar + "|" + r.sexo] ||= {codigo_indec: r.mostrar + r.sexo, territorio: `${r.mostrar} (${r.sexo === "F" ? "nena" : "varón"})`, n: 0}).n++; });
+      T.nombres_top.filter(r => r.codigo_indec !== "00").forEach(r => { (en[r.mostrar + "|" + r.sexo] ||= {codigo_indec: r.mostrar + r.sexo, territorio: L.nombre(r.mostrar, r.sexo), n: 0}).n++; });
       return barrasH(el, {anim: a, data: Object.values(en).sort((p, q) => q.n - p.n).slice(0, 12), k: "n", vf: n0, af: n0, l: 170, lAngosto: 140,
-        tip: d => `<b>${d.territorio}</b><br>Entre los diez primeros de ${d.n} ${d.n === 1 ? "jurisdicción" : "jurisdicciones"}`});
+        tip: L.tip});
     },
   },
 }, {
@@ -1022,8 +1059,13 @@ const ART_SERIE = [{
   csv: [["hidrocarburos_anual", "Descargar CSV de la producción por año"], ["regalias_provincias", "Descargar CSV de las regalías"]],
   fuentes: "Secretaría de Energía, producción de petróleo y gas por pozo (capítulo IV), datos de fractura y regalías, Ministerio de Economía, esquema " +
     "ahorro-inversión-financiamiento de cada provincia, y Secretaría de Trabajo, SIPA",
-  texto: () => {
-    const P = PG, H = T.hidrocarburos_anual.filter(r => r.anio <= P.anio_ult), h0 = H[0], hU = H.at(-1), CU = P.cuencas_pet;
+  graficos: [{g: "vm-produccion", forma: "lineas"}, {g: "vm-gas", forma: "lineas"}, {g: "vm-cuencas", forma: "barras"}, {g: "vm-pozos", forma: "barras"},
+    {g: "vm-regalias", forma: "barras"}, {g: "vm-regalias-hab", forma: "barras"}],
+  cuentas: () => {
+    const P = PG, H = T.hidrocarburos_anual.filter(r => r.anio <= P.anio_ult), RG = T.regalias_provincias.filter(r => r.usd_crudo_hab > 0).sort((a, b) => b.usd_crudo_hab - a.usd_crudo_hab);
+    return {P, h0: H[0], hU: H.at(-1), CU: P.cuencas_pet, mayor: RG[0], siguen: RG.filter(r => r.territorio !== P.reg_usd_top).slice(0, 2)};
+  },
+  oraciones: ({P, h0, hU, CU, mayor, siguen}) => {
     const respuesta = `${n0(P.vm_kbd)} mil barriles de petróleo por día, el ${pct(P.vm_pct)} del país, entre ${P.v_desde} y ${P.v_hasta}.`;
     const bajada = `En los mismos meses, ${P.top} produjo ${n0(P.top_kbd)} mil barriles por día. Diez años antes, entre ${P.v10_desde} y ${P.v10_hasta}, ` +
       `${n0(P.top_antes)} mil. ` + (P.reg_top === P.top ? `Para la provincia, las regalías fueron el ${pct(P.reg_top_pct)} de todos sus ingresos en ${P.reg_anio}.` : "");
@@ -1060,11 +1102,10 @@ const ART_SERIE = [{
       `${pct(P.reg_top_pct)}. La provincia recibe además ingresos brutos por la actividad, que no se cuentan como regalías. ` +
       `${CN.pet_emp_top} es la provincia con más puestos asalariados registrados en la extracción de petróleo y gas y sus servicios: ${n0(CN.pet_emp_top_v)} en el ${CN.emp_trim}.`;
     // 6. por habitante
-    const RG = T.regalias_provincias.filter(r => r.usd_crudo_hab > 0).sort((a, b) => b.usd_crudo_hab - a.usd_crudo_hab);
     const s6 = `Las regalías de petróleo crudo equivalieron a ${n0(P.reg_usd_top_hab)} dólares por habitante en ${P.reg_usd_top}. Le siguen ` +
-      `${listaY(RG.filter(r => r.territorio !== P.reg_usd_top).slice(0, 2).map(r => `${r.territorio}, con ${n0(r.usd_crudo_hab)}`))}. ` +
+      `${listaY(siguen.map(r => `${r.territorio}, con ${n0(r.usd_crudo_hab)}`))}. ` +
       "Por habitante, una provincia con poca población y mucha producción recibe mucho más que una grande. " +
-      `En total, las regalías de petróleo crudo de ${RG[0].territorio} fueron ${n0(RG[0].usd_crudo_millones)} millones de dólares.`;
+      `En total, las regalías de petróleo crudo de ${mayor.territorio} fueron ${n0(mayor.usd_crudo_millones)} millones de dólares.`;
     const sintesis = [`Entre ${P.v_desde} y ${P.v_hasta}, Vaca Muerta dio ${n0(P.vm_kbd)} mil barriles de petróleo por día, el ${pct(P.vm_pct)} del país.`,
       `En ${P.anio_ult}, el no convencional fue el ${pct(P.pct_nc_ult)} del petróleo y el ${pct(P.pct_gas_nc_ult)} del gas.`,
       `Un pozo de shale produjo en promedio ${n0(P.bpd_shale)} barriles por día, y uno convencional, ${n1(P.bpd_conv)}.`,
@@ -1078,43 +1119,48 @@ const ART_SERIE = [{
       "Pozos y fractura: pozos con producción de petróleo en el mes y etapas de fractura informadas a la Secretaría de Energía.",
       `Regalías: esquema ahorro-inversión-financiamiento de cada provincia (Ministerio de Economía), % de los ingresos totales, ${P.reg_anio_txt}. En dólares, las de petróleo crudo de la Secretaría de Energía, por habitante con las proyecciones del INDEC.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto petróleo sale de Vaca Muerta?", g: "vm-produccion", forma: "lineas",
+      {preg: "¿Cuánto petróleo sale de Vaca Muerta?",
         tit: `En ${P.anio_ult}, el no convencional fue el ${pct(P.pct_nc_ult)} del petróleo del país`,
         pie: "Miles de barriles por día, promedio de cada año. Shale: no convencional de formaciones como Vaca Muerta. Tight: no convencional de otras arenas.", txt: [s1]},
-      {preg: "¿Y cuánto gas?", g: "vm-gas", forma: "lineas",
+      {preg: "¿Y cuánto gas?",
         tit: `En ${P.anio_ult}, el no convencional fue el ${pct(P.pct_gas_nc_ult)} del gas del país`,
         pie: "Millones de metros cúbicos por día, promedio de cada año.", txt: [s2]},
-      {preg: "¿De qué cuencas sale el petróleo?", g: "vm-cuencas", forma: "barras",
+      {preg: "¿De qué cuencas sale el petróleo?",
         tit: `En ${P.mes}, la cuenca neuquina dio el ${pct(CU.neuquina)} del petróleo del país`,
         pie: `% de la producción de petróleo del país, ${P.mes}.`, txt: [s3]},
-      {preg: "¿Cuánto rinde un pozo de Vaca Muerta?", g: "vm-pozos", forma: "barras",
+      {preg: "¿Cuánto rinde un pozo de Vaca Muerta?",
         tit: `Un pozo de shale produjo ${P.veces} veces lo que uno convencional`,
         pie: `Barriles de petróleo por día por pozo en producción, promedio de ${P.pozos_mes}.`, txt: [s4]},
-      {preg: "¿Cuánto pesan las regalías en cada provincia?", g: "vm-regalias", forma: "barras",
+      {preg: "¿Cuánto pesan las regalías en cada provincia?",
         tit: `En ${P.reg_top}, las regalías fueron el ${pct(P.reg_top_pct)} de los ingresos`,
         pie: `% de los ingresos totales de cada provincia, ${P.reg_anio_txt}. Solo las provincias con regalías.`, txt: [s5]},
-      {preg: "¿Y por habitante?", g: "vm-regalias-hab", forma: "barras",
+      {preg: "¿Y por habitante?",
         tit: `Las regalías de petróleo de ${P.reg_usd_top} fueron ${n0(P.reg_usd_top_hab)} dólares por habitante`,
         pie: "Regalías de petróleo crudo, dólares por habitante. Solo las provincias con regalías de petróleo.", txt: [s6]},
     ]};
   },
+  rot: {
+    "vm-produccion": {conv: "Convencional"},
+    "vm-gas": {conv: "Convencional"},
+    "vm-cuencas": {neuquina: "Neuquina", gsj: "Golfo San Jorge", austral: "Austral", cuyana: "Cuyana", noroeste: "Noroeste", tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} del petróleo del país`},
+    "vm-pozos": {shale: "Pozo de shale", convencional: "Pozo convencional", tip: d => `<b>${d.territorio}</b><br>${n1(d.v)} barriles por día`},
+    "vm-regalias": {atrasada: (t, a) => `${t} (${a})`, tip: d => `<b>${d.territorio}</b><br>Regalías: ${pct(d.pct_regalias)} de los ingresos en ${d.anio_aif}`},
+    "vm-regalias-hab": {tip: d => `<b>${d.territorio}</b><br>${n0(d.usd_crudo_hab)} dólares por habitante<br>${n1(d.usd_crudo_millones)} millones de dólares en total`},
+  },
   dib: {
-    "vm-produccion": (el, a) => lineas(el, {anim: a, data: T.hidrocarburos_anual.filter(r => r.anio <= PG.anio_ult), x: "anio", y0: 0, vf: n0, yf: n0,
-      series: [{k: "pet_conv", lab: "Convencional", c: COL_TIPO.conv}, {k: "pet_shale", lab: "Shale", c: COL_TIPO.shale}, {k: "pet_tight", lab: "Tight", c: COL_TIPO.tight}]}),
-    "vm-gas": (el, a) => lineas(el, {anim: a, data: T.hidrocarburos_anual.filter(r => r.anio <= PG.anio_ult), x: "anio", y0: 0, vf: n1, yf: n0,
-      series: [{k: "gas_conv", lab: "Convencional", c: COL_TIPO.conv}, {k: "gas_shale", lab: "Shale", c: COL_TIPO.shale}, {k: "gas_tight", lab: "Tight", c: COL_TIPO.tight}]}),
-    "vm-cuencas": (el, a) => {
-      const NOM = {neuquina: "Neuquina", gsj: "Golfo San Jorge", austral: "Austral", cuyana: "Cuyana", noroeste: "Noroeste"};
-      return barrasH(el, {anim: a, k: "v", vf: pct, af: v => n0(v) + "%", l: 170, lAngosto: 140,
-        data: Object.entries(PG.cuencas_pet).map(([k, v]) => ({codigo_indec: k, territorio: NOM[k] || k, v})), tip: d => `<b>${d.territorio}</b><br>${pct(d.v)} del petróleo del país`});
-    },
-    "vm-pozos": (el, a) => barrasH(el, {anim: a, k: "v", vf: v => v >= 100 ? n0(v) : n1(v), af: n0, l: 170, lAngosto: 140,
-      data: [{codigo_indec: "shale", territorio: "Pozo de shale", v: PG.bpd_shale}, {codigo_indec: "conv", territorio: "Pozo convencional", v: PG.bpd_conv}],
-      color: d => d.codigo_indec === "shale" ? COL_TIPO.shale : COL_TIPO.conv, tip: d => `<b>${d.territorio}</b><br>${n1(d.v)} barriles por día`}),
-    "vm-regalias": (el, a) => barrasH(el, {anim: a, data: T.regalias_provincias.filter(r => r.pct_regalias > 0).map(r => PG.reg_atrasadas[r.territorio] ? {...r, territorio: `${r.territorio} (${r.anio_aif})`} : r),
-      k: "pct_regalias", vf: pct, af: v => n0(v) + "%", tip: d => `<b>${d.territorio}</b><br>Regalías: ${pct(d.pct_regalias)} de los ingresos en ${d.anio_aif}`}),
-    "vm-regalias-hab": (el, a) => barrasH(el, {anim: a, data: T.regalias_provincias.filter(r => r.usd_crudo_hab > 0), k: "usd_crudo_hab", vf: n0, af: n0,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.usd_crudo_hab)} dólares por habitante<br>${n1(d.usd_crudo_millones)} millones de dólares en total`}),
+    "vm-produccion": (el, a, L) => lineas(el, {anim: a, data: T.hidrocarburos_anual.filter(r => r.anio <= PG.anio_ult), x: "anio", y0: 0, vf: n0, yf: n0,
+      series: [{k: "pet_conv", lab: L.conv, c: COL_TIPO.conv}, {k: "pet_shale", lab: "Shale", c: COL_TIPO.shale}, {k: "pet_tight", lab: "Tight", c: COL_TIPO.tight}]}),
+    "vm-gas": (el, a, L) => lineas(el, {anim: a, data: T.hidrocarburos_anual.filter(r => r.anio <= PG.anio_ult), x: "anio", y0: 0, vf: n1, yf: n0,
+      series: [{k: "gas_conv", lab: L.conv, c: COL_TIPO.conv}, {k: "gas_shale", lab: "Shale", c: COL_TIPO.shale}, {k: "gas_tight", lab: "Tight", c: COL_TIPO.tight}]}),
+    "vm-cuencas": (el, a, L) => barrasH(el, {anim: a, k: "v", vf: pct, af: v => n0(v) + "%", l: 170, lAngosto: 140,
+      data: Object.entries(PG.cuencas_pet).map(([k, v]) => ({codigo_indec: k, territorio: L[k] || k, v})), tip: L.tip}),
+    "vm-pozos": (el, a, L) => barrasH(el, {anim: a, k: "v", vf: v => v >= 100 ? n0(v) : n1(v), af: n0, l: 170, lAngosto: 140,
+      data: [{codigo_indec: "shale", territorio: L.shale, v: PG.bpd_shale}, {codigo_indec: "conv", territorio: L.convencional, v: PG.bpd_conv}],
+      color: d => d.codigo_indec === "shale" ? COL_TIPO.shale : COL_TIPO.conv, tip: L.tip}),
+    "vm-regalias": (el, a, L) => barrasH(el, {anim: a, data: T.regalias_provincias.filter(r => r.pct_regalias > 0).map(r => PG.reg_atrasadas[r.territorio] ? {...r, territorio: L.atrasada(r.territorio, r.anio_aif)} : r),
+      k: "pct_regalias", vf: pct, af: v => n0(v) + "%", tip: L.tip}),
+    "vm-regalias-hab": (el, a, L) => barrasH(el, {anim: a, data: T.regalias_provincias.filter(r => r.usd_crudo_hab > 0), k: "usd_crudo_hab", vf: n0, af: n0,
+      tip: L.tip}),
   },
 }, {
   // etapa 5 del plan de mejora: a qué provincias se muda la gente de otras provincias, con el último censo (auditoría de los artículos, idea 8)
@@ -1125,10 +1171,19 @@ const ART_SERIE = [{
     ["migraciones_departamentos", "Descargar CSV por departamento"]],
   fuentes: "INDEC, Censo Nacional de Población, Hogares y Viviendas, lugar de nacimiento y tenencia de la vivienda, y Secretaría de Trabajo, " +
     "remuneración de los asalariados registrados del sector privado (SIPA)",
-  texto: () => {
-    const M = R.migraciones.censo, Dp = R.migraciones.departamentos, F = T.cruces_provincias.filter(r => r.otra_provincia != null);
-    const L = T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00"), mil = v => v >= 1e6 ? `${n2(v / 1e6)} millones` : `${n0(v / 1e3)} mil`;
-    const ord = [...F].sort((a, b) => b.otra_provincia - a.otra_provincia), top = ord.slice(0, 3), anio = META_CX.otra_provincia.periodo;
+  graficos: [{g: "migra-provincias", forma: "barras"}, {g: "migra-cantidad", forma: "barras"}, {g: "migra-departamentos", forma: "barras"},
+    {g: "migra-otro-pais", forma: "barras"}, {g: "migra-alquiler", forma: "puntos"}, {g: "migra-salario", forma: "puntos"}],
+  cuentas: () => {
+    const M = R.migraciones.censo, F = T.cruces_provincias.filter(r => r.otra_provincia != null), L = T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00");
+    const ord = [...F].sort((a, b) => b.otra_provincia - a.otra_provincia), porN = [...L].sort((a, b) => b.en_otra_provincia - a.en_otra_provincia), t3 = porN.slice(0, 3);
+    // la relación con el alquiler (c) y con el salario (w)
+    const c = calcularArt({tabla: "cruces_provincias"}, {x: "otra_provincia", y: "alquila"}), w = calcularArt({tabla: "cruces_provincias"}, {x: "salario", y: "otra_provincia"});
+    return {M, H: R.migraciones.historia, Dp: R.migraciones.departamentos, anio: META_CX.otra_provincia.periodo, anioSal: META_CX.salario.periodo, top: ord.slice(0, 3),
+      pat: ord.slice(0, 6).filter(r => r.region === "Patagonia").length, mediana: d3.median(F, r => r.otra_provincia), porN, t3, pctTres: d3.sum(t3, r => r.en_otra_provincia) / M.otra_personas * 100,
+      dos: [...L].sort((a, b) => b.pct_otro_pais - a.pct_otro_pais).slice(0, 2), c, w, debil: [c, w].filter(x => Math.abs(x.rs) < .4).slice(0, 1)};
+  },
+  oraciones: ({M, H, Dp, anio, anioSal, top, pat, mediana, porN, t3, pctTres, dos, c, w, debil}) => {
+    const mil = v => v >= 1e6 ? `${n2(v / 1e6)} millones` : `${n0(v / 1e3)} mil`;
     const respuesta = `A ${listaY(top.map(r => r.territorio))}: en ${top[0].territorio}, ${pct(top[0].otra_provincia)} de quienes viven nacieron en otra provincia.`;
     const bajada = `En todo el país, el ${pct(M.otra_pct)} de las personas vive en una provincia distinta de la que nació, según el censo de ${anio}: ` +
       `${n0(M.otra_personas)} personas. La parte más baja es la de ${listaY(M.otra_bajos[0])}, el ${pct(M.otra_bajos[1])}.`;
@@ -1142,34 +1197,29 @@ const ART_SERIE = [{
       "Nacido en otro país es quien nació fuera de la Argentina, sin importar su nacionalidad de hoy. Los hijos de quienes llegaron de otro país, " +
       "nacidos acá, cuentan como nacidos en la Argentina."];
     // 1. la parte de cada provincia
-    const seis = ord.slice(0, 6), pat = seis.filter(r => r.region === "Patagonia").length;
     const s1 = (pat >= 3 ? `${pat} de las 6 provincias con más personas nacidas en otra son de la Patagonia. ` : "") +
       (top[0].otra_provincia > 50 ? `En ${top[0].territorio}, más de la mitad de quienes viven nació en otra provincia. ` : "") +
       (M.otra_bajos[1] < 10 ? `En el otro extremo, en ${listaY(M.otra_bajos[0])}, menos de una persona de cada diez. ` : "") +
-      `La mediana de las 24 jurisdicciones es del ${pct(d3.median(F, r => r.otra_provincia))}.`;
+      `La mediana de las 24 jurisdicciones es del ${pct(mediana)}.`;
     // 2. en cantidad
-    const porN = [...L].sort((a, b) => b.en_otra_provincia - a.en_otra_provincia), t3 = porN.slice(0, 3), s3n = d3.sum(t3, r => r.en_otra_provincia);
     const s2 = `En cantidad, el orden cambia: ${listaY(t3.map(r => `${r.territorio}, con ${mil(r.en_otra_provincia)}`))} son las jurisdicciones con más personas ` +
-      `nacidas en otra provincia. Las tres juntas suman el ${pct(s3n / M.otra_personas * 100)} de todas. Una provincia grande puede recibir mucha gente ` +
+      `nacidas en otra provincia. Las tres juntas suman el ${pct(pctTres)} de todas. Una provincia grande puede recibir mucha gente ` +
       `y que igual sea una parte chica de su población. La que menos personas nacidas en otra provincia tiene es ${porN.at(-1).territorio}, con ${mil(porN.at(-1).en_otra_provincia)}.`;
     // 3. los departamentos
     const s3 = `En ${Dp.otra_mitad} departamentos, más de la mitad de quienes viven nacieron en otra provincia. Los de la parte más alta son ` +
       `${listaY(Dp.otra_top.map(([d, p, v]) => `${d} (${p}), con ${pct(v)}`))}.`;
     // 4. nacidos en otro país
-    const ext = [...L].sort((a, b) => b.pct_otro_pais - a.pct_otro_pais), dos = ext.slice(0, 2);
     const s4 = `En todo el país, el ${pct(M.pct)} de las personas nació en otro país: ${n0(M.personas)}. La parte más alta es la de ${dos[0].territorio}, ${pct(dos[0].pct_otro_pais)}, seguida por ${dos[1].territorio}, ${pct(dos[1].pct_otro_pais)}. ` +
       `El ${pct(M.limitrofes_pct)} de quienes nacieron en otro país vino de un país limítrofe, y el primero es ${M.paises[0][0]}, con el ${pct(M.paises[0][2])}. Le siguen ` +
       `${M.paises[1][0]}, con el ${pct(M.paises[1][2])}, y ${M.paises[2][0]}, con el ${pct(M.paises[2][2])}. ${M.primer_pais_mas[0][0]} es el primer país de origen en ` +
       `${M.primer_pais_mas[0][1]} jurisdicciones, ${M.primer_pais_mas[1][0]} en ${M.primer_pais_mas[1][1]} y ${M.primer_pais_mas[2][0]} en ${M.primer_pais_mas[2][1]}. ` +
-      `En ${R.migraciones.historia.ini}, el primer censo, era del ${pct(R.migraciones.historia.ini_pct)}, y en ${R.migraciones.historia.max_anio}, el más alto, del ${pct(R.migraciones.historia.max_pct)}.`;
+      `En ${H.ini}, el primer censo, era del ${pct(H.ini_pct)}, y en ${H.max_anio}, el más alto, del ${pct(H.max_pct)}.`;
     // 5. el alquiler
-    const c = calcularArt({tabla: "cruces_provincias"}, {x: "otra_provincia", y: "alquila"});
     const s5 = `${c.rs <= -.2 ? "No: la relación va en sentido contrario." : respuestaR(c.rs)} ` +
       `En las ${c.h} jurisdicciones con más personas nacidas en otra provincia, la mediana de hogares que alquilan es ${pct(c.medMas)}. En las ${c.h} con menos, ${pct(c.medMenos)}. ` +
       "Puede que quien llega de otra provincia alquile al principio, pero estos datos no dicen si son ellos los que alquilan. " +
       `La que más se aparta de la tendencia es ${c.lejos.territorio}, con ${pct(c.lejos.otra_provincia)} de nacidos en otra provincia y ${pct(c.lejos.alquila)} de hogares que alquilan.`;
     // 6. el salario
-    const w = calcularArt({tabla: "cruces_provincias"}, {x: "salario", y: "otra_provincia"});
     const s6 = `${w.rs <= -.2 ? "No: la relación va en sentido contrario." : respuestaR(w.rs)} En las ${w.h} jurisdicciones con el salario privado registrado más alto, ` +
       `la mediana de personas nacidas en otra provincia es del ${pct(w.medMas)}. En las ${w.h} con el más bajo, del ${pct(w.medMenos)}. Que vayan juntos no quiere decir ` +
       "que uno cause el otro: los salarios son de hoy y las mudanzas, de toda la vida de las personas. " +
@@ -1182,56 +1232,63 @@ const ART_SERIE = [{
       "Estos datos no dicen de qué provincia llegó cada persona ni cuándo. Los hijos de quienes llegaron, nacidos ya en la provincia, cuentan como nacidos ahí.",
       "El censo cuenta a cada persona donde vive el día del censo: quien pasa parte del año en otra provincia, como quien trabaja por temporada, cuenta en una sola.",
       "Las relaciones con el alquiler y el salario son entre provincias, no entre personas: no dicen que quienes llegaron alquilen más o ganen más que quienes nacieron ahí.",
-      ...[c, w].filter(x => Math.abs(x.rs) < .4).slice(0, 1).map(x => `Con ${x.n} jurisdicciones y relaciones de esta fuerza, la diferencia entre las dos mitades puede ser casualidad.`)];
+      ...debil.map(x => `Con ${x.n} jurisdicciones y relaciones de esta fuerza, la diferencia entre las dos mitades puede ser casualidad.`)];
     const notas = [`Lugar de nacimiento: INDEC, Censo ${anio}, población en viviendas particulares.`,
       `Departamentos: los de ${n0(Dp.min_pob)} habitantes o más.`,
-      `Salario: remuneración promedio de los asalariados registrados del sector privado (SIPA), ${META_CX.salario.periodo}.`,
+      `Salario: remuneración promedio de los asalariados registrados del sector privado (SIPA), ${anioSal}.`,
       `Las relaciones se miden con la correlación de Spearman, de menos 1 a 1: ${rTxt(c.rs)} con el alquiler y ${rTxt(w.rs)} con el salario.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿En qué provincias vive más gente nacida en otra?", g: "migra-provincias", forma: "barras",
+      {preg: "¿En qué provincias vive más gente nacida en otra?",
         tit: `En ${top[0].territorio}, ${pct(top[0].otra_provincia)} de quienes viven nacieron en otra provincia`,
         pie: `% de la población en viviendas particulares de cada jurisdicción, censo de ${anio}. La línea marca el total del país.`, txt: [s1]},
-      {preg: "¿Y en cantidad de personas?", g: "migra-cantidad", forma: "barras",
+      {preg: "¿Y en cantidad de personas?",
         tit: `${porN[0].territorio} es donde viven más personas nacidas en otra provincia: ${mil(porN[0].en_otra_provincia)}`,
         pie: `Miles de personas nacidas en otra provincia, censo de ${anio}.`, txt: [s2]},
-      {preg: "¿En qué departamentos son más de la mitad?", g: "migra-departamentos", forma: "barras",
+      {preg: "¿En qué departamentos son más de la mitad?",
         tit: `En ${Dp.otra_mitad} departamentos, más de la mitad nació en otra provincia`,
         pie: `Los 15 departamentos con la parte más alta, % de la población, censo de ${anio}. Solo los de ${n0(Dp.min_pob)} habitantes o más.`, txt: [s3]},
-      {preg: "¿Y quienes nacieron en otro país?", g: "migra-otro-pais", forma: "barras",
+      {preg: "¿Y quienes nacieron en otro país?",
         tit: `El ${pct(M.pct)} de las personas nació en otro país`,
         pie: `% de la población en viviendas particulares, censo de ${anio}. La línea marca el total del país.`, txt: [s4]},
-      {preg: "¿Alquilan más hogares donde más gente llegó de otra provincia?", g: "migra-alquiler", forma: "puntos",
+      {preg: "¿Alquilan más hogares donde más gente llegó de otra provincia?",
         tit: `Nacidos en otra provincia y hogares que alquilan: una relación ${fuerza(c.rs)}`,
         pie: "Cada punto es una jurisdicción. Nacidos en otra provincia: % de la población. Alquilan: % de los hogares. La línea punteada muestra la tendencia.", txt: [s5]},
-      {preg: "¿Vive más gente de otras provincias donde se gana más?", g: "migra-salario", forma: "puntos",
+      {preg: "¿Vive más gente de otras provincias donde se gana más?",
         tit: `Salario y nacidos en otra provincia: una relación ${fuerza(w.rs)}`,
-        pie: `Cada punto es una jurisdicción. Salario: pesos por mes, ${META_CX.salario.periodo}. Nacidos en otra provincia: % de la población, ${anio}. La línea punteada muestra la tendencia.`, txt: [s6]},
+        pie: `Cada punto es una jurisdicción. Salario: pesos por mes, ${anioSal}. Nacidos en otra provincia: % de la población, ${anio}. La línea punteada muestra la tendencia.`, txt: [s6]},
     ]};
   },
+  rot: {
+    "migra-provincias": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${pct(d.otra_provincia)} nació en otra provincia`},
+    "migra-cantidad": {mil: v => n0(v / 1e3) + " mil", tip: d => `<b>${d.territorio}</b><br>${n0(d.en_otra_provincia)} personas nacidas en otra provincia`},
+    "migra-departamentos": {dep: (d, p) => `${d} (${p})`, tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_otra_provincia)} nació en otra provincia<br>${n0(d.poblacion_vp)} habitantes`},
+    "migra-otro-pais": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_otro_pais)} nació en otro país<br>El primero: ${d.primer_pais}`},
+    "migra-alquiler": {ejeX: "Nacidos en otra provincia", ejeY: "Hogares que alquilan", vx: v => `${pct(v)} de la población`, vy: v => `${pct(v)} de los hogares`},
+    "migra-salario": {ejeX: "Salario privado registrado", ejeY: "Nacidos en otra provincia", eje: v => n1(v / 1e6) + " M", vx: v => `${n0(v)} pesos por mes`, vy: v => `${pct(v)} de la población`},
+  },
   dib: {
-    "migra-provincias": (el, a) => barrasH(el, {anim: a, data: T.cruces_provincias.filter(r => r.otra_provincia != null), k: "otra_provincia", vf: pct, af: v => n0(v) + "%",
-      ref: R.migraciones.censo.otra_pct, refLab: `País ${pct(R.migraciones.censo.otra_pct)}`, tip: d => `<b>${d.territorio}</b><br>${pct(d.otra_provincia)} nació en otra provincia`}),
-    "migra-cantidad": (el, a) => barrasH(el, {anim: a, data: T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00"), k: "en_otra_provincia",
-      vf: v => n0(v / 1e3) + " mil", af: ejeMil, tip: d => `<b>${d.territorio}</b><br>${n0(d.en_otra_provincia)} personas nacidas en otra provincia`}),
-    "migra-departamentos": (el, a) => {
+    "migra-provincias": (el, a, L) => barrasH(el, {anim: a, data: T.cruces_provincias.filter(r => r.otra_provincia != null), k: "otra_provincia", vf: pct, af: v => n0(v) + "%",
+      ref: R.migraciones.censo.otra_pct, refLab: L.pais(pct(R.migraciones.censo.otra_pct)), tip: L.tip}),
+    "migra-cantidad": (el, a, L) => barrasH(el, {anim: a, data: T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00"), k: "en_otra_provincia",
+      vf: L.mil, af: ejeMil, tip: L.tip}),
+    "migra-departamentos": (el, a, L) => {
       const data = T.migraciones_departamentos.filter(r => r.poblacion_vp >= R.migraciones.departamentos.min_pob).sort((p, q) => q.pct_otra_provincia - p.pct_otra_provincia)
-        .slice(0, 15).map(r => ({...r, codigo_indec: r.codigo_dep, territorio: `${r.departamento} (${NOMBRES[r.codigo_indec] || r.codigo_indec})`}));
+        .slice(0, 15).map(r => ({...r, codigo_indec: r.codigo_dep, territorio: L.dep(r.departamento, NOMBRES[r.codigo_indec] || r.codigo_indec)}));
       return barrasH(el, {anim: a, data, k: "pct_otra_provincia", vf: pct, af: v => n0(v) + "%", l: 230, lAngosto: 170,
-        tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_otra_provincia)} nació en otra provincia<br>${n0(d.poblacion_vp)} habitantes`});
+        tip: L.tip});
     },
-    "migra-otro-pais": (el, a) => barrasH(el, {anim: a, data: T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00"), k: "pct_otro_pais", vf: pct, af: v => n0(v) + "%",
-      ref: R.migraciones.censo.pct, refLab: `País ${pct(R.migraciones.censo.pct)}`,
-      tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_otro_pais)} nació en otro país<br>El primero: ${d.primer_pais}`}),
-    "migra-alquiler": (el, a) => {
+    "migra-otro-pais": (el, a, L) => barrasH(el, {anim: a, data: T.nacidos_otro_pais_provincias.filter(r => r.codigo_indec !== "00"), k: "pct_otro_pais", vf: pct, af: v => n0(v) + "%",
+      ref: R.migraciones.censo.pct, refLab: L.pais(pct(R.migraciones.censo.pct)), tip: L.tip}),
+    "migra-alquiler": (el, a, L) => {
       const c = calcularArt({tabla: "cruces_provincias"}, {x: "otra_provincia", y: "alquila"});
-      dispersion(el, {anim: a, data: c.F, x: "otra_provincia", y: "alquila", xLab: "Nacidos en otra provincia", yLab: "Hogares que alquilan",
-        marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => n0(v) + "%", fy: v => n0(v) + "%", vx: v => `${pct(v)} de la población`, vy: v => `${pct(v)} de los hogares`});
+      dispersion(el, {anim: a, data: c.F, x: "otra_provincia", y: "alquila", xLab: L.ejeX, yLab: L.ejeY,
+        marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => n0(v) + "%", fy: v => n0(v) + "%", vx: L.vx, vy: L.vy});
     },
-    "migra-salario": (el, a) => {
+    "migra-salario": (el, a, L) => {
       const w = calcularArt({tabla: "cruces_provincias"}, {x: "salario", y: "otra_provincia"});
-      dispersion(el, {anim: a, data: w.F, x: "salario", y: "otra_provincia", xLab: "Salario privado registrado", yLab: "Nacidos en otra provincia",
-        marcar: [w.mas, w.menos, w.lejos].map(f => f.codigo_indec), fx: v => n1(v / 1e6) + " M", fy: v => n0(v) + "%",
-        vx: v => `${n0(v)} pesos por mes`, vy: v => `${pct(v)} de la población`});
+      dispersion(el, {anim: a, data: w.F, x: "salario", y: "otra_provincia", xLab: L.ejeX, yLab: L.ejeY,
+        marcar: [w.mas, w.menos, w.lejos].map(f => f.codigo_indec), fx: L.eje, fy: v => n0(v) + "%",
+        vx: L.vx, vy: L.vy});
     },
   },
 }, {
@@ -1242,20 +1299,38 @@ const ART_SERIE = [{
   fichas: [["f-elecciones", "elecciones presidenciales"], ["f-congreso", "composición del Congreso"]],
   csv: [["elecciones_presidenciales", "Descargar CSV de los resultados"]],
   fuentes: "Dirección Nacional Electoral, resultados de las elecciones presidenciales por provincia",
-  texto: () => {
-    const E = R.elecciones.filter(e => e.vuelta >= 1), n = E.length, ini = E[0].anio, cods = Object.keys(E[0].gan_prov);
-    const esp = (e, c) => e.candidatos.find(x => x.c === e.gan_prov[c])?.espacio || "Otras fuerzas";
-    const coinc = c => E.filter(e => e.gan_prov[c] === e.ganador).length, nom = c => NOMBRES[c];
-    const siempre = cods.filter(c => coinc(c) === n), menos = Math.min(...cods.map(coinc)), lasMenos = cods.filter(c => coinc(c) === menos);
-    const fieles = d3.groups(cods.filter(c => new Set(E.map(e => esp(e, c))).size === 1), c => esp(E[0], c));
-    const P1 = E.filter(e => e.vuelta === 1), primeras = P1.length, segundas = E.filter(e => e.vuelta === 2).map(e => e.anio);
+  graficos: [{g: "ganadores", forma: "bloque", alto: "560px",
+      antes: a => { const {usados} = a.cuentas(); return `<div class="pol-ley">${Object.keys(ESP_COLOR).filter(k => usados.includes(k)).map(k => `<span><i style="background:${ESP_COLOR[k]}"></i>${a.rot.ganadores.esp(k)}</span>`).join("")}</div>`; },
+      despues: a => { const L = a.rot.ganadores, filas = a.cuentas().filas.sort((x, y) => y["como_el_país"] - x["como_el_país"] || L.lugar(x.territorio).localeCompare(L.lugar(y.territorio)));
+        return `<details class="nota-calculo"><summary>${L.ver}</summary>${tablaTitulada(filas, a.id, L.encabezado)}</details>`; }}, {g: "gan-coinc", forma: "barras"}, {g: "gan-pct", forma: "barras"},
+    {g: "gan-provs", forma: "barras"}, {g: "gan-part", forma: "lineas"}],
+  cuentas: () => {
+    const E = R.elecciones.filter(e => e.vuelta >= 1), n = E.length, cods = Object.keys(E[0].gan_prov), nom = c => NOMBRES[c];
+    const esp = (e, c) => e.candidatos.find(x => x.c === e.gan_prov[c])?.espacio || "Otras fuerzas", coinc = c => E.filter(e => e.gan_prov[c] === e.ganador).length;
+    const P1 = E.filter(e => e.vuelta === 1), P2 = E.filter(e => e.vuelta === 2), menos = Math.min(...cods.map(coinc));
+    // cuántas veces cambió de espacio político cada una entre una primera vuelta y la siguiente
+    const cambios = c => P1.reduce((s, e, i, l) => s + (i && esp(e, c) !== esp(l[i - 1], c) ? 1 : 0), 0), maxC = Math.max(...cods.map(cambios));
+    const mas = (l, k) => l.reduce((a, b) => b[k] > a[k] ? b : a), menor = (l, k) => l.reduce((a, b) => b[k] < a[k] ? b : a);
+    return {n, ini: E[0].anio, primeras: P1.length, segundas: P2, menos, maxC, siempre: cods.filter(c => coinc(c) === n).map(nom), lasMenos: cods.filter(c => coinc(c) === menos).map(nom),
+      fieles: d3.groups(cods.filter(c => new Set(E.map(e => esp(e, c))).size === 1), c => esp(E[0], c)).map(([k, cs]) => [k, cs.map(nom)]),
+      cambiantes: cods.filter(c => cambios(c) === maxC).map(nom), sinCambios: cods.filter(c => cambios(c) === 0).length, casos: P1.length * cods.length,
+      primero: d3.rollups(P1.flatMap(e => cods.map(c => esp(e, c))), v => v.length, k => k).sort((a, b) => b[1] - a[1])[0],
+      mediaC: d3.median(cods, coinc), casi: cods.filter(c => coinc(c) === n - 1).map(nom), pMax: mas(E, "pct_ganador"), pMin: menor(E, "pct_ganador"), mayoria: P1.filter(e => e.pct_ganador > 50).length,
+      mejor: d3.rollups(E, v => v.length, e => e.max_prov).sort((a, b) => b[1] - a[1])[0], dist: P2.filter(e => P1.find(p => p.anio === e.anio)?.ganador !== e.ganador).map(e => String(e.anio)),
+      gMax: mas(E, "prov_ganador"), gMin: menor(E, "prov_ganador"), pocas: E.filter(e => e.prov_ganador < 12), p0: P1[0], u: P1.at(-1), pa: mas(P1, "participacion"), pb: menor(P1, "participacion"),
+      bajas: P1.slice(1).filter((e, i) => e.participacion < P1[i].participacion).length, provisorios: [...new Set(E.filter(e => e.provisorio).map(e => String(e.anio)))],
+      usados: [...new Set(E.flatMap(e => cods.map(c => esp(e, c))))],
+      // las claves de los años llevan un "_" (se ve como espacio): con un año solo, el navegador las ordena antes que las de las segundas vueltas
+      filas: cods.map(c => ({codigo_indec: c, territorio: nom(c), ...Object.fromEntries(E.map(e => [e.anio + (e.vuelta === 2 ? "_segunda_vuelta" : "_"), e.gan_prov[c]])), "como_el_país": coinc(c)}))};
+  },
+  oraciones: ({n, ini, primeras, segundas, menos, maxC, siempre, lasMenos, fieles, cambiantes, sinCambios, casos, primero, mediaC, casi, pMax, pMin, mayoria, mejor, dist, gMax, gMin, pocas, p0, u, pa, pb, bajas, provisorios}) => {
     const vuelta = e => `${e.anio}${e.vuelta === 2 ? ", segunda vuelta" : ""}`;
     const respuesta = siempre.length
-      ? `${listaY(siempre.map(nom))} ${siempre.length > 1 ? "votaron" : "votó"} a la fórmula más votada del país en las ${n} vueltas desde ${ini}.`
+      ? `${listaY(siempre)} ${siempre.length > 1 ? "votaron" : "votó"} a la fórmula más votada del país en las ${n} vueltas desde ${ini}.`
       : `Ninguna provincia votó a la fórmula más votada del país en todas las vueltas desde ${ini}.`;
-    const bajada = fieles.map(([k, cs]) => `En ${listaY(cs.map(nom))}, la más votada fue siempre una fórmula ${k === "Peronismo" ? "del peronismo" : `de ${k}`}.`).join(" ") +
-      ` ${listaY(lasMenos.map(nom))} ${lasMenos.length > 1 ? "son las que menos coincidieron" : "es la que menos coincidió"} con el país: en ${menos} de las ${n} vueltas.`;
-    const contexto = `La elección de ${ini} fue la primera después de la dictadura que empezó en 1976. Desde entonces hubo ${primeras} elecciones presidenciales. En ${listaY(segundas.map(String))} hubo además una segunda vuelta ` +
+    const bajada = fieles.map(([k, cs]) => `En ${listaY(cs)}, la más votada fue siempre una fórmula ${k === "Peronismo" ? "del peronismo" : `de ${k}`}.`).join(" ") +
+      ` ${listaY(lasMenos)} ${lasMenos.length > 1 ? "son las que menos coincidieron" : "es la que menos coincidió"} con el país: en ${menos} de las ${n} vueltas.`;
+    const contexto = `La elección de ${ini} fue la primera después de la dictadura que empezó en 1976. Desde entonces hubo ${primeras} elecciones presidenciales. En ${listaY(segundas.map(e => String(e.anio)))} hubo además una segunda vuelta ` +
       "entre las dos fórmulas más votadas. En 2003 no hubo segunda vuelta: la fórmula más votada en la primera no se presentó a la segunda, y asumió la " +
       "segunda más votada. Este artículo muestra, para cada provincia y cada vuelta, qué fórmula sacó más votos, si coincidió con la más votada del país, " +
       "con qué parte de los votos ganó cada fórmula y cuánta gente fue a votar.";
@@ -1264,90 +1339,81 @@ const ART_SERIE = [{
       "Cada fórmula se agrupa en un espacio político, con la misma clasificación que la composición del Congreso. La participación es la parte de las " +
       "personas habilitadas para votar que votó. Las primarias abiertas, que existen desde 2011, no se cuentan."];
     // 1. el mapa de cada vuelta
-    const cambios = c => P1.reduce((s, e, i, l) => s + (i && esp(e, c) !== esp(l[i - 1], c) ? 1 : 0), 0);
-    const maxC = Math.max(...cods.map(cambios)), cambiantes = cods.filter(c => cambios(c) === maxC);
-    const s1 = `En las primeras vueltas, ${listaY(cambiantes.map(nom))} ${cambiantes.length > 1 ? "son las que más veces cambiaron" : "es la que más veces cambió"} ` +
-      `de espacio político entre una elección y la siguiente: ${maxC} veces en ${primeras} elecciones. En ${cods.filter(c => cambios(c) === 0).length} jurisdicciones, ` +
+    const s1 = `En las primeras vueltas, ${listaY(cambiantes)} ${cambiantes.length > 1 ? "son las que más veces cambiaron" : "es la que más veces cambió"} ` +
+      `de espacio político entre una elección y la siguiente: ${maxC} veces en ${primeras} elecciones. En ${sinCambios} jurisdicciones, ` +
       "la más votada en las primeras vueltas fue siempre del mismo espacio. " +
-      (() => { const cu = d3.rollups(P1.flatMap(e => cods.map(c => esp(e, c))), v => v.length, k => k).sort((a, b) => b[1] - a[1])[0];
-        return `Sumando todas las provincias y todas las primeras vueltas, el espacio que más veces fue el más votado es ${cu[0] === "Peronismo" ? "el peronismo" : cu[0]}: ` +
-          `${cu[1]} de ${P1.length * cods.length} casos. Los colores muestran el espacio de cada fórmula, no a sus candidatos: un mismo espacio presentó fórmulas distintas en cada elección.`; })();
+      `Sumando todas las provincias y todas las primeras vueltas, el espacio que más veces fue el más votado es ${primero[0] === "Peronismo" ? "el peronismo" : primero[0]}: ` +
+      `${primero[1]} de ${casos} casos. Los colores muestran el espacio de cada fórmula, no a sus candidatos: un mismo espacio presentó fórmulas distintas en cada elección.`;
     // 2. las coincidencias con el país
-    const mediaC = d3.median(cods, coinc);
     const s2 = `La mitad de las jurisdicciones votó como el país en ${n0(mediaC)} vueltas o más, de ${n}. ` +
-      (siempre.length ? `${listaY(siempre.map(nom))} ${siempre.length > 1 ? "coincidieron" : "coincidió"} en todas. ` : "") +
-      (cods.filter(c => coinc(c) === n - 1).length ? `Con una sola diferencia, en ${n - 1} de ${n}: ${listaY(cods.filter(c => coinc(c) === n - 1).map(nom))}. ` : "") +
-      `En el otro extremo, ${listaY(lasMenos.map(nom))} ${lasMenos.length > 1 ? "coincidieron" : "coincidió"} en ${menos}. Coincidir con el país no es un mérito ` +
+      (siempre.length ? `${listaY(siempre)} ${siempre.length > 1 ? "coincidieron" : "coincidió"} en todas. ` : "") +
+      (casi.length ? `Con una sola diferencia, en ${n - 1} de ${n}: ${listaY(casi)}. ` : "") +
+      `En el otro extremo, ${listaY(lasMenos)} ${lasMenos.length > 1 ? "coincidieron" : "coincidió"} en ${menos}. Coincidir con el país no es un mérito ` +
       "ni un defecto: las provincias con más votantes pesan más en el total, y su resultado suele parecerse más al del país.";
     // 3. con qué parte de los votos ganó cada fórmula
-    const pMax = E.reduce((a, b) => b.pct_ganador > a.pct_ganador ? b : a), pMin = E.reduce((a, b) => b.pct_ganador < a.pct_ganador ? b : a);
     const s3 = `La fórmula más votada del país sacó entre el ${pct(pMin.pct_ganador)} de los votos positivos, en ${vuelta(pMin)}, y el ${pct(pMax.pct_ganador)}, en ` +
-      `${vuelta(pMax)}. En las primeras vueltas, superó la mitad de los votos en ${P1.filter(e => e.pct_ganador > 50).length} de ${primeras} elecciones. ` +
-      (() => { const mx = d3.rollups(E, v => v.length, e => e.max_prov).sort((a, b) => b[1] - a[1])[0];
-        return `${mx[0]} fue la provincia donde la fórmula más votada del país sacó su mejor porcentaje en ${mx[1]} de las ${n} vueltas. `; })() +
+      `${vuelta(pMax)}. En las primeras vueltas, superó la mitad de los votos en ${mayoria} de ${primeras} elecciones. ` +
+      `${mejor[0]} fue la provincia donde la fórmula más votada del país sacó su mejor porcentaje en ${mejor[1]} de las ${n} vueltas. ` +
       "Desde 1995, para ganar en primera vuelta hace falta más del 45% de los votos positivos, o el 40% con diez puntos de ventaja sobre la segunda." +
-      (() => { const dist = E.filter(e => e.vuelta === 2 && P1.find(p => p.anio === e.anio)?.ganador !== e.ganador).map(e => String(e.anio));
-        return dist.length ? ` En ${listaY(dist)}, la fórmula que ganó la segunda vuelta no había sido la más votada en la primera.` : ""; })();
+      (dist.length ? ` En ${listaY(dist)}, la fórmula que ganó la segunda vuelta no había sido la más votada en la primera.` : "");
     // 4. en cuántas provincias ganó
-    const gMax = E.reduce((a, b) => b.prov_ganador > a.prov_ganador ? b : a), gMin = E.reduce((a, b) => b.prov_ganador < a.prov_ganador ? b : a);
     const s4 = `La fórmula más votada del país fue también la más votada en ${gMax.prov_ganador} jurisdicciones en ${vuelta(gMax)}, y en ${gMin.prov_ganador} en ` +
-      `${vuelta(gMin)}. ` + (() => { const pocas = E.filter(e => e.prov_ganador < 12);
-        return pocas.length === 1 && pocas[0] === gMin ? "Fue la única vuelta en que ganó en menos de la mitad de las jurisdicciones. " :
-          pocas.length ? `En ${listaY(pocas.map(vuelta))}, ganó en menos de la mitad de las jurisdicciones. ` : ""; })() +
+      `${vuelta(gMin)}. ` + (pocas.length === 1 && pocas[0] === gMin ? "Fue la única vuelta en que ganó en menos de la mitad de las jurisdicciones. " :
+      pocas.length ? `En ${listaY(pocas.map(vuelta))}, ganó en menos de la mitad de las jurisdicciones. ` : "") +
       `Ganar en pocas provincias y en el país a la vez es posible porque los votos se suman en todo el país: una provincia grande pesa ` +
       "más que varias chicas.";
     // 5. la participación
-    const u = P1.at(-1), pa = P1.reduce((a, b) => b.participacion > a.participacion ? b : a), pb = P1.reduce((a, b) => b.participacion < a.participacion ? b : a);
-    const s5 = `En las primeras vueltas, la participación fue del ${pct(P1[0].participacion)} en ${P1[0].anio} y del ${pct(u.participacion)} en ${u.anio}. ` +
+    const s5 = `En las primeras vueltas, la participación fue del ${pct(p0.participacion)} en ${p0.anio} y del ${pct(u.participacion)} en ${u.anio}. ` +
       `La más alta fue la de ${pa.anio}, ${pct(pa.participacion)}, y la más baja, la de ${pb.anio}, ${pct(pb.participacion)}. ` +
-      (segundas.length ? `En las segundas vueltas fue del ${listaY(E.filter(e => e.vuelta === 2).map(e => `${pct(e.participacion)} en ${e.anio}`))}. ` : "") +
-      `La participación bajó frente a la elección anterior en ${P1.slice(1).filter((e, i) => e.participacion < P1[i].participacion).length} de las ${primeras - 1} primeras vueltas. ` +
+      (segundas.length ? `En las segundas vueltas fue del ${listaY(segundas.map(e => `${pct(e.participacion)} en ${e.anio}`))}. ` : "") +
+      `La participación bajó frente a la elección anterior en ${bajas} de las ${primeras - 1} primeras vueltas. ` +
       "El voto es obligatorio de los 18 a los 70 años, y optativo de los 16 a los 18 y desde los 70.";
     const sintesis = [respuesta, `La fórmula más votada del país sacó entre el ${pct(pMin.pct_ganador)} y el ${pct(pMax.pct_ganador)} de los votos positivos.`,
       `Ganó en entre ${gMin.prov_ganador} y ${gMax.prov_ganador} jurisdicciones.`,
       `La participación de la última primera vuelta fue del ${pct(u.participacion)}.`,
-      `${listaY(lasMenos.map(nom))} ${lasMenos.length > 1 ? "coincidieron" : "coincidió"} con el país en ${menos} de las ${n} vueltas.`];
+      `${listaY(lasMenos)} ${lasMenos.length > 1 ? "coincidieron" : "coincidió"} con el país en ${menos} de las ${n} vueltas.`];
     const lim = ["Muestra la fórmula más votada, no por cuánto ganó: una provincia puede figurar con una fórmula que sacó apenas un voto más que la segunda.",
       "Los espacios agrupan partidos y alianzas afines, con una clasificación propia. Una misma fórmula pudo tener otro nombre en cada elección.",
       "Cada provincia cuenta igual en el gráfico, pero no en la elección: Buenos Aires tiene casi cuatro de cada diez votantes del país.",
       "Hasta 1989 el presidente lo elegía un colegio electoral, con electores votados en cada provincia. Desde 1995 se elige por voto directo, con segunda vuelta si ninguna fórmula llega a los votos que pide la Constitución.",
-      ...(E.some(e => e.provisorio) ? [`En ${listaY([...new Set(E.filter(e => e.provisorio).map(e => String(e.anio)))])}, los resultados son los del escrutinio provisorio, porque el definitivo no está publicado como datos abiertos.`] : [])];
+      ...(provisorios.length ? [`En ${listaY(provisorios)}, los resultados son los del escrutinio provisorio, porque el definitivo no está publicado como datos abiertos.`] : [])];
     const notas = ["Resultados: Dirección Nacional Electoral, votos de cada fórmula por provincia en cada primera y segunda vuelta presidencial.",
       "Espacios políticos: clasificación propia de Datina, la misma de la composición del Congreso.",
       "Participación: votantes sobre las personas habilitadas para votar en el padrón.",
       "Las primarias abiertas, simultáneas y obligatorias (PASO) no eligen presidente: definen qué fórmulas se presentan, y no se cuentan acá."];
-    // las claves de los años llevan un "_" (se ve como espacio): con un año solo, el navegador las ordena antes que las de las segundas vueltas
-    const filas = cods.map(c => ({codigo_indec: c, territorio: nom(c), ...Object.fromEntries(E.map(e => [e.anio + (e.vuelta === 2 ? "_segunda_vuelta" : "_"), e.gan_prov[c]])),
-      "como_el_país": coinc(c)})).sort((a, b) => b["como_el_país"] - a["como_el_país"] || a.territorio.localeCompare(b.territorio));
-    const nomT = "la fórmula más votada en cada provincia";
-    const tabla = tablaDatos(filas, "a-ganador-provincias").replace('aria-label="Tabla: Datos"', `aria-label="Tabla: ${nomT}"`).replace(">Datos</caption>", `>${mayusc(nomT)}</caption>`);
-    const usados = [...new Set(E.flatMap(e => cods.map(c => esp(e, c))))];
-    const ley = `<div class="pol-ley">${Object.keys(ESP_COLOR).filter(k => usados.includes(k)).map(k => `<span><i style="background:${ESP_COLOR[k]}"></i>${k}</span>`).join("")}</div>`;
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Qué fórmula sacó más votos en cada provincia?", g: "ganadores", forma: "bloque", alto: "560px", antes: ley,
-        tit: `En las primeras vueltas, ${listaY(cambiantes.map(nom))} ${cambiantes.length > 1 ? "cambiaron" : "cambió"} ${maxC} veces de espacio político`,
-        despues: `<details class="nota-calculo"><summary>Ver la tabla</summary>${tabla}</details>`,
+      {preg: "¿Qué fórmula sacó más votos en cada provincia?",
+        tit: `En las primeras vueltas, ${listaY(cambiantes)} ${cambiantes.length > 1 ? "cambiaron" : "cambió"} ${maxC} veces de espacio político`,
         pie: `Cada cuadro es la fórmula más votada en esa provincia, con el color de su espacio. «·2»: segunda vuelta. A la derecha, en cuántas de las ${n} vueltas coincidió con la más votada del país.`, txt: [s1]},
-      {preg: "¿Qué provincias votaron más veces como el país?", g: "gan-coinc", forma: "barras",
-        tit: siempre.length ? `${listaY(siempre.map(nom))} ${siempre.length > 1 ? "votaron" : "votó"} como el país en las ${n} vueltas` : `Ninguna provincia votó como el país en las ${n} vueltas`,
+      {preg: "¿Qué provincias votaron más veces como el país?",
+        tit: siempre.length ? `${listaY(siempre)} ${siempre.length > 1 ? "votaron" : "votó"} como el país en las ${n} vueltas` : `Ninguna provincia votó como el país en las ${n} vueltas`,
         pie: `Cantidad de vueltas, de ${n}, en que la fórmula más votada de cada jurisdicción fue la más votada del país.`, txt: [s2]},
-      {preg: "¿Con qué parte de los votos ganó cada fórmula?", g: "gan-pct", forma: "barras",
+      {preg: "¿Con qué parte de los votos ganó cada fórmula?",
         tit: `La fórmula más votada sacó entre el ${pct(pMin.pct_ganador)} y el ${pct(pMax.pct_ganador)} de los votos positivos`,
         pie: "% de los votos positivos de la fórmula más votada del país en cada vuelta. La línea marca la mitad.", txt: [s3]},
-      {preg: "¿En cuántas provincias ganó la fórmula más votada del país?", g: "gan-provs", forma: "barras",
+      {preg: "¿En cuántas provincias ganó la fórmula más votada del país?",
         tit: `La fórmula más votada del país ganó en entre ${gMin.prov_ganador} y ${gMax.prov_ganador} jurisdicciones`,
         pie: "Cantidad de jurisdicciones, de 24, en las que la fórmula más votada del país fue también la más votada.", txt: [s4]},
-      {preg: "¿Cuánta gente fue a votar?", g: "gan-part", forma: "lineas",
-        tit: `La participación pasó del ${pct(P1[0].participacion)} en ${P1[0].anio} al ${pct(u.participacion)} en ${u.anio}`,
+      {preg: "¿Cuánta gente fue a votar?",
+        tit: `La participación pasó del ${pct(p0.participacion)} en ${p0.anio} al ${pct(u.participacion)} en ${u.anio}`,
         pie: "% de las personas habilitadas que votaron en cada primera vuelta presidencial.", txt: [s5]},
     ]};
   },
+  rot: {
+    // (la leyenda y la tabla de la primera sección también leen "ganadores")
+    "ganadores": {lugar: s => s, esp: k => k, ver: "Ver la tabla", encabezado: "la fórmula más votada en cada provincia",
+      tip: (lugar, e, gano, esp) => `<b>${lugar}, ${e.anio}${e.vuelta === 2 ? ", segunda vuelta" : ""}</b><br>${gano} (${esp})<br>${gano === e.ganador ? "Como en el país" : `En el país: ${e.ganador}`}`},
+    "gan-coinc": {tip: (d, n) => `<b>${d.territorio}</b><br>Votó como el país en ${d.k} de ${n} vueltas`},
+    "gan-pct": {vuelta: e => `${e.anio}${e.vuelta === 2 ? " (2.ª vuelta)" : ""}, ${e.ganador}`, mitad: "La mitad", tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_ganador)} de los votos positivos`},
+    "gan-provs": {vuelta: e => `${e.anio}${e.vuelta === 2 ? " (2.ª vuelta)" : ""}, ${e.ganador}`, tip: d => `<b>${d.territorio}</b><br>La más votada en ${d.prov_ganador} jurisdicciones`},
+    "gan-part": {participacion: "Participación"},
+  },
   dib: {
-    "ganadores": el => {
+    "ganadores": (el, a, L) => {
       const E = R.elecciones.filter(e => e.vuelta >= 1), n = E.length, cods = Object.keys(E[0].gan_prov);
       const esp = (e, c) => e.candidatos.find(x => x.c === e.gan_prov[c])?.espacio || "Otras fuerzas";
       const coinc = c => E.filter(e => e.gan_prov[c] === e.ganador).length;
-      const filas = cods.map(c => ({c, k: coinc(c), t: NOMBRES[c]})).sort((a, b) => b.k - a.k || a.t.localeCompare(b.t));
+      const filas = cods.map(c => ({c, k: coinc(c), t: L.lugar(NOMBRES[c])})).sort((a, b) => b.k - a.k || a.t.localeCompare(b.t));
       const angosto = el.clientWidth < 520, l = angosto ? 112 : 150, alto = 22 * filas.length + 30;
       // los años de las columnas, en dos filas alternadas para que no se pisen
       const arriba = 36, C = lienzo(el, alto + arriba - 26, {t: arriba, r: 30, b: 4, l}), {g, iw} = C;
@@ -1355,28 +1421,27 @@ const ART_SERIE = [{
       g.selectAll("text.col").data(E).join("text").attr("class", "etq-suave").attr("text-anchor", "middle").attr("x", e => x(e.id) + x.bandwidth() / 2)
         .attr("y", (e, i) => i % 2 === 0 ? -22 : -10)
         .text(e => (angosto ? String(e.anio).slice(2) : e.anio) + (e.vuelta === 2 ? "·2" : ""));
-      g.selectAll("text.fila").data(filas).join("text").attr("class", "etq").attr("text-anchor", "end").attr("x", -8).attr("y", f => y(f.c) + y.bandwidth() / 2 + 4).text(f => f.t);
+      g.selectAll("text.fila").data(filas).join("text").attr("class", "etq").attr("text-anchor", "end").attr("x", -8).attr("y", f => y(f.c) + y.bandwidth() / 2 + 4).text(f => angosto && IDIOMA === "en" ? EN.corto(f.t) : f.t);
       g.selectAll("text.k").data(filas).join("text").attr("class", "etq-suave").attr("x", iw + 8).attr("y", f => y(f.c) + y.bandwidth() / 2 + 4).text(f => f.k);
       const celdas = filas.flatMap(f => E.map(e => ({f, e, esp: esp(e, f.c)})));
       g.selectAll("rect").data(celdas).join("rect").attr("x", d => x(d.e.id)).attr("y", d => y(d.f.c)).attr("width", x.bandwidth()).attr("height", y.bandwidth())
         .attr("rx", 2).attr("fill", d => ESP_COLOR[d.esp] || ESP_COLOR["Otras fuerzas"])
-        .on("pointerenter", (ev, d) => mostrarTip(el, `<b>${d.f.t}, ${d.e.anio}${d.e.vuelta === 2 ? ", segunda vuelta" : ""}</b><br>${d.e.gan_prov[d.f.c]} (${d.esp})` +
-          `<br>${d.e.gan_prov[d.f.c] === d.e.ganador ? "Como en el país" : `En el país: ${d.e.ganador}`}`, l + x(d.e.id) + x.bandwidth() / 2, arriba + y(d.f.c)))
+        .on("pointerenter", (ev, d) => mostrarTip(el, L.tip(d.f.t, d.e, d.e.gan_prov[d.f.c], L.esp(d.esp)), l + x(d.e.id) + x.bandwidth() / 2, arriba + y(d.f.c)))
         .on("pointerleave", ocultarSiMouse);
     },
-    "gan-coinc": (el, a) => {
+    "gan-coinc": (el, a, L) => {
       const E = R.elecciones.filter(e => e.vuelta >= 1), cods = Object.keys(E[0].gan_prov);
       return barrasH(el, {anim: a, k: "k", vf: n0, af: n0, data: cods.map(c => ({codigo_indec: c, territorio: NOMBRES[c], k: E.filter(e => e.gan_prov[c] === e.ganador).length})),
-        tip: d => `<b>${d.territorio}</b><br>Votó como el país en ${d.k} de ${E.length} vueltas`});
+        tip: d => L.tip(d, E.length)});
     },
-    "gan-pct": (el, a) => barrasH(el, {anim: a, sinOrden: true, k: "pct_ganador", vf: pct, af: v => n0(v) + "%", ref: 50, refLab: "La mitad", l: 220, lAngosto: 185,
-      data: R.elecciones.filter(e => e.vuelta >= 1).map(e => ({...e, codigo_indec: e.id, territorio: `${e.anio}${e.vuelta === 2 ? " (2.ª vuelta)" : ""}, ${e.ganador}`})),
-      tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_ganador)} de los votos positivos`}),
-    "gan-provs": (el, a) => barrasH(el, {anim: a, sinOrden: true, k: "prov_ganador", vf: n0, af: n0, l: 220, lAngosto: 185,
-      data: R.elecciones.filter(e => e.vuelta >= 1).map(e => ({...e, codigo_indec: e.id, territorio: `${e.anio}${e.vuelta === 2 ? " (2.ª vuelta)" : ""}, ${e.ganador}`})),
-      tip: d => `<b>${d.territorio}</b><br>La más votada en ${d.prov_ganador} jurisdicciones`}),
-    "gan-part": (el, a) => lineas(el, {anim: a, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%",
-      data: R.elecciones.filter(e => e.vuelta === 1), series: [{k: "participacion", lab: "Participación", c: NAR}]}),
+    "gan-pct": (el, a, L) => barrasH(el, {anim: a, sinOrden: true, k: "pct_ganador", vf: pct, af: v => n0(v) + "%", ref: 50, refLab: L.mitad, l: 220, lAngosto: 185,
+      data: R.elecciones.filter(e => e.vuelta >= 1).map(e => ({...e, codigo_indec: e.id, territorio: L.vuelta(e)})),
+      tip: L.tip}),
+    "gan-provs": (el, a, L) => barrasH(el, {anim: a, sinOrden: true, k: "prov_ganador", vf: n0, af: n0, l: 220, lAngosto: 185,
+      data: R.elecciones.filter(e => e.vuelta >= 1).map(e => ({...e, codigo_indec: e.id, territorio: L.vuelta(e)})),
+      tip: L.tip}),
+    "gan-part": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%",
+      data: R.elecciones.filter(e => e.vuelta === 1), series: [{k: "participacion", lab: L.participacion, c: NAR}]}),
   },
 }, {
   // etapa 5 del plan de mejora: cuánto compra un salario registrado frente a otros años, con los cambios de gobierno marcados sin adjetivos
@@ -1493,8 +1558,17 @@ const ART_SERIE = [{
   csv: [["jubilaciones_aportantes", "Descargar CSV de aportantes y beneficios"], ["haberes_previsionales", "Descargar CSV de los haberes"]],
   fuentes: "Secretaría de Seguridad Social y ANSES, aportantes y beneficios del sistema previsional, haberes, y salario de los asalariados registrados, " +
     "e INDEC, proyecciones de población e índice de precios al consumidor",
-  texto: () => {
-    const J = JU, H = HB, A = T.jubilaciones_aportantes, ini = A[0], ult = A.at(-1), cuando = J.mes ? `${MESES[J.mes - 1]} de ${J.anio}` : String(J.anio);
+  graficos: [{g: "aportantes-ratio", forma: "lineas"}, {g: "ap-cuentas", forma: "lineas"}, {g: "ap-crec", forma: "lineas"},
+    {g: "aportantes-haberes", forma: "lineas"}, {g: "ap-real", forma: "lineas"}],
+  cuentas: () => {
+    const A = T.jubilaciones_aportantes, ini = A[0], ult = A.at(-1);
+    // el crecimiento de cada año, solo con los años completos
+    const comp = A.filter(r => !r.mes), cre = comp.slice(1).map((r, i) => ({anio: r.anio, a: (r.aportantes / comp[i].aportantes - 1) * 100, b: (r.beneficios / comp[i].beneficios - 1) * 100}));
+    return {J: JU, H: HB, ini, ult, vA: (ult.aportantes / ini.aportantes - 1) * 100, vB: (ult.beneficios / ini.beneficios - 1) * 100, salto: cre.reduce((x, y) => y.b > x.b ? y : x),
+      masB: cre.filter(r => r.b > r.a).length, nCre: cre.length, hU: T.haberes_previsionales.at(-1)};
+  },
+  oraciones: ({J, H, ini, ult, vA, vB, salto, masB, nCre, hU}) => {
+    const cuando = J.mes ? `${MESES[J.mes - 1]} de ${J.anio}` : String(J.anio);
     const mll = v => `${n1(v / 1e6)} millones`;
     const respuesta = `${n2(J.ratio)} aportantes por cada jubilación o pensión, en ${cuando}.`;
     const bajada = `Son ${n0(J.aportantes)} personas que aportan y ${n0(J.beneficios)} beneficios que paga ANSES. En ${J.ini} había ${n2(J.ini_ratio)} aportantes ` +
@@ -1515,22 +1589,18 @@ const ART_SERIE = [{
       ` Desde ${J.max_anio}, la razón bajó ${n2(J.max - J.ratio)} aportantes por beneficio. Para que vuelva a subir, los aportantes tienen que crecer más ` +
       "rápido que los beneficios, y eso depende sobre todo de cuánto empleo registrado se crea.";
     // 2. los dos lados de la cuenta
-    const vA = (ult.aportantes / ini.aportantes - 1) * 100, vB = (ult.beneficios / ini.beneficios - 1) * 100;
     const s2 = `Desde ${ini.anio}, ` + (vA > 0 && vB > 0 ? `los aportantes crecieron ${pct(vA)} y los beneficios, ${pct(vB)}. ` : `los aportantes ${cambioPl(vA)} y los beneficios ${cambioPl(vB)}. `) +
       `Pasaron de ${mll(ini.aportantes)} a ${mll(ult.aportantes)} de aportantes y de ${mll(ini.beneficios)} a ${mll(ult.beneficios)} de beneficios.` +
       (vB > vA ? " Los beneficios crecieron más rápido, y por eso hay menos aportantes por beneficio que al comienzo. " : " ") +
       `En la población, según las proyecciones del INDEC, las personas de 15 a 64 años por cada persona de 65 o más pasan de ${n1(EV.trab_hoy)} en ${EV.anio} ` +
       `a ${n1(EV.trab_fin)} en ${EV.anio_fin}. Con menos personas en edad de trabajar por cada persona mayor, sostener la misma razón va a pedir más ` +
       "empleo registrado.";
-    // 3. el crecimiento de cada año, solo con los años completos
-    const comp = A.filter(r => !r.mes), cre = comp.slice(1).map((r, i) => ({anio: r.anio, a: (r.aportantes / comp[i].aportantes - 1) * 100, b: (r.beneficios / comp[i].beneficios - 1) * 100}));
-    const salto = cre.reduce((x, y) => y.b > x.b ? y : x), masB = cre.filter(r => r.b > r.a).length;
+    // 3. el crecimiento de cada año
     const s3 = `El año en que más crecieron los beneficios fue ${salto.anio}: ${pct(salto.b)} en un año, mientras los aportantes ${cambioPl(salto.a)}. ` +
-      `En ${masB} de los ${cre.length} años, los beneficios crecieron más que los aportantes. Los saltos más grandes de los beneficios coinciden con las moratorias, ` +
+      `En ${masB} de los ${nCre} años, los beneficios crecieron más que los aportantes. Los saltos más grandes de los beneficios coinciden con las moratorias, ` +
       "que sumaron de una vez a muchas personas que no tenían todos los años de aportes. Los aportantes, en cambio, siguen al empleo registrado: " +
       "crecen cuando crece la economía y caen en las crisis, como en 2002 y en 2020.";
     // 4. los haberes frente al salario
-    const hU = T.haberes_previsionales.at(-1);
     const s4 = `En ${H.anio}${H.meses < 12 ? `, hasta ${MESES[H.meses - 1]},` : ""} la jubilación promedio equivalía al ${pct(H.pct_jub)} del salario promedio de los asalariados ` +
       `registrados, y el haber mínimo con los refuerzos que se pagan aparte, al ${pct(H.pct_min_ad)}. En ${H.ini}, al ${pct(H.ini_pct_jub)} y al ${pct(H.ini_pct_min_ad)}. ` +
       `El haber mínimo con refuerzos llegó a su punto más alto frente al salario en ${H.max_pct.anio}, con el ${pct(H.max_pct.v)}, y al más bajo en ${H.min_pct.anio}, con el ${pct(H.min_pct.v)}. ` +
@@ -1555,42 +1625,48 @@ const ART_SERIE = [{
       `Pesos de ${mesPer(H.mes_real)}: descontada la inflación con el índice de precios al consumidor del INDEC, desde ${H.ini_real}, el primer año completo del índice de todo el país.`,
       "Población: proyecciones del INDEC con base en el Censo 2022."];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuántos aportantes hay por cada jubilación?", g: "aportantes-ratio", forma: "lineas",
+      {preg: "¿Cuántos aportantes hay por cada jubilación?",
         tit: `En ${cuando} había ${n2(J.ratio)} aportantes por cada jubilación o pensión`,
         pie: "Personas que aportan sobre beneficios que paga ANSES, promedio de cada año.", txt: [s1]},
-      {preg: "¿Cuántos aportan y cuántos cobran?", g: "ap-cuentas", forma: "lineas",
+      {preg: "¿Cuántos aportan y cuántos cobran?",
         tit: `Desde ${ini.anio}, los aportantes ${cambioPl(vA)} y los beneficios ${cambioPl(vB)}`,
         pie: "Millones de personas que aportan y de beneficios que paga ANSES, promedio de cada año.", txt: [s2]},
-      {preg: "¿En qué años crecieron más los beneficios?", g: "ap-crec", forma: "lineas",
+      {preg: "¿En qué años crecieron más los beneficios?",
         tit: `El año en que más crecieron los beneficios fue ${salto.anio}: ${pct(salto.b)}`,
         pie: "% de cambio frente al año anterior, años completos.", txt: [s3]},
-      {preg: "¿Cuánto representa una jubilación frente a un salario?", g: "aportantes-haberes", forma: "lineas",
+      {preg: "¿Cuánto representa una jubilación frente a un salario?",
         tit: `La jubilación promedio equivalía al ${pct(H.pct_jub)} del salario promedio en ${H.anio}`,
         pie: "% del salario promedio de los asalariados registrados sujeto a aportes, sin aguinaldo. Promedio de cada año.", txt: [s4]},
-      {preg: "¿Cuánto compran los haberes?", g: "ap-real", forma: "lineas",
+      {preg: "¿Cuánto compran los haberes?",
         tit: `Descontada la inflación, el haber mínimo con refuerzos ${cambioPct(H.var_real_min_ad)} desde ${H.ini_real}`,
         pie: `Pesos de ${mesPer(H.mes_real)} por mes, descontada la inflación. Promedio de cada año.`, txt: [s5]},
     ]};
   },
+  rot: {
+    "aportantes-ratio": {razon: "Por beneficio", anio: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio},
+    "ap-cuentas": {aportantes: "Aportantes", beneficios: "Beneficios", anio: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio, valor: v => n1(v / 1e6) + " M", eje: v => v === 0 ? "0" : n0(v / 1e6) + " M"},
+    "ap-crec": {aportantes: "Aportantes", beneficios: "Beneficios"},
+    "aportantes-haberes": {anio: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio, jub: ["Jubilación promedio", "Promedio"], min: ["Mínimo con refuerzos", "Con refuerzos"]},
+    "ap-real": {anio: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio, valor: v => n0(v / 1e3) + " mil", eje: v => v === 0 ? "0" : sin0(n1(v / 1e6)) + " M",
+      sal: ["Salario promedio", "Salario"], jub: ["Jubilación promedio", "Jubilación"], min: ["Mínimo con refuerzos", "Mínimo"]},
+  },
   dib: {
-    "aportantes-ratio": (el, a) => lineas(el, {anim: a, data: T.jubilaciones_aportantes, x: "anio", y0: 0, vf: n2, yf: v => n1(v),
-      series: [{k: "aportantes_por_beneficio", c: NAR, lab: "Por beneficio"}], xl: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio}),
-    "ap-cuentas": (el, a) => lineas(el, {anim: a, data: T.jubilaciones_aportantes, x: "anio", y0: 0, vf: v => n1(v / 1e6) + " M", yf: v => v === 0 ? "0" : n0(v / 1e6) + " M",
-      xl: d => d.mes ? `${MESES[d.mes - 1]} de ${d.anio}` : d.anio,
-      series: [{k: "aportantes", lab: "Aportantes", c: NAR}, {k: "beneficios", lab: "Beneficios", c: FRI}]}),
-    "ap-crec": (el, a) => {
+    "aportantes-ratio": (el, a, L) => lineas(el, {anim: a, data: T.jubilaciones_aportantes, x: "anio", y0: 0, vf: n2, yf: v => n1(v),
+      series: [{k: "aportantes_por_beneficio", c: NAR, lab: L.razon}], xl: L.anio}),
+    "ap-cuentas": (el, a, L) => lineas(el, {anim: a, data: T.jubilaciones_aportantes, x: "anio", y0: 0, vf: L.valor, yf: L.eje, xl: L.anio,
+      series: [{k: "aportantes", lab: L.aportantes, c: NAR}, {k: "beneficios", lab: L.beneficios, c: FRI}]}),
+    "ap-crec": (el, a, L) => {
       const comp = T.jubilaciones_aportantes.filter(r => !r.mes);
       const data = comp.slice(1).map((r, i) => ({anio: r.anio, a: (r.aportantes / comp[i].aportantes - 1) * 100, b: (r.beneficios / comp[i].beneficios - 1) * 100}));
       return lineas(el, {anim: a, data, x: "anio", conNegativos: true, ref: 0, vf: v => (v > 0 ? "+" : "") + pct(v), yf: v => n0(v) + "%",
-        series: [{k: "b", lab: "Beneficios", c: FRI}, {k: "a", lab: "Aportantes", c: NAR}]});
+        series: [{k: "b", lab: L.beneficios, c: FRI}, {k: "a", lab: L.aportantes, c: NAR}]});
     },
-    "aportantes-haberes": (el, a) => lineas(el, {anim: a, data: T.haberes_previsionales, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%",
-      xl: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
-      series: [{k: "pct_jubilacion", lab: "Jubilación promedio", corto: "Promedio", c: NAR}, {k: "pct_minimo_adicionales", lab: "Mínimo con refuerzos", corto: "Con refuerzos", c: FRI}]}),
-    "ap-real": (el, a) => lineas(el, {anim: a, data: T.haberes_previsionales.filter(r => r.jubilacion_promedio_real != null), x: "anio", y0: 0,
-      vf: v => n0(v / 1e3) + " mil", yf: v => v === 0 ? "0" : sin0(n1(v / 1e6)) + " M", xl: r => r.meses < 12 ? `${r.anio}, hasta ${MESES[r.meses - 1]}` : r.anio,
-      series: [{k: "salario_promedio_real", lab: "Salario promedio", corto: "Salario", c: css("--azul-hondo")}, {k: "jubilacion_promedio_real", lab: "Jubilación promedio", corto: "Jubilación", c: NAR},
-        {k: "haber_minimo_adicionales_real", lab: "Mínimo con refuerzos", corto: "Mínimo", c: FRI}]}),
+    "aportantes-haberes": (el, a, L) => lineas(el, {anim: a, data: T.haberes_previsionales, x: "anio", y0: 0, vf: pct, yf: v => n0(v) + "%", xl: L.anio,
+      series: [{k: "pct_jubilacion", lab: L.jub[0], corto: L.jub[1], c: NAR}, {k: "pct_minimo_adicionales", lab: L.min[0], corto: L.min[1], c: FRI}]}),
+    "ap-real": (el, a, L) => lineas(el, {anim: a, data: T.haberes_previsionales.filter(r => r.jubilacion_promedio_real != null), x: "anio", y0: 0,
+      vf: L.valor, yf: L.eje, xl: L.anio,
+      series: [{k: "salario_promedio_real", lab: L.sal[0], corto: L.sal[1], c: css("--azul-hondo")}, {k: "jubilacion_promedio_real", lab: L.jub[0], corto: L.jub[1], c: NAR},
+        {k: "haber_minimo_adicionales_real", lab: L.min[0], corto: L.min[1], c: FRI}]}),
   },
 }, {
   // etapa 5 del plan de mejora: la maternidad adolescente en el primer y el último año con datos, provincia por provincia (auditoría de los
@@ -1601,17 +1677,24 @@ const ART_SERIE = [{
   csv: [["madres_adolescentes_provincias", "Descargar CSV por provincia"], ["nacimientos", "Descargar CSV por año"]],
   fuentes: "Dirección de Estadísticas e Información en Salud (DEIS), Ministerio de Salud, estadísticas vitales, Banco Mundial, tasa de natalidad y " +
     "población de los países de la OCDE, e INDEC, Censo Nacional de Población, Hogares y Viviendas",
-  texto: () => {
-    const N = nac, P = T.madres_adolescentes_provincias, Y = T.nacimientos, dif = r => r[ADO_INI] - r[ADO_ULT];
-    const bajaron = P.filter(r => r[ADO_ULT] < r[ADO_INI]).length, mas = [...P].sort((a, b) => dif(b) - dif(a))[0];
-    const rel = r => dif(r) / r[ADO_INI] * 100, porRel = [...P].sort((a, b) => rel(b) - rel(a)), masRel = porRel[0], menosRel = porRel.at(-1);
-    const alto = [...P].sort((a, b) => b[ADO_ULT] - a[ADO_ULT])[0], bajo = [...P].sort((a, b) => a[ADO_ULT] - b[ADO_ULT])[0];
-    const mitad = P.filter(r => rel(r) >= 50).length, y0 = Y[0], yU = Y.at(-1);
-    const vAdo = (yU.madres_menores_20 / y0.madres_menores_20 - 1) * 100, vTot = (yU.nacimientos / y0.nacimientos - 1) * 100;
+  graficos: [{g: "ado-provincias", forma: "pesas"}, {g: "ado-rel", forma: "barras"}, {g: "ado-serie", forma: "lineas"}, {g: "ado-indices", forma: "lineas"},
+    {g: "ado-ocde", forma: "lineas"}, {g: "ado-nbi", forma: "puntos"}],
+  cuentas: () => {
+    const N = nac, P = T.madres_adolescentes_provincias, Y = T.nacimientos, y0 = Y[0], yU = Y.at(-1), var_ = f => (f(yU) / f(y0) - 1) * 100;
+    const dif = r => r[ADO_INI] - r[ADO_ULT], rel = r => dif(r) / r[ADO_INI] * 100, porRel = [...P].sort((a, b) => rel(b) - rel(a)), masRel = porRel[0], menosRel = porRel.at(-1);
+    return {N, nP: P.length, y0, yU, bajaron: P.filter(r => r[ADO_ULT] < r[ADO_INI]).length, mas: [...P].sort((a, b) => dif(b) - dif(a))[0], masRel, menosRel, relMas: rel(masRel), relMenos: rel(menosRel),
+      alto: [...P].sort((a, b) => b[ADO_ULT] - a[ADO_ULT])[0], bajo: [...P].sort((a, b) => a[ADO_ULT] - b[ADO_ULT])[0], maxIni: Math.max(...P.map(r => r[ADO_INI])),
+      sobre: P.filter(r => r[ADO_ULT] > N.pct_ult).map(r => r.territorio), mitad: P.filter(r => rel(r) >= 50).length, medRel: d3.median(P, rel),
+      vAdo: var_(r => r.madres_menores_20), vTot: var_(r => r.nacimientos), vResto: var_(r => r.nacimientos - r.madres_menores_20),
+      // desde el pico, cada año hubo menos que el anterior
+      siempreMenos: Y.filter(r => r.anio > N.ado_anio_pico).every((r, i, xs) => r.madres_menores_20 < (i ? xs[i - 1] : Y.find(x => x.anio === N.ado_anio_pico)).madres_menores_20),
+      c: calcularArt({tabla: "cruces_provincias"}, {x: "pct_hog_nbi_2022", y: "madres_adolescentes"})};
+  },
+  oraciones: ({N, nP, y0, yU, bajaron, mas, masRel, menosRel, relMas, relMenos, alto, bajo, maxIni, sobre, mitad, medRel, vAdo, vTot, vResto, siempreMenos, c}) => {
     const respuesta = `De ${n1(N.pct_ini)} a ${n1(N.pct_ult)} de cada 100 nacimientos del país, entre ${N.anio_ini} y ${N.anio_ult}.`;
     const bajada = `En cantidad, los nacimientos de madres menores de 20 años pasaron de ${n0(N.ado_pico)} en ${N.ado_anio_pico}, el máximo desde ${N.anio_ini}, ` +
       `a ${n0(N.ado_ult)} en ${N.anio_ult}: ${pct(Math.abs(N.ado_caida))} menos. ` +
-      (bajaron === P.length ? `La parte de madres adolescentes bajó en las ${P.length} jurisdicciones.` : `La parte de madres adolescentes bajó en ${bajaron} de las ${P.length} jurisdicciones.`);
+      (bajaron === nP ? `La parte de madres adolescentes bajó en las ${nP} jurisdicciones.` : `La parte de madres adolescentes bajó en ${bajaron} de las ${nP} jurisdicciones.`);
     const contexto = "Tener un hijo antes de los 20 años cambia la vida de una adolescente: puede cortar la escuela y el primer trabajo, y muchos de esos " +
       "embarazos no fueron buscados. Por eso la maternidad adolescente es uno de los datos que más se siguen en salud pública. En los mismos años bajó " +
       "también la cantidad total de nacimientos, en todas las edades de las madres. Este artículo muestra cuánto bajó en cada provincia, sin atribuirle una causa.";
@@ -1622,22 +1705,21 @@ const ART_SERIE = [{
     // 1. cada provincia, antes y después
     const s1 = `La que más bajó, en puntos, fue ${mas.territorio}: de ${pct(mas[ADO_INI])} a ${pct(mas[ADO_ULT])} de los nacimientos. ` +
       `En ${N.anio_ult}, la parte más alta era la de ${alto.territorio}, ${pct(alto[ADO_ULT])}, y la más baja, la de ${bajo.territorio}, ${pct(bajo[ADO_ULT])}. ` +
-      `En ${N.anio_ini}, la más alta había sido de ${pct(Math.max(...P.map(r => r[ADO_INI])))}. En ${N.anio_ult}, la parte era mayor que el promedio del país en ` +
-      `${P.filter(r => r[ADO_ULT] > N.pct_ult).length} jurisdicciones: ${listaY(P.filter(r => r[ADO_ULT] > N.pct_ult).map(r => r.territorio).sort())}.`;
+      `En ${N.anio_ini}, la más alta había sido de ${pct(maxIni)}. En ${N.anio_ult}, la parte era mayor que el promedio del país en ` +
+      `${sobre.length} jurisdicciones: ${listaY([...sobre].sort())}.`;
     // 2. en proporción
-    const s2 = `En proporción a lo que había en ${N.anio_ini}, la que más bajó fue ${masRel.territorio}: ${pct(rel(masRel))} menos. La que menos bajó fue ` +
-      `${menosRel.territorio}, ${pct(rel(menosRel))}. En ${mitad} de las ${P.length} jurisdicciones, la parte de madres adolescentes se redujo a la mitad o menos. ` +
-      `La baja mediana, en proporción, fue del ${pct(d3.median(P, rel))}. ` +
+    const s2 = `En proporción a lo que había en ${N.anio_ini}, la que más bajó fue ${masRel.territorio}: ${pct(relMas)} menos. La que menos bajó fue ` +
+      `${menosRel.territorio}, ${pct(relMenos)}. En ${mitad} de las ${nP} jurisdicciones, la parte de madres adolescentes se redujo a la mitad o menos. ` +
+      `La baja mediana, en proporción, fue del ${pct(medRel)}. ` +
       "Una provincia con poca maternidad adolescente puede bajar pocos puntos y mucho en proporción: por eso se miran las dos cosas.";
     // 3. la cantidad por año
     const s3 = `Desde ${N.anio_ini}, los nacimientos de madres adolescentes bajaron ${pctAbs(vAdo)}: de ${n0(y0.madres_menores_20)} a ${n0(yU.madres_menores_20)}, ` +
       `es decir, de unos ${n0(y0.madres_menores_20 / 365)} por día a unos ${n0(yU.madres_menores_20 / 365)}. ` +
-      (Y.filter(r => r.anio > N.ado_anio_pico).every((r, i, xs) => r.madres_menores_20 < (i ? xs[i - 1] : Y.find(x => x.anio === N.ado_anio_pico)).madres_menores_20)
-        ? `Desde ${N.ado_anio_pico}, cada año hubo menos que el anterior.` : "");
+      (siempreMenos ? `Desde ${N.ado_anio_pico}, cada año hubo menos que el anterior.` : "");
     // 4. frente al total de nacimientos
     const s4 = `Los nacimientos de madres adolescentes bajaron más que el total: desde ${N.anio_ini}, ${pctAbs(vAdo)} contra ${pctAbs(vTot)}. Por eso su parte ` +
       `en los nacimientos también bajó, de ${pct(N.pct_ini)} a ${pct(N.pct_ult)}. Si hubieran bajado igual que el resto, la parte habría quedado igual. ` +
-      `Los nacimientos de madres de 20 años o más bajaron ${pctAbs(((yU.nacimientos - yU.madres_menores_20) / (y0.nacimientos - y0.madres_menores_20) - 1) * 100)}: ` +
+      `Los nacimientos de madres de 20 años o más bajaron ${pctAbs(vResto)}: ` +
       "la baja de los nacimientos es general, pero es más fuerte entre las adolescentes.";
     // 5. frente a la OCDE
     const s5 = `La caída de los nacimientos no es solo de la Argentina, pero acá fue más rápida. Desde ${N.anio_pico}, el año con más nacimientos de la serie, ` +
@@ -1646,13 +1728,12 @@ const ART_SERIE = [{
       `mucho más baja. En ${yU.anio}, la Argentina tuvo ${n0(yU.idx_argentina)} nacimientos por cada 100 de ${y0.anio}. ` +
       "La comparación es con el total de nacimientos, no con los de madres adolescentes.";
     // 6. el cruce con las necesidades básicas insatisfechas
-    const c = calcularArt({tabla: "cruces_provincias"}, {x: "pct_hog_nbi_2022", y: "madres_adolescentes"});
     const s6 = `${c.rs <= -.2 ? "No: la relación va en sentido contrario." : respuestaR(c.rs)} En las ${c.h} jurisdicciones con más hogares con necesidades ` +
       `básicas insatisfechas, la mediana de madres adolescentes es del ${pct(c.medMas)} de los nacimientos. En las ${c.h} con menos, del ${pct(c.medMenos)}. ` +
       `La jurisdicción que más se aparta de la tendencia es ${c.lejos.territorio}, con ${pct(c.lejos.pct_hog_nbi_2022)} de hogares con necesidades básicas ` +
       `insatisfechas y ${pct(c.lejos.madres_adolescentes)} de madres adolescentes. Que vayan juntos no quiere decir que uno cause el otro.`;
     const sintesis = [`La parte de los nacimientos de madres menores de 20 años bajó de ${pct(N.pct_ini)} a ${pct(N.pct_ult)} entre ${N.anio_ini} y ${N.anio_ult}.`,
-      bajaron === P.length ? `Bajó en las ${P.length} jurisdicciones, y en ${mitad} se redujo a la mitad o menos.` : `Bajó en ${bajaron} de las ${P.length} jurisdicciones.`,
+      bajaron === nP ? `Bajó en las ${nP} jurisdicciones, y en ${mitad} se redujo a la mitad o menos.` : `Bajó en ${bajaron} de las ${nP} jurisdicciones.`,
       `Los nacimientos de madres adolescentes bajaron ${pctAbs(vAdo)} y el total, ${pctAbs(vTot)}.`,
       `En ${N.anio_ult}, la parte más alta era la de ${alto.territorio}, ${pct(alto[ADO_ULT])}, y la más baja, la de ${bajo.territorio}, ${pct(bajo[ADO_ULT])}.`,
       `Entre las jurisdicciones, las necesidades básicas insatisfechas y la maternidad adolescente tienen una relación ${fuerza(c.rs)}.`];
@@ -1667,47 +1748,55 @@ const ART_SERIE = [{
       "Necesidades básicas insatisfechas: INDEC, Censo 2022, % de los hogares.",
       `La relación se mide con la correlación de Spearman: ${rTxt(c.rs)}, en una escala de menos 1 a 1.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto bajó en cada provincia?", g: "ado-provincias", forma: "pesas",
-        tit: bajaron === P.length ? `La parte de madres adolescentes bajó en las ${P.length} jurisdicciones` : `La parte de madres adolescentes bajó en ${bajaron} de las ${P.length} jurisdicciones`,
+      {preg: "¿Cuánto bajó en cada provincia?",
+        tit: bajaron === nP ? `La parte de madres adolescentes bajó en las ${nP} jurisdicciones` : `La parte de madres adolescentes bajó en ${bajaron} de las ${nP} jurisdicciones`,
         pie: `% de los nacidos vivos de cada provincia. El círculo claro marca ${N.anio_ini} y el oscuro, ${N.anio_ult}.`, txt: [s1]},
-      {preg: "¿Dónde bajó más en proporción?", g: "ado-rel", forma: "barras",
-        tit: `En ${mitad} de las ${P.length} jurisdicciones, se redujo a la mitad o menos`,
+      {preg: "¿Dónde bajó más en proporción?",
+        tit: `En ${mitad} de las ${nP} jurisdicciones, se redujo a la mitad o menos`,
         pie: `% de baja de la parte de madres adolescentes entre ${N.anio_ini} y ${N.anio_ult}, frente a lo que había en ${N.anio_ini}.`, txt: [s2]},
-      {preg: "¿Cuántos nacimientos de madres adolescentes hay por año?", g: "ado-serie", forma: "lineas",
+      {preg: "¿Cuántos nacimientos de madres adolescentes hay por año?",
         tit: `De ${n0(N.ado_pico)} en ${N.ado_anio_pico} a ${n0(N.ado_ult)} en ${N.anio_ult}`,
         pie: "Nacidos vivos de madres menores de 20 años, registrados en las estadísticas vitales.", txt: [s3]},
-      {preg: "¿Bajaron más que el resto de los nacimientos?", g: "ado-indices", forma: "lineas",
+      {preg: "¿Bajaron más que el resto de los nacimientos?",
         tit: `Desde ${N.anio_ini}, los de madres adolescentes bajaron ${pctAbs(vAdo)} y el total, ${pctAbs(vTot)}`,
         pie: `Índice, ${N.anio_ini} = 100.`, txt: [s4]},
-      {preg: "¿Bajaron los nacimientos también en otros países?", g: "ado-ocde", forma: "lineas",
+      {preg: "¿Bajaron los nacimientos también en otros países?",
         tit: `Desde ${N.anio_pico}, los nacimientos bajaron ${pctAbs(N.caida)} en la Argentina y ${pctAbs(N.ocde_caida)} en la OCDE`,
         pie: `Índice, ${N.anio_ini} = 100. La OCDE es una estimación del Banco Mundial para los 38 países miembros.`, txt: [s5]},
-      {preg: "¿Hay más madres adolescentes donde más hogares tienen necesidades básicas insatisfechas?", g: "ado-nbi", forma: "puntos",
+      {preg: "¿Hay más madres adolescentes donde más hogares tienen necesidades básicas insatisfechas?",
         tit: `Necesidades básicas insatisfechas y madres adolescentes: una relación ${fuerza(c.rs)}`,
         pie: `Cada punto es una jurisdicción. Necesidades básicas insatisfechas: % de los hogares, censo de 2022. Madres adolescentes: % de los nacimientos, ${N.anio_ult}. La línea punteada muestra la tendencia.`, txt: [s6]},
     ]};
   },
+  rot: {
+    "ado-provincias": {puntos: " puntos"},
+    "ado-rel": {pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>Bajó ${pct(d.baja)}: de ${pct(d[ADO_INI])} a ${pct(d[ADO_ULT])} de los nacimientos`},
+    "ado-serie": {menores: ["Madres menores de 20 años", "Menores de 20"]},
+    "ado-indices": {todos: ["Todos los nacimientos", "Todos"], ado: ["De madres adolescentes", "Adolescentes"]},
+    "ado-ocde": {ocde: "OCDE"},
+    "ado-nbi": {ejeX: "Hogares con necesidades básicas insatisfechas", ejeY: "Madres adolescentes", vx: v => `${pct(v)} de los hogares`, vy: v => `${pct(v)} de los nacimientos`},
+  },
   dib: {
-    "ado-provincias": (el, a) => pesas(el, {anim: a, data: T.madres_adolescentes_provincias, a: ADO_INI, b: ADO_ULT, la: String(nac.anio_ini), lb: String(nac.anio_ult),
-      mejor: "baja", uDif: " puntos", pais: [nac.pct_ini, nac.pct_ult]}),
-    "ado-rel": (el, a) => barrasH(el, {anim: a, k: "baja", vf: pct, af: v => n0(v) + "%", ref: (nac.pct_ini - nac.pct_ult) / nac.pct_ini * 100,
-      refLab: `País ${pct((nac.pct_ini - nac.pct_ult) / nac.pct_ini * 100)}`,
+    "ado-provincias": (el, a, L) => pesas(el, {anim: a, data: T.madres_adolescentes_provincias, a: ADO_INI, b: ADO_ULT, la: String(nac.anio_ini), lb: String(nac.anio_ult),
+      mejor: "baja", uDif: L.puntos, pais: [nac.pct_ini, nac.pct_ult]}),
+    "ado-rel": (el, a, L) => barrasH(el, {anim: a, k: "baja", vf: pct, af: v => n0(v) + "%", ref: (nac.pct_ini - nac.pct_ult) / nac.pct_ini * 100,
+      refLab: L.pais(pct((nac.pct_ini - nac.pct_ult) / nac.pct_ini * 100)),
       data: T.madres_adolescentes_provincias.map(r => ({...r, baja: (r[ADO_INI] - r[ADO_ULT]) / r[ADO_INI] * 100})),
-      tip: d => `<b>${d.territorio}</b><br>Bajó ${pct(d.baja)}: de ${pct(d[ADO_INI])} a ${pct(d[ADO_ULT])} de los nacimientos`}),
-    "ado-serie": (el, a) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: ejeMil, data: T.nacimientos,
-      series: [{k: "madres_menores_20", lab: "Madres menores de 20 años", corto: "Menores de 20", c: NAR}]}),
-    "ado-indices": (el, a) => {
+      tip: L.tip}),
+    "ado-serie": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: ejeMil, data: T.nacimientos,
+      series: [{k: "madres_menores_20", lab: L.menores[0], corto: L.menores[1], c: NAR}]}),
+    "ado-indices": (el, a, L) => {
       const y0 = T.nacimientos[0];
       return lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, ref: 100, data: T.nacimientos.map(r => ({...r, ado: r.madres_menores_20 / y0.madres_menores_20 * 100})),
-        series: [{k: "idx_argentina", lab: "Todos los nacimientos", corto: "Todos", c: NAR}, {k: "ado", lab: "De madres adolescentes", corto: "Adolescentes", c: FRI}]});
+        series: [{k: "idx_argentina", lab: L.todos[0], corto: L.todos[1], c: NAR}, {k: "ado", lab: L.ado[0], corto: L.ado[1], c: FRI}]});
     },
-    "ado-ocde": (el, a) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, ref: 100, data: T.nacimientos,
-      series: [{k: "idx_argentina", lab: "Argentina", c: NAR}, {k: "idx_ocde", lab: "OCDE", c: css("--ocde")}]}),
-    "ado-nbi": (el, a) => {
+    "ado-ocde": (el, a, L) => lineas(el, {anim: a, x: "anio", y0: 0, vf: n0, yf: n0, ref: 100, data: T.nacimientos,
+      series: [{k: "idx_argentina", lab: "Argentina", c: NAR}, {k: "idx_ocde", lab: L.ocde, c: css("--ocde")}]}),
+    "ado-nbi": (el, a, L) => {
       const c = calcularArt({tabla: "cruces_provincias"}, {x: "pct_hog_nbi_2022", y: "madres_adolescentes"});
-      dispersion(el, {anim: a, data: c.F, x: "pct_hog_nbi_2022", y: "madres_adolescentes", xLab: "Hogares con necesidades básicas insatisfechas", yLab: "Madres adolescentes",
+      dispersion(el, {anim: a, data: c.F, x: "pct_hog_nbi_2022", y: "madres_adolescentes", xLab: L.ejeX, yLab: L.ejeY,
         marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => n0(v) + "%", fy: v => n0(v) + "%",
-        vx: v => `${pct(v)} de los hogares`, vy: v => `${pct(v)} de los nacimientos`});
+        vx: L.vx, vy: L.vy});
     },
   },
 }, {
@@ -1718,14 +1807,21 @@ const ART_SERIE = [{
   fichas: [["f-representacion", "representación en el Congreso"], ["f-atn", "ATN"], ["f-congreso", "composición del Congreso"]],
   csv: [["representacion_provincias", "Descargar CSV de la representación"]],
   fuentes: "Ley 22.847, Constitución Nacional, INDEC, proyecciones de población, y Presupuesto Abierto, Secretaría de Hacienda (ATN)",
-  texto: () => {
-    const K = R.congreso, TR = R.transferencias, rp = T.representacion_provincias, n = rp.length;
-    const pobTot = d3.sum(rp, r => r.poblacion), dipTot = d3.sum(rp, r => r.diputados);
+  graficos: [{g: "peso-voto", forma: "barras"}, {g: "peso-dip", forma: "barras"}, {g: "peso-diputado", forma: "barras"}, {g: "peso-senador", forma: "barras"},
+    {g: "peso-bancas", forma: "barras"}, {g: "peso-atn", forma: "puntos"}],
+  cuentas: () => {
+    const TR = R.transferencias, rp = T.representacion_provincias, pobTot = d3.sum(rp, r => r.poblacion), dipTot = d3.sum(rp, r => r.diputados);
     // las bancas de Diputados si se repartieran solo por población, y el peso solo en Diputados
     const conProp = rp.map(r => ({...r, prop: r.poblacion / pobTot * dipTot, pesoDip: (r.diputados / dipTot) / (r.poblacion / pobTot)}));
-    const ganan = conProp.filter(r => r.diputados > Math.round(r.prop)), pierden = conProp.filter(r => r.diputados < Math.round(r.prop));
-    const masPierde = conProp.reduce((a, b) => (b.diputados - b.prop) < (a.diputados - a.prop) ? b : a);
-    const dMax = conProp.reduce((a, b) => b.pesoDip > a.pesoDip ? b : a), dMin = conProp.reduce((a, b) => b.pesoDip < a.pesoDip ? b : a);
+    const mas1 = rp.filter(r => r.peso_voto > 1), sen = [...rp].sort((a, b) => a.hab_por_senador - b.hab_por_senador);
+    // el peso y los ATN: las dos mitades por peso, y los dos datos frente a la población
+    const c = calcularArt({tabla: "cruces_provincias"}, {x: "peso_voto", y: "atn_hab"}), conPob = k => CX.spearman(c.F.map(f => f.poblacion), c.F.map(f => f[k]));
+    return {K: R.congreso, TR, n: rp.length, dipTot, habDip: pobTot / dipTot, ganan: conProp.filter(r => r.diputados > Math.round(r.prop)).length, pierden: conProp.filter(r => r.diputados < Math.round(r.prop)).length,
+      masPierde: conProp.reduce((a, b) => (b.diputados - b.prop) < (a.diputados - a.prop) ? b : a), dMax: conProp.reduce((a, b) => b.pesoDip > a.pesoDip ? b : a),
+      dMin: conProp.reduce((a, b) => b.pesoDip < a.pesoDip ? b : a), nMas: mas1.length, pctMas: d3.sum(mas1, r => r.poblacion) / pobTot * 100, nDipMas: conProp.filter(r => r.pesoDip > 1).length,
+      nMin: rp.filter(r => r.diputados === 5).length, sMin: sen[0], sMax: sen.at(-1), c, porTamano: conPob("peso_voto") <= -.6 && conPob("atn_hab") <= -.2};
+  },
+  oraciones: ({K, TR, n, dipTot, habDip, ganan, pierden, masPierde, dMax, dMin, nMas, pctMas, nDipMas, nMin, sMin, sMax, c, porTamano}) => {
     const respuesta = `${n1(K.peso_max_v)} veces lo que le tocaría por su población en ${K.peso_max}, y ${n2(K.peso_min_v)} veces en ${K.peso_min}.`;
     const bajada = "El peso compara la parte de las bancas de las dos cámaras que tiene cada provincia con su parte de la población del país. " +
       "Con 1, el reparto sería proporcional. Con más de 1, sus habitantes tienen más legisladores que los que les tocarían por su cantidad, y con menos de 1, menos.";
@@ -1738,33 +1834,29 @@ const ART_SERIE = [{
       "habitantes, su peso es 2: cada habitante tiene el doble de representación que si el reparto fuera proporcional.",
       `La población es la que proyecta el INDEC para ${R.anio_pob}. Las bancas de Diputados son las de la ley vigente.`];
     // 1. el peso en las dos cámaras
-    const mas1 = rp.filter(r => r.peso_voto > 1), pobMas = d3.sum(mas1, r => r.poblacion);
-    const s1 = `En ${mas1.length} de las ${n} jurisdicciones el peso es mayor que 1. Juntas tienen el ${pct(pobMas / pobTot * 100)} de la población del país. ` +
+    const s1 = `En ${nMas} de las ${n} jurisdicciones el peso es mayor que 1. Juntas tienen el ${pct(pctMas)} de la población del país. ` +
       `En el otro extremo, ${K.peso_min} tiene ${n2(K.peso_min_v)}: sus habitantes tienen el ${pct(K.peso_min_v * 100)} de la representación que les tocaría.`;
     // 2. solo en Diputados
     const s2 = `Sin el Senado, el peso cambia mucho menos. Solo en Diputados va de ${n2(dMin.pesoDip)} en ${dMin.territorio} a ${n1(dMax.pesoDip)} en ${dMax.territorio}. ` +
       "La diferencia viene sobre todo del mínimo de cinco diputados por provincia y de un reparto que todavía sigue al censo de 1980, cuando las provincias " +
       "patagónicas tenían bastante menos población. " +
-      `Con este cálculo, ${conProp.filter(r => r.pesoDip > 1).length} jurisdicciones tienen en Diputados un peso mayor que 1.`;
+      `Con este cálculo, ${nDipMas} jurisdicciones tienen en Diputados un peso mayor que 1.`;
     // 3. habitantes por diputado
     const s3 = `En ${K.rep_min} hay un diputado cada ${n0(K.rep_min_v)} habitantes. En ${K.rep_max}, uno cada ${n0(K.rep_max_v)}: ${veces(K.rep_max_v, K.rep_min_v)} veces más. ` +
-      `En el promedio del país, uno cada ${n0(pobTot / dipTot)}. ${rp.filter(r => r.diputados === 5).length} jurisdicciones tienen el mínimo de cinco diputados.`;
+      `En el promedio del país, uno cada ${n0(habDip)}. ${nMin} jurisdicciones tienen el mínimo de cinco diputados.`;
     // 4. habitantes por senador
-    const sen = [...rp].sort((a, b) => a.hab_por_senador - b.hab_por_senador), sMin = sen[0], sMax = sen.at(-1);
     const s4 = `En el Senado la diferencia es mayor: un senador cada ${n0(sMin.hab_por_senador)} habitantes en ${sMin.territorio} y uno cada ` +
       `${n0(sMax.hab_por_senador)} en ${sMax.territorio}, ${veces(sMax.hab_por_senador, sMin.hab_por_senador)} veces más. Es lo que busca el Senado: que cada provincia pese igual, ` +
       "tenga la población que tenga.";
     // 5. las bancas por población
-    const s5 = `Si las ${dipTot} bancas de Diputados se repartieran solo por la población de hoy, ${ganan.length} jurisdicciones tendrían menos diputados que ` +
-      `ahora y ${pierden.length} tendrían más. La que más sumaría es ${masPierde.territorio}: ${n0(masPierde.prop)} bancas en lugar de ${masPierde.diputados}. ` +
+    const s5 = `Si las ${dipTot} bancas de Diputados se repartieran solo por la población de hoy, ${ganan} jurisdicciones tendrían menos diputados que ` +
+      `ahora y ${pierden} tendrían más. La que más sumaría es ${masPierde.territorio}: ${n0(masPierde.prop)} bancas en lugar de ${masPierde.diputados}. ` +
       "Para cambiar el reparto hace falta una ley del Congreso, que votan también los legisladores de las provincias que perderían bancas.";
-    // 6. el peso y los ATN: las dos mitades por peso, y los dos datos frente a la población
-    const c = calcularArt({tabla: "cruces_provincias"}, {x: "peso_voto", y: "atn_hab"});
-    const conPob = k => CX.spearman(c.F.map(f => f.poblacion), c.F.map(f => f[k]));
+    // 6. el peso y los ATN
     const s6 = `${c.rs <= -.2 ? "No: la relación va en sentido contrario." : respuestaR(c.rs)} ` +
       `En las ${c.h} con más peso, la mediana fue de ${n0(c.medMas)} pesos de ${TR.ult} por habitante por año, en promedio de ${TR.desde} a ${TR.ult}. ` +
       `En las ${c.h} con menos peso, de ${n0(c.medMenos)} pesos.` +
-      (conPob("peso_voto") <= -.6 && conPob("atn_hab") <= -.2 ? " Las dos cosas van con el tamaño de la provincia: el peso en el Congreso depende casi solo de la " +
+      (porTamano ? " Las dos cosas van con el tamaño de la provincia: el peso en el Congreso depende casi solo de la " +
         "población, y las provincias con menos habitantes también recibieron, en general, más ATN por habitante. Por eso este cruce no permite saber si una cosa influye en la otra." : "") +
       ` La que más se aparta de la tendencia es ${c.lejos.territorio}, con un peso de ${n2(c.lejos.peso_voto)} y ${n0(c.lejos.atn_hab)} pesos de ATN por habitante.`;
     const sintesis = [`El peso de cada habitante en el Congreso va de ${n2(K.peso_min_v)} en ${K.peso_min} a ${n1(K.peso_max_v)} en ${K.peso_max}.`,
@@ -1782,49 +1874,57 @@ const ART_SERIE = [{
       `ATN: Presupuesto Abierto, Secretaría de Hacienda, en pesos de ${TR.ult} con el deflactor del PBI, promedio por año de ${TR.desde} a ${TR.ult}.`,
       `La relación se mide con la correlación de Spearman: ${rTxt(c.rs)}, en una escala de menos 1 a 1.`];
     return {respuesta, bajada, contexto, medimos, sintesis, lim, notas, secciones: [
-      {preg: "¿Cuánto pesa en el Congreso el voto de cada provincia?", g: "peso-voto", forma: "barras",
+      {preg: "¿Cuánto pesa en el Congreso el voto de cada provincia?",
         tit: `Un habitante de ${K.peso_max} tiene ${n1(K.peso_max_v)} veces la representación que le tocaría por su población`,
         pie: "Parte de las bancas de diputados y senadores de cada jurisdicción sobre su parte de la población. La línea marca 1, el reparto proporcional.", txt: [s1]},
-      {preg: "¿Y solo en Diputados?", g: "peso-dip", forma: "barras",
+      {preg: "¿Y solo en Diputados?",
         tit: `Solo en Diputados, el peso va de ${n2(dMin.pesoDip)} a ${n1(dMax.pesoDip)}`,
         pie: "Parte de las bancas de diputados de cada jurisdicción sobre su parte de la población. La línea marca 1.", txt: [s2]},
-      {preg: "¿Cuántos habitantes representa cada diputado?", g: "peso-diputado", forma: "barras",
+      {preg: "¿Cuántos habitantes representa cada diputado?",
         tit: `Un diputado de ${K.rep_max} representa ${veces(K.rep_max_v, K.rep_min_v)} veces más habitantes que uno de ${K.rep_min}`,
         pie: `Población proyectada por el INDEC para ${R.anio_pob} sobre las bancas de diputados de cada jurisdicción.`, txt: [s3]},
-      {preg: "¿Y cada senador?", g: "peso-senador", forma: "barras",
+      {preg: "¿Y cada senador?",
         tit: `Un senador de ${sMax.territorio} representa ${veces(sMax.hab_por_senador, sMin.hab_por_senador)} veces más habitantes que uno de ${sMin.territorio}`,
         pie: `Población proyectada por el INDEC para ${R.anio_pob} sobre las tres bancas de senadores de cada jurisdicción.`, txt: [s4]},
-      {preg: "¿Cuántas bancas tendría cada provincia con un reparto solo por población?", g: "peso-bancas", forma: "barras",
+      {preg: "¿Cuántas bancas tendría cada provincia con un reparto solo por población?",
         tit: `${masPierde.territorio} tendría ${n0(masPierde.prop)} diputados en lugar de ${masPierde.diputados}`,
         pie: `Bancas de diputados de más o de menos frente a un reparto de las ${dipTot} bancas solo por la población de ${R.anio_pob}.`, txt: [s5]},
-      {preg: "¿Recibieron más ATN las provincias con más peso en el Congreso?", g: "peso-atn", forma: "puntos",
+      {preg: "¿Recibieron más ATN las provincias con más peso en el Congreso?",
         tit: `Peso en el Congreso y ATN por habitante: una relación ${fuerza(c.rs)}`,
         pie: `Cada punto es una jurisdicción. ATN: pesos de ${TR.ult} por habitante por año, en promedio de ${TR.desde} a ${TR.ult}. La línea punteada muestra la tendencia.`, txt: [s6]},
     ]};
   },
+  rot: {
+    "peso-voto": {proporcional: "Proporcional: 1", tip: d => `<b>${d.territorio}</b><br>Peso: ${n2(d.peso_voto)}<br>${d.diputados} diputados y 3 senadores`},
+    "peso-dip": {proporcional: "Proporcional: 1", tip: d => `<b>${d.territorio}</b><br>Peso en Diputados: ${n2(d.p)}<br>${d.diputados} diputados`},
+    "peso-diputado": {tip: d => `<b>${d.territorio}</b><br>${n0(d.hab_por_diputado)} habitantes por diputado<br>${n0(d.hab_por_senador)} habitantes por senador`},
+    "peso-senador": {tip: d => `<b>${d.territorio}</b><br>${n0(d.hab_por_senador)} habitantes por senador`},
+    "peso-bancas": {tip: d => `<b>${d.territorio}</b><br>Hoy: ${d.diputados} diputados<br>Solo por población: ${n0(d.prop)}`},
+    "peso-atn": {ejeX: "Peso en el Congreso", ejeY: "ATN por habitante", vy: v => `${n0(v)} pesos de ${R.transferencias.ult} por habitante por año`},
+  },
   dib: {
-    "peso-voto": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "peso_voto", vf: n2, af: v => sin0(n1(v)),
-      ref: 1, refLab: "Proporcional: 1", tip: d => `<b>${d.territorio}</b><br>Peso: ${n2(d.peso_voto)}<br>${d.diputados} diputados y 3 senadores`}),
-    "peso-dip": (el, a) => {
+    "peso-voto": (el, a, L) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "peso_voto", vf: n2, af: v => sin0(n1(v)),
+      ref: 1, refLab: L.proporcional, tip: L.tip}),
+    "peso-dip": (el, a, L) => {
       const rp = T.representacion_provincias, pob = d3.sum(rp, r => r.poblacion), dip = d3.sum(rp, r => r.diputados);
-      return barrasH(el, {anim: a, k: "p", vf: n2, af: v => sin0(n1(v)), ref: 1, refLab: "Proporcional: 1",
-        data: rp.map(r => ({...r, p: (r.diputados / dip) / (r.poblacion / pob)})), tip: d => `<b>${d.territorio}</b><br>Peso en Diputados: ${n2(d.p)}<br>${d.diputados} diputados`});
+      return barrasH(el, {anim: a, k: "p", vf: n2, af: v => sin0(n1(v)), ref: 1, refLab: L.proporcional,
+        data: rp.map(r => ({...r, p: (r.diputados / dip) / (r.poblacion / pob)})), tip: L.tip});
     },
-    "peso-diputado": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "hab_por_diputado", vf: n0, af: ejeMil,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.hab_por_diputado)} habitantes por diputado<br>${n0(d.hab_por_senador)} habitantes por senador`}),
-    "peso-senador": (el, a) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "hab_por_senador", vf: n0, af: ejeMil,
-      tip: d => `<b>${d.territorio}</b><br>${n0(d.hab_por_senador)} habitantes por senador`}),
-    "peso-bancas": (el, a) => {
+    "peso-diputado": (el, a, L) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "hab_por_diputado", vf: n0, af: ejeMil,
+      tip: L.tip}),
+    "peso-senador": (el, a, L) => barrasH(el, {anim: a, data: T.representacion_provincias, k: "hab_por_senador", vf: n0, af: ejeMil,
+      tip: L.tip}),
+    "peso-bancas": (el, a, L) => {
       const rp = T.representacion_provincias, pob = d3.sum(rp, r => r.poblacion), dip = d3.sum(rp, r => r.diputados);
       return barrasH(el, {anim: a, k: "d", vf: v => (v > 0 ? "+" : "") + n0(v), af: n0,
         data: rp.map(r => ({...r, prop: r.poblacion / pob * dip, d: Math.round(r.poblacion / pob * dip) - r.diputados})),
-        tip: d => `<b>${d.territorio}</b><br>Hoy: ${d.diputados} diputados<br>Solo por población: ${n0(d.prop)}`});
+        tip: L.tip});
     },
-    "peso-atn": (el, a) => {
+    "peso-atn": (el, a, L) => {
       const c = calcularArt({tabla: "cruces_provincias"}, {x: "peso_voto", y: "atn_hab"});
-      dispersion(el, {anim: a, data: c.F, x: "peso_voto", y: "atn_hab", xLab: "Peso en el Congreso", yLab: "ATN por habitante",
+      dispersion(el, {anim: a, data: c.F, x: "peso_voto", y: "atn_hab", xLab: L.ejeX, yLab: L.ejeY,
         marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => sin0(n1(v)), fy: n0,
-        vx: n2, vy: v => `${n0(v)} pesos de ${R.transferencias.ult} por habitante por año`});
+        vx: n2, vy: L.vy});
     },
   },
 }, {
@@ -1840,9 +1940,25 @@ const ART_SERIE = [{
   fuentes: "Ministerio de Economía, esquema ahorro-inversión-financiamiento de cada provincia (tributos de origen nacional, recursos propios e " +
     "ingresos totales), Secretaría de Hacienda, Presupuesto Abierto (transferencias no automáticas), INDEC, proyecciones de población, y Secretaría " +
     "de Trabajo, Sistema Integrado Previsional Argentino (SIPA)",
-  texto: () => {
-    const C = CPA, F = R.fiscal, TR = R.transferencias, mill = v => v < 1e6 ? `${n0(v / 1e3)} mil pesos` : `${n2(v / 1e6)} millones de pesos`;
-    const at = Object.entries(C.atrasadas), sin = at.length ? `, sin contar ${lista(at.map(([p]) => p))}` : "";
+  graficos: [{g: "copa-hab", forma: "barras"}, {g: "copa-pct", forma: "barras"}, {g: "copa-cambio", forma: "barras"}, {g: "copa-propios", forma: "barras"},
+    {g: "copa-no-aut", forma: "barras"}, {g: "copa-empleo", forma: "puntos"}],
+  cuentas: () => {
+    const C = CPA, TR = R.transferencias, cp = T.coparticipacion_provincias, cpA = cp.filter(r => r.anio === C.anio), pob = Object.fromEntries(T.cruces_provincias.map(r => [r.codigo_indec, r.poblacion]));
+    // el reparto y la población: las dos mitades de jurisdicciones, por cantidad de habitantes
+    const porPob = [...cpA].filter(r => pob[r.codigo_indec]).sort((a, b) => pob[a.codigo_indec] - pob[b.codigo_indec]), h = Math.floor(porPob.length / 2);
+    // cómo cambió desde el primer año de las cuentas: la parte de los ingresos de cada jurisdicción en ese año y en el último
+    const cam = cp.filter(r => r.pct_ingresos_ini != null).map(r => ({...r, d: r.pct_ingresos - r.pct_ingresos_ini}));
+    // los fondos sin regla fija, en pesos del mismo año que la coparticipación cuando coinciden los años
+    const mismo = TR.ult === C.anio;
+    return {C, F: R.fiscal, TR, at: Object.entries(C.atrasadas), h, medChicas: d3.median(porPob.slice(0, h), r => r.por_habitante), medGrandes: d3.median(porPob.slice(-h), r => r.por_habitante),
+      subio: cam.filter(r => r.d >= .05).length, bajo: cam.filter(r => r.d <= -.05).length, mx: cam.reduce((a, b) => b.d > a.d ? b : a), mn: cam.reduce((a, b) => b.d < a.d ? b : a),
+      mismo, cada100: mismo ? TR.otras_ult_pais / C.pais_hab * 100 : null,
+      // el cruce que era un artículo aparte: recursos propios y empleo privado registrado
+      c: calcularArt({tabla: "cruces_provincias"}, {x: "autonomia_fiscal", y: "empleo_privado"})};
+  },
+  oraciones: ({C, F, TR, at, h, medChicas, medGrandes, subio, bajo, mx, mn, mismo, cada100, c}) => {
+    const mill = v => v < 1e6 ? `${n0(v / 1e3)} mil pesos` : `${n2(v / 1e6)} millones de pesos`;
+    const sin = at.length ? `, sin contar ${lista(at.map(([p]) => p))}` : "";
     const respuesta = `De ${mill(C.bajo_hab[1])} por habitante en ${C.bajo_hab[0]} a ${mill(C.top_hab[1])} en ${C.top_hab[0]}, en ${C.anio}.`;
     const bajada = `Es lo que recibió cada jurisdicción por la coparticipación federal y por los otros impuestos nacionales que se reparten por ley. ` +
       `En total, las provincias y CABA recibieron ${billones(C.millones)}${sin}: ${mill(C.pais_hab)} por habitante. El ${pct(C.federal)} fue coparticipación federal.`;
@@ -1852,34 +1968,22 @@ const ART_SERIE = [{
       "Tierra del Fuego no figuran en esos porcentajes: su parte se fijó después. La Constitución de 1994 pidió una ley nueva, acordada entre la Nación y las provincias, que no se aprobó.";
     const medimos = ["Los recursos propios son lo que la provincia recauda por su cuenta, con sus impuestos, sus regalías y otros " +
       "ingresos. Las transferencias no automáticas son fondos que la Nación envía sin una regla fija: los Aportes del Tesoro Nacional (ATN) y otras."];
-    // el reparto y la población: las dos mitades de jurisdicciones, por cantidad de habitantes
-    const cp = T.coparticipacion_provincias, cpA = cp.filter(r => r.anio === C.anio), pob = Object.fromEntries(T.cruces_provincias.map(r => [r.codigo_indec, r.poblacion]));
-    const porPob = [...cpA].filter(r => pob[r.codigo_indec]).sort((a, b) => pob[a.codigo_indec] - pob[b.codigo_indec]), h = Math.floor(porPob.length / 2);
-    const medChicas = d3.median(porPob.slice(0, h), r => r.por_habitante), medGrandes = d3.median(porPob.slice(-h), r => r.por_habitante);
     const s1 = `${C.top_hab[0]} recibió por habitante ${veces(C.top_hab[1], C.bajo_hab[1])} veces lo que recibió ${C.bajo_hab[0]}. ` +
       `Como el reparto no sigue la cantidad de habitantes, las ${h} jurisdicciones con menos población recibieron una mediana de ${mill(medChicas)} ` +
       `por habitante, y las ${h} con más, ${mill(medGrandes)}.`;
     const s2 = `En ${C.mas_mitad} de las 24 jurisdicciones, estos fondos fueron más de la mitad de todos sus ingresos. La parte más alta fue la de ` +
       `${C.top_pct[0]}, el ${pct(C.top_pct[1])}, y la más baja, la de ${C.bajo_pct[0]}, el ${pct(C.bajo_pct[1])}. En el conjunto de las provincias y CABA, ` +
       `fue el ${pct(C.pct_pais)}.`;
-    // cómo cambió desde el primer año de las cuentas: la parte de los ingresos de cada jurisdicción en ese año y en el último
-    const cam = cp.filter(r => r.pct_ingresos_ini != null).map(r => ({...r, d: r.pct_ingresos - r.pct_ingresos_ini}));
-    const subio = cam.filter(r => r.d >= .05).length, bajo = cam.filter(r => r.d <= -.05).length;
-    const mx = cam.reduce((a, b) => b.d > a.d ? b : a), mn = cam.reduce((a, b) => b.d < a.d ? b : a);
     const s3 = `Entre ${C.ini} y ${C.anio}, la parte de estos fondos en los ingresos subió en ${subio} jurisdicciones y bajó en ${bajo}. ` +
       `En el conjunto pasó del ${pct(C.pct_pais_ini)} al ${pct(C.pct_pais)}. El cambio más grande hacia arriba fue el de ${mx.territorio}, ` +
       `de ${n1(mx.d)} puntos, y el más grande hacia abajo, el de ${mn.territorio}, de ${n1(Math.abs(mn.d))} puntos.`;
     const s4 = `De cada 100 pesos que ingresaron a ${F.low}, ${n0(F.low_v)} los recaudó la provincia. En ${F.top}, ${n0(F.top_v)}. ` +
       `La mitad de las provincias recaudó por su cuenta menos del ${pct(F.mediana)} de sus ingresos. En ${F.ini}, esa mediana era del ${pct(F.mediana_ini)}.`;
-    // los fondos sin regla fija, en pesos del mismo año que la coparticipación cuando coinciden los años
-    const mismo = TR.ult === C.anio, cada100 = mismo ? TR.otras_ult_pais / C.pais_hab * 100 : null;
     const s5 = `En ${TR.ult}, las transferencias no automáticas distintas de los ATN fueron de ${n0(TR.otras_ult_pais)} pesos por habitante en el conjunto ` +
       `de las provincias${mismo ? `, unos ${n1(cada100)} pesos por cada 100 de coparticipación y otros impuestos nacionales` : ""}. Por habitante, fueron de ` +
       `${n0(TR.otras_ult_min_v)} pesos en ${TR.otras_ult_min} a ${n0(TR.otras_ult_max_v)} en ${TR.otras_ult_max}. ` +
       (TR.n_atn_ult ? `Los ATN llegaron a ${TR.n_atn_ult} jurisdicciones, de ${n0(TR.atn_ult_min_v)} pesos por habitante en ${TR.atn_ult_min} a ${n0(TR.atn_ult_max_v)} en ${TR.atn_ult_max}.` :
         "Ese año no hubo ATN.") + ` La Nación decide cada año a quién se los da y cuánto.`;
-    // el cruce que era un artículo aparte: recursos propios y empleo privado registrado
-    const c = calcularArt({tabla: "cruces_provincias"}, {x: "autonomia_fiscal", y: "empleo_privado"});
     const s6 = `${c.rs <= -.2 ? "No: la relación va en sentido contrario." : respuestaR(c.rs)} En las ${c.h} jurisdicciones con más recursos propios, ` +
       `la mediana es de ${n1(c.medMas)} asalariados privados registrados cada 100 habitantes. En las ${c.h} con menos, de ${n1(c.medMenos)}. ` +
       `Que vayan juntos no quiere decir que uno cause el otro.`;
@@ -1899,49 +2003,57 @@ const ART_SERIE = [{
       `Transferencias no automáticas: crédito devengado por provincia de destino (Presupuesto Abierto), en pesos de ${TR.ult} con el deflactor del PBI.`,
       "Empleo privado registrado: asalariados privados del SIPA cada 100 habitantes. La relación se mide con la correlación de Spearman, sobre los puestos de cada jurisdicción."];
     return {respuesta, bajada, contexto, lim, sintesis, medimos, notas, secciones: [
-      {preg: "¿Cuánto recibe cada jurisdicción por habitante?", g: "copa-hab", forma: "barras",
+      {preg: "¿Cuánto recibe cada jurisdicción por habitante?",
         tit: `${C.top_hab[0]} recibe por habitante ${veces(C.top_hab[1], C.bajo_hab[1])} veces lo que recibe ${C.bajo_hab[0]}`,
         pie: `Coparticipación y otros impuestos nacionales, millones de pesos por habitante, ${C.anio}. La línea marca el conjunto de las provincias y CABA.`, txt: [s1]},
-      {preg: "¿Qué parte de sus ingresos son esos fondos?", g: "copa-pct", forma: "barras",
+      {preg: "¿Qué parte de sus ingresos son esos fondos?",
         tit: `En ${C.mas_mitad} de las 24 jurisdicciones, más de la mitad de los ingresos llega por esta vía`,
         pie: `% de los ingresos totales de cada jurisdicción, ${C.anio_txt}.`, txt: [s2]},
-      {preg: `¿Cambió esa dependencia desde ${C.ini}?`, g: "copa-cambio", forma: "barras",
+      {preg: `¿Cambió esa dependencia desde ${C.ini}?`,
         tit: `La parte de estos fondos en los ingresos subió en ${subio} jurisdicciones y bajó en ${bajo}`,
         pie: `% de los ingresos totales de cada jurisdicción. Círculo claro: ${C.ini}. Círculo lleno: ${C.anio_txt}.`, txt: [s3]},
-      {preg: "¿Cuánto recauda cada provincia por su cuenta?", g: "copa-propios", forma: "barras",
+      {preg: "¿Cuánto recauda cada provincia por su cuenta?",
         tit: `De cada 100 pesos que ingresan a ${F.top}, ${n0(F.top_v)} los recauda la provincia. En ${F.low}, ${n0(F.low_v)}`,
         pie: `Recursos propios, % de los ingresos totales de cada jurisdicción, ${F.anio_txt}.`, txt: [s4]},
-      {preg: "¿Y los fondos que la Nación reparte sin una regla fija?", g: "copa-no-aut", forma: "barras",
+      {preg: "¿Y los fondos que la Nación reparte sin una regla fija?",
         tit: mismo ? `Las transferencias no automáticas distintas de los ATN fueron unos ${n1(cada100)} pesos por cada 100 de coparticipación` :
           `Las transferencias no automáticas van de ${n0(TR.otras_ult_min_v)} a ${n0(TR.otras_ult_max_v)} pesos por habitante`,
         pie: `Transferencias no automáticas (ATN y otras), pesos por habitante, ${TR.ult}. La línea marca el conjunto de las provincias.`, txt: [s5]},
-      {preg: "¿Tienen más empleo privado las provincias que recaudan más por su cuenta?", g: "copa-empleo", forma: "puntos",
+      {preg: "¿Tienen más empleo privado las provincias que recaudan más por su cuenta?",
         tit: `Recursos propios y empleo privado registrado: una relación ${fuerza(c.rs)}`,
         pie: "Cada punto es una jurisdicción. Recursos propios: % de sus ingresos. Empleo privado: asalariados registrados cada 100 habitantes. La línea punteada muestra la tendencia.", txt: [s6]},
     ]};
   },
+  rot: {
+    "copa-hab": {valor: millonesM, eje: ejeM, pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${n0(d.por_habitante)} pesos por habitante en ${CPA.anio}`},
+    "copa-pct": {atrasada: (t, a) => `${t} (${a})`, pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_ingresos)} de sus ingresos en ${d.anio}`},
+    "copa-cambio": {pais: (a, v) => `País ${a}: ${v}`},
+    "copa-propios": {atrasada: (t, a) => `${t} (${a})`, pais: v => `País ${v}`, tip: d => `<b>${d.territorio}</b><br>Recursos propios: ${pct(d.autonomia)} de sus ingresos en ${d.anio}`},
+    "copa-no-aut": {conjunto: v => `Conjunto ${v}`, tip: d => `<b>${d.territorio}</b><br>${n0(d.no_aut)} pesos por habitante en ${R.transferencias.ult}<br>ATN: ${n0(d.atn_hab)}. Otras: ${n0(d.otras_hab)}`},
+    "copa-empleo": {ejeX: "Recursos propios", ejeY: "Empleo privado registrado", vx: v => `${pct(v)} de sus ingresos`, vy: v => `${n1(v)} asalariados cada 100 habitantes`},
+  },
   dib: {
-    "copa-hab": (el, a) => barrasH(el, {anim: a, data: T.coparticipacion_provincias.filter(r => r.anio === CPA.anio), k: "por_habitante", vf: millonesM, af: ejeM,
-      ref: CPA.pais_hab, refLab: `País ${millonesM(CPA.pais_hab)}`, tip: d => `<b>${d.territorio}</b><br>${n0(d.por_habitante)} pesos por habitante en ${CPA.anio}`}),
-    "copa-pct": (el, a) => barrasH(el, {anim: a, data: T.coparticipacion_provincias.map(r => CPA.atrasadas[r.territorio] ? {...r, territorio: `${r.territorio} (${CPA.atrasadas[r.territorio]})`} : r),
-      k: "pct_ingresos", vf: pct, af: v => n0(v) + "%", ref: CPA.pct_pais, refLab: `País ${pct(CPA.pct_pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>${pct(d.pct_ingresos)} de sus ingresos en ${d.anio}`}),
-    "copa-cambio": (el, a) => pesas(el, {anim: a, data: T.coparticipacion_provincias.filter(r => r.pct_ingresos_ini != null), a: "pct_ingresos_ini", b: "pct_ingresos",
-      la: String(CPA.ini), lb: String(CPA.anio), vf: pct, af: v => n0(v) + "%", x0: 0, ref: CPA.pct_pais, refLab: `País ${CPA.anio}: ${pct(CPA.pct_pais)}`}),
-    "copa-propios": (el, a) => barrasH(el, {anim: a, data: T.fiscal_provincias.map(r => r.anio !== R.fiscal.anio ? {...r, territorio: `${r.territorio} (${r.anio})`} : r),
-      k: "autonomia", vf: pct, af: v => n0(v) + "%", ref: R.fiscal.pais, refLab: `País ${pct(R.fiscal.pais)}`,
-      tip: d => `<b>${d.territorio}</b><br>Recursos propios: ${pct(d.autonomia)} de sus ingresos en ${d.anio}`}),
-    "copa-no-aut": (el, a) => {
+    "copa-hab": (el, a, L) => barrasH(el, {anim: a, data: T.coparticipacion_provincias.filter(r => r.anio === CPA.anio), k: "por_habitante", vf: L.valor, af: L.eje,
+      ref: CPA.pais_hab, refLab: L.pais(L.valor(CPA.pais_hab)), tip: L.tip}),
+    "copa-pct": (el, a, L) => barrasH(el, {anim: a, data: T.coparticipacion_provincias.map(r => CPA.atrasadas[r.territorio] ? {...r, territorio: L.atrasada(r.territorio, CPA.atrasadas[r.territorio])} : r),
+      k: "pct_ingresos", vf: pct, af: v => n0(v) + "%", ref: CPA.pct_pais, refLab: L.pais(pct(CPA.pct_pais)),
+      tip: L.tip}),
+    "copa-cambio": (el, a, L) => pesas(el, {anim: a, data: T.coparticipacion_provincias.filter(r => r.pct_ingresos_ini != null), a: "pct_ingresos_ini", b: "pct_ingresos",
+      la: String(CPA.ini), lb: String(CPA.anio), vf: pct, af: v => n0(v) + "%", x0: 0, ref: CPA.pct_pais, refLab: L.pais(CPA.anio, pct(CPA.pct_pais))}),
+    "copa-propios": (el, a, L) => barrasH(el, {anim: a, data: T.fiscal_provincias.map(r => r.anio !== R.fiscal.anio ? {...r, territorio: L.atrasada(r.territorio, r.anio)} : r),
+      k: "autonomia", vf: pct, af: v => n0(v) + "%", ref: R.fiscal.pais, refLab: L.pais(pct(R.fiscal.pais)),
+      tip: L.tip}),
+    "copa-no-aut": (el, a, L) => {
       const u = T.transferencias_provincias.filter(r => r.anio === R.transferencias.ult).map(r => ({...r, no_aut: r.atn_hab + r.otras_hab}));
       const pais = d3.sum(u, r => r.atn + r.otras) * 1e6 / d3.sum(u, r => r.pob);
-      return barrasH(el, {anim: a, data: u, k: "no_aut", vf: n0, af: ejeMil, ref: pais, refLab: `Conjunto ${n0(pais)}`,
-        tip: d => `<b>${d.territorio}</b><br>${n0(d.no_aut)} pesos por habitante en ${R.transferencias.ult}<br>ATN: ${n0(d.atn_hab)}. Otras: ${n0(d.otras_hab)}`});
+      return barrasH(el, {anim: a, data: u, k: "no_aut", vf: n0, af: ejeMil, ref: pais, refLab: L.conjunto(n0(pais)),
+        tip: L.tip});
     },
-    "copa-empleo": (el, a) => {
+    "copa-empleo": (el, a, L) => {
       const c = calcularArt({tabla: "cruces_provincias"}, {x: "autonomia_fiscal", y: "empleo_privado"});
-      dispersion(el, {anim: a, data: c.F, x: "autonomia_fiscal", y: "empleo_privado", xLab: "Recursos propios", yLab: "Empleo privado registrado",
+      dispersion(el, {anim: a, data: c.F, x: "autonomia_fiscal", y: "empleo_privado", xLab: L.ejeX, yLab: L.ejeY,
         marcar: [c.mas, c.menos, c.lejos].map(f => f.codigo_indec), fx: v => n0(v) + "%", fy: n0,
-        vx: v => `${pct(v)} de sus ingresos`, vy: v => `${n1(v)} asalariados cada 100 habitantes`});
+        vx: L.vx, vy: L.vy});
     },
   },
 }, {
@@ -2745,6 +2857,8 @@ const ART_SERIE = [{
     },
   },
 }];
+// lo que acompaña a un gráfico o va en su lugar (html, antes y despues): un texto, o una función que lo arma con el artículo
+const parteDe = (x, a) => typeof x === "function" ? x(a) : x || "";
 ART_SERIE.forEach(a => {
   Object.assign(a, DAT_ART[a.id]);
   if (a.oraciones) a.texto = () => textoSerie(a);
@@ -2765,7 +2879,7 @@ ART_SERIE.forEach(a => {
     (t.sintesis ? `<div class="nota-frase nota-sintesis"><h2>${tr("En síntesis")}</h2><ul>${t.sintesis.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "") +
     `<p>${t.contexto}</p>` + (t.medimos ? `<div class="nota-medimos"><h2>${tr("Qué medimos")}</h2>${t.medimos.map(x => `<p>${x}</p>`).join("")}</div>` : "") +
     t.secciones.map(s => (s.preg ? `<div class="nota-sec"><h2>${s.preg}</h2>` : "") + `<div class="nota-graf"><h${s.preg ? 3 : 2}>${s.tit}</h${s.preg ? 3 : 2}>` +
-      ((typeof s.html === "function" ? s.html(a) : s.html) || (s.antes || "") + `<div class="grafico" data-g="art-${s.g}" data-forma="${s.forma}"${s.alto ? ` style="--alto:${s.alto}"` : ""}></div>` + (s.despues || "")) +
+      (parteDe(s.html, a) || parteDe(s.antes, a) + `<div class="grafico" data-g="art-${s.g}" data-forma="${s.forma}"${s.alto ? ` style="--alto:${s.alto}"` : ""}></div>` + parteDe(s.despues, a)) +
       `<p class="nota-pie-graf">${s.pie}</p></div>` + s.txt.map(p => `<p>${p}</p>`).join("") + (s.preg ? "</div>" : "")).join("") +
     `<div class="nota-fuentes">` + (t.notas ? `<h2>${tr("Fuentes y metodología")}</h2><ol class="nota-notas">${t.notas.map(x => `<li>${x}</li>`).join("")}</ol>` : "") +
     detLimites(t.lim) +

@@ -20,6 +20,8 @@ EN.serie = {
   tambien: (r, antes) => `${fuerza(r) === fuerza(antes) ? "also " : ""}${fuerza(r)}`,
   // las respuestas de respuestaR (datina.js), con las mismas palabras que las tarjetas de Artículos (_RESP en ingles_listas.py), que lo controla la prueba
   respuesta: r => ({strong: "Yes.", moderate: "In part.", weak: "Only slightly.", "nearly nonexistent": "There is no clear pattern."})[fuerza(r)],
+  // la respuesta de una pregunta por "más... donde más...", que con la relación al revés es que no
+  respuestaMas: r => r <= -.2 ? "No: the relationship runs in the opposite direction." : EN.serie.respuesta(r),
   // las regiones al comienzo de una oración ("The Northeast")
   Reg: r => EN.Mayus(EN.reg(r)),
   trend: "The dotted line shows the trend.",

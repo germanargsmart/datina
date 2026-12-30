@@ -95,6 +95,40 @@ export const ESCENARIOS = [
     `Object.assign(X.rs, {total: -.5, primarios: .1, moa: .7}); Object.assign(X.pct, {primarios: 50}); Object.assign(X.cant_ult, {total: 90, primarios: 80, moa: 95, moi: 70, combustibles: 160});`],
   ["las manufacturas industriales, primeras", ["a-exportaciones-dolar"], `const X = R.exportaciones_dolar; ` + res("exportaciones_dolar", {rs_moi_brasil: .1}) + `Object.assign(X.rs, {total: .1, moi: .5}); Object.assign(X.pct, {moi: 50});`],
   ["los combustibles, primeros", ["a-exportaciones-dolar"], `const X = R.exportaciones_dolar; ` + res("exportaciones_dolar", {rs_moi_brasil: .1}) + `Object.assign(X.rs, {total: .05, combustibles: -.6}); Object.assign(X.pct, {combustibles: 50});`],
+  // los de series (tercera tanda)
+  ["la Argentina crece menos y cae más que los demás", ["a-paises-ricos"], `const M = R.maddison; M.cambio_max = 4.2; M.guerra.eu_caida = 3; M.guerra.arg_suba = -4; M.caidas.empatados = 2; M.pasaron.abajo = []; M.al.pasaron = [["Trinidad y Tobago", null, 140]]; ` +
+    `Object.values(M.etapas).forEach(e => { e.argentina = -1; }); M.crisis = M.crisis.map(c => [c[0], c[1], c[1] === 1990 ? -22.8 : -5, null]);`],
+  ["la Argentina crece casi igual que los demás", ["a-paises-ricos"], `const M = R.maddison; M.caidas.empatados = 1; M.pasaron.abajo = ["Venezuela", "Chile"]; M.al.pasaron = [["Chile", 1996, 124]]; ` +
+    `Object.values(M.etapas).forEach((e, i) => { e.argentina = 2; e.europa_occidental = i % 2 ? 2.06 : 2; e.estados_unidos = 2; });`],
+  ...[.5, .3, .1].map(r => [`el empleo de las mujeres y la secundaria, ${r}`, ["a-empleo-mujeres"], `Object.assign(R.empleo_mujeres.sec, {rs: ${r}, sin: ["La Pampa", ${r + .1}]});`]),
+  ["el mismo nombre primero en todas y un cambio entre los varones", ["a-nombres-provincias"], `const cu = R.curiosidades; delete cu.lionel_anio; R.nacimientos.anio_ult = cu.nom_anio - 1; cu.nom_primeros[0][2] = "Bautista"; ` +
+    `T.nombres_top.filter(r => r.codigo_indec !== "00").forEach(r => { if (r.mostrar === cu.varon && r.sexo === "M") r.cantidad = 1e6; if (r.mostrar === cu.nena && r.sexo === "F") r.cantidad = 1e6; }); ` +
+    `T.nombres_top.filter(r => r.codigo_indec === "00" && r.sexo === "F").forEach(r => { r.cantidad *= 3; });`],
+  ["ningún nombre en todas y varios cambios entre los varones", ["a-nombres-provincias"], `const cu = R.curiosidades; cu.lionel_prev = 3000; R.nacimientos.anio_ult = cu.nom_anio; cu.nom_primeros[0][2] = "Bautista"; cu.nom_primeros[3][2] = "Thiago"; ` +
+    `T.nombres_top.filter(r => r.codigo_indec === "02" || r.codigo_indec === "94").forEach((r, i) => { r.mostrar = "Nombre " + i; });`],
+  ["las regalías no son de Neuquén y el petróleo baja", ["a-vaca-muerta"], `const P = R.petroleo; P.reg_top = "Chubut"; P.record = false; P.ytd.pet.var = -3; P.ytd.gas.var = 0; P.reg_n_10 = 1;`],
+  ["el petróleo no convencional ya pesaba", ["a-vaca-muerta"], `(T.petroleo_anual || []).concat(...Object.values(T).filter(t => Array.isArray(t) && t[0] && "pct_pet_nc" in t[0])).forEach(r => { r.pct_pet_nc = Math.max(r.pct_pet_nc, 3); });`],
+  ...[[.8, .3], [.5, -.05], [-.5, -.8]].map(([a, b]) => [`los que nacieron en otra provincia, el alquiler ${a} y el salario ${b}`, ["a-migracion-interna"], `corr("cruces_provincias", "otra_provincia", "alquila", ${a}); corr("cruces_provincias", "otra_provincia", "salario", ${b});`]),
+  ["los que nacieron en otra provincia, menos concentrados", ["a-migracion-interna"], `R.migraciones.censo.otra_bajos[1] = 12; T.cruces_provincias.forEach(r => { r.otra_provincia = Math.min(r.otra_provincia, 45) * (r.region === "Patagonia" ? .4 : 1); });`],
+  ["ninguna provincia votó siempre como el país", ["a-ganador-provincias"], `const E = R.elecciones.filter(e => e.vuelta >= 1); Object.keys(E[0].gan_prov).forEach((c, i) => { const e = E[i % 3 + 4]; e.gan_prov[c] = e.candidatos.find(x => x.c !== e.ganador).c; }); ` +
+    `E.forEach(e => { e.provisorio = false; e.prov_ganador = Math.max(e.prov_ganador, 13); });`],
+  ["una sola provincia votó siempre como el país", ["a-ganador-provincias"], `const E = R.elecciones.filter(e => e.vuelta >= 1), otra = e => e.candidatos.find(x => x.c !== e.ganador).c, cs = Object.keys(E[0].gan_prov); ` +
+    `cs.forEach((c, i) => E.forEach((e, j) => { e.gan_prov[c] = i === 0 || j % 12 !== i % 4 + 3 || i === 2 ? e.ganador : otra(e); })); E.forEach((e, j) => { if (j % 2) e.gan_prov[cs[1]] = otra(e); if (j < 9) e.gan_prov[cs[3]] = e.candidatos.find(x => x.espacio !== "Peronismo").c; }); ` +
+    `E[1].prov_ganador = 8; E[4].prov_ganador = 7;`],
+  ["una provincia siempre con el mismo espacio, que no es el peronismo", ["a-ganador-provincias"], `const E = R.elecciones.filter(e => e.vuelta >= 1); E.forEach(e => { const o = e.candidatos.find(x => x.espacio !== "Peronismo"); o.espacio = "UCR y aliados"; ` +
+    `Object.keys(e.gan_prov).forEach((c, i) => { if (i > 4) e.gan_prov[c] = o.c; }); }); E.filter(e => e.vuelta === 2).forEach(e => { const p = E.find(x => x.anio === e.anio && x.vuelta === 1); p.ganador = e.ganador; });`],
+  ["los aportantes caen, el año está completo y el mínimo sube", ["a-aportantes"], `const J = R.jubilaciones, H = R.haberes; J.mes = null; J.min_anio = 2019; H.meses = 12; H.var_real_min_ad = 12; H.var_real_sal = -5; ` +
+    `const A = T.jubilaciones_aportantes; A[0].aportantes = A.at(-1).aportantes * 1.2; A.at(-1).mes = null; T.haberes_previsionales.at(-1).meses = 12;`],
+  ["los aportantes crecen más que los beneficios", ["a-aportantes"], `const A = T.jubilaciones_aportantes; A[0].aportantes = A.at(-1).aportantes / 3;`],
+  ["los aportantes no cambian", ["a-aportantes"], `const A = T.jubilaciones_aportantes; A[0].aportantes = A.at(-1).aportantes; R.haberes.var_real_min_ad = 0; R.haberes.var_real_jub = 0;`],
+  ["la maternidad adolescente subió en una provincia y las necesidades básicas, .3", ["a-madres-adolescentes"], `const P = T.madres_adolescentes_provincias, k = Object.keys(P[0]).filter(x => /\\d{4}/.test(x)).sort(); P[5][k.at(-1)] = P[5][k[0]] + 2; ` +
+    `const Y = T.nacimientos; Y.at(-2).madres_menores_20 = Y.at(-1).madres_menores_20 - 5; corr("cruces_provincias", "pct_hog_nbi_2022", "madres_adolescentes", .3);`],
+  ...[.5, .1, -.6].map(r => [`las necesidades básicas y la maternidad adolescente, ${r}`, ["a-madres-adolescentes"], `corr("cruces_provincias", "pct_hog_nbi_2022", "madres_adolescentes", ${r});`]),
+  ...[.8, .3, .05, -.5].map(r => [`el peso en el Congreso y los ATN, ${r}`, ["a-peso-voto"], `corr("cruces_provincias", "peso_voto", "atn_hab", ${r});`]),
+  ["ninguna provincia atrasada, sin ATN y con otro año", ["a-coparticipacion"], `const CPA = R.coparticipacion; CPA.atrasadas = {}; R.transferencias.n_atn_ult = 0; CPA.anio_txt = String(CPA.anio); R.fiscal.anio_txt = String(R.fiscal.anio); corr("cruces_provincias", "autonomia_fiscal", "empleo_privado", .3);`],
+  ["dos provincias atrasadas y una sola que subió", ["a-coparticipacion"], `const CPA = R.coparticipacion; CPA.atrasadas = {"Chaco": CPA.anio - 1, "Salta": CPA.anio - 1}; R.transferencias.n_atn_ult = 1; let s = 0; T.coparticipacion_provincias.forEach(r => { if (r.pct_ingresos_ini != null && r.pct_ingresos > r.pct_ingresos_ini && s++) ` +
+    `r.pct_ingresos = r.pct_ingresos_ini - 1; }); corr("cruces_provincias", "autonomia_fiscal", "empleo_privado", -.5);`],
+  ["las transferencias son de otro año que la coparticipación", ["a-coparticipacion"], `const CPA = R.coparticipacion; T.coparticipacion_provincias.forEach(r => { if (r.anio === CPA.anio) r.anio--; }); CPA.anio--; corr("cruces_provincias", "autonomia_fiscal", "empleo_privado", .1);`],
 ];
 // los estados de la calculadora de la canasta (a-canasta-regiones): cada región, una persona sola (con un adulto equivalente justo y con una parte), los doce
 // lugares ocupados, que apagan el botón, y los tres resultados de un ingreso. $ es la caja
@@ -159,7 +193,7 @@ export async function recorrerArticulo(p, base, id, {anchos = [1440, 390], escen
 // es y en son lo que devuelve recorrerArticulo de cada una, soloEs, la expresión con las palabras que solo son castellanas, y nombres, los lugares que se
 // escriben igual. Devuelve los problemas
 const PALABRAS = {es: {dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12},
-  en: {two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9}};
+  en: {two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, twice: 2}};
 // las cifras de un texto, también las escritas en letras. No cuentan el 1 ("una", "primer") ni las palabras de los períodos móviles, que en inglés dicen el
 // primer trimestre y el último ("Q4 2025 through Q3 2026") y en castellano solo el último
 const cifras = (t, idioma) => { const es = idioma === "es";
@@ -168,8 +202,11 @@ const cifras = (t, idioma) => { const es = idioma === "es";
   // (el nombre del indicador de Aprender lleva el grado en inglés y en castellano no)
   // los de series: el rótulo de un trimestre ("2.º trim. 2025" y "Q2 2025"), y lo que en castellano no es una cifra ("la segunda, débil", "en el tercio de trimestres")
   // y los miles cortos ("1.785 mil", que en inglés va entero, "1,785,000")
+  // y los de la tercera tanda: la licencia ("CC BY 4.0"), los números de los cuadros del censo ("cuadros 2.1 a 2.24"), el rótulo de la segunda vuelta ("2015 (2.ª vuelta)", que
+  // en inglés es "runoff") y los departamentos con un número en el nombre
+  t = t.replace(/CC BY 4\.0|(?:cuadros|tables) 2\.1 (?:a|to) 2\.24|\(2\.ª vuelta\)|Tres (?:de Febrero|Arroyos|Lomas)/g, " ");
   if (es) t = t.replace(/[1-4]\.(?:er|º) trim\.|\bde (?:-|menos )1 a 1\b/g, " ").replace(/(\d{1,3}(?:\.\d{3})*) mil(?!\p{L}| mill)/gu, "$1.000");
-  else t = t.replace(/-US\$/g, "US$-").replace(/\bsold US\$(?=[\d,]+ million more than they bought)/g, "US$-").replace(/\b(?:second|third|fourth) quarter(?= of \d{4})|\bfrom -1 to 1\b|Updated every six months/g, " ").replace(/\bthe second, (?=strong|moderate|weak|nearly)|\bthe third (?=of quarters|when it was|with the highest)|\b(?:middle|expensive) third\b/g, " ");
+  else t = t.replace(/(?<![\d.,])(\d{1,3}(?:,\d{3})*)(?: thousand|K(?!\p{L}))/gu, "$1,000").replace(/-US\$/g, "US$-").replace(/\bsold US\$(?=[\d,]+ million more than they bought)/g, "US$-").replace(/\b(?:second|third|fourth) quarter(?= of (?:\d{4}|that year))|\bfrom -1 to 1\b|Updated every six months/g, " ").replace(/\bthe second, (?=strong|moderate|weak|nearly)|\bthe third (?=of quarters|when it was|with the highest)|\b(?:middle|expensive) third\b/g, " ");
   if (!es) { t = t.replace(/\ba third\b|6th-grade math \(Aprender\)/g, " ");
     // "the third-lowest" de 24 es la 22.ª con más
     const total = +(t.match(/^Of the (\d+) .* furthest from/) || [])[1]; if (total) t = t.replace(/the (?:(\d+)\w\w-|(\w+)-)?lowest/g, (m, a, b) => ` ${total + 1 - (+a || PALABRAS.en[b] || 1)} `); }
@@ -177,13 +214,14 @@ const cifras = (t, idioma) => { const es = idioma === "es";
   for (const w of t.toLowerCase().match(/\p{L}+/gu) || []) if (PALABRAS[idioma][w]) n.push(PALABRAS[idioma][w]);
   return n.filter(x => x !== 1).sort((x, y) => x - y).join(" "); };
 export function paridad(id, es, en, {soloEs, nombres = []}) {
-  const mal = [], largos = [...nombres].sort((a, b) => b.length - a.length), sin = s => largos.reduce((t, l) => t.split(l).join(" "), s);
+  const mal = [], largos = [...nombres].sort((a, b) => b.length - a.length), sin = s => largos.reduce((t, l) => t.split(l).join(" "), s.replace(/\u00a0/g, " "));
   const texto = h => h.replace(/<br>/g, " | ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
   for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) {
     const a = es[k], b = en[k], di = t => mal.push(`${id} (${k}): ${t}`);
     if (!a?.textos || !b?.textos) { di("no se pudo leer en los dos idiomas"); continue; }
     a.errores.forEach(e => di(`error en castellano: ${e.slice(0, 200)}`)); b.errores.forEach(e => di(`error en inglés: ${e.slice(0, 200)}`));
-    if (/undefined|NaN|null|\[object/.test(b.textos.join(" "))) di(`un dato sin completar: «${b.textos.find(t => /undefined|NaN|null|\[object/.test(t)).slice(0, 160)}»`);
+    // ("null votes" son los votos nulos)
+    const vacio = t => /undefined|NaN|null(?! votes)|\[object/.test(t), sinDato = b.textos.find(vacio); if (sinDato) di(`un dato sin completar: «${sinDato.slice(0, 160)}»`);
     const pares = [["párrafos", a.parrafos, b.parrafos], ["etiquetas y opciones", a.etiquetas, b.etiquetas]];
     for (const g of new Set([...Object.keys(a.graficos), ...Object.keys(b.graficos)])) {
       const x = a.graficos[g], y = b.graficos[g];
