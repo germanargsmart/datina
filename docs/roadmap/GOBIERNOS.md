@@ -83,4 +83,4 @@ El autor vio la página el 23 de diciembre de 2026 y las dejó como estaban ("De
 3. La fila de Federico Pinedo (10 de diciembre de 2015, doce horas).
 4. "Golpe de Estado" y "dictadura" con el mismo criterio para 1930, 1943, 1955, 1966 y 1976.
 
-La edición en inglés no incluye esta página: por ahora existe solo en castellano, aunque cuelgue de un tema que sí tiene inglés. Los nombres del menú sí están traducidos.
+Desde el 29 de diciembre de 2026 está también en inglés (`sitio/en/gobiernos.html`), con el mismo `gobiernos.json`. Un texto nuevo o cambiado en los datos frena el armado hasta que tenga su inglés en `"datos"` de `scripts/en/textos.json`. Cómo está hecho: `INGLES.md`.

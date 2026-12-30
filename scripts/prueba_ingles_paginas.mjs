@@ -22,6 +22,7 @@ import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 import { HERRAMIENTAS_ENCUESTAS, recorrerEncuestas } from "./recorrido_encuestas.mjs";
+import { HERRAMIENTAS_TABLERO, IGUAL_TABLERO, recorrerTablero } from "./recorrido_tableros.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TEXTOS = JSON.parse(readFileSync(fileURLToPath(new URL("./en/textos.json", import.meta.url)), "utf8"));
@@ -329,6 +330,15 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
       .replace(/5 to 7 on a scale of 1 to 7\) that/, "5 to 7 of 7) that");
     if (!(await p.eval(`document.getElementById("${enc}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
     if (estados.length < 300) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);
+    for (const {k, textos} of estados) { textos.forEach(t => vistos.add(t.normalize("NFC"))); cifras[k] = {clave: "", graf: [], tabla: textos.map(igual)}; }
+  }
+  // Migración interna e Historia de los gobiernos (29 de diciembre de 2026): cada vista, jurisdicción, flujo y departamento, y cada época y gobierno con
+  // sus pestañas y sus detalles, con las cifras de cada estado. IGUAL_TABLERO: lo que cada idioma escribe distinto y vale lo mismo
+  const tab = HERRAMIENTAS_TABLERO[url.split("?")[0].split("/").pop()];
+  if (tab && completo !== "sin-cifras") {
+    const estados = await recorrerTablero(p, tab), igual = IGUAL_TABLERO[tab][idioma] || (t => t);
+    if (!(await p.eval(`document.getElementById("${tab}-falla").hidden`))) errores.push("la herramienta muestra su aviso de falla");
+    if (estados.length < 1000) errores.push(`el recorrido dio ${estados.length} estados: la herramienta no se armó entera`);
     for (const {k, textos} of estados) { textos.forEach(t => vistos.add(t.normalize("NFC"))); cifras[k] = {clave: "", graf: [], tabla: textos.map(igual)}; }
   }
   // Consultas con IA: la pregunta del enlace y el aviso de una pregunta corta (sin mandar nada). Las respuestas y los errores, en prueba_consulta_ia_pagina.mjs
@@ -649,6 +659,25 @@ for (const pid of PAGS) {
     ["Latinobarómetro", "LAPOP", "Pew", "CONICET", "CEIL-CONICET", "V-Dem", "AMBA", "AMBA:", "Pew Research Center", "V-Dem (CSV)", "CEIL-CONICET (CSV)", "Sociedad y Religión"].forEach(x => lugares.add(x));
     JSON.parse(readFileSync(join(SITIO, "datos", `${pid.replace(/-/g, "_").replace("mapa_de", "mapa")}.json`), "utf8")).notas.forEach(n => n.citas.forEach(([c]) => lugares.add(c.normalize("NFC"))));
   }
+  // las otras herramientas: los nombres de las personas y lo que "datos" de textos.json deja igual, y las jurisdicciones abreviadas del mapa
+  if (pid in HERRAMIENTAS_TABLERO) {
+    Object.entries(TEXTOS.datos).forEach(([k, v]) => k === v && k.length > 2 && lugares.add(k.normalize("NFC")));
+    // los jueces de cada Corte, que ingles.py no manda a traducir, y dos apellidos que se parecen a una palabra en castellano
+    if (pid === "gobiernos") { ["De Riz", "O'Donnell"].forEach(x => lugares.add(x));
+      Object.values(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")).g).forEach(g => (g.est?.cor?.j || []).forEach(([n]) => lugares.add(n.normalize("NFC")))); }
+    if (pid === "migracion-interna") ["Sgo. del Estero", "T. del Fuego", "partidos", "comunas"].forEach(x => lugares.add(x));
+  }
+  // Gobiernos: los nombres propios dentro de una oración ("Benito María de la Mata Linares", "Río de la Plata", "La Nación"), los términos que quedan en
+  // castellano con su explicación al lado y las direcciones de las fuentes. Una frase en castellano no se tapa: sus otras palabras quedan a la vista
+  const PROPIO = /\p{Lu}[\p{L}.]*(?: (?:de|del|la|las|los|el|y))+ \p{Lu}[\p{L}.]*|(?<!\p{L})(?:El|La|Las|Los) \p{Lu}\p{L}+|\p{Lu}\p{L}*ñ\p{L}*|de facto|“suma del poder público|“?[Pp]liego de providencia|“juicio de residencia|mariscal de campo|salario mínimo, vital y móvil|“ley de lemas|17 de Octubre|“Las ideas políticas|“Breve historia de la Argentina/gu;
+  const sinPropios = s => { if (pid !== "gobiernos") return s; let t = s.replace(/\u00a0/g, " "), a; do { a = t; t = t.replace(PROPIO, "X"); } while (t !== a); return t; };
+  // y ningún texto castellano de gobiernos.json que tenga su inglés puede quedar dentro de una frase, salvo los que el inglés cita ("Cordobazo, the
+  // uprising in Córdoba") y los de una sola palabra, que pueden ser parte de un nombre propio ("Casa de Gobierno"): agarra lo que PROPIO deja pasar ("Batalla de Caseros")
+  const SIN_TRADUCIR = new Map(); if (pid === "gobiernos") (function mira(o) {
+    if (typeof o === "string") { const en = TEXTOS.datos[o]; if (en && o.includes(" ") && !en.includes(o)) SIN_TRADUCIR.set(o, new RegExp(`(?<!\\p{L})${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u")); }
+    else if (o && typeof o === "object") Object.values(o).forEach(mira); })(JSON.parse(readFileSync(join(SITIO, "datos", "gobiernos.json"), "utf8")));
+  const sinTraducir = s => { const t = s.replace(/\u00a0/g, " "); for (const [k, re] of SIN_TRADUCIR) if (t.includes(k) && re.test(t)) return k; return null; };
+  const esDireccion = s => pid === "gobiernos" && /^[\w-]+(\.[\w-]+)+\//.test(s);
   // el Catálogo: los nombres de los archivos, y los de un registro y una revista que van en castellano dentro de su fuente
   if (pid === "catalogo") { JSON.parse(readFileSync(join(SITIO, "datos", "catalogo.json"), "utf8")).tablas.forEach(t => lugares.add(`${t.tabla}.csv`));
     ["Registro de las Personas", "Notas de Población", "¿Cómo Votó?", "Consejo del Salario", "calendario_indec", "elecciones_oficiales_totales", "Juntos por el Cambio", "Otros servicios (confidencial)", "Sin país informado", "en_duda", "BAS (British Antarctic Survey)",
@@ -688,7 +717,10 @@ for (const pid of PAGS) {
   for (const r of [en, enProv]) {
     r.errores.forEach(e => problemas.push(`${pid}: ${e.slice(0, 300)}`));
     r.rotos.forEach(x => problemas.push(`${pid}: enlace a un archivo que no existe: ${x}`));
-    for (const s of r.vistos) {
+    for (const v of r.vistos) {
+      if (esDireccion(v)) continue;
+      const falta = sinTraducir(v); if (falta) { problemas.push(`${pid}: quedó un texto de los datos en castellano («${falta.slice(0, 80)}»): «${v.slice(0, 120)}»`); continue; }
+      const s = es.vistos.has(v) ? v : sinPropios(v);
       if (es.vistos.has(s) && quedan(s).length) problemas.push(`${pid}: igual que en castellano: «${s.slice(0, 120)}»`);
       else if (!esLugar(s) && !HISTORIA.has(sinDuro(s)) && ES_SOLO.test(sinLugares(s))) { const sl = sinLugares(s), i = sl.search(ES_SOLO);
         problemas.push(`${pid}: parece castellano («…${sl.slice(Math.max(0, i - 40), i + 20)}…»): «${s.slice(0, 120)}»`); }

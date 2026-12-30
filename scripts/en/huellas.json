@@ -846,5 +846,11 @@
   "mapa-de-creencias": {
     "programa.encuestas": "de819f21",
     "programa.creencias": "daf2a87a"
+  },
+  "migracion-interna": {
+    "programa.mudanzas": "178f06a2"
+  },
+  "gobiernos": {
+    "programa.gobiernos": "6bc844f8"
   }
 }

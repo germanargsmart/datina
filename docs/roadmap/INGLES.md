@@ -471,7 +471,17 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **Las pruebas**: `prueba_ingles.py` rompe a propósito cada control nuevo en las dos páginas. `prueba_ingles_paginas.mjs` recorre con `scripts/recorrido_encuestas.mjs` cada vista, pregunta, encuesta, período, punto y año, y la tabla, y compara las cifras de cada estado con el castellano. `prueba_fallas.mjs` tiene cinco casos en inglés de cada una.
 - El agente `editor-ingles` revisó unos 260 textos y marcó 34 puntos (`docs/roadmap/ingles/revision_editor_28.md`).
 
-**Cómo se pasa la próxima herramienta** (Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa):
+**Gobiernos y Migración interna (29 de diciembre de 2026, rama `claude/ingles-gobiernos`)**: `sitio/en/gobiernos` y `migracion-interna`, enteras en inglés, con el mismo mecanismo. El castellano no cambia: se compararon los textos y los nombres accesibles de unos 1.100 estados de Gobiernos y 1.990 de Migración interna, en 1440 y 390 píxeles.
+
+- **Gobiernos** es casi todo datos: 1.543 textos de `gobiernos.json` (épocas, biografías, cómo gobernó cada uno, sus hechos y los créditos de los retratos), que están en `"datos"` de `textos.json`. La página en inglés pide el mismo archivo y baja además su diccionario, `sitio/en/partes/gobiernos.js`: unos 350 KB sin comprimir y unos 100 KB comprimidos, porque lleva cada texto en los dos idiomas.
+- **Los nombres**: los partidos y las alianzas van en castellano, con una aclaración corta la primera vez de cada época. Los cargos y las instituciones, en inglés, con su explicación entre paréntesis si hace falta.
+- **Las fechas**: "27/10/1777" sale "Oct. 27, 1777", y "1976 a 1983", "1976–1983". Un patrón de `"datos_patrones"` o `"comun_patrones"` con `[[$1]]` da la fecha en inglés.
+- **Migración interna** no tiene textos en sus datos, salvo los nombres. Las provincias salen de los del sitio y los departamentos quedan como son. "Partidos" y "comunas" también.
+- **Donde el castellano dice algo que sus propios datos desmienten**, el inglés dice lo que muestran los datos. La lista, en `docs/roadmap/ingles/revision_editor_29.md`.
+- **Las pruebas**: `scripts/recorrido_tableros.mjs` recorre las dos páginas (cada época, gobierno y pestaña, y cada provincia, par, medida y tabla). `prueba_ingles_paginas.mjs` compara las cifras de cada estado con el castellano, con los meses y las cantidades en letras pasados a números, así que ve también una fecha mal traducida. `prueba_fallas.mjs` tiene cuatro casos de Migración interna y dos de Gobiernos en inglés.
+- El agente `editor-ingles` revisó unos 1.600 textos (`docs/roadmap/ingles/revision_editor_29.md`).
+
+**Cómo se pasa la próxima herramienta** (Rutas comerciales y Elecciones por mesa):
 
 1. Antes de tocar nada, guardar lo que muestra la página castellana en todos sus estados, para comparar después. El recorrido queda en un archivo como `scripts/recorrido_encuestas.mjs`, que después usa la prueba.
 2. En su programa, juntar todos los textos en `const ES = {...}`, y debajo la línea de `H` de `scripts/salud.js`. Usar `TX.` donde había un texto, `dato()` donde se muestra uno de los datos y `RAIZ + "datos/..."` en cada pedido. El programa tiene que pedir sus textos antes de buscar su lugar en la página. Comparar: el castellano tiene que dar 0 diferencias.
@@ -483,7 +493,7 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 **El Explorador de relaciones, sin empezar**: es más texto distinto que las otras tres páginas juntas y pide otro mecanismo.
 
 - **El tamaño**: 255 descripciones de archivos (3.107 palabras), 84 nombres de organismos (503), 46 "depende de" (229) y unos 100 textos de la interfaz: unas 4.000 palabras nuevas. Las preguntas y las fuentes de las fichas ya están en inglés, y los nombres de 81 organismos salen de `"organismos"`.
-- **El mecanismo**: la página no usa `datina.js` ni `nucleo.js`, no pasa por el armado del inglés y pide sola `datos/relaciones.json` (559 puntos y 710 uniones). Hace falta que `ingles.py` arme páginas con programa propio, que su código tome los textos de un objeto con el inglés al lado (como `scripts/consulta_ia.js` desde esta tanda) y un `sitio/en/datos/relaciones.json` con las descripciones en inglés, que frene si falta una. Es la única así: Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa cargan `datina.js`, ya pasan por el armado común y usan el mecanismo de Salud democrática y Mapa de creencias (arriba). Orden: primero esas cuatro y al final el Explorador. Solo `relaciones.json` justifica una copia.
+- **El mecanismo**: la página no usa `datina.js` ni `nucleo.js`, no pasa por el armado del inglés y pide sola `datos/relaciones.json` (559 puntos y 710 uniones). Hace falta que `ingles.py` arme páginas con programa propio, que su código tome los textos de un objeto con el inglés al lado (como `scripts/consulta_ia.js` desde esta tanda) y un `sitio/en/datos/relaciones.json` con las descripciones en inglés, que frene si falta una. Es la única así: Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa cargan `datina.js`, ya pasan por el armado común y usan el mecanismo de Salud democrática y Mapa de creencias (arriba). Orden: primero esas cuatro (Gobiernos y Migración interna ya están) y al final el Explorador. Solo `relaciones.json` justifica una copia.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
