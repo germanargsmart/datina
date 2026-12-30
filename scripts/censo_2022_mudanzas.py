@@ -5,7 +5,7 @@ Tres cuadros del Censo 2022 del INDEC, en censo.gob.ar (descarga aprobada por el
   jurisdicción donde vivían cinco años antes. Es una tabla de 24 por 24, con dos filas más: "En otro país" y "Provincia ignorada" (vivían en otra
   provincia y no dijeron cuál: el cuadro 4 de cada provincia lo confirma, su "otra provincia" es la suma de las otras 23 y de la ignorada).
 - El cuadro 4 de migraciones de cada provincia: lo mismo por departamento, sin decir de qué provincia.
-- El cuadro 1 de estructura de cada provincia: la población de 2010 y de 2022 por departamento. Dos departamentos se crearon entre los dos censos:
+- El cuadro 1 de estructura de cada provincia: la población de 2010 y de 2022 por departamento. Dos departamentos no vienen aparte en 2010:
   Lezama (en 2010, parte de Chascomús) y Tolhuin (parte de Río Grande). Se guardan sueltos y quien los usa los suma, como hace el INDEC.
 Como el censo no cambia, se corre una sola vez y guarda en datos/manual/censo2022_mudanzas_matriz.csv y censo2022_mudanzas_departamentos.csv, siempre
 cantidades. El script frena si la tabla no suma por fila o por columna, si un cuadro provincial no coincide con ella o si un departamento queda sin datos.
