@@ -529,6 +529,8 @@ const SIGLAS = new Set(["Datina", "Dat", "i", "na", "INDEC", "EPH", "SIPA", "ANS
   "Yerba", "mate",
   // las unidades de energía se escriben igual en los dos idiomas
   "kWh", "GWh", "MW",
+  // la respuesta de una celda ("En el mapa: no") se escribe igual
+  "no",
   // y los kilos (Curiosidades)
   "kg",
   // los metros cuadrados por habitante de las áreas protegidas (Naturaleza)
@@ -561,7 +563,12 @@ const PROPIOS = ["¿Cómo Votó?", "Carmen de Patagones", "TAC, Belgrano", "pres
   "Rio de Janeiro", "Los Angeles", "Las Leonas", "Liga Profesional de Fútbol", "Trofeo de Campeones", "Campeones de Primera",
   "todos-los-festejos-y-datos",
   // Trabajo: el régimen simplificado de los pequeños contribuyentes, explicado en el texto y en la nota de su ficha (12 de diciembre de 2026)
-  "Monotributo"];
+  "Monotributo",
+  // Sector privado: los yacimientos, las áreas, las plantas y las localidades de las grandes empresas, con su inglés al lado ("El Corcobo
+  // field", 29 de diciembre de 2026)
+  "La Campagnola", "Pampa del Castillo", "El Trébol", "El Corcobo", "Agua del Cajón", "El Trapial", "El Mangrullo", "Cruz de Lorena",
+  "Fortín de Piedra", "Bajada del Palo Oeste", "Señal Picada", "Los Caldenes", "El Esteco", "Cañadón de la Escondida-Las Heras", "Los Juríes",
+  "Río Cullen", "Cañadón Alfa"];
 const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?!\p{L})|[¿¡ñÑ]|ciones?(?!\p{L})|(?<!\p{L})(fuerte|moderada|débil|casi nula)(?!\p{L})/iu;
 const problemas = [];
 // los artículos, con su propio servidor (cambia los datos de cada escenario)
@@ -614,10 +621,18 @@ for (const pid of PAGS) {
   // en el perfil de provincia, las capitales y los nombres, las localidades y los domicilios de sus escuelas y hospitales (CABA en ?prov=02)
   if (pid === "provincia" || pid.startsWith("provincia-")) {
     filasCsv(readFileSync(join(SITIO, "datos", "capitales.csv"), "utf8")).slice(1).forEach(f => f[2] && lugares.add(f[2].normalize("NFC")));
+    // y las grandes empresas de la provincia, con el lugar de su establecimiento (29 de diciembre de 2026)
+    const [cabG, ...filasG] = filasCsv(readFileSync(join(SITIO, "datos", "grandes_empresas.csv"), "utf8"));
+    filasG.forEach(f => ["empresa", "lugar"].forEach(c => { const v = f[cabG.indexOf(c)]; if (v && !(v in TEXTOS.valores)) lugares.add(v.normalize("NFC")); }));
     const cod = (html.match(/<body[^>]*data-prov="(\d\d)"/) || [, "02"])[1];
     const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", "establecimientos", `${cod}.csv`), "utf8"));
     const cols = ["nombre", "loc", "dom"].map(c => cab.indexOf(c));
     filas.forEach(f => cols.forEach(i => f[i] && lugares.add(f[i].normalize("NFC"))));
+  }
+  // quién lidera en cada provincia: los nombres de las empresas, los bancos y las marcas
+  if (pid === "empresas" || pid === "provincia" || pid.startsWith("provincia-")) {
+    const [cabL, ...filasL] = filasCsv(readFileSync(join(SITIO, "datos", "empresas_lideres.csv"), "utf8"));
+    filasL.forEach(f => f[cabL.indexOf("puesto")] && lugares.add(f[cabL.indexOf("empresa")].normalize("NFC")));
   }
   // y los nombres de los departamentos del mapa (departamentos.topo.json: "1° de Mayo", "Antártida Argentina")
   if (pid === "provincia" || pid.startsWith("provincia-") || ["departamentos", "a-empleo-mujeres", "a-migracion-interna"].includes(pid)) {

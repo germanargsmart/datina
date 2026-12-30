@@ -170,7 +170,7 @@ return {
 };
 })(),
 ...(() => {
-const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades;
+const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades, GEM = R.grandes_empresas, LA = R.empresas_lideres.autos;
 return {
 "f-empresas": [n0(EMR.total), `employers nationwide in ${per(EMR.mes)} (${n1(EMR.pais_1000)} per 1,000 residents), ` +
 `counting each company or other entity with staff only once`, `nationwide, ${n1(EMR.pais_1000)} per 1,000 residents`],
@@ -180,6 +180,10 @@ return {
 `${n0(EM.ci)} closed`],
 "f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
 `new business corporations per 100,000 residents, ${SOC.anio}`],
+"f-grandes-empresas": [n0(GEM.grupos[0][1]), `of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, the group found in the most jurisdictions on the list Datina reviewed in ${per(GEM.revisado)}`,
+`of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, ${per(GEM.revisado)}`],
+"f-empresas-lideres": [n0(LA.primeras[0][1]), `of the 24 jurisdictions have ${LA.primeras[0][0]} as the brand with the most new car registrations, ${per(LA.desde)} through ${per(LA.hasta)}`,
+`of the 24 jurisdictions have ${LA.primeras[0][0]} as the top brand for new cars, ${per(LA.desde)} through ${per(LA.hasta)}`],
 };
 })(),
 ...(() => {
@@ -493,7 +497,11 @@ return {
 `a year in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
 "f-vino": [n0(cu.vino_v), `million liters of wine were sold in Argentina in ${cu.vino_anio}`,
 `million liters in ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}`],
-"f-yerba": [n1(cu.yerba_v), `million kilograms of yerba mate, the leaves brewed to make a drink called mate, were shipped by mills in ${cu.yerba_anio}`, `million kilograms in ${cu.yerba_anio}, nationwide`],
+"f-yerba": [n1(CY.razon), `kilograms of yerba mate, the leaves brewed to make a drink called mate, were consumed for every kilogram of coffee in ${CY.anio}`, `kilograms of yerba mate for every kilogram of coffee, in ${CY.anio}`],
+"f-origen-cafe-yerba": [`${CY.misiones}%`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`],
+"f-yerba-exportacion": [n1(CY.exp), `million kilograms of yerba mate were exported in ${CY.anio}`, `million kilograms exported in ${CY.anio}`],
+"f-yerba-paises": [`${n1(CY.uy_hab)} kg`, `of yerba mate per person per year were consumed in Uruguay, the average for ${CY.p1_ini} through ${CY.anio}. In Argentina, ${n1(CY.ar_hab)} kg`,
+`per person per year in Uruguay, compared with ${n1(CY.ar_hab)} kg in Argentina`],
 }; })(),
 };
 });
@@ -754,6 +762,7 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-clima": "Difference between the mean annual temperature and the 1991–2020 average, °C",
 "f-carne": "Beef per resident, kilograms a year",
 "f-vino": "Wine sold in Argentina, million liters a year",
-"f-yerba": "Yerba mate shipped by mills, million kilograms a year",
+"f-yerba": "Yerba mate per person, kilograms a year",
+"f-yerba-exportacion": "Yerba mate exports, million kilograms a year",
 }));
 })();

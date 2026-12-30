@@ -653,12 +653,16 @@
         "f-empresas",
         "f-empresas-tamano",
         "f-dinamica-empresas",
-        "f-sociedades"
+        "f-sociedades",
+        "f-grandes-empresas",
+        "f-empresas-lideres"
       ],
       "resumen": [
         "empresas",
         "empleadores",
-        "sociedades"
+        "sociedades",
+        "grandes_empresas",
+        "empresas_lideres"
       ],
       "js": [
         "LEAD.empresas-tamano",
@@ -1486,19 +1490,23 @@
     },
     "curiosidades": {
       "titulo": "Odd facts",
-      "titulo_google": "Baby names, beef, wine and yerba mate in Argentina | Datina",
-      "descripcion": "Odd facts: What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume? Every figure comes with its source, its period and a downloadable table.",
+      "titulo_google": "Baby names, beef, yerba mate and coffee in Argentina | Datina",
+      "descripcion": "Odd facts: What names do Argentines give their babies, how much beef and wine do they consume, and do they consume more coffee or yerba mate? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-nombres",
         "f-carne",
         "f-vino",
         "f-yerba",
-        "f-precio-consumo"
+        "f-precio-consumo",
+        "f-origen-cafe-yerba",
+        "f-yerba-exportacion",
+        "f-yerba-paises"
       ],
       "resumen": [
         "curiosidades",
         "precio_consumo",
-        "ytd"
+        "ytd",
+        "cafe_yerba"
       ],
       "js": [
         "LEAD.precio-consumo",
@@ -1506,6 +1514,9 @@
         "TX.carne",
         "TX.vino",
         "TX.yerba",
+        "TX.origen-cafe-yerba",
+        "TX.yerba-exportacion",
+        "TX.yerba-paises",
         "juego.puntos",
         "juego.anios",
         "juego.kilos",
@@ -1558,8 +1569,8 @@
           "What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?"
         ],
         [
-          "9f38eb6d",
-          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident and how much wine and yerba mate, the dried leaves brewed to make a drink called mate, reach the market. Glaciers and temperature are on the Nature and environment page."
+          "75a2ad12",
+          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident, how much wine is sold, whether people consume more coffee or yerba mate (the dried leaves brewed to make a drink called mate), and where both come from. Glaciers and temperature are on the Nature and environment page."
         ],
         [
           "a77c591d",
@@ -1584,6 +1595,10 @@
         [
           "984ea9f5",
           "Five figures about Argentina. Move each slider to your answer and press \"Show the figure.\""
+        ],
+        [
+          "91fb64a0",
+          "Yerba mate and coffee"
         ]
       ],
       "partes_en": [
@@ -5060,10 +5075,16 @@
     "CLAVE.f-carne",
     "CLAVE.f-vino",
     "CLAVE.f-yerba",
+    "CLAVE.f-origen-cafe-yerba",
+    "CLAVE.f-yerba-exportacion",
+    "CLAVE.f-yerba-paises",
     "EXTRA.x-nombres-prov",
     "SERIE_CIFRA.f-carne",
     "SERIE_CIFRA.f-vino",
-    "SERIE_CIFRA.f-yerba"
+    "SERIE_CIFRA.f-yerba",
+    "SERIE_CIFRA.f-yerba-exportacion",
+    "CLAVE.f-grandes-empresas",
+    "CLAVE.f-empresas-lideres"
   ],
   "articulos": {
     "a-alquiler-pobreza": [
@@ -5619,6 +5640,14 @@
     [
       "49b3d14c",
       "Catholics, people with no religion, evangelicals, trust in the Church and importance of religion in the Buenos Aires metropolitan area (AMBA), the Center, the North and the South, by period, in three surveys"
+    ],
+    [
+      "72473fff",
+      "Yerba mate is what mills ship to the domestic market, and coffee is imports minus exports, including coffee-based preparations. This is not exactly what people drink: some of it may be stored from one year to the next."
+    ],
+    [
+      "1a37ec54",
+      "Countries are not all measured the same way (column como_se_mide), and some do not have all three years (column anios). There is no official total for Brazil or Paraguay: this is not a world ranking."
     ]
   ],
   "organismos": {
@@ -6423,7 +6452,8 @@
     "Artículo (en inglés)": "Article",
     "Leer el artículo (en inglés)": "Read the article",
     "Anterior (en castellano)": "Previous. In Spanish.",
-    "Siguiente (en castellano)": "Next. In Spanish."
+    "Siguiente (en castellano)": "Next. In Spanish.",
+    "Grandes empresas": "Large companies"
   },
   "ui": {
     "Medida": "Measure",
@@ -6646,7 +6676,8 @@
     "Fuentes": "Sources",
     "Fuentes y metodología": "Sources and methods",
     "Límites de estos datos": "Limits of this data",
-    "No se pudo armar este artículo. Probá recargar la página.": "This article could not be loaded. Try reloading the page."
+    "No se pudo armar este artículo. Probá recargar la página.": "This article could not be loaded. Try reloading the page.",
+    "Rubro": "Sector"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -7644,7 +7675,27 @@
     "alcance": "Scope",
     "corte": "As of",
     "url": "Link",
-    "día": "Day"
+    "día": "Day",
+    "yerba_kg_por_habitante": "Yerba mate, kg per person",
+    "cafe_kg_por_habitante": "Coffee, kg per person",
+    "yerba_por_kg_de_cafe": "Kilograms of yerba mate per kilogram of coffee",
+    "yerba_millones_kg": "Yerba mate, millions of kg",
+    "cafe_millones_kg": "Coffee, millions of kg",
+    "kg_por_habitante": "Kilograms per person",
+    "como_se_mide": "How it is measured",
+    "actividad": "What it does there",
+    "lugar": "Place",
+    "en_el_mapa": "Named on the map",
+    "hecho": "Halt, cutback or closure",
+    "hecho_fecha": "Date reported",
+    "hecho_fuente": "Source of the report",
+    "fuente_fecha": "Source date",
+    "senal_fuente": "Latest source showing it still operates",
+    "senal_fecha": "Date of that source",
+    "primera_en": "Largest share of",
+    "primera_pct": "Share (%)",
+    "primera_anio": "Year of the share",
+    "primera_fuente": "Source of the share"
   },
   "columnas_ficha": {
     "_": "El nombre de una columna en la tabla de una ficha, cuando no es el de \"columnas\".",
@@ -8432,6 +8483,25 @@
     },
     "a-ganador-provincias": {
       "como_el_país": "Rounds matching the national result"
+    },
+    "f-origen-cafe-yerba": {
+      "producto": "Product",
+      "lugar": "Department or country",
+      "toneladas": "Metric tons"
+    },
+    "f-yerba-exportacion": {
+      "millones_kg": "Exports, millions of kg"
+    },
+    "f-yerba-paises": {
+      "millones_kg": "Total, millions of kg",
+      "anios": "Years averaged"
+    },
+    "f-grandes-empresas": {
+      "industria": "Industry"
+    },
+    "f-empresas-lideres": {
+      "cantidad": "Quantity",
+      "empresa_en_la_fuente": "Name in the source"
     }
   },
   "tal_cual": {
@@ -8593,6 +8663,22 @@
     ],
     "a-ganador-provincias": [
       "^\\d{4}_"
+    ],
+    "f-origen-cafe-yerba": [
+      "lugar"
+    ],
+    "f-grandes-empresas": [
+      "empresa",
+      "grupo",
+      "lugar",
+      "fuente",
+      "senal_fuente",
+      "hecho_fuente",
+      "primera_fuente"
+    ],
+    "f-empresas-lideres": [
+      "empresa",
+      "empresa_en_la_fuente"
     ]
   },
   "leyes": {
@@ -10495,7 +10581,191 @@
     "muertes de menores de 1 año cada 1.000 nacidos vivos, promedio 3 años": "deaths of children under 1 per 1,000 live births, three-year average",
     "Confirmación de Agustín Pedro Justo, con acuerdo del Senado, en 1932": "Kept in office by Agustín Pedro Justo, with the Senate's consent, in 1932",
     "Confirmación de Juan Domingo Perón, con acuerdo del Senado, en 1946": "Kept in office by Juan Domingo Perón, with the Senate's consent, in 1946",
-    "Confirmación de Arturo Frondizi, con acuerdo del Senado, en 1958": "Kept in office by Arturo Frondizi, with the Senate's consent, in 1958"
+    "Confirmación de Arturo Frondizi, con acuerdo del Senado, en 1958": "Kept in office by Arturo Frondizi, with the Senate's consent, in 1958",
+    "Yerba": "Yerba mate",
+    "Café": "Coffee",
+    "Reservado": "Confidential",
+    "Etiopía": "Ethiopia",
+    "Tanzania": "Tanzania",
+    "Kenia": "Kenya",
+    "Ruanda": "Rwanda",
+    "Salida de molino al mercado interno": "Mill shipments to the domestic market",
+    "Solo lo que le vendió la Argentina": "Only what Argentina sold to it",
+    "Importado menos exportado": "Imports minus exports",
+    "Centrales térmicas": "Thermal power plants",
+    "Planta de gaseosas": "Soft drink bottling plant",
+    "Terminal de contenedores": "Container terminal",
+    "Central térmica": "Thermal power plant",
+    "Fábrica de tubos de acero sin costura": "Seamless steel pipe mill",
+    "Fábrica de camionetas": "Pickup factory",
+    "Refinería de petróleo": "Oil refinery",
+    "Fábricas de golosinas y otros alimentos": "Factories making candy and other foods",
+    "Fábrica de medicamentos": "Pharmaceutical plant",
+    "Fábrica de la camioneta Ranger": "Ranger pickup factory",
+    "Fábrica de cemento": "Cement plant",
+    "Fábrica de lácteos": "Dairy plant",
+    "Fábrica de papas congeladas": "Frozen potato factory",
+    "Fábrica de papas fritas y snacks": "Potato chip and snack factory",
+    "Fábrica de urea y fertilizantes": "Urea and fertilizer plant",
+    "Fábrica de cerveza": "Brewery",
+    "Fábrica de chapas y aceros planos": "Flat steel mill",
+    "Fábrica de golosinas": "Candy factory",
+    "Fábrica de golosinas y molienda de maíz": "Candy factory and corn mill",
+    "Fábrica de cemento, morteros y aditivos": "Cement, mortar and additives plant",
+    "Fábrica de autos y camionetas": "Car and pickup factory",
+    "Fábrica de bioetanol de maíz": "Corn ethanol plant",
+    "Fábrica de herbicidas": "Herbicide plant",
+    "Fábrica de camiones": "Truck factory",
+    "Central nuclear": "Nuclear power plant",
+    "Fábrica de autos, camionetas y motores": "Car, pickup and engine factory",
+    "Fábrica de cajas de cambio": "Transmission factory",
+    "Molinos de arroz": "Rice mills",
+    "Fábrica de yerba mate y té, y aserradero": "Yerba mate and tea processing plant, and sawmill",
+    "Fábrica de cerveza y gaseosas": "Brewery and soft drink plant",
+    "Central eléctrica con restos de la madera": "Wood-waste power plant",
+    "Parque solar": "Solar farm",
+    "Siembra de granos": "Grain farming",
+    "Fábrica de aluminio": "Aluminum smelter",
+    "Yacimiento de petróleo Cerro Dragón": "Cerro Dragón oil field",
+    "Yacimiento de petróleo": "Oil field",
+    "Yacimientos de petróleo El Trébol y Manantiales Behr": "El Trébol and Manantiales Behr oil fields",
+    "Fábrica de jugos y bebidas": "Juice and beverage factory",
+    "Faena de pollos": "Chicken processing plant",
+    "Fábrica de jabón en polvo y lavavajillas": "Laundry and dish detergent factory",
+    "Molino de arroz": "Rice mill",
+    "Fábrica de cajas de cartón corrugado": "Corrugated box factory",
+    "Yacimientos de petróleo": "Oil fields",
+    "Ingenio de azúcar, bioetanol y papel": "Sugar mill that also makes ethanol and paper",
+    "Fábrica de biodiésel de soja": "Soybean biodiesel plant",
+    "Parque eólico y solar": "Wind and solar farm",
+    "Fábrica de envases para bebidas y alimentos": "Beverage and food packaging factory",
+    "Fábrica de zapatillas": "Sneaker factory",
+    "Planta que envasa vino": "Wine bottling plant",
+    "Fábrica de alimentos": "Food factory",
+    "Fábrica de papel reciclado para cartón": "Mill making recycled paper for cardboard",
+    "Bodega": "Winery",
+    "Fábricas de pasta de celulosa y madera": "Pulp and wood products mills",
+    "Fábrica de yerba mate": "Yerba mate processing plant",
+    "Fábrica de papel para bolsas y cartón": "Mill making paper for bags and cardboard",
+    "Planta que separa los líquidos del gas": "Plant that separates liquids from natural gas",
+    "Refinería y yacimientos de Vaca Muerta": "Oil refinery and Vaca Muerta shale fields",
+    "Yacimiento y central eléctrica": "Oil and gas field and power plant",
+    "Yacimientos de gas y petróleo": "Gas and oil fields",
+    "Yacimientos de gas": "Gas fields",
+    "Yacimiento de gas": "Gas field",
+    "Yacimiento de gas Fortín de Piedra": "Fortín de Piedra gas field",
+    "Parque eólico": "Wind farm",
+    "Yacimientos de petróleo de Vaca Muerta": "Vaca Muerta shale oil fields",
+    "Plantación de lúpulo para cerveza": "Hop farm for beer",
+    "Yacimientos de petróleo y gas": "Oil and gas fields",
+    "Bodega El Esteco": "El Esteco winery",
+    "Ingenio de azúcar, bioetanol y energía": "Sugar mill that also makes ethanol and power",
+    "Yacimientos de gas Ramos y Aguaragüe": "Ramos and Aguaragüe gas fields",
+    "Cría de ganado y frigorífico": "Cattle ranching and meatpacking plant",
+    "Planta que procesa gas, propano y butano": "Natural gas, propane and butane processing plant",
+    "Fábrica de tomate procesado": "Tomato processing plant",
+    "Mina de oro y plata Veladero": "Veladero gold and silver mine",
+    "Molienda y despacho de cemento": "Cement grinding and shipping plant",
+    "Fábrica de vegetales procesados": "Vegetable processing plant",
+    "Fábrica de galletitas": "Cookie and cracker factory",
+    "Fábrica de pañales": "Diaper factory",
+    "Fábrica de pasta dental y enjuagues": "Toothpaste and mouthwash factory",
+    "Fábrica de quesos": "Cheese factory",
+    "Fábrica de pañales y toallitas": "Diaper and wipes factory",
+    "Fábrica de bolsas de papel": "Paper bag factory",
+    "Engorde de vacunos en corral": "Cattle feedlot",
+    "Fábrica de varillas para pozos petroleros": "Factory making rods for oil wells",
+    "Mina de oro y plata": "Gold and silver mine",
+    "Mina de oro y plata Cerro Negro": "Cerro Negro gold and silver mine",
+    "Fábrica de tractores, cosechadoras y motores": "Tractor, combine and engine factory",
+    "Fábrica de aceite y harina de soja, con puerto": "Soybean oil and meal plant with a port",
+    "Fábrica de fiambres y faena de cerdos y vacunos": "Cold cuts factory and hog and cattle slaughterhouse",
+    "Fábrica de acero": "Steel mill",
+    "Molienda de soja, con puerto": "Soybean crushing plant with a port",
+    "Fábrica de motos": "Motorcycle factory",
+    "Fábrica de autos": "Car factory",
+    "Fábrica de quesos y otros lácteos": "Cheese and dairy plant",
+    "Fábrica de aceite de soja, con puerto": "Soybean oil plant with a port",
+    "Fábrica de jabones": "Soap factory",
+    "Campos de granos y ganadería": "Grain and cattle farms",
+    "Ingenio de azúcar": "Sugar mill",
+    "Fábrica de cajas de cambio y diferenciales": "Transmission and differential factory",
+    "Fábrica de levadura": "Yeast factory",
+    "Planta de gaseosas e ingenio de azúcar": "Soft drink bottling plant and sugar mill",
+    "Fábrica de electrónica y electrodomésticos": "Electronics and appliance factory",
+    "Fábrica de agroquímicos": "Agrochemical plant",
+    "Yacimientos de gas en el mar y plantas en tierra": "Offshore gas fields and onshore plants",
+    "Fábrica de celulares y electrónica": "Cell phone and electronics factory",
+    "Fábrica de televisores": "Television factory",
+    "Fábrica de film y bolsas de polietileno": "Polyethylene film and bag factory",
+    "fábrica": "factory",
+    "yacimiento": "oil or gas field",
+    "mina": "mine",
+    "campo": "farm",
+    "central o parque": "power plant, wind farm or solar farm",
+    "puerto": "port",
+    "Bebidas": "Beverages",
+    "Cemento y construcción": "Cement and construction",
+    "Electrónica y electrodomésticos": "Electronics and appliances",
+    "Energía": "Energy",
+    "Minería": "Mining",
+    "Papel y madera": "Paper and wood",
+    "Puertos": "Ports",
+    "Química y plásticos": "Chemicals and plastics",
+    "Siderurgia y metales": "Steel and metals",
+    "Textil y calzado": "Textiles and footwear",
+    "producción de petróleo de la provincia": "the province's oil production",
+    "producción de gas de la provincia": "the province's natural gas production",
+    "producción de autos y camionetas del país": "the country's car and pickup production",
+    "molienda de caña de azúcar de la provincia": "the province's sugarcane milling",
+    "Anunció el cierre definitivo de la planta de La Campagnola en Mar del Plata, con 75 trabajadores": "Announced the permanent closure of the La Campagnola plant in Mar del Plata, which had 75 workers",
+    "Paró la planta una semana por mes hasta agosto, con el 75% del salario": "Halted production one week a month until August, with workers on 75% of their pay",
+    "Cerró la planta de Chamical, con 50 despidos, y concentró la producción en la capital": "Closed the Chamical plant, laying off 50 workers, and concentrated production in the provincial capital",
+    "Frenó la producción en julio y suspendió a sus 600 trabajadores permanentes, con el salario completo. Volvieron ese mes": "Stopped production in July and suspended its 600 permanent workers on full pay. They returned that month",
+    "kilómetro 8 de la ruta provincial 301": "kilometer 8 of Provincial Route 301",
+    "yacimiento El Corcobo": "El Corcobo field",
+    "entre Villa Elisa y Pronunciamiento": "between Villa Elisa and Pronunciamiento",
+    "departamento General San Martín": "General San Martín department",
+    "Palmar Largo, departamento Ramón Lista": "Palmar Largo, Ramón Lista department",
+    "Joaquín V. González y Pichanal": "Joaquín V. González and Pichanal",
+    "Mercedes y Paso de los Libres": "Mercedes and Paso de los Libres",
+    "Puerto Esperanza y Puerto Piray": "Puerto Esperanza and Puerto Piray",
+    "área Pampa del Castillo": "Pampa del Castillo concession area",
+    "área Diadema": "Diadema concession area",
+    "cerca de Comodoro Rivadavia": "near Comodoro Rivadavia",
+    "área Agua del Cajón": "Agua del Cajón concession area",
+    "área El Trapial": "El Trapial concession area",
+    "áreas Sierra Chata y El Mangrullo": "Sierra Chata and El Mangrullo concession areas",
+    "áreas Aguada Pichana Oeste y Lindero Atravesado": "Aguada Pichana Oeste and Lindero Atravesado concession areas",
+    "área Mata Mora Norte": "Mata Mora Norte concession area",
+    "área La Calera": "La Calera concession area",
+    "áreas Sierras Blancas y Cruz de Lorena": "Sierras Blancas and Cruz de Lorena concession areas",
+    "cerca de Añelo": "near Añelo",
+    "áreas Aguada Pichana Este y San Roque": "Aguada Pichana Este and San Roque concession areas",
+    "área Bajada del Palo Oeste": "Bajada del Palo Oeste concession area",
+    "cerca de Cipolletti y General Roca": "near Cipolletti and General Roca",
+    "cerca de General Roca": "near General Roca",
+    "áreas Confluencia Norte y Sur": "Confluencia Norte and Confluencia Sur concession areas",
+    "área Agua Salada": "Agua Salada concession area",
+    "áreas Señal Picada y Los Caldenes": "Señal Picada and Los Caldenes concession areas",
+    "cerca de Puerto San Julián": "near Puerto San Julián",
+    "área Cañadón de la Escondida-Las Heras": "Cañadón de la Escondida-Las Heras concession area",
+    "cerca de Perito Moreno": "near Perito Moreno",
+    "área Meseta Cerón Chico": "Meseta Cerón Chico concession area",
+    "Salto y San Pedro": "Salto and San Pedro",
+    "Bandera y Los Juríes": "Bandera and Los Juríes",
+    "El Manantial y Famaillá": "El Manantial and Famaillá",
+    "Río Cullen y Cañadón Alfa": "Río Cullen and Cañadón Alfa",
+    "Refinería y yacimientos de petróleo": "Oil refinery and oil fields",
+    "petróleo": "oil",
+    "gas": "gas",
+    "nafta y gasoil": "gasoline and diesel",
+    "bancos": "banks",
+    "autos nuevos": "new cars",
+    "m3": "cubic meters",
+    "miles de m3": "thousand cubic meters",
+    "sucursales": "branches",
+    "inscripciones": "registrations"
   },
   "nacionalidades": {
     "Alemana": "German",
@@ -15323,16 +15593,24 @@
     },
     "f-yerba": {
       "h2": [
-        "c4fc3252",
-        "How much yerba mate do mills ship each year?"
+        "0b9db5b9",
+        "Do Argentines consume more coffee or yerba mate?"
       ],
       "sub": [
-        "dfbc0c11",
-        "Processed yerba mate, the dried leaves brewed to make a drink called mate, shipped by mills (mill shipments), in millions of kilograms a year, {{curiosidades.yerba_ini}} through {{curiosidades.yerba_anio}}"
+        "6eb8d7c3",
+        "Kilograms a year, per person and in total: coffee, {{cafe_yerba.ini}} through {{cafe_yerba.anio}}, and yerba mate (the dried leaves brewed to make a drink called mate), {{cafe_yerba.yerba_ini}} through {{cafe_yerba.anio}}"
+      ],
+      "m.hab": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.total": [
+        "f3cb1974",
+        "Nationwide"
       ],
       "fuente": [
-        "80707f3c",
-        "Source: Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+        "df509d31",
+        "Sources: INDEC (National Institute of Statistics and Censuses), foreign trade and population, and Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
       ]
     },
     "f-precio-consumo": {
@@ -15381,6 +15659,120 @@
       "fuente": [
         "4c63da3f",
         "Sources: those of each indicator, listed below the chart"
+      ]
+    },
+    "f-origen-cafe-yerba": {
+      "h2": [
+        "1a58394b",
+        "Where do Argentina's yerba mate and coffee come from?"
+      ],
+      "sub": [
+        "adac77f7",
+        "Yerba mate (the dried leaves brewed to make a drink called mate): share of the green leaf harvested in each department (county), {{cafe_yerba.hoja_anio}}. Coffee: share of the kilograms imported from each country, {{cafe_yerba.anio}}"
+      ],
+      "m.yerba": [
+        "6ddb5d06",
+        "Yerba mate"
+      ],
+      "m.cafe": [
+        "7d640861",
+        "Coffee"
+      ],
+      "fuente": [
+        "d3ed690a",
+        "Sources: Ministry of Economy (SSPMI), with data from the Ministry of Agriculture, and INDEC (National Institute of Statistics and Censuses), foreign trade"
+      ]
+    },
+    "f-yerba-exportacion": {
+      "h2": [
+        "b7f50ea3",
+        "How much yerba mate does Argentina export, and where does it go?"
+      ],
+      "sub": [
+        "e87014ad",
+        "Exports of yerba mate (the dried leaves brewed to make a drink called mate), in millions of kilograms a year, {{cafe_yerba.ini}} through {{cafe_yerba.anio}}, and share of each destination, {{cafe_yerba.anio}}"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.pais": [
+        "19fe2192",
+        "By destination"
+      ],
+      "fuente": [
+        "e54c7238",
+        "Source: INDEC (National Institute of Statistics and Censuses), foreign trade"
+      ]
+    },
+    "f-yerba-paises": {
+      "h2": [
+        "83c3026e",
+        "Do people consume more yerba mate in Argentina or in Uruguay?"
+      ],
+      "sub": [
+        "4db16b40",
+        "Yerba mate (the dried leaves brewed to make a drink called mate) per person and in total, in kilograms a year, average for {{cafe_yerba.p1_ini}} through {{cafe_yerba.anio}}"
+      ],
+      "m.hab": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.total": [
+        "b25928c6",
+        "Total"
+      ],
+      "fuente": [
+        "4fa1f565",
+        "Sources: INDEC (National Institute of Statistics and Censuses), foreign trade, United Nations (Comtrade), World Bank, and Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+    ]
+    },
+    "f-grandes-empresas": {
+      "h2": [
+        "59cf04da",
+        "Which large companies have production sites in each province?"
+      ],
+      "sub": [
+        "24ef96b1",
+        "Up to three large companies with a factory, an oil or gas field, a mine, a farm, a power plant or a port in each province, according to a list Datina reviewed in {{grandes_empresas.revisado|per}}"
+      ],
+      "fuente": [
+        "173d68dc",
+        "Sources: list of large companies from ARCA, the federal tax and customs agency, Secretariat of Energy, and one public source for each site, linked in the table"
+      ]
+    },
+    "f-empresas-lideres": {
+      "h2": [
+        "7bb2f43c",
+        "Which companies lead in each province?"
+      ],
+      "sub": [
+        "d93d16bb",
+        "The company with the largest share of each province's oil production, gas production, gasoline and diesel sales, bank branches and new car registrations, {{empresas_lideres.desde|per}} through {{empresas_lideres.hasta|per}}"
+      ],
+      "m.petroleo": [
+        "5537dc99",
+        "Oil"
+      ],
+      "m.gas": [
+        "ead9650a",
+        "Gas"
+      ],
+      "m.nafta": [
+        "8c6290b1",
+        "Gasoline and diesel"
+      ],
+      "m.bancos": [
+        "d550634f",
+        "Banks"
+      ],
+      "m.autos": [
+        "45e043e3",
+        "New cars"
+      ],
+      "fuente": [
+        "891cc52f",
+        "Sources: Secretariat of Energy, Central Bank of Argentina and DNRPA, the motor vehicle registry"
       ]
     }
   },
@@ -17823,6 +18215,12 @@
           "Yerba mate: INYM",
           "fbc4605e",
           "The National Yerba Mate Institute (INYM) was created by Law 25,564, passed on February 21, 2002. It is a nonstate entity governed by public law, based in Misiones. One of its duties is to keep statistics on production, processing, sales and consumption. Since 2004, mills, packers and importers have filed monthly sworn statements with it. Mill shipments are the processed yerba mate that leaves the mills for the market. In 2023, Decree 70 changed several of the institute's duties."
+        ],
+        [
+          "c9b1c152",
+          "Coffee: why imports are what gets counted",
+          "2e5c87d3",
+          "Almost no coffee is grown in Argentina, so consumption is calculated from foreign trade: imports minus exports, using INDEC (National Institute of Statistics and Censuses) data. Green, roasted and instant coffee and coffee-based preparations are added up by the weight at which each clears customs. They do not all weigh the same per cup: to compare them, the International Coffee Organization converts them to green coffee, multiplying kilograms of roasted coffee by 1.19 and kilograms of instant coffee by 2.6."
         ]
       ],
       "glosario": [
@@ -21551,6 +21949,26 @@
   "relaciones": {
     "_": "El Explorador de relaciones (30 de diciembre de 2026, scripts/ingles_relaciones.py): lo que muestra y no está traducido en otra parte. \"conjuntos\": la descripción de cada archivo, por su id, con la huella de su castellano. \"organismos\": los que el Catálogo no lista, igual. \"siglas\": el nombre corto de un organismo, cuando no sale de su etiqueta. \"depende\", \"unidades\" y \"origen\", por su castellano.",
     "conjuntos": {
+      "ds:manual/grandes_empresas.csv": [
+        "bee9d25f",
+        "Large companies with a production site in each province, with the source and date for each one"
+      ],
+      "ds:se_produccion_provincia_empresa.csv": [
+        "43b1a7d3",
+        "Monthly oil and gas production by province and company (summary of the Chapter IV reports)"
+      ],
+      "ds:se_ventas_combustibles_empresas.csv": [
+        "dc0597ac",
+        "Monthly sales of gasoline and diesel to the public, by province and oil company"
+      ],
+      "ds:bcra_sucursales.csv": [
+        "a5535e45",
+        "Branches of banks and finance companies by province"
+      ],
+      "ds:dnrpa_marcas.csv": [
+        "7882af2e",
+        "First registrations of new vehicles by province and brand"
+      ],
       "ds:ALL.json": [
         "269efbf4",
         "Poverty and extreme poverty in the 31 urban areas, by half-year (extract from the INDEC dashboard)"
@@ -21607,10 +22025,6 @@
         "ef93109d",
         "Argentina's GDP deflator (World Bank, NY.GDP.DEFL.ZS)"
       ],
-      "ds:bm_SH.STA.TRAF.P5.json": [
-        "b5aea988",
-        "Death rate from traffic crashes: Argentina and OECD countries"
-      ],
       "ds:bm_SI.DST.50MD.json": [
         "aa8a5064",
         "People with incomes below half the median: Argentina and OECD countries"
@@ -21646,10 +22060,6 @@
       "ds:bm_ST.INT.ARVL.json": [
         "13e2caa0",
         "International tourist arrivals, Argentina and OECD countries"
-      ],
-      "ds:bm_VC.IHR.PSRC.P5.json": [
-        "332fb9e4",
-        "Intentional homicide rate: Argentina and OECD countries"
       ],
       "ds:bm_paises.json": [
         "859a1aaf",
@@ -21710,10 +22120,6 @@
       "ds:congreso_votaciones_senadores.json.gz": [
         "acfa1a98",
         "Roll-call voting records of the Senate (compressed copy from ¿Cómo Votó?)"
-      ],
-      "ds:csjn_femicidios_AAAA.sav": [
-        "dece48fb",
-        "Femicide victims in the National Registry of Femicides (one file per year)"
       ],
       "ds:deis_defunciones_AAAA.csv": [
         "ddba716d",
@@ -22567,6 +22973,8 @@
         "0199e59d",
         "Paying passengers on each train line in the Buenos Aires metropolitan area by month, since 1993"
       ],
+      "ds:manual/comercio_cafe_yerba.csv": ["1fb6e5c0", "Coffee and yerba mate imports and exports by year and country, in kilograms"],
+      "ds:manual/yerba_paises.csv": ["6899b7af", "Yerba mate imported and exported by Uruguay, Chile and Lebanon (United Nations, Comtrade), and the population of each country"],
       "ds:cnrt_trenes_interurbanos.csv": [
         "f08ec4e6",
         "Passengers on long-distance, regional and tourist trains, since 1994"
@@ -22587,7 +22995,6 @@
       ]
     },
     "siglas": {
-      "org:csjn": "Registry of Femicides",
       "org:educacion": "Education",
       "org:finanzas": "Finance",
       "org:hacienda": "Treasury",
@@ -22631,7 +23038,6 @@
       "Universidad de Colorado y NOAA, Estados Unidos": "University of Colorado and NOAA, United States",
       "Operadores de turismo antártico": "Antarctic tour operators",
       "Ministerio de Defensa": "Ministry of Defense",
-      "Dirección Nacional del Antártico": "National Antarctic Directorate",
       "Dominio público": "Public domain",
       "Departamento del Interior de los Estados Unidos": "U.S. Department of the Interior",
       "CONICET": "CONICET (National Scientific and Technical Research Council)",

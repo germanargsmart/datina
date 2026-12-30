@@ -19,6 +19,9 @@ CATALOGO = RAIZ / "datos" / "manual" / "relaciones.json"
 TIPOS_ARISTA = {"publica": ("fuente", "conjunto"), "alimenta": ("conjunto", "indicador"), "calcula": ("indicador", "indicador")}
 # Las fichas de suicidio no entran (reglas para temas sensibles de CLAUDE.md), ni las herramientas (no son un indicador)
 EXCLUIDAS = {"f-suicidio", "f-suicidio-prov", "f-edad"}
+# La de muertes violentas cuenta también los suicidios y tampoco se muestra en el Explorador (30 de diciembre de 2026, aprobado por el autor). Sus
+# relaciones siguen en el catálogo: de ahí saca el Catálogo de datos los organismos y las fechas de su tabla, que sí ofrece
+SIN_MOSTRAR = EXCLUIDAS | {"f-muertes"}
 huella = lambda t: hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 e = lambda t: html.escape(str(t), quote=True)
 texto = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
@@ -304,7 +307,7 @@ def publicar(cat, plantilla, secciones, ubic):
     lineas = LINEAS
     js = JS()
     fichas = fichas_de(plantilla)
-    alcance = list(cat.get("alcance") or fichas)
+    alcance = [i for i in cat.get("alcance") or fichas if i not in SIN_MOSTRAR]
     tit_sec = {s[0]: s[1] for s in secciones}
     largo = {}
     with open(RAIZ / "datos" / "ordenado" / "tabla_larga.csv", encoding="utf-8") as f:

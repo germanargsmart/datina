@@ -379,7 +379,7 @@ const DG = R.dengue, VC = R.vacunas;
 const fDg = v => v >= 10 ? n0(v) : n1(v);
 // La "y" pasa a "e" delante de una palabra que empieza con el sonido de la i ("Misiones e Iguazú", "e INDEC"), salvo si la i forma
 // un diptongo ("agua y hielo"). yE(s) devuelve la conjunción con la palabra, sin mirar las etiquetas ni los signos del principio.
-const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
+const yE = s => (/^(h?[ií](?![aeiouáéíóú])|ypf\b)/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.length - 1]) : xs.join("");
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
@@ -475,6 +475,10 @@ const SQ_RUB = [{k: "pp", lab: "Productos primarios", corto: "primarios"}, {k: "
 const SQ_USO = [{k: "bi", lab: "Bienes intermedios", corto: "intermedios"}, {k: "pa", lab: "Piezas y accesorios", corto: "piezas"}, {k: "bk", lab: "Bienes de capital", corto: "capital"},
   {k: "bc", lab: "Bienes de consumo", corto: "consumo"}, {k: "cl", lab: "Combustibles y lubricantes", corto: "combustibles"}, {k: "va", lab: "Autos de pasajeros", corto: "autos"}];
 // precio y consumo de carne, yerba y vino (3 de noviembre de 2026)
+// mate y café (29 de diciembre de 2026)
+const CY = R.cafe_yerba;
+// los países con algún año sin dato en el promedio de la comparación: [["Chile", ["2024"]]]
+const cyFaltan = () => T.yerba_paises.map(r => [r.pais, [CY.anio - 2, CY.anio - 1, CY.anio].map(String).filter(a => !String(r.anios).split(", ").includes(a))]).filter(x => x[1].length);
 const PCO = R.precio_consumo, PCO_N = {carne: ["de la carne vacuna", "el consumo por habitante"], yerba: ["de la yerba mate", "lo que despachan los molinos"], vino: ["del vino común", "lo que se vende en el país"]};
 // precios mayoristas frente a los precios al consumidor y el dólar (3 de noviembre de 2026)
 const EMY = R.economia.mayoristas;
@@ -534,6 +538,7 @@ const PAP = R.privadas_aprender;
 const ESP = R.escuelas_primarias, ESS = R.escuelas_secundarias;  // las escuelas primarias cada 1.000 chicos de 5 a 14 años (fase 3)
 // las sociedades nuevas del Registro Nacional de Sociedades (plan de mejora, sección 10, 31 de octubre de 2026)
 const SOC = R.sociedades;
+const GEM = R.grandes_empresas, LID = R.empresas_lideres;
 const pesosDeuda = v => `${milDeuda(v)} pesos`;
 // superávit o déficit, en palabras
 const sobra = v => v < 0 ? "déficit" : "superávit";
@@ -1867,9 +1872,15 @@ const TX = {
   carne: `Entre enero y ${cu.carne_ytd_hasta}, cada habitante consumió carne vacuna a un ritmo de ${n1(cu.carne_ytd)} kilos por año${cu.carne_min_serie ? ", por debajo del promedio de cualquier año completo de la serie" : ""}. En ${cu.asado_hasta}, un kilo de asado costaba lo mismo que ${n1(cu.asado)} kilos de pollo en el Gran Buenos Aires. En ${cu.asado_ini_anio} equivalía a ${n1(cu.asado_ini)} kilos.`,
   // la cifra destacada ya dice las ventas del último año y cuánto cambiaron: el texto empieza por Mendoza
   vino: `El ${pct(cu.vino_mza)} del vino vendido en el país en ${cu.vino_anio} salió de bodegas de Mendoza.` + enLoQueVa(R.ytd.vino, cu.vino_anio, "las ventas", "subieron", "bajaron"),
-  // la cifra destacada ya dice los despachos del último año: el texto empieza por el año más alto
-  yerba: (cu.yerba_max_anio === cu.yerba_anio ? `${cu.yerba_anio} fue el año en que los molinos despacharon más yerba mate desde ${cu.yerba_ini}.`
-    : `El año en que los molinos despacharon más yerba mate desde ${cu.yerba_ini} fue ${cu.yerba_max_anio}, con ${n1(cu.yerba_max)} millones de kilos.`) + enLoQueVa(R.ytd.yerba, cu.yerba_anio, "los despachos", "subieron", "bajaron"),
+  // Mate y café (29 de diciembre de 2026). El orden que afirman estos textos lo controla cyb_resumen() en 02_procesar.py
+  yerba: `En ${CY.anio}, por cada kilo de café se consumieron ${n1(CY.razon)} kilos de yerba: ${n1(CY.yerba_hab)} kilos por persona contra ${n1(CY.cafe_hab)}. ` +
+    `El café por persona ${CY.cafe_p1 > CY.cafe_p0 ? "creció" : "no creció"} en veinte años: el promedio fue de ${n2(CY.cafe_p0)} kilos por año entre ${CY.p0_ini} y ${CY.p0_fin} y de ${n2(CY.cafe_p1)} entre ${CY.p1_ini} y ${CY.anio}.`,
+  "origen-cafe-yerba": `De cada 100 kilos de hoja de yerba cosechados en ${CY.hoja_anio}, ${CY.misiones} salieron de Misiones y ${CY.corrientes} de Corrientes. El café llega de afuera: de cada 100 kilos importados en ${CY.anio}, ` +
+    `${CY.cafe_pais[0][1]} vinieron de ${CY.cafe_pais[0][0]} y ${CY.cafe_pais[1][1]} de ${CY.cafe_pais[1][0]}.`,
+  "yerba-exportacion": `En ${CY.anio} se exportaron ${n1(CY.exp)} millones de kilos de yerba, ${CY.exp_max_anio === CY.anio ? `el máximo desde ${CY.ini}` : `menos que los ${n1(CY.exp_max)} millones de ${CY.exp_max_anio}`} ` +
+    `y ${pct(Math.abs(CY.exp_var))} ${CY.exp_var < 0 ? "menos" : "más"} que en ${CY.anio - 1}. De cada 100 kilos, ${CY.exp_top_pct} fueron a ${CY.exp_top}.`,
+  "yerba-paises": `Por persona, en Uruguay: ${n1(CY.uy_hab)} kilos por año contra ${n1(CY.ar_hab)} en la Argentina. En total es al revés: ${n0(CY.ar_tot)} millones de kilos en la Argentina ` +
+    `y ${n0(CY.uy_tot)} en Uruguay, porque la Argentina tiene unas ${CY.pob_veces} veces la población de Uruguay.`,
   // la cifra destacada ya dice la más alta: el texto sigue con la segunda y con dónde están las demás
   cumbres: `Le sigue ${nt.cu_2}, en ${nt.cu_2_prov}, con ${n0(nt.cu_2_v)} metros: ${n0(nt.cu_dif)} menos. ${nt.cu_prov_top_n} de las ${nt.cu_n} cumbres de la tabla del IGN están en ` +
     `${nt.cu_prov_top} y el resto, en otras ${nt.cu_provs - 1} provincias. Todas superan los ${n0(Math.floor(nt.cu_ult_v / 100) * 100)} metros: la más baja de la tabla, ${nt.cu_ult}, tiene ${n0(nt.cu_ult_v)}.`,
@@ -4022,6 +4033,10 @@ const CLAVE = {
     Object.keys(CPA.atrasadas).length ? "por habitante, promedio de las jurisdicciones con datos" : "por habitante, promedio del país"],
   "f-sociedades": [n1(SOC.pais), `sociedades comerciales cada 100.000 habitantes se constituyeron en el país en ${SOC.anio}`,
     `sociedades nuevas cada 100.000 habitantes, ${SOC.anio}`],
+  "f-grandes-empresas": [n0(GEM.grupos[0][1]), `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, el grupo que está en más de ellas en la lista que Datina revisó en ${GEM.revisado}`,
+    `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, ${GEM.revisado}`],
+  "f-empresas-lideres": [n0(LID.autos.primeras[0][1]), `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos inscriptos, ${LID.autos.desde} a ${LID.autos.hasta}`,
+    `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos, ${LID.autos.desde} a ${LID.autos.hasta}`],
   "f-escuelas-secundarias": [n1(ESS.pais), `escuelas secundarias cada 1.000 chicos de 12 a 17 años había en todo el país en ${ESS.fecha}`,
     `escuelas secundarias cada 1.000 chicos de 12 a 17 años, ${ESS.fecha}`],
   "f-escuelas-primarias": [n1(ESP.pais), `escuelas primarias cada 1.000 chicos de 5 a 14 años había en todo el país en ${ESP.fecha}`,
@@ -4234,7 +4249,11 @@ const CLAVE = {
     `por año en ${cu.carne_anio}, contra ${n1(cu.carne_ini_v)} kg en ${cu.carne_ini}`],
   "f-vino": [n0(cu.vino_v), `millones de litros de vino vendidos en el país en ${cu.vino_anio}`,
     `millones de litros en ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "menos" : "más"} que en ${cu.vino_ini}`],
-  "f-yerba": [n1(cu.yerba_v), `millones de kilos de yerba mate despacharon los molinos en ${cu.yerba_anio}`, `millones de kilos en ${cu.yerba_anio}, en todo el país`],
+  "f-yerba": [n1(CY.razon), `kilos de yerba mate se consumieron por cada kilo de café en ${CY.anio}`, `kilos de yerba por cada kilo de café, en ${CY.anio}`],
+  "f-origen-cafe-yerba": [`${CY.misiones}%`, `de la hoja de yerba mate de ${CY.hoja_anio} se cosechó en Misiones`, `de la hoja de yerba de ${CY.hoja_anio} se cosechó en Misiones`],
+  "f-yerba-exportacion": [n1(CY.exp), `millones de kilos de yerba mate se exportaron en ${CY.anio}`, `millones de kilos exportados en ${CY.anio}`],
+  "f-yerba-paises": [`${n1(CY.uy_hab)} kg`, `de yerba mate por persona y por año se consumieron en Uruguay, promedio de ${CY.p1_ini} a ${CY.anio}. En la Argentina, ${n1(CY.ar_hab)} kg`,
+    `por persona y por año en Uruguay, contra ${n1(CY.ar_hab)} kg en la Argentina`],
   // la Antártida (noviembre de 2026)
   "f-ant-mapa": [n0(ANT.n), `instalaciones de ${ANT.paises} países hay en la Antártida, según la lista de ${ANT.comnap_fecha}`, `instalaciones de ${ANT.paises} países`],
   "f-ant-bases": [n0(ANT.arg), `bases tiene la Argentina en la Antártida: ${ANT.arg_anual} funcionan todo el año y ${ANT.arg_verano}, solo en verano`, `bases argentinas: ${ANT.arg_anual} funcionan todo el año`],
@@ -4403,7 +4422,7 @@ const EN_CIFRAS = {
     "f-pozos", "f-regalias", "f-empleo-hidro"],
   turismo: ["f-receptivo", "x-turistas-doce", "f-hoteles", "f-eti", "x-hoteles-nr"],
   naturaleza: ["f-protegida", "f-parques", "f-visitas", "f-pesca", "f-especies", "x-parque-top", "f-pesca-rio", "f-soja", "f-clima", "f-glaciares", "f-ant-bases", "f-ant-tratado"],
-  curiosidades: ["f-nombres", "x-nombres-prov", "f-carne", "f-vino", "f-yerba"],
+  curiosidades: ["f-nombres", "x-nombres-prov", "f-carne", "f-vino", "f-yerba", "f-origen-cafe-yerba", "f-yerba-exportacion", "f-yerba-paises"],
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
 // nombre de una provincia con su bandera (tablas, listas, buscador, migas)
@@ -4714,7 +4733,7 @@ async function imagenFicha(f) {
   }, "image/png");
 }
 // "De dónde sale": abre el Explorador de relaciones en la ficha (qué archivo la alimenta y qué organismo lo publica). No va en las
-// herramientas ni en las fichas que el explorador deja afuera (las de suicidios), que le pasa el constructor desde scripts/relaciones.py
+// herramientas ni en las fichas que el explorador deja afuera (las de suicidios y la de muertes violentas), que le pasa el constructor desde scripts/relaciones.py
 const SIN_RELACIONES = new Set(/*SIN_RELACIONES*/[]);
 // "En el catálogo" (11 de octubre de 2026, pedido del autor): lleva a la tabla del pie en catalogo.html, abierta con su vista previa. Solo
 // en las fichas cuya tabla está en el catálogo, que le pasa el constructor desde scripts/catalogo.py (las de suicidio no están)
@@ -6223,7 +6242,8 @@ const SERIE_CIFRA = {
   "f-pesca": () => serieM("Pescados y mariscos desembarcados por año, en toneladas", T.desembarques_especies.map(r => [r.anio, r.Total]), n0),
   "f-carne": () => serieM("Carne vacuna por habitante, en kilos por año", T.carne_vacuna.map(r => [r.anio, r.kg_por_habitante]), n1),
   "f-vino": () => serieM("Vino vendido en el país, en millones de litros por año", T.vino_mercado_interno.map(r => [r.anio, r.millones_litros]), n0),
-  "f-yerba": () => serieM("Yerba mate que despacharon los molinos, en millones de kilos por año", T.yerba_molino.map(r => [r.anio, r.millones_kg]), n1),
+  "f-yerba": () => serieM("Yerba mate por persona, en kilos por año", T.cafe_yerba.map(r => [r.anio, r.yerba_kg_por_habitante]), n1),
+  "f-yerba-exportacion": () => serieM("Yerba mate exportada, en millones de kilos por año", T.yerba_exportacion.map(r => [r.anio, r.millones_kg]), n1),
   "f-clima": () => serieM("Desvío de la temperatura media anual respecto del promedio de 1991 a 2020, en °C", T.clima_desvio.map(r => [r.anio, r.desvio_temperatura]), grados, 10, cu.cl_max_anio),
 };
 // en inglés, el título de cada minigráfico por id: uno que se muestra sin inglés frena
@@ -6479,9 +6499,11 @@ if (PAGINA !== "inicio") {
     "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-riesgo-pais": ["riesgo pais", "embi", "bonos"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],
-    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
+    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba", "mate", "cafe", "cafe o yerba"], "f-origen-cafe-yerba": ["de donde viene el cafe", "de donde viene la yerba"], "f-yerba-exportacion": ["exportacion de yerba"], "f-yerba-paises": ["yerba uruguay", "mate uruguay"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
     "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
     "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
+    "f-grandes-empresas": ["grandes empresas", "principales empresas", "empresas más grandes", "fábricas", "plantas", "industrias", "Arcor", "Techint", "YPF"],
+    "f-empresas-lideres": ["empresas líderes", "quién lidera", "petroleras", "estaciones de servicio", "sucursales bancarias", "bancos", "marcas de autos", "marca de auto más vendida", "Toyota", "Banco Nación"],
     "f-sociedades": ["sociedades", "empresas nuevas", "crear empresas", "nuevas sociedades", "emprendimientos"],
     "f-medicos": ["medicos", "medicos por habitante", "cantidad de medicos", "medico"],
     "f-hospitales": ["hospitales", "hospital", "hospitales publicos", "terapia intensiva", "hospitales por habitante"],

@@ -11641,6 +11641,275 @@
    "como_citar": "Datina (año de la consulta). ¿Dónde se crean más empresas? Con datos de Registro Nacional de Sociedades, Ministerio de Justicia, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-sociedades. Consultado el día de la consulta."
   },
   {
+   "tabla": "grandes_empresas",
+   "csv": "https://datina.com.ar/datos/grandes_empresas.csv",
+   "metadatos": "https://datina.com.ar/datos/grandes_empresas.metadata.json",
+   "titulo": "¿Qué grandes empresas producen en cada provincia?",
+   "descripcion": "Hasta tres grandes empresas con una fábrica, un yacimiento, una mina, un campo, una central eléctrica o un puerto en cada provincia, según una lista que Datina revisó en diciembre de 2026",
+   "seccion": "Sector privado",
+   "ficha": "https://datina.com.ar/empresas#f-grandes-empresas",
+   "fuente": "Agencia de Recaudación y Control Aduanero (ARCA), lista de empresas grandes, Secretaría de Energía, y una fuente pública por establecimiento, enlazada en la tabla.",
+   "organismos": [
+    "Datina (selección propia)",
+    "SE (Secretaría de Energía)"
+   ],
+   "actualizacion": "Se actualiza cada seis meses.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": 2026,
+   "anio_hasta": 2026,
+   "filas": 155,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "empresa",
+     "tipo": "Texto",
+     "valores": "111 valores distintos"
+    },
+    {
+     "nombre": "grupo",
+     "tipo": "Texto",
+     "valores": "100 valores distintos"
+    },
+    {
+     "nombre": "industria",
+     "tipo": "Texto",
+     "valores": "15 valores distintos"
+    },
+    {
+     "nombre": "tipo",
+     "tipo": "Texto",
+     "valores": "campo, central o parque, fábrica, mina, puerto, yacimiento"
+    },
+    {
+     "nombre": "actividad",
+     "tipo": "Texto",
+     "valores": "107 valores distintos"
+    },
+    {
+     "nombre": "lugar",
+     "tipo": "Texto",
+     "valores": "127 valores distintos"
+    },
+    {
+     "nombre": "en_el_mapa",
+     "tipo": "Texto",
+     "valores": "no, sí"
+    },
+    {
+     "nombre": "primera_en",
+     "tipo": "Texto",
+     "valores": "molienda de caña de azúcar de la provin…, producción de autos y camionetas del pa…, producción de gas de la provincia, producción de petróleo de la provincia (146 celdas vacías)"
+    },
+    {
+     "nombre": "primera_pct",
+     "tipo": "Número",
+     "valores": "26,3 a 69 (146 celdas vacías)"
+    },
+    {
+     "nombre": "primera_anio",
+     "tipo": "Número",
+     "valores": "2.025 a 2.026 (146 celdas vacías)"
+    },
+    {
+     "nombre": "primera_fuente",
+     "tipo": "Texto",
+     "valores": "http://datos.energia.gob.ar/dataset/pro…, https://adefa.org.ar/upload/anuarios/an…, https://www.ipaat.gov.ar/storage/notas-… (146 celdas vacías)"
+    },
+    {
+     "nombre": "hecho",
+     "tipo": "Texto",
+     "valores": "Anunció el cierre definitivo de la plan…, Cerró la planta de Chamical, con 50 des…, Frenó la producción en julio y suspendi…, Paró la planta una semana por mes hasta… (151 celdas vacías)"
+    },
+    {
+     "nombre": "hecho_fecha",
+     "tipo": "Fecha",
+     "valores": "28 de julio de 2026 a 26 de noviembre de 2026 (151 celdas vacías)"
+    },
+    {
+     "nombre": "hecho_fuente",
+     "tipo": "Texto",
+     "valores": "https://www.ambito.com/c6347251, https://www.elancasti.com.ar/politica-y…, https://www.iprofesional.com/negocios/4…, https://www.lacapital.com.ar/economia/g… (151 celdas vacías)"
+    },
+    {
+     "nombre": "fuente",
+     "tipo": "Texto",
+     "valores": "136 valores distintos"
+    },
+    {
+     "nombre": "fuente_fecha",
+     "tipo": "Fecha",
+     "valores": "23 de mayo de 2011 a 23 de diciembre de 2026 (21 celdas vacías)"
+    },
+    {
+     "nombre": "senal_fuente",
+     "tipo": "Texto",
+     "valores": "119 valores distintos"
+    },
+    {
+     "nombre": "senal_fecha",
+     "tipo": "Fecha",
+     "valores": "2026 a 26 de diciembre de 2026"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/grandes_empresas.csv",
+     "nombre": "Grandes empresas con un establecimiento que produce en cada provincia, con la fuente y la fecha de cada una",
+     "organismo": "Datina",
+     "armado": "2026-12-28"
+    },
+    {
+     "archivo": "datos/crudo/se_produccion_provincia_empresa.csv",
+     "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
+     "organismo": "SE",
+     "descargado": null,
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error timed out>"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Qué grandes empresas producen en cada provincia? Con datos de Agencia de Recaudación y Control Aduanero (ARCA), lista de empresas grandes, Secretaría de Energía, y una fuente pública por establecimiento, enlazada en la tabla. https://datina.com.ar/empresas#f-grandes-empresas. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "empresas_lideres",
+   "csv": "https://datina.com.ar/datos/empresas_lideres.csv",
+   "metadatos": "https://datina.com.ar/datos/empresas_lideres.metadata.json",
+   "titulo": "¿Qué empresas lideran en cada provincia?",
+   "descripcion": "La empresa con la parte más grande de la producción de petróleo y de gas, de la venta de nafta y gasoil, de las sucursales bancarias y de los autos nuevos en cada provincia, septiembre de 2025 a noviembre de 2026",
+   "seccion": "Sector privado",
+   "ficha": "https://datina.com.ar/empresas#f-empresas-lideres",
+   "fuente": "Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA).",
+   "organismos": [
+    "BCRA (Banco Central de la República Argentina)",
+    "DNRPA (Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios)",
+    "SE (Secretaría de Energía)"
+   ],
+   "actualizacion": "Se actualiza cada mes.",
+   "cobertura": "Las 24 jurisdicciones",
+   "periodo": "",
+   "anio_desde": 2025,
+   "anio_hasta": 2026,
+   "filas": 780,
+   "columnas": [
+    {
+     "nombre": "codigo_indec",
+     "tipo": "Código",
+     "valores": "24 códigos"
+    },
+    {
+     "nombre": "territorio",
+     "tipo": "Texto",
+     "valores": "24 valores distintos"
+    },
+    {
+     "nombre": "rubro",
+     "tipo": "Texto",
+     "valores": "autos nuevos, bancos, gas, nafta y gasoil, petróleo"
+    },
+    {
+     "nombre": "desde",
+     "tipo": "Fecha",
+     "valores": "septiembre de 2025 a junio de 2026"
+    },
+    {
+     "nombre": "hasta",
+     "tipo": "Fecha",
+     "valores": "junio de 2026 a noviembre de 2026"
+    },
+    {
+     "nombre": "puesto",
+     "tipo": "Número",
+     "valores": "1 a 10 (59 celdas vacías)"
+    },
+    {
+     "nombre": "empresa",
+     "tipo": "Texto",
+     "valores": "99 valores distintos"
+    },
+    {
+     "nombre": "empresa_en_la_fuente",
+     "tipo": "Texto",
+     "valores": "101 valores distintos"
+    },
+    {
+     "nombre": "cantidad",
+     "tipo": "Número",
+     "valores": "1 a 19.152.120,06"
+    },
+    {
+     "nombre": "unidad",
+     "tipo": "Texto",
+     "valores": "inscripciones, m3, miles de m3, sucursales"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "0,01 a 100"
+    }
+   ],
+   "unidades": [
+    "inscripciones",
+    "m3",
+    "miles de m3",
+    "sucursales"
+   ],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/se_produccion_provincia_empresa.csv",
+     "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
+     "organismo": "SE",
+     "descargado": null,
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error timed out>"
+    },
+    {
+     "archivo": "datos/crudo/se_ventas_combustibles_empresas.csv",
+     "nombre": "Ventas mensuales de nafta y gasoil al público por provincia y petrolera",
+     "organismo": "SE",
+     "descargado": "2026-12-29",
+     "ultimo_intento": "2026-12-29",
+     "estado": "ok"
+    },
+    {
+     "archivo": "datos/crudo/bcra_sucursales.csv",
+     "nombre": "Sucursales de bancos y compañías financieras por provincia",
+     "organismo": "BCRA",
+     "descargado": "2026-12-29",
+     "ultimo_intento": "2026-12-29",
+     "estado": "ok"
+    },
+    {
+     "archivo": "datos/crudo/dnrpa_marcas.csv",
+     "nombre": "Inscripciones iniciales de vehículos por provincia y marca",
+     "organismo": "DNRPA",
+     "descargado": "2026-12-29",
+     "ultimo_intento": "2026-12-29",
+     "estado": "ok"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Qué empresas lideran en cada provincia? Con datos de Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA). https://datina.com.ar/empresas#f-empresas-lideres. Consultado el día de la consulta."
+  },
+  {
    "tabla": "dolar_inversion_trimestral",
    "csv": "https://datina.com.ar/datos/dolar_inversion_trimestral.csv",
    "metadatos": "https://datina.com.ar/datos/dolar_inversion_trimestral.metadata.json",
@@ -28221,55 +28490,6 @@
    "como_citar": "Datina (año de la consulta). ¿Cuánto vino se vende en el país? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura. https://datina.com.ar/curiosidades#f-vino. Consultado el día de la consulta."
   },
   {
-   "tabla": "yerba_molino",
-   "csv": "https://datina.com.ar/datos/yerba_molino.csv",
-   "metadatos": "https://datina.com.ar/datos/yerba_molino.metadata.json",
-   "titulo": "¿Cuánta yerba mate despachan los molinos por año?",
-   "descripcion": "Yerba mate elaborada que despachan los molinos (salida de molino), en millones de kilos por año, 2005 a 2025",
-   "seccion": "Curiosidades",
-   "ficha": "https://datina.com.ar/curiosidades#f-yerba",
-   "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate.",
-   "organismos": [
-    "SSPMI (Subsecretaría de Programación Microeconómica)"
-   ],
-   "actualizacion": "Se actualiza cada mes.",
-   "cobertura": "Sin desglose territorial",
-   "periodo": "2005 a 2025",
-   "anio_desde": 2005,
-   "anio_hasta": 2025,
-   "filas": 21,
-   "columnas": [
-    {
-     "nombre": "anio",
-     "tipo": "Año",
-     "valores": "2005 a 2025"
-    },
-    {
-     "nombre": "millones_kg",
-     "tipo": "Número",
-     "valores": "229,36 a 285,3"
-    }
-   ],
-   "unidades": [],
-   "como_se_calcula": "",
-   "origen": [
-    {
-     "archivo": "datos/crudo/sspmi_yerba_mate.csv",
-     "nombre": "Indicadores de la yerba mate",
-     "organismo": "SSPMI",
-     "descargado": "2026-11-23",
-     "ultimo_intento": "2026-12-23",
-     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
-     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
-    }
-   ],
-   "sensible": false,
-   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-   "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Cuánta yerba mate despachan los molinos por año? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate. https://datina.com.ar/curiosidades#f-yerba. Consultado el día de la consulta."
-  },
-  {
    "tabla": "precio_consumo",
    "csv": "https://datina.com.ar/datos/precio_consumo.csv",
    "metadatos": "https://datina.com.ar/datos/precio_consumo.metadata.json",
@@ -28374,6 +28594,436 @@
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
    "como_citar": "Datina (año de la consulta). ¿Se consume menos carne, yerba y vino cuando suben de precio? Con datos de INDEC, precios promedio de la canasta del IPC e índice de precios al consumidor, y Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, el Instituto Nacional de la Yerba Mate y el Instituto Nacional de Vitivinicultura. https://datina.com.ar/curiosidades#f-precio-consumo. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "cafe_yerba",
+   "csv": "https://datina.com.ar/datos/cafe_yerba.csv",
+   "metadatos": "https://datina.com.ar/datos/cafe_yerba.metadata.json",
+   "titulo": "¿Se consume más café o yerba?",
+   "descripcion": "Café y yerba mate, en kilos por año, por persona y en total, café de 2002 a 2025 y yerba de 2005 a 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba",
+   "fuente": "INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "SSPMI (Subsecretaría de Programación Microeconómica)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2002 a 2025",
+   "anio_desde": 2002,
+   "anio_hasta": 2025,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2002 a 2025"
+    },
+    {
+     "nombre": "yerba_kg_por_habitante",
+     "tipo": "Número",
+     "valores": "5,59 a 6,22 (3 celdas vacías)"
+    },
+    {
+     "nombre": "cafe_kg_por_habitante",
+     "tipo": "Número",
+     "valores": "0,69 a 0,94"
+    },
+    {
+     "nombre": "yerba_por_kg_de_cafe",
+     "tipo": "Número",
+     "valores": "6,44 a 8,09 (3 celdas vacías)"
+    },
+    {
+     "nombre": "yerba_millones_kg",
+     "tipo": "Número",
+     "valores": "229,36 a 285,3 (3 celdas vacías)"
+    },
+    {
+     "nombre": "cafe_millones_kg",
+     "tipo": "Número",
+     "valores": "27,95 a 42,58"
+    },
+    {
+     "nombre": "poblacion",
+     "tipo": "Número",
+     "valores": "37.515.632 a 46.387.098"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "La yerba es lo que despachan los molinos al mercado interno y el café, lo importado menos lo exportado, con las preparaciones a base de café. No es exactamente lo que se toma: una parte puede quedar guardada de un año al otro.",
+   "origen": [
+    {
+     "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+     "nombre": "Indicadores de la yerba mate",
+     "organismo": "SSPMI",
+     "descargado": "2026-11-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+    },
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    },
+    {
+     "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+     "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+     "organismo": "INDEC",
+     "armado": "2026-12-07"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Se consume más café o yerba? Con datos de INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate. https://datina.com.ar/curiosidades#f-yerba. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "yerba_molino",
+   "csv": "https://datina.com.ar/datos/yerba_molino.csv",
+   "metadatos": "https://datina.com.ar/datos/yerba_molino.metadata.json",
+   "titulo": "¿Se consume más café o yerba?",
+   "descripcion": "Café y yerba mate, en kilos por año, por persona y en total, café de 2002 a 2025 y yerba de 2005 a 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba",
+   "fuente": "INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "SSPMI (Subsecretaría de Programación Microeconómica)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2005 a 2025",
+   "anio_desde": 2005,
+   "anio_hasta": 2025,
+   "filas": 21,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2005 a 2025"
+    },
+    {
+     "nombre": "millones_kg",
+     "tipo": "Número",
+     "valores": "229,36 a 285,3"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+     "nombre": "Indicadores de la yerba mate",
+     "organismo": "SSPMI",
+     "descargado": "2026-11-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+    },
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    },
+    {
+     "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+     "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+     "organismo": "INDEC",
+     "armado": "2026-12-07"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Se consume más café o yerba? Con datos de INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate. https://datina.com.ar/curiosidades#f-yerba. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "origen_yerba_cafe",
+   "csv": "https://datina.com.ar/datos/origen_yerba_cafe.csv",
+   "metadatos": "https://datina.com.ar/datos/origen_yerba_cafe.metadata.json",
+   "titulo": "¿De dónde vienen la yerba y el café?",
+   "descripcion": "Yerba: parte de la hoja verde cosechada en cada departamento, 2025. Café: parte de los kilos importados de cada país, 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-origen-cafe-yerba",
+   "fuente": "Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "SSPMI (Subsecretaría de Programación Microeconómica)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2025",
+   "anio_desde": 2025,
+   "anio_hasta": 2025,
+   "filas": 57,
+   "columnas": [
+    {
+     "nombre": "producto",
+     "tipo": "Texto",
+     "valores": "Café, Yerba"
+    },
+    {
+     "nombre": "lugar",
+     "tipo": "Texto",
+     "valores": "57 valores distintos"
+    },
+    {
+     "nombre": "provincia",
+     "tipo": "Texto",
+     "valores": "Corrientes, Misiones (38 celdas vacías)"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2025"
+    },
+    {
+     "nombre": "toneladas",
+     "tipo": "Número",
+     "valores": "0,01 a 96.509"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "0 a 85,88"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+     "nombre": "Indicadores de la yerba mate",
+     "organismo": "SSPMI",
+     "descargado": "2026-11-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+    },
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿De dónde vienen la yerba y el café? Con datos de Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior. https://datina.com.ar/curiosidades#f-origen-cafe-yerba. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "yerba_exportacion",
+   "csv": "https://datina.com.ar/datos/yerba_exportacion.csv",
+   "metadatos": "https://datina.com.ar/datos/yerba_exportacion.metadata.json",
+   "titulo": "¿Cuánta yerba se exporta y a qué países?",
+   "descripcion": "Yerba mate exportada, en millones de kilos por año, 2002 a 2025, y parte de cada destino, 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba-exportacion",
+   "fuente": "INDEC, comercio exterior.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2002 a 2025",
+   "anio_desde": 2002,
+   "anio_hasta": 2025,
+   "filas": 24,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2002 a 2025"
+    },
+    {
+     "nombre": "millones_kg",
+     "tipo": "Número",
+     "valores": "27,88 a 57,41"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta yerba se exporta y a qué países? Con datos de INDEC, comercio exterior. https://datina.com.ar/curiosidades#f-yerba-exportacion. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "yerba_exportacion_destinos",
+   "csv": "https://datina.com.ar/datos/yerba_exportacion_destinos.csv",
+   "metadatos": "https://datina.com.ar/datos/yerba_exportacion_destinos.metadata.json",
+   "titulo": "¿Cuánta yerba se exporta y a qué países?",
+   "descripcion": "Yerba mate exportada, en millones de kilos por año, 2002 a 2025, y parte de cada destino, 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba-exportacion",
+   "fuente": "INDEC, comercio exterior.",
+   "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "2025",
+   "anio_desde": 2025,
+   "anio_hasta": 2025,
+   "filas": 29,
+   "columnas": [
+    {
+     "nombre": "pais",
+     "tipo": "Texto",
+     "valores": "29 valores distintos"
+    },
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "2025"
+    },
+    {
+     "nombre": "millones_kg",
+     "tipo": "Número",
+     "valores": "0,01 a 44,59"
+    },
+    {
+     "nombre": "pct",
+     "tipo": "Número",
+     "valores": "0,02 a 77,67"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "",
+   "origen": [
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta yerba se exporta y a qué países? Con datos de INDEC, comercio exterior. https://datina.com.ar/curiosidades#f-yerba-exportacion. Consultado el día de la consulta."
+  },
+  {
+   "tabla": "yerba_paises",
+   "csv": "https://datina.com.ar/datos/yerba_paises.csv",
+   "metadatos": "https://datina.com.ar/datos/yerba_paises.metadata.json",
+   "titulo": "¿Se consume más yerba en la Argentina o en Uruguay?",
+   "descripcion": "Yerba mate por persona y en total, en kilos por año, promedio de 2023 a 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba-paises",
+   "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial.",
+   "organismos": [
+    "Banco Mundial",
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "SSPMI (Subsecretaría de Programación Microeconómica)"
+   ],
+   "actualizacion": "Se actualiza cada año.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "",
+   "anio_desde": 2023,
+   "anio_hasta": 2025,
+   "filas": 5,
+   "columnas": [
+    {
+     "nombre": "pais",
+     "tipo": "Texto",
+     "valores": "Argentina, Chile, Líbano, Siria, Uruguay"
+    },
+    {
+     "nombre": "kg_por_habitante",
+     "tipo": "Número",
+     "valores": "0,13 a 9,13"
+    },
+    {
+     "nombre": "millones_kg",
+     "tipo": "Número",
+     "valores": "0,75 a 270,33"
+    },
+    {
+     "nombre": "anios",
+     "tipo": "Texto",
+     "valores": "2023, 2024, 2023, 2024, 2025, 2023, 2025"
+    },
+    {
+     "nombre": "como_se_mide",
+     "tipo": "Texto",
+     "valores": "Importado menos exportado, Salida de molino al mercado interno, Solo lo que le vendió la Argentina"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Los países no se miden igual (columna como_se_mide) y algunos no tienen los tres años (columna anios). De Brasil y Paraguay no hay un total oficial: no es un ranking mundial.",
+   "origen": [
+    {
+     "archivo": "datos/crudo/sspmi_yerba_mate.csv",
+     "nombre": "Indicadores de la yerba mate",
+     "organismo": "SSPMI",
+     "descargado": "2026-11-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_yerba-mate.csv"
+    },
+    {
+     "archivo": "datos/manual/comercio_cafe_yerba.csv",
+     "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+     "organismo": "INDEC",
+     "armado": "2026-12-29",
+     "url": "https://comex.indec.gob.ar/"
+    },
+    {
+     "archivo": "datos/manual/yerba_paises.csv",
+     "nombre": "Yerba mate importada y exportada por Uruguay, Chile y Líbano (Naciones Unidas, Comtrade) y población de cada país",
+     "organismo": "Banco Mundial",
+     "armado": "2026-12-29",
+     "url": "https://comtradeplus.un.org/"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Se consume más yerba en la Argentina o en Uruguay? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial. https://datina.com.ar/curiosidades#f-yerba-paises. Consultado el día de la consulta."
   },
   {
    "tabla": "cruces_provincias",

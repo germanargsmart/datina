@@ -830,7 +830,7 @@
    "id": "org:cancilleria",
    "nombre": "Ministerio de Relaciones Exteriores, Comercio Internacional y Culto",
    "sigla": "Cancillería",
-   "depende": "Dirección Nacional del Antártico",
+   "depende": "",
    "url": "https://www.cancilleria.gob.ar/es/iniciativas/dna",
    "alias": [
     "Cancillería",
@@ -3726,6 +3726,57 @@
    "url": "https://www.argentina.gob.ar/sites/default/files/datos_generales_de_cargas_-_2025.pdf"
   },
   {
+   "id": "ds:manual/grandes_empresas.csv",
+   "nombre": "Grandes empresas con un establecimiento que produce en cada provincia, con la fuente y la fecha de cada una",
+   "fuente": "org:datina",
+   "ruta": "datos/manual/grandes_empresas.csv",
+   "armado": "2026-12-28",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "gem_d = pd.read_csv(RAIZ / \"datos\" / \"manual\" / \"grandes_empresas.csv\""
+   }
+  },
+  {
+   "id": "ds:se_produccion_provincia_empresa.csv",
+   "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
+   "fuente": "org:secretaria-energia",
+   "ruta": "datos/crudo/se_produccion_provincia_empresa.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"se_produccion_provincia_empresa.csv\""
+   }
+  },
+  {
+   "id": "ds:se_ventas_combustibles_empresas.csv",
+   "nombre": "Ventas mensuales de nafta y gasoil al público por provincia y petrolera",
+   "fuente": "org:secretaria-energia",
+   "ruta": "datos/crudo/se_ventas_combustibles_empresas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"se_ventas_combustibles_empresas.csv\""
+   }
+  },
+  {
+   "id": "ds:bcra_sucursales.csv",
+   "nombre": "Sucursales de bancos y compañías financieras por provincia",
+   "fuente": "org:bcra",
+   "ruta": "datos/crudo/bcra_sucursales.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"bcra_sucursales.csv\""
+   }
+  },
+  {
+   "id": "ds:dnrpa_marcas.csv",
+   "nombre": "Inscripciones iniciales de vehículos por provincia y marca",
+   "fuente": "org:dnrpa",
+   "ruta": "datos/crudo/dnrpa_marcas.csv",
+   "evidencia": {
+    "archivo": "scripts/01_descargar.py",
+    "contiene": "CRUDO / \"dnrpa_marcas.csv\""
+   }
+  },
+  {
    "id": "ds:transporte.topo.json",
    "nombre": "Trazado simplificado de las rutas nacionales y de las vías de tren, para los mapas",
    "fuente": "org:ign",
@@ -3779,6 +3830,30 @@
     "contiene": "\"cnrt_trenes_interurbanos.csv\": (["
    },
    "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  },
+  {
+   "id": "ds:manual/comercio_cafe_yerba.csv",
+   "nombre": "Importaciones y exportaciones de café y de yerba mate por año y país, en kilos",
+   "fuente": "org:indec",
+   "ruta": "datos/manual/comercio_cafe_yerba.csv",
+   "armado": "2026-12-29",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"comercio_cafe_yerba.csv\""
+   },
+   "url": "https://comex.indec.gob.ar/"
+  },
+  {
+   "id": "ds:manual/yerba_paises.csv",
+   "nombre": "Yerba mate importada y exportada por Uruguay, Chile y Líbano (Naciones Unidas, Comtrade) y población de cada país",
+   "fuente": "org:banco-mundial",
+   "ruta": "datos/manual/yerba_paises.csv",
+   "armado": "2026-12-29",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"yerba_paises.csv\""
+   },
+   "url": "https://comtradeplus.un.org/"
   }
  ],
  "aristas": [
@@ -4728,6 +4803,102 @@
     }
    ],
    "tabla": "sociedades_provincias"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/grandes_empresas.csv",
+   "a": "f-grandes-empresas",
+   "tabla": "grandes_empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "gem_d = pd.read_csv(RAIZ / \"datos\" / \"manual\" / \"grandes_empresas.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"grandes_empresas\": grandes_empresas,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_produccion_provincia_empresa.csv",
+   "a": "f-grandes-empresas",
+   "tabla": "grandes_empresas",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_p = pd.read_csv(CRUDO / \"se_produccion_provincia_empresa.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"grandes_empresas\": grandes_empresas,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_produccion_provincia_empresa.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_p = pd.read_csv(CRUDO / \"se_produccion_provincia_empresa.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:se_ventas_combustibles_empresas.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_v = pd.read_csv(CRUDO / \"se_ventas_combustibles_empresas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:bcra_sucursales.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_b = pd.read_csv(CRUDO / \"bcra_sucursales.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:dnrpa_marcas.csv",
+   "a": "f-empresas-lideres",
+   "tabla": "empresas_lideres",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "lid_a = pd.read_csv(CRUDO / \"dnrpa_marcas.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"empresas_lideres\": empresas_lideres,"
+    }
+   ]
   },
   {
    "tipo": "alimenta",
@@ -8301,22 +8472,6 @@
   },
   {
    "tipo": "alimenta",
-   "de": "ds:sspmi_yerba_mate.csv",
-   "a": "f-yerba",
-   "tabla": "yerba_molino",
-   "evidencia": [
-    {
-     "archivo": "scripts/02_procesar.py",
-     "contiene": "ym = sspmi(\"sspmi_yerba_mate.csv\")"
-    },
-    {
-     "archivo": "scripts/02_procesar.py",
-     "contiene": "\"yerba_molino\": yerba,"
-    }
-   ]
-  },
-  {
-   "tipo": "alimenta",
    "de": "ds:ciam_glaciares.csv",
    "a": "f-glaciares",
    "tabla": "glaciares_provincias",
@@ -10971,6 +11126,170 @@
     }
    ],
    "tabla": "trenes_operadores"
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:sspmi_yerba_mate.csv",
+   "a": "f-yerba",
+   "tabla": "cafe_yerba",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "ym = sspmi(\"sspmi_yerba_mate.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"cafe_yerba\": cafe_yerba,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/comercio_cafe_yerba.csv",
+   "a": "f-yerba",
+   "tabla": "cafe_yerba",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"comercio_cafe_yerba.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"cafe_yerba\": cafe_yerba,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_poblacion_edad_1979_2021.csv",
+   "a": "f-yerba",
+   "tabla": "cafe_yerba",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"indec_poblacion_edad_1979_2021.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "cyb_pob = _dmp.groupby(\"anio\").pob.sum()"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-yerba",
+   "tabla": "cafe_yerba",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_dmp22 = (proy[proy.anio >= 2022]"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "cyb_pob = _dmp.groupby(\"anio\").pob.sum()"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:sspmi_yerba_mate.csv",
+   "a": "f-origen-cafe-yerba",
+   "tabla": "origen_yerba_cafe",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "ym = sspmi(\"sspmi_yerba_mate.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"origen_yerba_cafe\": origen_yerba_cafe"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/comercio_cafe_yerba.csv",
+   "a": "f-origen-cafe-yerba",
+   "tabla": "origen_yerba_cafe",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"comercio_cafe_yerba.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"origen_yerba_cafe\": origen_yerba_cafe"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/comercio_cafe_yerba.csv",
+   "a": "f-yerba-exportacion",
+   "tabla": "yerba_exportacion",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"comercio_cafe_yerba.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"yerba_exportacion\": yerba_exportacion,"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"yerba_exportacion_destinos\": yerba_exportacion_destinos"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:sspmi_yerba_mate.csv",
+   "a": "f-yerba-paises",
+   "tabla": "yerba_paises",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "ym = sspmi(\"sspmi_yerba_mate.csv\")"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"yerba_paises\": yerba_paises,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/comercio_cafe_yerba.csv",
+   "a": "f-yerba-paises",
+   "tabla": "yerba_paises",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"comercio_cafe_yerba.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"yerba_paises\": yerba_paises,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/yerba_paises.csv",
+   "a": "f-yerba-paises",
+   "tabla": "yerba_paises",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"yerba_paises.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"yerba_paises\": yerba_paises,"
+    }
+   ]
   }
  ],
  "fichas": {
@@ -11378,6 +11697,8 @@
   },
   "f-yerba": {
    "variables": [
+    "consumo_yerba_por_habitante",
+    "consumo_cafe_por_habitante",
     "yerba_mate_salida_de_molino"
    ]
   },
@@ -11636,6 +11957,11 @@
   "f-trenes-cargas": {
    "variables": [
     "cargas_trenes_toneladas"
+   ]
+  },
+  "f-yerba-exportacion": {
+   "variables": [
+    "yerba_mate_exportada"
    ]
   }
  }

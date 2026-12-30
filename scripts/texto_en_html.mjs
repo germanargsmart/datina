@@ -61,7 +61,10 @@ const PAGINAS = readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html"
 }).sort();
 
 // lo que corre en la página antes que datina.js: el reloj fijo y el registro de lo primero que se escribe en cada artículo
+// ninguna página lee ni guarda nada en el navegador (30 de diciembre de 2026): las cuatro pestañas comparten lo guardado, y con la computadora cargada la
+// portada en inglés quedó escrita con el dato de Chaco, que había elegido la página de esa provincia abierta al lado
 const ANTES = `{
+  Storage.prototype.getItem = () => null; Storage.prototype.setItem = () => {};
   const D = Date, T = ${RELOJ};
   function F(...a) { if (!new.target) return new D(T).toString(); return new D(...(a.length ? a : [T])); }
   F.prototype = D.prototype; F.now = () => T; F.UTC = D.UTC; F.parse = D.parse; window.Date = F;
@@ -70,13 +73,13 @@ const ANTES = `{
   Object.defineProperty(Element.prototype, "innerHTML", {configurable: true, get() { return ih.get.call(this); }, set(v) {
     if (this.matches && this.matches("article.nota") && this.id && !(this.id in window.__notas)) window.__notas[this.id] = String(v);
     // de las secciones de la provincia que datina.js escribe con yaEscrito(), lo último que escribió (para su huella)
-    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
+    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
     ih.set.call(this, v);
   }});
 }`;
 
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
-const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
+const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
   dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
     [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
@@ -202,6 +205,7 @@ for (const f of PAGINAS) {
   // escritas, sin ningún lugar vacío
   for (const [id, html, vacios] of dest) {
     const re = new RegExp(`(<a class="pb-dato"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>)(?:(?!</a>)[\\s\\S])*</a>`);
+    if (/pb-pie__prov/.test(html)) { console.error(`${f}: el dato destacado ${id} salió con una provincia elegida: el texto no quedó completo.`); process.exit(1); }
     if (vacios.length || !re.test(h)) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${vacios.length ? `sin ${vacios.join(", ")}` : "no está su lugar en la plantilla"})`); process.exit(1); }
     h = h.replace(re, (_, a) => `${a}${html}</a>`); nDest++;
   }
