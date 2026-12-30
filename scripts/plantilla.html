@@ -3876,6 +3876,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p>Los resultados de presidente, diputados y senadores nacionales, de todo el país a cada mesa, y los de gobernador por jurisdicción. El total del país y el de cada jurisdicción son el escrutinio definitivo. Por mesa y por circuito hay datos de {{mesas.desde_mesa}} a {{mesas.hasta}}, y por departamento desde {{mesas.desde}}.</p>
     </div>
     <!--EXPLICADOR:mesas-->
+    <!-- el aviso si faltan los textos de la página en inglés (30 de diciembre de 2026). Las demás fallas las escribe mesas.js en #ms-resultado -->
+    <div class="ms-falla" id="ms-falla" role="alert" hidden><p>No se pudo cargar la herramienta. Probá de nuevo en unos minutos. La explicación de los datos sigue en esta página.</p></div>
     <div class="ms" id="ms" aria-busy="true">
       <div class="ms-filtros" role="group" aria-label="Qué elección y qué lugar ver">
         <label class="selector-ficha"><span>Cargo</span><select id="ms-cargo"></select></label>
@@ -4183,7 +4185,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <li>El Censo {{migraciones.mudanzas.censo_antes}} contó a cada persona donde pasó la noche anterior y el de {{migraciones.mudanzas.anio}}, donde vive habitualmente. El cambio de población de los lugares con muchos turistas o trabajadores de paso incluye esa diferencia.</li>
           <li>El cambio de población junta nacimientos, muertes y mudanzas. No dice cuánto es por cada uno.</li>
           <li>Una vivienda sin personas no es una vivienda abandonada: puede ser de vacaciones, estar en venta, en obra o usarse como oficina, o sus habitantes pueden no haber estado ese día.</li>
-          <li>Lezama y Tolhuin se crearon entre los dos censos. Su cambio se calcula junto con Chascomús y con Río Grande. La Antártida y las Islas del Atlántico Sur no tienen dato por departamento: en las Malvinas no se pudo censar por la ocupación del Reino Unido.</li>
+          <li>El Censo {{migraciones.mudanzas.censo_antes}} no separa a Lezama de Chascomús ni a Tolhuin de Río Grande. Su cambio de población se calcula junto con el de esos lugares. La Antártida y las Islas del Atlántico Sur no tienen dato por departamento: en las Malvinas no se pudo censar por la ocupación del Reino Unido.</li>
           <li>En los departamentos con poca gente, unas decenas de personas cambian mucho el porcentaje.</li>
         </ul>
       </details>

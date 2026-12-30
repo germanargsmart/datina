@@ -14,7 +14,7 @@ Pedido: hacer para la Argentina el estudio "¿Dónde gana y dónde pierde gente 
 `scripts/censo_2022_mudanzas.py` (una sola vez) guarda en `datos/manual/`:
 
 - `censo2022_mudanzas_matriz.csv`: el cuadro 15 de migraciones del total del país. Personas de 5 años y más en viviendas particulares, por la jurisdicción donde vivían cinco años antes y donde viven. Suma por fila y por columna.
-- `censo2022_mudanzas_departamentos.csv`: la población de 2010 y 2022 (cuadro 1 de cada provincia, da los totales oficiales 40.117.096 y 45.892.285) y dónde vivían en 2017 (cuadro 4). Lezama y Tolhuin se crearon entre los censos.
+- `censo2022_mudanzas_departamentos.csv`: la población de 2010 y 2022 (cuadro 1 de cada provincia, da los totales oficiales 40.117.096 y 45.892.285) y dónde vivían en 2017 (cuadro 4). El Censo 2010 no los trae aparte: Lezama se separó de Chascomús en 2009 y Tolhuin, de Río Grande, en 2017.
 
 Las viviendas sin personas y su motivo salen de `censo2022_departamentos.csv`, que ya estaba.
 

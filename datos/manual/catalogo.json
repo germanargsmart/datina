@@ -632,7 +632,7 @@
    "sub": "Población de 2010 y 2022, personas que llegaron de otra provincia o de otro país entre 2017 y 2022 y viviendas sin personas en 2022, por departamento",
    "fuente": "INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos, y Censo 2010",
    "frecuencia": "Es del Censo 2022: no cambia hasta el próximo censo.",
-   "nota": "El Censo 2010 contó a cada persona donde pasó la noche anterior y el de 2022, donde vive habitualmente. Lezama y Tolhuin se crearon entre los dos censos: su cambio va junto con Chascomús y Río Grande. Una vivienda sin personas no es una vivienda abandonada.",
+   "nota": "El Censo 2010 contó a cada persona donde pasó la noche anterior y el de 2022, donde vive habitualmente. El de 2010 no separa a Lezama de Chascomús ni a Tolhuin de Río Grande: su cambio va junto con el de esos lugares. Una vivienda sin personas no es una vivienda abandonada.",
    "evidencia": {
     "archivo": "scripts/mudanzas_sitio.py",
     "contiene": "return {\"mudanzas_matriz\": matriz, \"mudanzas_provincias\": provs, \"mudanzas_departamentos\": deps}"

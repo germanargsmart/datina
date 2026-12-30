@@ -304,6 +304,11 @@ def controles(problemas):
             archivo = next(iter(conf["datos"]))
             otro_sitio = tmp / f"sitio_{pid}"
             (otro_sitio / "datos").mkdir(parents=True)
+            for otro in conf["datos"]:  # los demás archivos de la herramienta, como están
+                for f_otro in sorted((SITIO / "datos").glob(otro)) if "*" in otro else [SITIO / "datos" / otro]:
+                    destino = otro_sitio / "datos" / f_otro.relative_to(SITIO / "datos")
+                    destino.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(f_otro, destino)
             d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
 
             def otra(v):  # cambia el primer texto con inglés que encuentra, sirva a la herramienta que sirva
@@ -322,11 +327,14 @@ def controles(problemas):
             casos = [("un texto de los datos que cambió", lambda: ingles._herramienta(pid, conf, T, otro_sitio, set()), "otra redacción"),
                      ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)]
             prog = conf["programas"][-1]
+            # una clave de primer nivel de su inglés (Rutas comerciales no avisa que terminó de cargar, y Elecciones por mesa no se reproduce)
+            en_js = (ingles.JS_EN / "herramientas" / f"{prog}.js").read_text(encoding="utf-8")
+            clave = next(c for c in ("cargados", "reproducir", "jefe") if f"\n    {c}:" in en_js)
             for nombre, cambio, dice in [
-                    ("una clave de menos", lambda x: re.sub(r"\n\s*cargados: [^\n]*", "", x, count=1), "cargados: sin inglés"),
-                    ("una clave de más", lambda x: x.replace("cargados:", "de_mas: 1, cargados:", 1), "de_mas"),
+                    ("una clave de menos", lambda x: re.sub(rf"\n    {clave}: [^\n]*", "", x, count=1), f"{clave}: sin inglés"),
+                    ("una clave de más", lambda x: x.replace(f"\n    {clave}:", f"\n    de_mas: 1, {clave}:", 1), "de_mas"),
                     ("una función que pide más datos", lambda x: re.sub(r"(\n    \w+: )(\w+) =>", r"\1(\2, de_mas) =>", x, count=1), "pide 2 datos"),
-                    ("una lista más corta", lambda x: re.sub(r'(\n    \w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
+                    ("una lista más corta", lambda x: re.sub(r'(DATINA_HERR\.en\((?:.|\n)*?\n {4,6}\w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
                     ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
                 carpeta = tmp / f"en_{pid}_{len(casos)}"
                 (carpeta / "herramientas").mkdir(parents=True)
@@ -371,6 +379,40 @@ def controles(problemas):
                     problemas.append(f"{pid}: el control del inglés viejo no vio que cambió scripts/{prog}.js")
             finally:
                 ingles.HUELLAS = de_verdad
+        # Elecciones por mesa: cada nota y cada fuente, con las mismas cifras en los dos idiomas (la prueba en Chrome recorre solo una parte de las elecciones)
+        if "mesas" in con_programa:
+            def cifras(t):
+                return sorted(re.sub(r"\D", "", x) for x in re.findall(r"\d+(?:[.,:]\d+)*", t))
+            # lo que cambia a propósito: el año de la ley Sáenz Peña, las cantidades que el castellano escribe con letras y la hora
+            a_proposito = [("ley Sáenz Peña", ["1912"]), ("seis de los catorce departamentos", ["14", "6"]), ("once listas", ["11", "700"]), ("09.50", ["950"]), ("diez listas", ["10"])]
+            # y sin castellano, salvo los nombres y lo que citan (las mismas palabras que busca prueba_ingles_paginas.mjs)
+            CASTELLANO = re.compile(r"(?<![^\W\d_])(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en)(?![^\W\d_])"
+                                    r"|[¿¡ñÑ]|ciones?(?![^\W\d_])", re.I)
+            citados = sorted({l.strip() for f in ("nombres", "citas") for l in (RAIZ / "scripts" / "en" / f"mesas_{f}.txt").read_text(encoding="utf-8").splitlines()
+                              if len(l.strip()) > 2 and l[0] not in "#["}, key=len, reverse=True)
+            de_mesas = ingles._datos_en("mesas", con_programa["mesas"], T, SITIO, set())
+            for es in de_mesas:
+                en = T["datos"].get(es)
+                if en is None:
+                    continue
+                a, b = cifras(es), cifras(en)
+                for dice, de_mas in a_proposito:
+                    if dice.lower() in es.lower() and a != b:
+                        a, b = sorted(x for x in a if x != "0950"), sorted(b)
+                        for x in de_mas:
+                            if x in b and b.count(x) > a.count(x):
+                                b.remove(x)
+                if en != es:
+                    limpio = re.sub(r"\s+", " ", en.replace("\xa0", " "))
+                    for n in citados:
+                        if n in limpio:
+                            limpio = limpio.replace(n, " ")
+                    m = CASTELLANO.search(limpio)
+                    if m:
+                        problemas.append(f"mesas: parece castellano en el inglés de «{es[:80]}»: «{limpio[max(0, m.start() - 40):m.end() + 40]}» (si cita un título o un nombre, va en scripts/en/mesas_citas.txt)")
+                if a != b:
+                    problemas.append(f"mesas: las cifras no son las mismas en «{es[:80]}» y en su inglés: {sorted(set(a) ^ set(b))[:6]}")
+            hechos += 1
         if con_programa and set(T["datos"]) - usados:
             problemas.append(f'"datos" de textos.json tiene textos que ninguna herramienta usa: {sorted(set(T["datos"]) - usados)[:5]}')
         # el inglés viejo de lo que escribe el código: un texto de una cifra destacada que cambia

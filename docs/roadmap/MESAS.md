@@ -260,6 +260,15 @@ Decisión del autor, después de publicar el #116: "para antes de 1983 usa las q
 - Los colores de antes de 1983 (`PRIMERO`): el peronismo de 1946 a 1955 y los partidos neoperonistas de la proscripción (Unión Popular, Tres Banderas, los movimientos populares provinciales), la UCRI de 1958 a 1963, los conservadores (el Partido Demócrata Nacional, la Concordancia y los demócratas provinciales) y los antipersonalistas, con el color de los mapas nacionales de esos años donde lo hay. Bloquistas y lencinistas no van con la UCR.
 - No están: las segundas elecciones de 1913 y 1931 en Buenos Aires (la clave año y vuelta admite una por jurisdicción), las anuladas de 1962 sin cifras confiables y las que no tienen ninguna fuente (casi toda La Rioja, San Juan y San Luis antes de 1946).
 
+## En inglés
+
+Desde el 30 de diciembre de 2026 está también en inglés (`sitio/en/mesas.html`), con los mismos archivos de datos. Los textos del programa están en `ES`, al comienzo de `scripts/mesas.js`, y su inglés en `scripts/en/herramientas/mesas.js`, con las mismas claves. Al sumar una elección:
+
+- Una nota, una fuente, un país o un consulado nuevo frena el armado hasta que tenga su inglés en `"datos"` de `scripts/en/textos.json`.
+- Una lista, una fuerza o una sección nueva frena el armado hasta que se la revise. Si es un nombre propio, `python scripts/prueba_mesas.py --anotar-nombres` la suma a `scripts/en/mesas_nombres.txt`. Si no lo es ("Otros partidos"), su inglés va antes en `scripts/en/herramientas/mesas.js`. Si una nota en inglés cita un libro, un organismo o una persona nueva, `prueba_ingles.py` frena: se lee y se suma a `scripts/en/mesas_citas.txt`. Al final, `MESAS_ENTERA=1 node scripts/prueba_ingles_paginas.mjs mesas` recorre todas las elecciones en los dos idiomas (en cada PR van dos de las doce partes).
+
+Cómo está hecho: `INGLES.md`. El vocabulario y los errores del castellano que aparecieron: `ingles/revision_editor_31.md`.
+
 ## Lo que falta
 
 - En una segunda etapa, los legisladores provinciales, los intendentes y los concejales (decisión del autor del 9 de noviembre de 2026), y el gobernador por departamento antes de 1983 donde hay fuente (Amaral trae 1946 en las 14 provincias, el archivo de Entre Ríos 1935 a 1943 y la Junta bonaerense 1963 por sección): `docs/roadmap/ELECCIONES_PROVINCIAS.md`, "Qué sigue y qué decide el autor".
