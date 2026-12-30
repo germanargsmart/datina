@@ -201,5 +201,5 @@ export const IGUAL_TABLERO = {
   mu: {es: t => t.replace(/\b(por|cada) mil\b/g, "$1 1.000"), en: t => t.replace(/\b(three|four|five|six|seven|eight|nine) (?=departments|partidos|comunas)/g, (x, n) => NUM_EN.indexOf(n) + 2 + " ")},
   gb: {es: t => palabras(meses(comun(sinSolo(t, SOLO_ES)), MES_ES), NUM_ES), en: t => palabras(meses(comun(sinSolo(t, SOLO_EN)), MES_EN), NUM_EN)},
   // Rutas comerciales: "US$ 62,3 mil M" es "US$62.3 billion", y los años de una campaña ("2024/25") no son un número negativo
-  rt: {es: t => t.replace(/ mil M(?!\p{L})/gu, " mil millones").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")}
+  rt: {es: t => t.replace(/\smil\sM(?!\p{L})/gu, " mil millones").replace(/\bdiez primeros\b/g, "10 primeros").replace(/(\d)[-–](?=\d)/g, "$1 "), en: t => t.replace(/(\d)[-–](?=\d)/g, "$1 ")}
 };

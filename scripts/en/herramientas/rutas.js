@@ -51,12 +51,13 @@
         porPais: "by country", grupo: "Type of service", mapa: "Map of the buyer countries"}, {
         parte: (p, nombre) => `${p} of ${nombre ? `service exports under “${nombre}”` : "the total"}`,
         total: (anio, monto, nombre) => `In ${anio}, Argentina sold ${monto} in services${nombre ? ` under “${nombre}.”` : "."} `,
-        tabla: (nombre, anio) => `Service exports by country${nombre ? `, ${nombre}` : ""}, ${anio}`,
+        tabla: (nombre, anio) => `Service exports by country${nombre ? `: ${nombre}` : ""}, ${anio}`,
         sinPais: (p, sp) => `Another ${sp} has no country reported (confidential or undetermined countries, regions and international organizations).`})
     },
     dibuja: p => `The map shows ${p} of the total.`,
     todoRubro: "All",
     cortoRubro: {pp: "Primary", moa: "Agro-industry", moi: "Industry", ce: "Energy"},
+    cortoGrupo: {ins: "Supplies", con: "Consumer"},
     sinCategoria: "No category reported",
     sinRubro: "No product reported",
     sinPaisInformado: "No country reported",

@@ -657,6 +657,8 @@ for (const pid of PAGS) {
       for (const n of ["rutas", "rutas_imp"]) { const D = lee(n); [D.salidas, D.pasos].forEach(o => Object.keys(o || {}).forEach(mas)); }
       Object.values(lee("rutas_cosecha").deps).forEach(d => d.forEach(mas));
       ["partidos", "Partido", "UN Comtrade", "searoute", "circle-flags", "Natural Earth", "Eurostat"].forEach(mas);
+      // los nombres accesibles que escribe MapLibre, en inglés también en la página castellana
+      ["Map", "Map marker", "Toggle attribution"].forEach(mas);
     }
   }
   // Gobiernos: los nombres propios dentro de una oración ("Benito María de la Mata Linares", "Río de la Plata", "La Nación"), los términos que quedan en

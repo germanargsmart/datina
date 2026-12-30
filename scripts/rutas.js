@@ -71,6 +71,8 @@
     todoRubro: "Todo",
     // los botones de los grupos de las exportaciones, con su nombre corto
     cortoRubro: {pp: "Primarios", moa: "Agroindustria", moi: "Industria", ce: "Energía"},
+    // y los de lo importado (el código "con" es otra cosa en los servicios): cortos, para que los siete botones entren en una línea
+    cortoGrupo: {ins: "Insumos", con: "Consumo"},
     sinCategoria: "Sin categoría informada",
     sinRubro: "Sin rubro informado",
     sinPaisInformado: "Sin país informado",
@@ -818,7 +820,7 @@
 
   /* ---------- los controles ---------- */
   function armarRubros() {
-    const g = [["", TX.todoRubro], ...Object.entries(D.rubros).filter(([k]) => k !== "otro").map(([k, n]) => [k, TX.cortoRubro[k] || dato(n)])];
+    const g = [["", TX.todoRubro], ...Object.entries(D.rubros).filter(([k]) => k !== "otro").map(([k, n]) => [k, D.flujo === "imp" && TX.cortoGrupo[k] || TX.cortoRubro[k] || dato(n)])];
     const c = raiz.querySelector(".rt-rubros");
     c.style.setProperty("--n", g.length);
     c.setAttribute("aria-label", T().grupo);
