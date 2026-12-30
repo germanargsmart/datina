@@ -226,6 +226,22 @@ FALLAR = ["departamentos.topo.json"];
 await p.ir(BASE + "rutas.html", 1500);
 r = JSON.parse(await p.eval(COS)); caso("Rutas sin el mapa de departamentos: la lista de la cosecha queda", r.deps === 10 && !r.ver && /se cosecharon/.test(r.frase), JSON.stringify(r));
 FALLAR = [];
+// Rutas comerciales en inglés (29 de diciembre de 2026): lo mismo, en inglés, y sin sus textos en inglés, el aviso y nada a medio armar en castellano
+const RT_EN = `document.getElementById("rt-falla").textContent + " | " + document.getElementById("rt").innerText`;
+const enIngles = t => t.startsWith("The data could not be loaded.") && !/[¿¡]|(?<!\p{L})(datos|tabla|según|mapa|rutas|destino|cosecha|exportaciones)(?!\p{L})/iu.test(t);
+for (const [que, f, ok] of [["sin sus datos: aviso en inglés", "datos/rutas.json", r => r.falla && !r.dest && !r.ocupado],
+  ["sin sus textos en inglés: aviso en inglés", "/en/partes/rutas.js", r => r.falla && !r.dest && !r.ocupado],
+  ["sin el mapa del mundo: las tarjetas quedan y avisa que no hay mapa", "countries-50m", r => r.dest === 10 && r.sinMapa && !r.falla],
+  ["sin MapLibre: las tarjetas quedan y avisa que no hay mapa", "lib/maplibre-gl", r => r.dest === 10 && r.sinMapa && !r.falla]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/rutas.html", 1500);
+  r = JSON.parse(await p.eval(RT)); const t = await p.eval(RT_EN);
+  caso(`Rutas en inglés ${que}`, ok(r) && enIngles(t), JSON.stringify(r) + " " + t.slice(0, 300));
+}
+FALLAR = ["rutas_cosecha.json"];
+await p.ir(BASE + "en/rutas.html", 1500);
+r = JSON.parse(await p.eval(COS.replace("Cereales", "Cereals"))); caso("Rutas en inglés sin la cosecha: la tarjeta lo dice y lo demás queda", /^The harvest by department could not be loaded/.test(r.frase) && !r.deps && r.dest > 0, JSON.stringify(r));
+FALLAR = [];
 // Migración interna (25 de noviembre de 2026): sin sus datos lo dice, y sin los mapas o sin D3 quedan las cifras, las listas y las tablas
 const MU = `JSON.stringify({lado: document.querySelectorAll("#mu-lado-lista button").length, filas: document.querySelectorAll("#mu-tabla tbody tr").length,
   falla: !document.getElementById("mu-falla").hidden, sinMapa: !document.getElementById("mu-sin-mapa").hidden, ocupado: document.getElementById("mu").getAttribute("aria-busy")})`;

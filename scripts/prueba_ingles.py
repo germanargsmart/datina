@@ -304,6 +304,8 @@ def controles(problemas):
             archivo = next(iter(conf["datos"]))
             otro_sitio = tmp / f"sitio_{pid}"
             (otro_sitio / "datos").mkdir(parents=True)
+            for otro in conf["datos"]:  # los demás archivos de la herramienta, como están
+                shutil.copy(SITIO / "datos" / otro, otro_sitio / "datos")
             d = json.loads((SITIO / "datos" / archivo).read_text(encoding="utf-8"))
 
             def otra(v):  # cambia el primer texto con inglés que encuentra, sirva a la herramienta que sirva
@@ -322,9 +324,11 @@ def controles(problemas):
             casos = [("un texto de los datos que cambió", lambda: ingles._herramienta(pid, conf, T, otro_sitio, set()), "otra redacción"),
                      ("un texto de los datos sin inglés", lambda: ingles._herramienta(pid, conf, sin_una, SITIO, set()), una)]
             prog = conf["programas"][-1]
+            # una clave de primer nivel de su inglés (Rutas comerciales no avisa que terminó de cargar)
+            clave = "cargados" if "\n    cargados:" in (ingles.JS_EN / "herramientas" / f"{prog}.js").read_text(encoding="utf-8") else "reproducir"
             for nombre, cambio, dice in [
-                    ("una clave de menos", lambda x: re.sub(r"\n\s*cargados: [^\n]*", "", x, count=1), "cargados: sin inglés"),
-                    ("una clave de más", lambda x: x.replace("cargados:", "de_mas: 1, cargados:", 1), "de_mas"),
+                    ("una clave de menos", lambda x: re.sub(rf"\n    {clave}: [^\n]*", "", x, count=1), f"{clave}: sin inglés"),
+                    ("una clave de más", lambda x: x.replace(f"\n    {clave}:", f"\n    de_mas: 1, {clave}:", 1), "de_mas"),
                     ("una función que pide más datos", lambda x: re.sub(r"(\n    \w+: )(\w+) =>", r"\1(\2, de_mas) =>", x, count=1), "pide 2 datos"),
                     ("una lista más corta", lambda x: re.sub(r'(\n    \w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
                     ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
