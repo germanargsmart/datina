@@ -9,7 +9,7 @@ const HOG = ["% de los hogares", "% of households"], CONG = "deputies and senato
 const IND = {
   poblacion: ["Población", "Population", HAB, RES],
   densidad: ["Densidad de población", "Population density", "habitantes por km²", "residents per km²"],
-  mortalidad_infantil: ["Mortalidad infantil", "Infant mortality", "muertes de menores de 1 año cada 1.000 nacidos vivos, promedio 3 años", "deaths of children under 1 per 1,000 live births, three-year average"],
+  mortalidad_infantil: ["Mortalidad infantil", "Infant mortality", "muertes de menores de 1 año cada 1.000 nacidos vivos, promedio 3 años", "deaths of children under 1 per 1,000 live births, 3-year average"],
   madres_adolescentes: ["Maternidad adolescente", "Teenage motherhood", "% de los nacimientos con madres menores de 20 años", "% of births to mothers under 20"],
   escolarizacion: ["Escolarización secundaria", "Secondary school enrollment", "tasa neta, %", "net enrollment rate, %"],
   aprender_mat: ["Aprender, matemática", "6th-grade math (Aprender)", "% de 6° grado con nivel satisfactorio o avanzado", "% of 6th graders at the satisfactory or advanced level in Argentina's national assessment"],

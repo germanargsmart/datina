@@ -1,6 +1,6 @@
 # Trigésima tercera revisión del editor: los 9 artículos de cruces (30 de diciembre de 2026)
 
-Una lectura del agente `editor-ingles`, contra el castellano: las oraciones comunes de los cruces, con sus ramas, los textos propios de los nueve artículos, sus títulos y sus descripciones (unos 250 textos). Marcó 48 puntos. Se aplicaron 47, uno de ellos de la forma que propuso como alternativa, y el 13 con la redacción que dio al final. No hubo una segunda lectura del editor.
+Una lectura del agente `editor-ingles`, contra el castellano: las oraciones comunes de los cruces, con sus ramas, los textos propios de los nueve artículos, sus títulos y sus descripciones (unos 250 textos). Marcó 48 puntos. Se aplicaron 46 como los pidió, uno con su alternativa (el 15) y uno no (el 24). No hubo una segunda lectura del editor.
 
 ## Vocabulario
 
@@ -34,9 +34,10 @@ Una lectura del agente `editor-ingles`, contra el castellano: las oraciones comu
 7. **Las fuentes** se separan con puntos: con comas no se sabía dónde terminaba cada una.
 8. **"Goes further"** quiere decir que alcanza para más. Ahora, *comes to more per resident*.
 
-## No aplicada como la pidió
+## No aplicadas como las pidió
 
 - **15, "Education investment per student" por *spending* en todo el sitio**: es el nombre que ya usan las fichas de Educación, Cruces y los perfiles. Se aplicó su alternativa, la aclaración en el artículo. Cambiarlo en todos lados queda para el autor.
+- **24, "three-year average" en el nombre de la mortalidad infantil**: queda "3-year average", como ya está publicado en Cruces, donde la prueba compara las cifras en números con las del castellano.
 
 ## Errores y rarezas del castellano, sin corregir
 
