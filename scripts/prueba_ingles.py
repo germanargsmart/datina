@@ -334,7 +334,7 @@ def controles(problemas):
                     ("una clave de menos", lambda x: re.sub(rf"\n    {clave}: [^\n]*", "", x, count=1), f"{clave}: sin inglés"),
                     ("una clave de más", lambda x: x.replace(f"\n    {clave}:", f"\n    de_mas: 1, {clave}:", 1), "de_mas"),
                     ("una función que pide más datos", lambda x: re.sub(r"(\n    \w+: )(\w+) =>", r"\1(\2, de_mas) =>", x, count=1), "pide 2 datos"),
-                    ("una lista más corta", lambda x: re.sub(r'(\n {4,6}\w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
+                    ("una lista más corta", lambda x: re.sub(r'(DATINA_HERR\.en\((?:.|\n)*?\n {4,6}\w+: \[)"[^"]*", ', r"\1", x, count=1), " y no "),
                     ("el archivo del inglés que falta", None, f"falta scripts/en/herramientas/{prog}.js")]:
                 carpeta = tmp / f"en_{pid}_{len(casos)}"
                 (carpeta / "herramientas").mkdir(parents=True)
