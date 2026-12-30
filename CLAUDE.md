@@ -99,6 +99,8 @@ scripts/encuestas.js           desde el 29 de noviembre de 2026, lo común de la
                                los paneles de una encuesta por vez, el mapa de las cuatro zonas y la tabla de las regiones). Lo pide cada una antes de su archivo
 scripts/creencias.js           desde el 29 de noviembre de 2026, la herramienta Mapa de creencias (mapa-de-creencias.html): la religión de las mismas encuestas
                                y del CEIL-CONICET y la libertad de religión de V-Dem. 03 arma sitio/datos/mapa_creencias.json con democracia_sitio.py
+scripts/cafe_yerba.py          desde el 29 de diciembre de 2026, el comercio exterior del café y de la yerba (INDEC) y la yerba y la población de otros países (Naciones
+                               Unidas y Banco Mundial) en datos/manual/, para el bloque "Mate y café" de Curiosidades. Se corre a mano una vez por año
 scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas primarias y secundarias y los hospitales públicos con internación de cada
                                provincia (padrón, Mapa Educativo, REFES y Georef) en datos/manual/establecimientos/. Se corre a mano con un padrón nuevo.
                                03 publica una tabla por provincia con scripts/establecimientos_sitio.py para la sección de la página de provincia (Leaflet

@@ -1490,19 +1490,23 @@
     },
     "curiosidades": {
       "titulo": "Odd facts",
-      "titulo_google": "Baby names, beef, wine and yerba mate in Argentina | Datina",
-      "descripcion": "Odd facts: What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume? Every figure comes with its source, its period and a downloadable table.",
+      "titulo_google": "Baby names, beef, yerba mate and coffee in Argentina | Datina",
+      "descripcion": "Odd facts: What names do Argentines give their babies, how much beef and wine do they consume, and do they consume more coffee or yerba mate? Every figure comes with its source, its period and a downloadable table.",
       "fichas": [
         "f-nombres",
         "f-carne",
         "f-vino",
         "f-yerba",
-        "f-precio-consumo"
+        "f-precio-consumo",
+        "f-origen-cafe-yerba",
+        "f-yerba-exportacion",
+        "f-yerba-paises"
       ],
       "resumen": [
         "curiosidades",
         "precio_consumo",
-        "ytd"
+        "ytd",
+        "cafe_yerba"
       ],
       "js": [
         "LEAD.precio-consumo",
@@ -1510,6 +1514,9 @@
         "TX.carne",
         "TX.vino",
         "TX.yerba",
+        "TX.origen-cafe-yerba",
+        "TX.yerba-exportacion",
+        "TX.yerba-paises",
         "juego.puntos",
         "juego.anios",
         "juego.kilos",
@@ -1562,8 +1569,8 @@
           "What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?"
         ],
         [
-          "9f38eb6d",
-          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident and how much wine and yerba mate, the dried leaves brewed to make a drink called mate, reach the market. Glaciers and temperature are on the Nature and environment page."
+          "75a2ad12",
+          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident, how much wine is sold, whether people consume more coffee or yerba mate (the dried leaves brewed to make a drink called mate), and where both come from. Glaciers and temperature are on the Nature and environment page."
         ],
         [
           "a77c591d",
@@ -1588,6 +1595,10 @@
         [
           "984ea9f5",
           "Five figures about Argentina. Move each slider to your answer and press \"Show the figure.\""
+        ],
+        [
+          "91fb64a0",
+          "Yerba mate and coffee"
         ]
       ],
       "partes_en": [
@@ -4425,10 +4436,14 @@
     "CLAVE.f-carne",
     "CLAVE.f-vino",
     "CLAVE.f-yerba",
+    "CLAVE.f-origen-cafe-yerba",
+    "CLAVE.f-yerba-exportacion",
+    "CLAVE.f-yerba-paises",
     "EXTRA.x-nombres-prov",
     "SERIE_CIFRA.f-carne",
     "SERIE_CIFRA.f-vino",
     "SERIE_CIFRA.f-yerba",
+    "SERIE_CIFRA.f-yerba-exportacion",
     "CLAVE.f-grandes-empresas",
     "CLAVE.f-empresas-lideres"
   ],
@@ -4986,6 +5001,14 @@
     [
       "49b3d14c",
       "Catholics, people with no religion, evangelicals, trust in the Church and importance of religion in the Buenos Aires metropolitan area (AMBA), the Center, the North and the South, by period, in three surveys"
+    ],
+    [
+      "72473fff",
+      "Yerba mate is what mills ship to the domestic market, and coffee is imports minus exports, including coffee-based preparations. This is not exactly what people drink: some of it may be stored from one year to the next."
+    ],
+    [
+      "1a37ec54",
+      "Countries are not all measured the same way (column como_se_mide), and some do not have all three years (column anios). There is no official total for Brazil or Paraguay: this is not a world ranking."
     ]
   ],
   "organismos": {
@@ -7003,6 +7026,13 @@
     "corte": "As of",
     "url": "Link",
     "día": "Day",
+    "yerba_kg_por_habitante": "Yerba mate, kg per person",
+    "cafe_kg_por_habitante": "Coffee, kg per person",
+    "yerba_por_kg_de_cafe": "Kilograms of yerba mate per kilogram of coffee",
+    "yerba_millones_kg": "Yerba mate, millions of kg",
+    "cafe_millones_kg": "Coffee, millions of kg",
+    "kg_por_habitante": "Kilograms per person",
+    "como_se_mide": "How it is measured",
     "actividad": "What it does there",
     "lugar": "Place",
     "en_el_mapa": "Named on the map",
@@ -7797,6 +7827,18 @@
       "consumo_unidad": "Unit of consumption"
     },
     "f-cruces": "f-indice",
+    "f-origen-cafe-yerba": {
+      "producto": "Product",
+      "lugar": "Department or country",
+      "toneladas": "Metric tons"
+    },
+    "f-yerba-exportacion": {
+      "millones_kg": "Exports, millions of kg"
+    },
+    "f-yerba-paises": {
+      "millones_kg": "Total, millions of kg",
+      "anios": "Years averaged"
+    },
     "f-grandes-empresas": {
       "industria": "Industry"
     },
@@ -7957,6 +7999,9 @@
     "f-nombres": [
       "nombre",
       "mostrar"
+    ],
+    "f-origen-cafe-yerba": [
+      "lugar"
     ],
     "f-grandes-empresas": [
       "empresa",
@@ -9865,6 +9910,16 @@
     "Confirmación de Agustín Pedro Justo, con acuerdo del Senado, en 1932": "Kept in office by Agustín Pedro Justo, with the Senate's consent, in 1932",
     "Confirmación de Juan Domingo Perón, con acuerdo del Senado, en 1946": "Kept in office by Juan Domingo Perón, with the Senate's consent, in 1946",
     "Confirmación de Arturo Frondizi, con acuerdo del Senado, en 1958": "Kept in office by Arturo Frondizi, with the Senate's consent, in 1958",
+    "Yerba": "Yerba mate",
+    "Café": "Coffee",
+    "Reservado": "Confidential",
+    "Etiopía": "Ethiopia",
+    "Tanzania": "Tanzania",
+    "Kenia": "Kenya",
+    "Ruanda": "Rwanda",
+    "Salida de molino al mercado interno": "Mill shipments to the domestic market",
+    "Solo lo que le vendió la Argentina": "Only what Argentina sold to it",
+    "Importado menos exportado": "Imports minus exports",
     "Centrales térmicas": "Thermal power plants",
     "Planta de gaseosas": "Soft drink bottling plant",
     "Terminal de contenedores": "Container terminal",
@@ -14866,16 +14921,24 @@
     },
     "f-yerba": {
       "h2": [
-        "c4fc3252",
-        "How much yerba mate do mills ship each year?"
+        "0b9db5b9",
+        "Do Argentines consume more coffee or yerba mate?"
       ],
       "sub": [
-        "dfbc0c11",
-        "Processed yerba mate, the dried leaves brewed to make a drink called mate, shipped by mills (mill shipments), in millions of kilograms a year, {{curiosidades.yerba_ini}} through {{curiosidades.yerba_anio}}"
+        "6eb8d7c3",
+        "Kilograms a year, per person and in total: coffee, {{cafe_yerba.ini}} through {{cafe_yerba.anio}}, and yerba mate (the dried leaves brewed to make a drink called mate), {{cafe_yerba.yerba_ini}} through {{cafe_yerba.anio}}"
+      ],
+      "m.hab": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.total": [
+        "f3cb1974",
+        "Nationwide"
       ],
       "fuente": [
-        "80707f3c",
-        "Source: Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+        "df509d31",
+        "Sources: INDEC (National Institute of Statistics and Censuses), foreign trade and population, and Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
       ]
     },
     "f-precio-consumo": {
@@ -14925,6 +14988,72 @@
         "4c63da3f",
         "Sources: those of each indicator, listed below the chart"
       ]
+    },
+    "f-origen-cafe-yerba": {
+      "h2": [
+        "1a58394b",
+        "Where do Argentina's yerba mate and coffee come from?"
+      ],
+      "sub": [
+        "adac77f7",
+        "Yerba mate (the dried leaves brewed to make a drink called mate): share of the green leaf harvested in each department (county), {{cafe_yerba.hoja_anio}}. Coffee: share of the kilograms imported from each country, {{cafe_yerba.anio}}"
+      ],
+      "m.yerba": [
+        "6ddb5d06",
+        "Yerba mate"
+      ],
+      "m.cafe": [
+        "7d640861",
+        "Coffee"
+      ],
+      "fuente": [
+        "d3ed690a",
+        "Sources: Ministry of Economy (SSPMI), with data from the Ministry of Agriculture, and INDEC (National Institute of Statistics and Censuses), foreign trade"
+      ]
+    },
+    "f-yerba-exportacion": {
+      "h2": [
+        "b7f50ea3",
+        "How much yerba mate does Argentina export, and where does it go?"
+      ],
+      "sub": [
+        "e87014ad",
+        "Exports of yerba mate (the dried leaves brewed to make a drink called mate), in millions of kilograms a year, {{cafe_yerba.ini}} through {{cafe_yerba.anio}}, and share of each destination, {{cafe_yerba.anio}}"
+      ],
+      "m.anio": [
+        "bc2a6615",
+        "By year"
+      ],
+      "m.pais": [
+        "19fe2192",
+        "By destination"
+      ],
+      "fuente": [
+        "e54c7238",
+        "Source: INDEC (National Institute of Statistics and Censuses), foreign trade"
+      ]
+    },
+    "f-yerba-paises": {
+      "h2": [
+        "83c3026e",
+        "Do people consume more yerba mate in Argentina or in Uruguay?"
+      ],
+      "sub": [
+        "4db16b40",
+        "Yerba mate (the dried leaves brewed to make a drink called mate) per person and in total, in kilograms a year, average for {{cafe_yerba.p1_ini}} through {{cafe_yerba.anio}}"
+      ],
+      "m.hab": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.total": [
+        "b25928c6",
+        "Total"
+      ],
+      "fuente": [
+        "4fa1f565",
+        "Sources: INDEC (National Institute of Statistics and Censuses), foreign trade, United Nations (Comtrade), World Bank, and Ministry of Economy (SSPMI), with data from the National Yerba Mate Institute"
+    ]
     },
     "f-grandes-empresas": {
       "h2": [
@@ -17414,6 +17543,12 @@
           "Yerba mate: INYM",
           "fbc4605e",
           "The National Yerba Mate Institute (INYM) was created by Law 25,564, passed on February 21, 2002. It is a nonstate entity governed by public law, based in Misiones. One of its duties is to keep statistics on production, processing, sales and consumption. Since 2004, mills, packers and importers have filed monthly sworn statements with it. Mill shipments are the processed yerba mate that leaves the mills for the market. In 2023, Decree 70 changed several of the institute's duties."
+        ],
+        [
+          "c9b1c152",
+          "Coffee: why imports are what gets counted",
+          "2e5c87d3",
+          "Almost no coffee is grown in Argentina, so consumption is calculated from foreign trade: imports minus exports, using INDEC (National Institute of Statistics and Censuses) data. Green, roasted and instant coffee and coffee-based preparations are added up by the weight at which each clears customs. They do not all weigh the same per cup: to compare them, the International Coffee Organization converts them to green coffee, multiplying kilograms of roasted coffee by 1.19 and kilograms of instant coffee by 2.6."
         ]
       ],
       "glosario": [

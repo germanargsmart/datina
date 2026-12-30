@@ -540,7 +540,11 @@ EN.anotar("CLAVE", () => {
         `a year in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
       "f-vino": [n0(cu.vino_v), `million liters of wine were sold in Argentina in ${cu.vino_anio}`,
         `million liters in ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}`],
-      "f-yerba": [n1(cu.yerba_v), `million kilograms of yerba mate, the leaves brewed to make a drink called mate, were shipped by mills in ${cu.yerba_anio}`, `million kilograms in ${cu.yerba_anio}, nationwide`],
+      "f-yerba": [n1(CY.razon), `kilograms of yerba mate, the leaves brewed to make a drink called mate, were consumed for every kilogram of coffee in ${CY.anio}`, `kilograms of yerba mate for every kilogram of coffee, in ${CY.anio}`],
+      "f-origen-cafe-yerba": [`${CY.misiones}%`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`],
+      "f-yerba-exportacion": [n1(CY.exp), `million kilograms of yerba mate were exported in ${CY.anio}`, `million kilograms exported in ${CY.anio}`],
+      "f-yerba-paises": [`${n1(CY.uy_hab)} kg`, `of yerba mate per person per year were consumed in Uruguay, the average for ${CY.p1_ini} through ${CY.anio}. In Argentina, ${n1(CY.ar_hab)} kg`,
+        `per person per year in Uruguay, compared with ${n1(CY.ar_hab)} kg in Argentina`],
     }; })(),
   };
 });
@@ -847,6 +851,7 @@ EN.anotar("SERIE_CIFRA", () => ({
   // Curiosidades
   "f-carne": "Beef per resident, kilograms a year",
   "f-vino": "Wine sold in Argentina, million liters a year",
-  "f-yerba": "Yerba mate shipped by mills, million kilograms a year",
+  "f-yerba": "Yerba mate per person, kilograms a year",
+  "f-yerba-exportacion": "Yerba mate exports, million kilograms a year",
 }));
 })();

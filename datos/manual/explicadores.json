@@ -4550,6 +4550,22 @@
       "cita": "IMPLEMENTASE las Declaraciones Juradas Mensuales de Industrias Molineras, Fraccionadoras e Importadoras de Yerba Mate"
      }
     ]
+   },
+   {
+    "titulo": "Café: por qué se cuenta lo que entra al país",
+    "texto": "En la Argentina casi no se cultiva café, así que el consumo se calcula con el comercio exterior: lo que se importa menos lo que se exporta, con los datos del INDEC. Se suman el café verde, el tostado, el soluble y las preparaciones a base de café, en los kilos con que cada uno pasa por la aduana. No todos pesan lo mismo por taza: para compararlos, la Organización Internacional del Café los pasa a grano verde, multiplicando por 1,19 los kilos de café tostado y por 2,6 los de soluble.",
+    "fuentes": [
+     {
+      "nombre": "INDEC, sistema de consulta de comercio exterior de bienes",
+      "url": "https://comex.indec.gob.ar/",
+      "cita": null
+     },
+     {
+      "nombre": "Organización Internacional del Café, factores de conversión",
+      "url": "https://ico.org/documents/Key%20documents/kd-conversion-factors-e.pdf",
+      "cita": "multiply the net weight of roasted coffee by 1.19"
+     }
+    ]
    }
   ],
   "glosario": [
