@@ -539,6 +539,15 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 - **El tiempo en GitHub**: con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, la parte más larga de `ingles (k/5)` pasa de 27 minutos y medio a unos 31 (Deportes e Instituciones políticas son 19 de esos). Sigue en cinco partes. Con los diez que faltan pasaría de 32: esa tanda suma una sexta parte en `pruebas.yml`, que la baja a unos 21. El tope es 45.
 - **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_34.md`.
 
+**Los artículos, tercera tanda: los diez que faltaban (30 de diciembre de 2026, rama `claude/ingles-articulos-3`)**: `a-paises-ricos`, `a-empleo-mujeres`, `a-nombres-provincias`, `a-vaca-muerta`, `a-migracion-interna`, `a-ganador-provincias`, `a-aportantes`, `a-madres-adolescentes`, `a-peso-voto` y `a-coparticipacion`. Con ellos, los 26 artículos están en inglés y ninguna tarjeta dice "In Spanish.". El castellano no cambia.
+
+- **El código**: el mismo mecanismo de la segunda tanda. Lo que va antes o después de un gráfico y el bloque que lo reemplaza (`antes`, `despues` y `html`) pueden ser una función del artículo (`parteDe`), y una tabla propia lleva su título con `tablaTitulada`.
+- **"In Spanish." queda en el código**: la actualización automática lo usa cuando un artículo falla y sale en castellano. Se probó con uno de estos diez.
+- **Cuando se una el PR #236** (los empates en el primer puesto de `a-nombres-provincias`), el armado va a decir "inglés viejo" y en `scripts/en/partes/a-nombres-provincias.js` hay que sumar: la frase del empate en la bajada y en la sección 1 ("In X, A and B tied for first among girls, with N registrations each. A tie does not count for either name."), "(tie)" en la celda de la tabla, la oración sobre los empates en `medimos`, el límite que habla de nombres empatados o casi empatados, los lugares con empate en el título, la síntesis y el pie de la sección 2, y las listas de otros nombres, que pueden quedar vacías. En la ficha `f-nombres` de Curiosidades, lo mismo si cambia su texto. En el castellano, el cambio entra en `cuentas()` (`filas`, `ganaF`, `ganaM`, `otrosF`, `otrosM`) y en el `html` del primer gráfico.
+- **El tiempo en GitHub**: `ingles` pasa de cinco partes a seis en `pruebas.yml`. Con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, dan 16, 21, 20, 16, 15 y 15 minutos (con cinco partes, la más larga pasaría de 31). El tope sigue en 45.
+- **"Artículos con este dato"** todavía no va en las fichas en inglés: con los 26 listos ya se puede hacer, y es un cambio aparte.
+- **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_35.md`.
+
 **Cómo se pasa un artículo nuevo**:
 
 1. Guardar lo que muestra el castellano: `node scripts/recorrido_articulos.mjs sitio ANTES.json`, con la salida fuera del repositorio.
