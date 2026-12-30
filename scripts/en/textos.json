@@ -4082,7 +4082,7 @@
         ],
         [
           "1bff4bf9",
-          "An organization, a file or a chart: INDEC, snic, homicide"
+          "An organization, a file or a chart"
         ],
         [
           "6ae1bcaf",
@@ -4246,7 +4246,7 @@
         ],
         [
           "86ad00ba",
-          "What it does not show: whether one indicator influences another, or whether two indicators move together. To see whether they do, there are the"
+          "What it does not show: whether one indicator influences another, or whether two indicators go together. To see whether they do, go to the"
         ],
         [
           "16c521bf",
@@ -21135,7 +21135,7 @@
       ],
       "ds:aprender_meta.json": [
         "d75b3db4",
-        "Year and grade level of the Aprender data (a record written by the download)"
+        "Year and school level of the Aprender data (a record written by the download)"
       ],
       "ds:aprender_primaria_lengua.csv": [
         "52cf25b1",
@@ -21291,7 +21291,7 @@
       ],
       "ds:deuda_publica.csv": [
         "193e2ef7",
-        "Gross debt of the central administration: percentage of GDP and total in dollars"
+        "Central government gross debt: percentage of GDP and total in US dollars"
       ],
       "ds:dnap_cargos_provinciales.csv": [
         "9da74693",
@@ -21307,11 +21307,11 @@
       ],
       "ds:dnrpa_autos_nuevos.csv": [
         "4488b14c",
-        "First-time car registrations by province and month"
+        "First registrations of new cars by province and month"
       ],
       "ds:dnrpa_motos_nuevas.csv": [
         "561e2eb3",
-        "First-time motorcycle registrations by province and month"
+        "First registrations of new motorcycles by province and month"
       ],
       "ds:educ_abandono.zip": [
         "8dc834b9",
@@ -21335,7 +21335,7 @@
       ],
       "ds:enacom_internet_pais.csv": [
         "3577264a",
-        "Fixed internet connections per 100 households and per 100 people, nationwide"
+        "Fixed internet connections per 100 households and per 100 residents, nationwide"
       ],
       "ds:enacom_internet_velocidad.csv": [
         "ccae3264",
@@ -21343,19 +21343,19 @@
       ],
       "ds:enacom_telefonia_fija_pais.csv": [
         "97476bb6",
-        "Landlines per 100 households and per 100 people, nationwide, by quarter"
+        "Landlines per 100 households and per 100 residents, nationwide, by quarter"
       ],
       "ds:enacom_telefonia_fija_provincias.csv": [
         "5da1ee16",
-        "Landlines per 100 households and per 100 people, by province and quarter"
+        "Landlines per 100 households and per 100 residents, by province and quarter"
       ],
       "ds:enacom_tv_pais.csv": [
         "77fbfdf5",
-        "Pay TV (cable) and satellite TV subscriptions per 100 households and per 100 people, nationwide, by quarter"
+        "Subscription TV and satellite TV accounts per 100 households and per 100 residents, nationwide, by quarter"
       ],
       "ds:enacom_tv_provincias.csv": [
         "34df811d",
-        "Pay TV (cable) subscriptions per 100 households and per 100 people, by province and quarter"
+        "Subscription TV accounts per 100 households and per 100 residents, by province and quarter"
       ],
       "ds:enre_cuadros.json.gz": [
         "5da28b9a",
@@ -21399,7 +21399,7 @@
       ],
       "ds:indec_canastas_regiones.csv": [
         "cdc53d1a",
-        "Basic baskets by region (from the half-yearly poverty report)"
+        "Basic baskets by region (from the semiannual poverty report)"
       ],
       "ds:indec_dotacion_apn.xlsx": [
         "8fade1e1",
@@ -21459,7 +21459,7 @@
       ],
       "ds:jus_sociedades_resumen.csv": [
         "83aa80d0",
-        "Companies formed by year of the contract, province of the tax address and type"
+        "Companies formed, by year of the company contract, province of the tax address and type"
       ],
       "ds:magyp_estimaciones_agricolas.csv": [
         "8e6c05b4",
@@ -21495,11 +21495,11 @@
       ],
       "ds:manual/conare_nacionalidades.csv": [
         "68c5564a",
-        "Asylum applications by nationality and year (extracted from the CONARE report in PDF)"
+        "Applications for refugee status by nationality and year (extracted from the CONARE report in PDF)"
       ],
       "ds:manual/conare_solicitudes.csv": [
         "4a94ea16",
-        "Asylum applications by year since 1985 and people recognized as refugees (extracted from the CONARE report in PDF)"
+        "Applications for refugee status by year since 1985 and people recognized as refugees (extracted from the CONARE report in PDF)"
       ],
       "ds:manual/diputados_nacionales.csv": [
         "19f60e9f",
@@ -21527,7 +21527,7 @@
       ],
       "ds:manual/ponderaciones_ipc.csv": [
         "5589c2c7",
-        "Consumer price index weights by region and division (CPI methodology, 2019, Annex II, table 7)"
+        "Consumer price index (CPI) weights by region and division (CPI methodology, 2019, Annex II, table 7)"
       ],
       "ds:manual/ministros.csv": [
         "56c32e91",
@@ -21603,7 +21603,7 @@
       ],
       "ds:potencia_instalada.csv": [
         "a9469bae",
-        "Argentina's installed capacity by technology"
+        "Argentina's installed power generation capacity by technology"
       ],
       "ds:recaudacion_mensual.csv": [
         "26dba43c",
@@ -21611,11 +21611,11 @@
       ],
       "ds:renaper_departamentos_resumen.csv": [
         "2f296e93",
-        "Population identified by department, age and country of birth (summary)"
+        "Population identified by RENAPER, by department, age and country of birth (summary)"
       ],
       "ds:renaper_extranjeros.csv": [
         "ca5efd51",
-        "Foreign-born population identified by province of residence"
+        "Foreign-born population identified by RENAPER, by province of residence"
       ],
       "ds:renaper_nombres_frecuentes.csv": [
         "dbe61454",
@@ -21643,11 +21643,11 @@
       ],
       "ds:se_gas_cuenca.csv": [
         "3c4bfc4f",
-        "Natural gas production by basin and type of resource (Chapter IV)"
+        "Natural gas production by basin and type of resource (the Chapter IV reports)"
       ],
       "ds:se_petroleo_cuenca.csv": [
         "14a795b2",
-        "Oil production by basin and type of resource (Chapter IV)"
+        "Oil production by basin and type of resource (the Chapter IV reports)"
       ],
       "ds:se_pozos_nc.csv": [
         "18173cb7",
@@ -21683,7 +21683,7 @@
       ],
       "ds:se_regalias_crudo.zip": [
         "5749e1bf",
-        "Crude oil royalties by province, in dollars"
+        "Crude oil royalties by province, in US dollars"
       ],
       "ds:se_reservas_resumen.csv": [
         "e472324e",
@@ -21695,11 +21695,11 @@
       ],
       "ds:sinta_eoh_viajeros_region.csv": [
         "0f97c01b",
-        "Travelers staying at hotels and similar lodging, by region (Hotel Occupancy Survey)"
+        "Travelers staying in hotels and other lodging establishments, by region (Hotel Occupancy Survey)"
       ],
       "ds:sinta_eti_provincias.csv": [
         "feabfa91",
-        "Foreign tourists by province visited (International Tourism Survey)"
+        "Tourists from abroad, by province visited (International Tourism Survey)"
       ],
       "ds:sinta_turistas_no_residentes.csv": [
         "3c6a9010",
@@ -21723,7 +21723,7 @@
       ],
       "ds:sneep_condenados.csv": [
         "e6a5634b",
-        "People convicted, by prison service"
+        "Convicted people in prison, by prison service"
       ],
       "ds:sneep_poblacion.csv": [
         "e2a7e1cc",
@@ -21751,11 +21751,11 @@
       ],
       "ds:sube_usuarios_dia.csv": [
         "b10b650c",
-        "SUBE transit cards used per day"
+        "SUBE fare cards used per day"
       ],
       "ds:subsidios_energia.csv": [
         "d646d3ec",
-        "Economic subsidies for energy by month"
+        "Energy subsidies by month"
       ],
       "ds:exportaciones_rubros.csv": [
         "f68023a2",
@@ -21855,7 +21855,7 @@
       ],
       "ds:manual/corte_casos.csv": [
         "7196d8f5",
-        "Cases that reached the Supreme Court and cases it decided by year, with the rulings of recent years"
+        "Cases that reached the Supreme Court and cases it resolved, by year, with the rulings of recent years"
       ],
       "ds:jus_magistrados.csv": [
         "f09485af",
@@ -21923,11 +21923,11 @@
       ],
       "ds:deportistas_candidatas.csv": [
         "9c6b852e",
-        "Candidates for best Argentine sportswoman: records, awards and medals, with the source of each figure"
+        "Contenders for best Argentine woman athlete: records, awards and medals, with the source of each figure"
       ],
       "ds:futbol_mundiales.csv": [
         "768ddd5f",
-        "Argentina at each World Cup: host country, whether it took part and how far it got"
+        "Argentina at each men's soccer World Cup: host country, whether it took part and how far it got"
       ],
       "ds:futbol_seleccion_partidos.csv": [
         "7f1c4700",
@@ -21935,11 +21935,11 @@
       ],
       "ds:futbol_mundiales_goles.csv": [
         "4e6c1b0a",
-        "Argentina's World Cup goals, with who scored them and in what minute"
+        "Argentina's goals at the men's soccer World Cup, with who scored them and in what minute"
       ],
       "ds:futbol_mundiales_asistencias.csv": [
         "b1c9a0f7",
-        "Argentina's World Cup assists since 1966, goal by goal"
+        "Argentina's assists at the men's soccer World Cup since 1966, goal by goal"
       ],
       "ds:futbol_titulos.csv": [
         "1ee89350",
@@ -21951,19 +21951,19 @@
       ],
       "ds:futbol_lpf_partidos.csv": [
         "004b95e0",
-        "ESPN: Liga Profesional de Fútbol matches in the previous season and the current one, with their score and stage"
+        "ESPN: matches in Argentina's top division (Liga Profesional de Fútbol) in the previous season and the current one, with their score and stage"
       ],
       "ds:futbol_lpf_goles.csv": [
         "36549d32",
-        "ESPN: Liga Profesional de Fútbol goals in the previous season and the current one, with their scorer and club"
+        "ESPN: goals in Argentina's top division (Liga Profesional de Fútbol) in the previous season and the current one, with their scorer and club"
       ],
       "ds:futbol_lpf_zonas.csv": [
         "a752e022",
-        "ESPN: each club's group in each Liga Profesional de Fútbol tournament, in the previous season and the current one, from its standings"
+        "ESPN: each club's group in each tournament of Argentina's top division (Liga Profesional de Fútbol), in the previous season and the current one, from its standings"
       ],
       "ds:antartida_instalaciones.csv": [
         "4c7467b1",
-        "List of Antarctic facilities, fixed, November 2024"
+        "List of Antarctic facilities, one-time copy from November 2024"
       ],
       "ds:antartida_bases.csv": [
         "61cc9390",
@@ -21983,19 +21983,19 @@
       ],
       "ds:antartida_tratado.csv": [
         "69403ffd",
-        "Parties to the Antarctic Treaty, fixed"
+        "Parties to the Antarctic Treaty, one-time copy"
       ],
       "ds:antartida_zonas.csv": [
         "9fa26143",
-        "Protected areas and Historic Sites and Monuments, fixed"
+        "Protected areas and Historic Sites and Monuments, one-time copy"
       ],
       "ds:antartida_temperaturas.csv": [
         "f1a041c0",
-        "Average monthly temperature at the Argentine bases, READER project, fixed"
+        "Average monthly temperature at the Argentine bases, READER project, one-time copy"
       ],
       "ds:antartida_hielo.csv": [
         "f5e6f12b",
-        "Sea ice extent in February and September, fixed"
+        "Sea ice extent in February and September, one-time copy"
       ],
       "ds:antartida_turismo.csv": [
         "97c0dee3",
@@ -22003,7 +22003,7 @@
       ],
       "ds:antartida_presupuesto.csv": [
         "44086d29",
-        "Accrued spending on Antarctic programs, from Presupuesto Abierto, fixed"
+        "Accrued spending on Antarctic programs, from Presupuesto Abierto (the open budget portal), one-time copy"
       ],
       "ds:antartida.topo.json": [
         "9ddedee8",
@@ -22067,11 +22067,11 @@
       ],
       "ds:eph_estado_conyugal.csv": [
         "8086081c",
-        "Marital status and children of separated parents, summary of four quarters of the EPH survey"
+        "Marital status, and children of separated parents: summary of four quarters of the EPH survey"
       ],
       "ds:manual/divorcios_provincias.csv": [
         "b73427ee",
-        "Divorces by province, year and agency, transcribed one by one from the civil registries and the judiciaries, with the address of each source"
+        "Divorces by province, year and agency, transcribed one by one from the civil registries and the judiciaries, with the web address of each source"
       ],
       "ds:manual/divorcios_quien_registra.csv": [
         "a3db70f4",
@@ -22087,11 +22087,11 @@
       ],
       "ds:manual/red_vial.csv": [
         "d29c95aa",
-        "Kilometers of the national road network and the provincial networks by province and surface, transcribed from the tables of the Federal Road Council"
+        "Kilometers of the national highway network and the provincial road networks by province and surface, transcribed from the tables of the Federal Road Council"
       ],
       "ds:manual/red_nacional_historia.csv": [
         "5abc22ab",
-        "Kilometers of the national road network by surface, 1940 through 1996, transcribed from an ECLAC study"
+        "Kilometers of the national highway network by surface, 1940 through 1996, transcribed from an ECLAC study"
       ],
       "ds:manual/rutas_nacionales.csv": [
         "58d574b2",
@@ -22099,7 +22099,7 @@
       ],
       "ds:manual/vias_historia.csv": [
         "93bc995d",
-        "Kilometers of railroad track by year, transcribed from three studies, each with its address"
+        "Kilometers of railroad track by year, transcribed from three studies, each with its web address"
       ],
       "ds:manual/vias_provincias.csv": [
         "04a1d29d",
@@ -22145,14 +22145,14 @@
       ]
     },
     "siglas": {
-      "org:csjn": "National Registry of Femicides",
+      "org:csjn": "Registry of Femicides",
       "org:educacion": "Education",
       "org:finanzas": "Finance",
       "org:hacienda": "Treasury",
       "org:seguridad-social": "Social Security",
       "org:senado": "Senate",
       "org:transporte": "Transportation",
-      "org:onu-poblacion": "United Nations"
+      "org:onu-poblacion": "Population Division"
     },
     "depende": {
       "Naciones Unidas": "United Nations",
@@ -22209,7 +22209,7 @@
       "beneficiarios cada 100 asalariados privados registrados": "recipients per 100 registered private-sector employees",
       "beneficiarios de la prestación por desempleo cada 1.000 habitantes": "recipients of unemployment benefits per 1,000 residents",
       "personas (promedio mensual)": "people (monthly average)",
-      "dólares por habitante": "dollars per resident",
+      "dólares por habitante": "US dollars per resident",
       "índice, diciembre de 2016 = 100": "index, December 2016 = 100",
       "% para los doce meses siguientes": "% for the following 12 months",
       "pesos corrientes por mes": "pesos a month, at current prices",
@@ -22240,7 +22240,7 @@
       "escuelas primarias cada 1.000 chicos de 5 a 14 años": "primary schools per 1,000 children ages 5 to 14",
       "escuelas secundarias cada 1.000 chicos de 12 a 17 años": "secondary schools per 1,000 children ages 12 to 17",
       "hijos por mujer": "children per woman",
-      "aportantes por beneficio": "contributors per pension",
+      "aportantes por beneficio": "contributors per retirement or survivor benefit",
       "% del salario promedio registrado": "% of the average registered wage",
       "nacimientos por cada 1.000 mujeres de 15 a 19 años": "births per 1,000 women ages 15 to 19",
       "divorcios": "divorces",

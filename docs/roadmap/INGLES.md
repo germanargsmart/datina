@@ -32,7 +32,7 @@ Para verla de nuevo, desde la raíz del repositorio, con el sitio armado:
 - **Los textos que arma el código, con su versión en inglés al lado**, escrita como en castellano y no frase por frase: la misma información (qué mide, unidad, año, población de referencia), con la redacción de un medio de datos en inglés. Las funciones de apoyo (`cambio`, `de24`, la comparación con el país, las fechas) tienen su versión en inglés en el núcleo, y cada página en inglés pide su parte en inglés.
 - **La lupa, "En cifras" y la imagen al compartir**, con su índice y su título en inglés.
 - **Las direcciones relativas, a resolver en la etapa 1.** Todas las páginas piden sus archivos y enlazan a las otras con direcciones relativas (`datina.js`, `datos/...`, `href="trabajo"`). En `/en/` llevarían a `/en/datina.js` y `/en/datos/...`, que no existen. La muestra se sirvió en la raíz y no lo probó. Opciones: direcciones desde la raíz (`/datina.js`) en las páginas en inglés, o una etiqueta `base`.
-- **Lo que queda en castellano** (para decidir): las tablas descargables, la API, el MCP, `llms.txt` y el Explorador de relaciones.
+- **Lo que queda en castellano** (para decidir): las tablas descargables, la API, el MCP y `llms.txt`.
 
 ## El inglés: reglas contra el "AI slop"
 
@@ -213,7 +213,7 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
 - **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
 - `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
 
-El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio, la Corte Suprema, Cruces, Sobre nosotros, Usar los datos, Contacto, la 404, la lista de Artículos, el Catálogo de datos, la página de Consultas con IA (que contesta en castellano), Salud democrática, el Mapa de creencias, Gobiernos, Migración interna y Rutas comerciales, y desde el 30, Elecciones por mesa. Siguen en castellano los 26 artículos, el Explorador de relaciones, el consultor de pobreza y los resultados de la lupa que llevan a esas páginas.
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio, la Corte Suprema, Cruces, Sobre nosotros, Usar los datos, Contacto, la 404, la lista de Artículos, el Catálogo de datos, la página de Consultas con IA (que contesta en castellano), Salud democrática, el Mapa de creencias, Gobiernos, Migración interna y Rutas comerciales, y desde el 30, Elecciones por mesa y el Explorador de relaciones. Siguen en castellano los 26 artículos, el consultor de pobreza y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -507,10 +507,15 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 5. Armar. El aviso lista los textos de los datos sin inglés, que van en `"datos"` o en `"datos_patrones"`.
 6. `python scripts/ingles.py --anotar`, que tiene que nombrar solo lo nuevo, las pruebas y la revisión del editor.
 
-**El Explorador de relaciones, sin empezar**: es más texto distinto que las otras tres páginas juntas y pide otro mecanismo.
+**El Explorador de relaciones (30 de diciembre de 2026)**: `sitio/en/relaciones` entera en inglés: el diagrama, la tabla, los filtros, el buscador y el detalle de los 559 puntos.
 
-- **El tamaño**: 255 descripciones de archivos (3.107 palabras), 84 nombres de organismos (503), 46 "depende de" (229) y unos 100 textos de la interfaz: unas 4.000 palabras nuevas. Las preguntas y las fuentes de las fichas ya están en inglés, y los nombres de 81 organismos salen de `"organismos"`.
-- **El mecanismo**: la página no usa `datina.js` ni `nucleo.js`, no pasa por el armado del inglés y pide sola `datos/relaciones.json` (559 puntos y 710 uniones). Hace falta que `ingles.py` arme páginas con programa propio, que su código tome los textos de un objeto con el inglés al lado (como `scripts/consulta_ia.js` desde esta tanda) y un `sitio/en/datos/relaciones.json` con las descripciones en inglés, que frene si falta una. Es la única así: Gobiernos, Migración interna, Rutas comerciales y Elecciones por mesa cargan `datina.js`, ya pasan por el armado común y usan el mecanismo de Salud democrática y Mapa de creencias (arriba). Orden: primero esas cuatro (ya están) y al final el Explorador. Solo `relaciones.json` justifica una copia.
+- **El programa**: `scripts/relaciones.js` tiene sus textos en `ES` y su inglés en `scripts/en/herramientas/relaciones.js`, como las otras herramientas. La página no usa `datina.js` ni `nucleo.js`: `armar()` la termina aparte (`_relaciones` en `ingles.py`).
+- **Los datos**: casi todo lo que se ve sale de `datos/relaciones.json`. Es el único archivo de datos con copia en inglés, `sitio/en/datos/relaciones.json`, que arma `scripts/ingles_relaciones.py` desde el castellano. Los puntos, las relaciones y las líneas de código son los mismos. `prueba_ingles.py` controla que no haya otro archivo en `sitio/en/datos/`.
+- **De dónde sale el inglés**: las preguntas, las fuentes y las notas de las fichas, de `"fichas"`. Los organismos, de `"organismos"`. Lo propio está en `"relaciones"` de `textos.json`: las 255 descripciones de archivos y los tres organismos que faltaban, con la huella de su castellano, y los "depende de", las unidades y las siglas, por su castellano exacto. El período y la cobertura se traducen por su forma.
+- **Archivo, organismo, unidad o "depende de" nuevo**: el armado frena y dice cuál falta y su huella. Si cambió el castellano de una descripción, o sobra una traducción, avisa inglés viejo. En la actualización automática no frena.
+- **La barra** no tiene lupa: el botón del idioma y el del modo nocturno van antes de "Volver a Datina", en las dos ediciones.
+- **La prueba**: `scripts/recorrido_relaciones.mjs` recorre todos los estados de la página (más de 1.200) en cada idioma y `prueba_ingles_paginas.mjs relaciones` los compara: los mismos enlaces, las mismas cifras y nada en castellano. Suelto, sirve para comparar el castellano antes y después de un cambio.
+- **Vocabulario**: organismo es *organization*, archivo *file*, ficha *chart*, "alimenta" *feeds*, "depende de" *affiliation* (hay dominios públicos, países y universidades). El resto y lo que revisó el editor: `ingles/revision_editor_32.md`.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 
