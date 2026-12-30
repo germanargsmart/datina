@@ -1,6 +1,6 @@
 // El recorrido entero del Explorador de relaciones (30 de diciembre de 2026, docs/roadmap/INGLES.md): la página al abrirse, el diagrama y la tabla enteros,
 // cada tema, cada organismo, los tipos, el buscador, el detalle de cada punto con sus enlaces, el teclado y los avisos. Da una lista de estados
-// [{k, textos, enlaces}], en el mismo orden en los dos idiomas (los puntos van en el orden de los datos, que es el mismo), para comparar uno con otro
+// [{k, textos, otro, enlaces}] (otro: los textos marcados con otro idioma, el código del sitio), en el mismo orden en los dos idiomas (los puntos van en el orden de los datos, que es el mismo), para comparar uno con otro
 // y para controlar que el castellano no cambie. Lo usa scripts/prueba_ingles_paginas.mjs con p, una pestaña de scripts/cdp.mjs con la página abierta.
 //
 // Suelto, guarda lo que muestra la página en 1440 y 390 píxeles, sus avisos de falla y la entrada desde una ficha (?n=), o compara dos guardados:
@@ -24,7 +24,8 @@ export async function recorrerRelaciones(p) {
     const leer = e => { const t = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) t.push(s); }
       [e, ...e.querySelectorAll("*")].forEach(x => ["aria-label", "title", "placeholder", "aria-roledescription"].forEach(a => x.getAttribute(a) && t.push(x.getAttribute(a)))); return t; };
-    const anotar = (k, ...es) => { es = es.filter(Boolean); estados.push({k, textos: es.flatMap(leer), enlaces: es.flatMap(e => [...e.querySelectorAll("a[href]")].map(a => a.getAttribute("href")))}); };
+    const anotar = (k, ...es) => { es = es.filter(Boolean); estados.push({k, textos: es.flatMap(leer), otro: es.flatMap(e => [...e.querySelectorAll("[lang]")].flatMap(leer)),
+      enlaces: es.flatMap(e => [...e.querySelectorAll("a[href]")].map(a => a.getAttribute("href")))}); };
     const cambiar = (s, v) => { s.value = v; s.dispatchEvent(new Event("change", {bubbles: true})); };
     const buscar = async q => { $("rx-buscar").value = q; $("rx-buscar").dispatchEvent(new Event("input", {bubbles: true})); await new Promise(r => setTimeout(r, 900)); await cuadro(); };
     const vista = v => document.querySelector('#rx-vista [data-vista="' + v + '"]').click();
@@ -37,7 +38,7 @@ export async function recorrerRelaciones(p) {
     todas(true);
     // cada fila, por su punto: el orden de las filas es el de los nombres, que cambia con el idioma
     for (const n of datos.nodos) anotar("fila " + n.id, document.querySelector('#rx-filas tr[data-id="' + CSS.escape(n.id) + '"]'));
-    estados.push({k: "orden de la tabla", textos: [...$("rx-filas").rows].map(f => f.dataset.id), enlaces: []});
+    estados.push({k: "orden de la tabla", textos: [...$("rx-filas").rows].map(f => f.dataset.id), otro: [], enlaces: []});
     for (const [id] of datos.secciones) { cambiar($("rx-tema"), id); await cuadro(); anotar("tema " + id, ...cuenta(), $("rx-estado")); }
     cambiar($("rx-tema"), "");
     for (const n of datos.nodos.filter(x => x.tipo === "fuente")) { cambiar($("rx-fuente"), n.id); await cuadro(); anotar("organismo " + n.id, ...cuenta(), $("rx-estado")); }
@@ -56,6 +57,59 @@ export async function recorrerRelaciones(p) {
     for (const t of ["Home", "ArrowDown", "Enter", "Escape", "End", "Enter", "Escape"]) { await tecla(t); anotar("tecla " + t + " " + estados.length, $("rx-estado"), t === "Enter" && $("rx-p-titulo")); }
     return estados;
   })()`);
+}
+
+// Los problemas de la edición en inglés frente a la castellana: los estados de cada una (recorrerRelaciones) y sus datos (relaciones.json). Los mismos
+// estados, los mismos enlaces (cada uno a su idioma), nada en castellano a la vista salvo lo marcado y los nombres propios, y las mismas cifras. Las de los
+// textos de los datos se comparan con numeros(texto, idioma), punto por punto, porque una frase puede escribir un número con letras ("doce meses", "12")
+const PROPIOS = ["¿Cómo Votó?", "Cómo Votó", "Consejo del Salario", "Liga Profesional de Fútbol", "Fédération Internationale de Football Association", "Registro de las Personas",
+  "Juntos por el Cambio", "Presupuesto Abierto", "Notas de Población", "Médicos activos en Argentina", "Coalición Cívica", "Unión Cívica Radical", "Fernández de Kirchner", "La Plata", "Tierra del Fuego"];
+const ES_SOLO = /(?<!\p{L})(de|del|los|las|el|la|que|para|con|una|cada|años|año|país|más|también|según|sobre|desde|hasta|entre|y|o|en|por|su|sus)(?!\p{L})|[¿¡ñÑ«»]|ciones?(?!\p{L})/iu;
+export function compararRelaciones(es, en, datosEs, datosEn, enIngles, numeros) {
+  const malos = [], letras = t => /\p{L}{3}/u.test(t), codigo = t => !/\s/.test(t) && /[/_.:]/.test(t) || /^(ds|org|f)[:-]\S+$/.test(t);
+  if (es.map(x => x.k).join() !== en.map(x => x.k).join()) return ["los estados no son los mismos en los dos idiomas"];
+  // los textos de los datos, para sacarlos de las cifras de cada estado (se comparan aparte, abajo)
+  const deDatos = D => [...new Set(D.nodos.flatMap(n => [n.nombre, n.sigla, n.nota, n.fuente_texto, n.frecuencia, n.periodo, n.cobertura, n.depende, n.origen, ...(n.unidad || [])]).filter(x => x && /\d/.test(x)))].sort((a, b) => b.length - a.length);
+  const resto = D => { const T = deDatos(D), hechos = new Map(); return s => { if (!hechos.has(s)) hechos.set(s, s.endsWith("…") ? "" : /\d/.test(s) ? T.reduce((t, x) => t.split(x).join(" "), s) : ""); return hechos.get(s); }; };
+  // (el código del sitio es el mismo en los dos idiomas, y sus números no son cifras)
+  const codigos = new Set(datosEs.nodos.concat(datosEs.aristas).flatMap(n => [n.evidencia].flat()).filter(Boolean).map(e => e.texto.trim()));
+  const RES = resto(datosEs), REN = resto(datosEn), cif = (l, de, idioma) => l.flatMap(t => numeros(de(t), idioma)).sort((a, b) => a - b).join(" ");
+  const castellano = new Set(es.flatMap(x => x.textos)), nombresIguales = new Set(datosEn.nodos.flatMap((n, i) => [n.nombre, n.sigla, n.depende].filter(v => v && Object.values(datosEs.nodos[i]).includes(v)))), vistos = new Set();
+  // una dirección del castellano, como tiene que estar en la página en inglés: las tablas y las páginas sin inglés, en la raíz
+  const enlace = u => /^datos\//.test(u) ? "../" + u : /^[\w-]+(#|$)/.test(u) && !enIngles.has(u.split("#")[0]) ? "../" + u : u;
+  en.forEach((x, i) => {
+    const e = es[i], otro = new Set(x.otro);
+    if (x.k !== "orden de la tabla") for (const t of x.textos) {
+      if (vistos.has(t) || otro.has(t) || codigo(t)) continue;
+      vistos.add(t);
+      // (en el diagrama los nombres largos van cortados)
+      if (t.endsWith("…") && datosEn.nodos.some(n => n.nombre.startsWith(t.slice(0, -1)))) continue;
+      const s = PROPIOS.reduce((a, n) => a.split(n).join(" "), t).replace(/\S*[/_]\S*/g, " ");
+      if (castellano.has(t) && letras(t) && !nombresIguales.has(t) && !["Datina", "Dat", "INDEC"].includes(t)) malos.push(`${x.k}: igual que en castellano: «${t.slice(0, 140)}»`);
+      else if (ES_SOLO.test(s) && !nombresIguales.has(t)) malos.push(`${x.k}: parece castellano: «${t.slice(0, 140)}»`);
+      if (/\bCABA\b|undefined|NaN|\[object/.test(s)) malos.push(`${x.k}: «${t.slice(0, 140)}»`);
+    }
+    // (la página entera lleva la barra y el pie, que revisan las demás páginas)
+    if (i && JSON.stringify([...e.enlaces].map(enlace).sort()) !== JSON.stringify([...x.enlaces].sort())) malos.push(`${x.k}: los enlaces no son los mismos: ${e.enlaces.slice(0, 4)} y ${x.enlaces.slice(0, 4)}`);
+    // (con el teclado, el último punto no es el mismo: el orden es el de los nombres)
+    if (!i || /^(orden|tecla) /.test(x.k)) return;
+    const cifras = l => l.filter(t => !codigo(t) && !codigos.has(t)), a = cif(cifras(e.textos), RES, "es"), b = cif(cifras(x.textos), REN, "en");
+    if (a !== b) malos.push(`${x.k}: las cifras no son las mismas: ${a.slice(0, 160)} y ${b.slice(0, 160)}`);
+  });
+  if ([...es.find(x => x.k === "orden de la tabla").textos].sort().join() !== [...en.find(x => x.k === "orden de la tabla").textos].sort().join()) malos.push("la tabla no tiene las mismas filas");
+  // los datos: los mismos puntos y uniones, y las cifras de cada texto, sin las que un idioma escribe con letras
+  const palabras = t => t.replace(/\bdoce\b/g, "12").replace(/\b6°? grado|\b6th[- ]grade/g, " ").replace(/(\d)(st|nd|rd|th)\b/g, "$1").replace(/\d(\.\d){2,}|\b(v|BY )\d\.0/g, " "), sinFechas = t => t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$1 $3").replace(/\b(\d{4})-\d{2}\b/g, "$1").replace(/\b\d[TS](?=\d{4})/g, "").replace(/\bQ[1-4]\b/g, "").replace(/(\d{4})[–-](?=\d{4})/g, "$1 ").replace(/^1 a 9$/, "");
+  if (JSON.stringify(datosEs.aristas) !== JSON.stringify(datosEn.aristas)) malos.push("las relaciones de los datos no son las mismas");
+  // (con el dato atrasado, el castellano lleva la frecuencia dentro de la fuente)
+  const de = (n, k) => k !== "fuente" ? n[k] : n.tipo === "indicador" ? `${n.fuente_texto} ${n.frecuencia}` : "";
+  datosEs.nodos.forEach((n, i) => { const m = datosEn.nodos[i];
+    if (m.id !== n.id) { malos.push(`datos: ${n.id} no está en su lugar`); return; }
+    for (const k of ["nombre", "nota", "fuente", "periodo", "cobertura", "unidad"]) {
+      const [a, b] = [[de(n, k), "es"], [de(m, k), "en"]].map(([t, id]) => numeros(sinFechas(palabras([t ?? ""].flat().join(" · "))), id).sort((x, y) => x - y).join(" "));
+      if (a !== b) malos.push(`datos: ${n.id}, ${k}: las cifras no son las mismas: ${a} y ${b}: «${String(m[k]).slice(0, 200)}»`);
+    }
+  });
+  return malos;
 }
 
 // lo de una página abierta desde el enlace de una ficha, y los avisos con un archivo que no llega
@@ -97,7 +151,7 @@ async function guardar(sitio, salida, pagina = "relaciones.html") {
 function comparar(a, b) {
   const [A, B] = [a, b].map(f => JSON.parse(readFileSync(f, "utf8"))), claves = [...new Set([...Object.keys(A), ...Object.keys(B)])];
   // la huella de cada archivo (?v=) cambia con el archivo y no se ve
-  const sin = e => JSON.stringify(e).replace(/\?v=[0-9a-f]+/g, "");
+  const sin = e => JSON.stringify([e.textos, e.enlaces]).replace(/\?v=[0-9a-f]+/g, "");
   const malas = claves.filter(k => !A[k] || !B[k] || sin(A[k]) !== sin(B[k]));
   for (const k of malas.slice(0, 30)) for (const parte of ["textos", "enlaces"]) {
     const [x, y] = [A[k]?.[parte] || [], B[k]?.[parte] || []].map(l => l.map(t => t.replace(/\?v=[0-9a-f]+/g, ""))), [sx, sy] = [new Set(x), new Set(y)];

@@ -61,7 +61,8 @@ def poner(h, version):
     menu = (f'<button type="button" class="menu-noche" data-noche aria-pressed="false" aria-label="{nombre}">{LUNA}<span>{nombre}</span>'
             f'<span class="noche-es"><span class="noche-no">{no}</span><span class="noche-si">{si}</span></span></button>')
     if 'class="lupa-btn"' not in h:  # el Explorador de relaciones: su barra no tiene lupa ni "Menú", y la luna va siempre a la vista
-        antes = '<a class="boton chico" href="./">Volver a Datina'
+        # (en las dos ediciones: con el botón del idioma, antes que él, como en las demás páginas)
+        antes = '<a class="idioma-btn"' if '<a class="idioma-btn"' in h else '<a class="boton chico" href="./">'
         if antes not in h:
             raise FallaNoche("no se encontró dónde poner el botón del modo nocturno en una página sin lupa")
         return h.replace(antes, boton.replace('class="noche-btn"', 'class="noche-btn siempre"') + antes, 1)

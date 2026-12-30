@@ -282,13 +282,21 @@ def describir_tabla(filas):
         prov = {c for c in cods if re.fullmatch(r"\d\d", c) and c != "00"}
         cob = ("Las 24 jurisdicciones" if len(prov) >= 24 else f"{len(prov)} jurisdicciones" if prov else "Total del país") + (
             " y el total del país" if prov and "00" in cods else "")
-    per = None
-    col = next((c for c in cols if c.lower() in COLS_PERIODO), None)
-    if col:
-        vals = sorted({f[col] for f in filas if f.get(col)})
-        if vals:
-            per = vals[0] if len(vals) == 1 else f"{vals[0]} a {vals[-1]}"
-    return per, cob
+    ext = extremos(filas)
+    return ext and (ext[0] if ext[0] == ext[1] else f"{ext[0]} a {ext[1]}"), cob
+
+
+def extremos(filas, orden=None):
+    """El primer período de una tabla y el último, como están escritos en ella. En castellano se ordenan como texto: los meses del año dan "1 a 9"."""
+    col = next((c for c in filas[0] if c.lower() in COLS_PERIODO), None) if filas else None
+    vals = sorted({f[col] for f in filas if f.get(col)}, key=orden) if col else []
+    return (vals[0], vals[-1]) if vals else None
+
+
+def extremos_fichas(listas, sitio=RAIZ / "sitio"):
+    """Los de cada ficha, por sus tablas: los de la primera que tiene período, como en publicar(). Para el inglés (scripts/ingles_relaciones.py), que
+    escribe el período a su manera y ordena los meses del año como números."""
+    return {tuple(csvs): next((e for c in csvs if (e := extremos(tabla_csv(sitio / c), lambda v: v.zfill(2)))), None) for csvs in listas}
 
 
 def publicar(cat, plantilla, secciones, ubic):
