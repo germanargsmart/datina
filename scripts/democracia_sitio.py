@@ -232,7 +232,7 @@ _CEIL = ["Mallimaci, F., Esquivel, J. C. y Giménez Béliveau, V. (2020). Creenc
 NOTAS_ACADEMICAS_CREENCIAS = [
     {"titulo": "El cambio religioso entre 2008 y 2019",
      "texto": "Según las dos encuestas del CEIL-CONICET, los católicos bajaron de 76,5% a 62,9%, los sin religión subieron de 11,3% a 18,9% y los "
-              "evangélicos, de 9% a 15,3%. En el Noroeste y el Noreste creció sobre todo lo evangélico, y en el AMBA, el Centro, Cuyo y la "
+              "evangélicos, de 9% a 15,3%. En el Noroeste, el Noreste y Cuyo creció sobre todo lo evangélico, y en el AMBA, el Centro y la "
               "Patagonia, sobre todo la falta de religión. La encuesta cubre localidades de 5.000 habitantes o más y no da márgenes por región.",
      "citas": [_CEIL]},
     {"titulo": "Creer por cuenta propia",

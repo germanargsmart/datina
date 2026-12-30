@@ -713,7 +713,7 @@
     "parte": "b36b8947"
   },
   "curiosidades": {
-    "parte": "ead721d3",
+    "parte": "a99207e2",
     "LEAD.precio-consumo": "c4558849",
     "TX.nombres": "b2482dcd",
     "TX.carne": "0eca39e1",
@@ -843,5 +843,19 @@
   "consulta-ia": {
     "parte": "f35b35ff"
   },
-  "404": {}
+  "404": {},
+  "salud-democratica": {
+    "programa.encuestas": "de819f21",
+    "programa.salud": "4f592b94"
+  },
+  "mapa-de-creencias": {
+    "programa.encuestas": "de819f21",
+    "programa.creencias": "daf2a87a"
+  },
+  "migracion-interna": {
+    "programa.mudanzas": "178f06a2"
+  },
+  "gobiernos": {
+    "programa.gobiernos": "6bc844f8"
+  }
 }

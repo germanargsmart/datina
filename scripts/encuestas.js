@@ -10,14 +10,46 @@
    Los textos no llevan cifras ni años escritos a mano: salen de los datos. */
 (() => {
   "use strict";
+  const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
+  // todos los textos de lo común (desde el 29 de diciembre de 2026, por el inglés): el código de abajo no escribe ninguno
+  const ES = {
+    idioma: "es-AR",
+    puntos: r => `${r} ${r === 1 ? "punto" : "puntos"}`,
+    puntosCelda: r => `${r} ${r === 1 ? "punto" : "puntos"}`,
+    lista: a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + yE(a[a.length - 1]),
+    periodo: p => p.replace("-", " a "),
+    encuestas: (n, nombres) => `${n === 1 ? "Una encuesta" : `${n} encuestas`} por año: ${nombres}`,
+    punto: (nombre, a, v, m, nota) => `${nombre}, ${a}: ${v}${m ? `, con un margen de ${m}` : ""}.${nota ? " " + nota + "." : ""}`,
+    margen: m => m ? `, margen de ${m}` : ", sin margen",
+    preguntas: "Qué pregunta cada encuesta",
+    traduccion: "",
+    aclaraciones: "Aclaraciones",
+    flechas: "Valores por año: usá las flechas",
+    mapa: zonas => `Mapa de las cuatro zonas: ${zonas}`,
+    ampliado: "AMBA, ampliado",
+    frente: (dif, dentro, casos) => `${dif} frente al país${dentro ? ", dentro del margen" : ""}. ${casos} casos`,
+    notaZonas: (pais, disenio) => `País en esos años: ${pais}. Celeste: por encima del país. Gris: por debajo. Rayado: la diferencia es menor que el margen (${disenio ? "con el diseño de la muestra" : "de una muestra simple, un piso: el real es mayor"}). ` +
+      "Norte: Noroeste y Noreste. Sur: Cuyo y Patagonia. AMBA: la CABA y los 24 partidos.",
+    regiones: "Las seis regiones por período",
+    region: "Región",
+    sinDato: "—",
+    solo: (anios, pais) => `solo ${anios}, país ${pais}`,
+  };
+  // el inglés (sitio/en/, docs/roadmap/INGLES.md): los mismos textos, con las mismas claves, en scripts/en/herramientas/encuestas.js. dato() da el
+  // texto de un dato en el idioma de la página y RAIZ, el camino hasta datos/. Sin sus textos en inglés, H queda vacío y sale el aviso
+  const H = document.documentElement.lang === "en" ? window.DATINA_HERR?.usar("encuestas", ES) : {TX: ES, dato: s => s, RAIZ: ""};
+  if (!H) return;
+  const {TX, dato} = H;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   // el mismo redondeo que el resto del sitio: mitad hacia arriba
-  const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString("es-AR", {minimumFractionDigits: n, maximumFractionDigits: n});
+  const dec = (v, n) => (Math.sign(v) * Math.round(Math.abs(v) * 10 ** n + 1e-9) / 10 ** n).toLocaleString(TX.idioma, {minimumFractionDigits: n, maximumFractionDigits: n});
   const pct = v => dec(v, 0) + "%";
-  const puntos = v => { const r = Math.round(Math.abs(v)); return `${r} ${r === 1 ? "punto" : "puntos"}`; };
-  const masMenos = v => (Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + puntos(v);
-  const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(s) ? "e " : "y ") + s;
-  const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " " + yE(a[a.length - 1]);
+  // la cifra de una tabla: con un decimal, sin el ",0"
+  const decTabla = v => dec(v, 1).replace(/[.,]0$/, "");
+  const puntos = v => TX.puntos(Math.round(Math.abs(v)));
+  const signo = v => Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "";
+  const masMenos = v => signo(v) + puntos(v), masMenosCelda = v => signo(v) + TX.puntosCelda(Math.round(Math.abs(v)));
+  const lista = TX.lista;
   const ultimo = l => l[l.length - 1];
   const mayus = s => s[0].toUpperCase() + s.slice(1);
   const COLOR = {"Latinobarómetro": "var(--sd-lb)", "LAPOP": "var(--sd-lapop)", "Pew": "var(--sd-pew)", "V-Dem": "var(--sd-vdem)", "CONICET": "var(--sd-conicet)"};
@@ -69,18 +101,18 @@
     const todas = items.flatMap(it => it.s), desde = d3.min(todas, d => d.a), hasta = d3.max(todas, d => d.a);
     const x = d3.scaleLinear([desde, hasta], [m.l, W - m.r]), y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
     // en el celular no entran los nombres al final de cada línea: van arriba del gráfico, cada encuesta con su color y su marca
-    graf.innerHTML = chico ? `<p class="sd-ley" aria-hidden="true">${items.map(it => `<span>${muestra(it.f, it.forma)}${esc(it.nombre || it.f)}</span>`).join("")}</p>` : "";
+    graf.innerHTML = chico ? `<p class="sd-ley" aria-hidden="true">${items.map(it => `<span>${muestra(it.f, it.forma)}${esc(dato(it.nombre || it.f))}</span>`).join("")}</p>` : "";
     const svg = d3.select(graf).append("svg").attr("viewBox", `0 0 ${W} ${h}`).attr("role", "group")
-      .attr("aria-label", `${items.length === 1 ? "Una encuesta" : `${items.length} encuestas`} por año: ${lista(items.map(it => it.nombre || it.f))}`);
+      .attr("aria-label", TX.encuestas(items.length, lista(items.map(it => dato(it.nombre || it.f)))));
     [0, 25, 50, 75, 100].forEach(v => {
       svg.append("line").attr("class", "sd-reja").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
       svg.append("text").attr("class", "sd-eje").attr("x", m.l - 8).attr("y", y(v) + 4).attr("text-anchor", "end").text(v + "%");
     });
     svg.append("g").attr("class", "sd-eje").attr("transform", `translate(0,${h - m.b + 8})`).call(d3.axisBottom(x).ticks(chico ? 4 : 8).tickFormat(d3.format("d")).tickSize(0)).call(g => g.select(".domain").remove());
     const curva = d3.line().curve(d3.curveMonotoneX).x(d => x(d.a)).y(d => y(d.v));
-    const texto = (nombre, d) => `${nombre}, ${d.a}: ${pct(d.v)}${d.m ? `, con un margen de ${puntos(d.m)}` : ""}.${d.nota ? " " + d.nota + "." : ""}`;
-    const html = (p) => `<strong>${muestra(p.it.f, p.it.forma)}${esc(p.nombre)}, ${p.d.a}</strong><span><b>${pct(p.d.v)}</b>${p.d.m ? `, margen de ${puntos(p.d.m)}` : ", sin margen"}</span>` +
-      (p.d.nota ? `<span>${esc(p.d.nota)}</span>` : "");
+    const texto = (nombre, d) => TX.punto(dato(nombre), d.a, pct(d.v), d.m ? puntos(d.m) : "", d.nota ? dato(d.nota) : "");
+    const html = (p) => `<strong>${muestra(p.it.f, p.it.forma)}${esc(dato(p.nombre))}, ${p.d.a}</strong><span><b>${pct(p.d.v)}</b>${TX.margen(p.d.m ? puntos(p.d.m) : "")}</span>` +
+      (p.d.nota ? `<span>${esc(dato(p.d.nota))}</span>` : "");
     const todos = [];
     let activo = null;
     const apagar = () => { if (activo) activo.el.classList.remove("activo"); activo = null; cartel(graf, ""); mostrar(""); };
@@ -111,7 +143,7 @@
         svg.append("path").attr("class", "sd-lider").attr("d", `M${x(u.a) + (u.nota ? 14 : 7)},${y(u.v)}L${xe - 6},${ye - 4}`);
         const t = svg.append("text").attr("class", "sd-etq-serie").attr("x", xe).attr("y", ye);
         t.append("tspan").attr("class", "sd-etq-cifra").text(pct(u.v) + " ");
-        t.append("tspan").text(nombre);
+        t.append("tspan").text(dato(nombre));
       });
     }
     // con el mouse o tocando: la medición más cercana, si está a menos de 40 píxeles. Con el teclado, Tab pasa por los puntos
@@ -124,11 +156,11 @@
   // ---- debajo del gráfico, a todo el ancho: qué pregunta cada encuesta y sobre qué base, y las aclaraciones de cada medición
   function detalle(items, extra = []) {
     const notas = items.flatMap(it => it.s.filter(d => d.nota).map(d => ({it, d}))).sort((p, r) => p.d.a - r.d.a);
-    const filas = items.map(it => `<div><dt>${muestra(it.f, it.forma)}${esc(it.nombre || it.f)}</dt><dd>${esc(it.q)}</dd><dd class="sd-base">${esc(it.base)}</dd></div>`).join("");
-    const acl = [...notas.map(({it, d}) => `<li><span class="sd-ast-m" aria-hidden="true">*</span><span><b>${esc(it.nombre || it.f)}, ${d.a}.</b> ${esc(d.nota)}.</span></li>`),
+    const filas = items.map(it => `<div><dt>${muestra(it.f, it.forma)}${esc(dato(it.nombre || it.f))}</dt><dd>${esc(dato(it.q))}</dd><dd class="sd-base">${esc(dato(it.base))}</dd></div>`).join("");
+    const acl = [...notas.map(({it, d}) => `<li><span class="sd-ast-m" aria-hidden="true">*</span><span><b>${esc(dato(it.nombre || it.f))}, ${d.a}.</b> ${esc(dato(d.nota))}.</span></li>`),
       ...extra.map(t => `<li><span class="sd-ast-m" aria-hidden="true">*</span><span>${esc(t)}</span></li>`)].join("");
-    return (filas ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">Qué pregunta cada encuesta</h3><dl class="sd-preguntas">${filas}</dl></div>` : "") +
-      (acl ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">Aclaraciones</h3><ul class="sd-aclaraciones">${acl}</ul></div>` : "");
+    return (filas ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">${TX.preguntas}</h3><dl class="sd-preguntas">${filas}</dl>${TX.traduccion ? `<p class="sd-nota-lado">${TX.traduccion}</p>` : ""}</div>` : "") +
+      (acl ? `<div class="sd-det-bloque"><h3 class="sd-det-tit">${TX.aclaraciones}</h3><ul class="sd-aclaraciones">${acl}</ul></div>` : "");
   }
   // ---- una línea de V-Dem con su banda, las dos suaves, y la cifra del año junto al punto: s es [[año, valor, bajo, alto]] y texto(i) da
   // {html, plano} del año i. La capa de encima recibe el foco: las flechas pasan de año en año
@@ -138,7 +170,7 @@
     const guia = svg.append("line").attr("class", "sd-guia-v").attr("y1", zona.t).attr("y2", zona.b).attr("visibility", "hidden");
     const marca = svg.append("circle").attr("class", "sd-marca").attr("r", 5).attr("visibility", "hidden");
     const capa = svg.append("rect").attr("class", "sd-capa").attr("x", zona.l).attr("y", zona.t).attr("width", zona.r - zona.l).attr("height", zona.b - zona.t)
-      .attr("fill", "transparent").attr("tabindex", 0).attr("aria-label", "Valores por año: usá las flechas");
+      .attr("fill", "transparent").attr("tabindex", 0).attr("aria-label", TX.flechas);
     let i = s.length - 1;
     const decir = () => {
       const r = s[i], t = texto(i);
@@ -165,7 +197,7 @@
   function mapaZonas(formas, zs) {
     if (!formas || !window.d3) return null;
     const W = 320, H = 330, svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-      .attr("aria-label", `Mapa de las cuatro zonas: ${zs.map(r => `${r.t} ${pct(r.p)}`).join(", ")}`);
+      .attr("aria-label", TX.mapa(zs.map(r => `${dato(r.t)} ${pct(r.p)}`).join(", ")));
     svg.append("defs").html('<pattern id="sd-rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="sd-rayado-fondo"/><line x1="0" y1="0" x2="0" y2="6" class="sd-rayado-linea"/></pattern>');
     const proj = d3.geoMercator().fitExtent([[4, 4], [W * .62, H - 4]], {type: "FeatureCollection", features: ZONAS.map(z => ({type: "Feature", geometry: formas[z]}))});
     const path = d3.geoPath(proj);
@@ -178,36 +210,33 @@
     svg.append("line").attr("class", "sd-guia").attr("x1", c[0]).attr("y1", c[1]).attr("x2", ins.x).attr("y2", ins.y + ins.h / 2);
     svg.append("rect").attr("class", "sd-inserto").attr("x", ins.x).attr("y", ins.y).attr("width", ins.w).attr("height", ins.h).attr("rx", 4);
     if (amba) svg.append("path").attr("d", d3.geoPath(p2)(formas.AMBA)).attr("class", "sd-zona " + clase(amba)).attr("fill", relleno(amba));
-    svg.append("text").attr("class", "sd-etq").attr("x", ins.x + ins.w).attr("y", ins.y - 6).attr("text-anchor", "end").text("AMBA, ampliado");
-    zs.filter(r => r.t !== "AMBA").forEach(r => { const [x, y] = path.centroid(formas[r.t]); svg.append("text").attr("class", "sd-mapa-etq").attr("x", x).attr("y", y).attr("text-anchor", "middle").text(r.t); });
+    svg.append("text").attr("class", "sd-etq").attr("x", ins.x + ins.w).attr("y", ins.y - 6).attr("text-anchor", "end").text(TX.ampliado);
+    zs.filter(r => r.t !== "AMBA").forEach(r => { const [x, y] = path.centroid(formas[r.t]); svg.append("text").attr("class", "sd-mapa-etq").attr("x", x).attr("y", y).attr("text-anchor", "middle").text(dato(r.t)); });
     return svg.node();
   }
   function listaZonas(zs) {
     const max = Math.max(...zs.map(r => Math.abs(r.dif) + r.m), 1);
-    return zs.map(r => `<li><span class="rt-b-n">${r.t}</span><span class="rt-b-x">${pct(r.p)}</span>
+    return zs.map(r => `<li><span class="rt-b-n">${dato(r.t)}</span><span class="rt-b-x">${pct(r.p)}</span>
       <span class="sd-doble" aria-hidden="true"><i class="${clase(r)}" style="${r.dif < 0 ? "right" : "left"}:50%;width:${Math.abs(r.dif) / max * 50}%"></i><b style="left:${50 - r.m / max * 50}%;width:${r.m / max * 100}%"></b></span>
-      <small>${masMenos(r.dif)} frente al país${dentro(r) ? ", dentro del margen" : ""}. ${r.n.toLocaleString("es-AR")} casos</small></li>`).join("");
+      <small>${TX.frente(masMenos(r.dif), dentro(r), r.n.toLocaleString(TX.idioma))}</small></li>`).join("");
   }
-  const notaZonas = (paisP, zs) => {
-    const disenio = zs.length && zs[0].calc === "diseño";
-    return `País en esos años: ${pct(paisP)}. Celeste: por encima del país. Gris: por debajo. Rayado: la diferencia es menor que el margen (${disenio ? "con el diseño de la muestra" : "de una muestra simple, un piso: el real es mayor"}). ` +
-      "Norte: Noroeste y Noreste. Sur: Cuyo y Patagonia. AMBA: la CABA y los 24 partidos.";
-  };
+  const notaZonas = (paisP, zs) => TX.notaZonas(pct(paisP), zs.length > 0 && zs[0].calc === "diseño");
 
   // ---- las seis regiones del INDEC de Latinobarómetro por período. l: filas (periodo, anios, territorio, indicador, porcentaje, margen, país)
   function tablaRegiones(l) {
     const pers = [...new Set(l.map(r => r[0]))];
     const celda = r => {
-      if (!r) return "<td>—</td>";
+      if (!r) return `<td>${TX.sinDato}</td>`;
       const [per, anios, , , p, mg, pa] = r, dif = p - pa, adentro = Math.abs(dif) <= mg, todas = l.find(x => x[2] === "Argentina" && x[0] === per)[1].split(" "), suyas = anios.split(" ");
-      return `<td class="${adentro ? "dentro" : dif > 0 ? "sube" : "baja"}"><b>${pct(p)}</b><small>${masMenos(dif)}</small>${suyas.length < todas.length ? `<em>solo ${lista(suyas)}, país ${pct(pa)}</em>` : ""}</td>`;
+      return `<td class="${adentro ? "dentro" : dif > 0 ? "sube" : "baja"}"><b>${pct(p)}</b><small>${masMenosCelda(dif)}</small>${suyas.length < todas.length ? `<em>${TX.solo(lista(suyas), pct(pa))}</em>` : ""}</td>`;
     };
-    return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="Las seis regiones por período"><table class="sd-tabla-reg"><thead><tr><th scope="col">Región</th>${pers.map(p => `<th scope="col">${p.replace("-", "–")}</th>`).join("")}</tr></thead><tbody>` +
-      `<tr class="pais"><th scope="row">Argentina</th>${pers.map(p => `<td><b>${pct(l.find(x => x[2] === "Argentina" && x[0] === p)[4])}</b></td>`).join("")}</tr>` +
-      REGIONES.map(t => `<tr><th scope="row">${t}</th>${pers.map(p => celda(l.find(x => x[2] === t && x[0] === p))).join("")}</tr>`).join("") + "</tbody></table></div>";
+    return `<div class="tabla-desliza" tabindex="0" role="region" aria-label="${TX.regiones}"><table class="sd-tabla-reg"><thead><tr><th scope="col">${TX.region}</th>${pers.map(p => `<th scope="col">${p.replace("-", "–")}</th>`).join("")}</tr></thead><tbody>` +
+      `<tr class="pais"><th scope="row">${dato("Argentina")}</th>${pers.map(p => `<td><b>${pct(l.find(x => x[2] === "Argentina" && x[0] === p)[4])}</b></td>`).join("")}</tr>` +
+      REGIONES.map(t => `<tr><th scope="row">${dato(t)}</th>${pers.map(p => celda(l.find(x => x[2] === t && x[0] === p))).join("")}</tr>`).join("") + "</tbody></table></div>";
   }
-  const notasHtml = notas => notas.map(n => `<div class="sd-nota"><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><p class="sd-citas">${n.citas.map(([c, u]) => `<a href="${esc(u)}" rel="noopener">${esc(c)}</a>`).join("<br>")}</p></div>`).join("");
+  // (las citas van como se publicaron, también en inglés)
+  const notasHtml = notas => notas.map(n => `<div class="sd-nota"><h3>${esc(dato(n.titulo))}</h3><p>${esc(dato(n.texto))}</p><p class="sd-citas">${n.citas.map(([c, u]) => `<a href="${esc(u)}" rel="noopener">${esc(c)}</a>`).join("<br>")}</p></div>`).join("");
 
-  window.DatinaEncuestas = {esc, dec, pct, puntos, masMenos, yE, lista, ultimo, mayus, COLOR, ZONAS, REGIONES, bajar, formasDe, kpi, cartel, grafico, detalle, lineaVdem,
+  window.DatinaEncuestas = {esc, dec, decTabla, pct, puntos, masMenos, masMenosCelda, lista, periodo: TX.periodo, sinDato: TX.sinDato, ultimo, mayus, COLOR, ZONAS, REGIONES, bajar, formasDe, kpi, cartel, grafico, detalle, lineaVdem,
     dentro, clase, zonasDe, mapaZonas, listaZonas, notaZonas, tablaRegiones, notasHtml};
 })();
