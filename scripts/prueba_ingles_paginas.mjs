@@ -654,10 +654,12 @@ for (const pid of PAGS) {
     // y lo que sus notas citan en castellano (títulos, organismos y personas: scripts/en/mesas_citas.txt). Un nombre de una o dos letras ("Fe") vale
     // solo como palabra entera, y los barrios de una comuna y el nombre de una circunscripción van también sueltos, porque el inglés escribe "and" y "Constituency"
     if (pid === "mesas") { for (const f of ["nombres", "citas"]) readFileSync(fileURLToPath(new URL(`./en/mesas_${f}.txt`, import.meta.url)), "utf8").split(/\r?\n/)
-      .filter(l => l && !/^[#[]/.test(l)).forEach(l => { const x = l.normalize("NFC"); if (x.length < 3) { SIGLAS.add(x); return; } lugares.add(x);
-        // y cada partido de los que llevaron los mismos candidatos ("A, con B, C y D"), que el inglés une con "with" y "and"
-        if (x.includes(", con ")) { const [a, ...r] = x.split(", con "), l2 = r.join(", con ").split(", "), u = l2.pop(), i = u.lastIndexOf(" y ");
-          [a, ...l2, u, ...(i < 0 ? [] : [u.slice(0, i), u.slice(i + 3)])].forEach(z => z.length > 2 && lugares.add(z)); } });
+      .filter(l => l && !/^[#[]/.test(l)).forEach(l => { const x = l.normalize("NFC"); if (x.length < 3) SIGLAS.add(x); else lugares.add(x); });
+      // cada partido de los que llevaron los mismos candidatos ("A, con B, C y D"), que el inglés une con "with" y "and"
+      for (const e of JSON.parse(readFileSync(join(SITIO, "datos", "mesas", "indice.json"), "utf8")).elecciones)
+        filasCsv(readFileSync(join(SITIO, "datos", "mesas", e.id, "pais.csv"), "utf8")).flat().filter(x => x.includes(", con ")).forEach(x => {
+          const [a, ...r] = x.normalize("NFC").split(", con "), l = r.join(", con ").split(", "), u = l.pop(), i = u.lastIndexOf(" y ");
+          [a, ...l, u, ...(i < 0 ? [] : [u.slice(0, i), u.slice(i + 3)])].forEach(z => z.length > 2 && lugares.add(z)); });
       for (const e of ["1983-general-presidente", "2009-general-diputados"]) filasCsv(readFileSync(join(SITIO, "datos", "mesas", e, "02.csv"), "utf8")).forEach(f => f[1]?.includes(" · ")
         && f[1].split(" · ")[1].split(/, | y /).forEach(x => x.length > 2 && lugares.add(x.normalize("NFC"))));
       lugares.add("Comuna"); }
