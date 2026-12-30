@@ -23,7 +23,7 @@ EN.articulo("a-paises-ricos", () => { const {val, art, lista, ordinalP} = EN, {p
       "When the text says that Argentina had 50% of another country's figure, it means that its GDP per capita was half of that country's."],
     sintesis: [`In 1911–1913, Argentina's GDP per capita was ${p0(A.eu)} of Western Europe's. In ${f}, it was ${p0(Z.eu)}.`,
       `From 1973 to 1990, its GDP per capita ${ritmo(e4.argentina)}, while Western Europe's ${ritmo(e4.europa_occidental)}.`,
-      `Its GDP per capita fell in ${C.arg} separate years from 1951 through ${U}. Half of the ${C.paises} countries with data had ${n0(C.mediana)} or fewer.`,
+      `Its GDP per capita fell in ${C.arg} of the years from 1951 through ${U}. Half of the ${C.paises} countries with data had ${n0(C.mediana)} years of decline or fewer.`,
       `In ${U}, it ranked ${ordinalP(AL.puesto)} in Latin America and the Caribbean.`],
     lim: ["The Maddison Project Database is academic, not an official statistic. For Argentina it does not replace INDEC's national accounts: it is useful for comparing the country with others over the long run.",
       "The figures before 1913 are historical estimates with a wide margin of error. Argentina's series swings from one year to the next, and its source changes in 1900.",
@@ -56,10 +56,10 @@ EN.articulo("a-paises-ricos", () => { const {val, art, lista, ordinalP} = EN, {p
         `From 1990 to 2010 it ${ritmo(e5.argentina)}, ${frente(e5.argentina, e5.europa_occidental)} Western Europe's, and from 2010 to ${U} it ${ritmo(ult.argentina)}. The GDP per capita Argentina had in ${U} had been reached by ` +
           `${lista(M.llegaron.map(([n, a]) => `${lugar(n)} in ${a}`))}.`]},
       {preg: "How often did GDP per capita fall?",
-        tit: `It fell in ${C.arg} separate years from 1951 through ${U}, ranking ${ordinalP(C.puesto)} of ${C.paises} countries by number of declines`,
+        tit: `It fell in ${C.arg} of the years from 1951 through ${U}, ranking ${ordinalP(C.puesto)} of ${C.paises} countries by number of declines`,
         pie: `Years in which GDP per capita fell from the year before, 1951 through ${U}. Selected countries from the region and beyond.`,
-        txt: [`Argentina's GDP per capita fell from the year before in ${C.arg} separate years from 1951 through ${U}. Among the ${C.paises} countries with data for all those years, half had ${n0(C.mediana)} years of decline or fewer, and Argentina ranked ` +
-          `${ordinalP(C.puesto)}${C.empatados > 1 ? `, tied with ${C.empatados - 1} ${C.empatados > 2 ? "others" : "other"}` : ""}. Over the whole period, it was below its previous peak in ${C.debajo} years, compared with a median of ${n0(C.mediana_debajo)}.`,
+        txt: [`Argentina's GDP per capita fell from the year before in ${C.arg} of the years from 1951 through ${U}. Among the ${C.paises} countries with data for all those years, half had ${n0(C.mediana)} years of decline or fewer, and Argentina ranked ` +
+          `${ordinalP(C.puesto)}${C.empatados > 1 ? `, tied with ${C.empatados - 1} ${C.empatados > 2 ? "others" : "other"}` : ""}. Argentina's GDP per capita was below its previous peak in ${C.debajo} of the years in that period, compared with a median of ${n0(C.mediana_debajo)} among those countries.`,
         `Since ${grandesC[0][0]}, GDP per capita has fallen 15% or more ${grandesC.length === 1 ? "once" : `${grandesC.length} times`}, measured from the highest year to the lowest. ` +
           grandesC.map(c => `From ${c[0]} to ${c[1]} it fell ${pct(-c[2])}${c[3] ? ` and returned to its earlier level in ${c[3]}` : `, and in ${U} it was still below its earlier level`}.`).join(" ")]},
       {preg: "Which countries have overtaken it since 1950?",
@@ -84,7 +84,7 @@ EN.articulo("a-paises-ricos", () => { const {val, art, lista, ordinalP} = EN, {p
   rot: {
     "mpd-ricos": {europa: "Western Europe", eeuu: "United States"},
     "mpd-niveles": {europa: "Western Europe", eeuu: "United States"},
-    "mpd-caidas": {pais: val, tip: d => `<b>${d.territorio}</b><br>GDP per capita fell in ${d.v} separate years from 1951 through ${R.maddison.ultimo}`},
+    "mpd-caidas": {pais: val, tip: d => `<b>${d.territorio}</b><br>GDP per capita fell in ${d.v} of the years from 1951 through ${R.maddison.ultimo}`},
     "mpd-pasaron": {pais: val, antes: "1950–1952", despues: () => raya(R.maddison.periodo_final)},
     "mpd-vecinos": {siete: "Seven countries"},
     "mpd-region": {pais: val, tip: d => `<b>${d.territorio}</b><br>$${n0(d.v)} per capita in ${R.maddison.ultimo}, in 2011 international dollars`},

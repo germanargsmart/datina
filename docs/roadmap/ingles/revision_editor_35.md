@@ -103,3 +103,7 @@ De redacción:
 18. `a-vaca-muerta`: las regalías por habitante no dicen de qué año son.
 19. `a-paises-ricos`, "Arriba del gráfico, cada año." no se entiende.
 20. `a-ganador-provincias`, "optativo de los 16 a los 18": los 18 años quedan en los dos grupos, y ya son obligatorios. En inglés, "from age 16 until 18".
+
+## La tercera lectura
+
+Corta, sobre el inglés de las cuatro correcciones del castellano y de los 27 años. Se aplicaron las tres observaciones: "below its previous peak in 46 years" se leía como "por primera vez en 46 años" (ahora, "in 46 of the years in that period", con la mediana "among those countries"), "separate years" daba a entender que las caídas no fueron seguidas, y en Finanzas públicas sobraba el anuncio de las otras dos páginas.
