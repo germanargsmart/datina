@@ -6432,6 +6432,7 @@ if (PAGINA !== "inicio") {
     IDX.push({t: "Laboratorio", g: "Historias", u: "laboratorio", x: "piezas visuales gráficos", sec: 1});
     IDX.push({t: "¿Qué gobierno designó a cada juez de la Corte Suprema?", g: "Historias", u: "corte-suprema",
       x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial laboratorio", sec: 1});
+    IDX.push({t: tr("¿Qué cambió en la Constitución desde 1853?"), g: "Temas", sm: nombreSec("politica"), u: "politica#g-constitucion", x: tr("constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis")});
     SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Laboratorio", u: "laboratorio#" + id, x: "laboratorio pieza visual"}));
     IDX.push({t: "Consultor de pobreza", g: "Temas", u: "pobreza/", x: "pobreza indigencia aglomerado partido comuna consultas sql parquet descargar", sec: 1});
     IDX.push({t: "Explorador de relaciones", g: "Datina", u: "relaciones", x: "de dónde sale cada número origen fuentes organismos archivos", sec: 1});
@@ -6842,6 +6843,8 @@ if (location.hash.includes("?")) {
 }
 
 parte("inicio");  // el mapa de la portada: scripts/partes/inicio.js
+parte("efemerides");  // el zócalo de efemérides de la portada: scripts/partes/efemerides.js
+parte("constitucion");  // el libro de la Constitución, en Instituciones políticas: scripts/partes/constitucion.js
 // la historia de la provincia elegida en Tu provincia (11 de octubre de 2026): los 24 bloques los escribe el constructor, ocultos
 const mostrarHistoria = () => document.querySelectorAll("#prov-historia .ph, .prov-linea").forEach(a => { a.hidden = a.dataset.c !== prov; });
 if (document.getElementById("prov-historia")) { mostrarHistoria(); alCambiarProv.push(mostrarHistoria); }

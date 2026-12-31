@@ -109,6 +109,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="mapa-lado" id="mapa-lado" aria-hidden="true"><p class="ml-tit">Las 24 jurisdicciones</p><p class="ml-txt">Tocá una provincia para ver sus datos</p></div>
     </div>
   </div>
+  <!-- las efemérides del día (31 de diciembre de 2026, elegido por el autor): las dibuja scripts/partes/efemerides.js. Si no hay o no llegan, no se ve -->
+  <div class="ef" id="efemerides"></div>
 </section>
 
 <main class="envoltura">
@@ -1977,6 +1979,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p data-panel="pan-f-atn-2" hidden class="nota" data-t="transferencias-nota"></p>
       <div class="pie"><span>Fuentes: Presupuesto Abierto, Secretaría de Hacienda (crédito devengado), INDEC y Banco Mundial</span><a href="datos/transferencias_provincias.csv" data-panel="pan-f-atn-1" download>Descargar tabla (CSV)</a><a href="datos/transferencias_serie.csv" data-panel="pan-f-atn-2" hidden download>Total por año, en miles de millones de pesos (CSV)</a><a href="datos/transferencias_provincias.csv" data-panel="pan-f-atn-2" hidden download>Por provincia, en millones de pesos (CSV)</a></div>
     </article>
+
+    <!-- el libro de la Constitución (31 de diciembre de 2026, maqueta elegida por el autor): lo escribe scripts/constitucion_sitio.py y lo arma scripts/partes/constitucion.js -->
+    <h2 class="bloque-grupo" id="g-constitucion">La Constitución</h2>
+    <!--CONSTITUCION-->
 
   </section>
 

@@ -196,6 +196,47 @@ if ((await capitulo("con la dirección vieja #f-apoyo", "#g-votaciones", "f-voto
   problemas.push("politica.html#f-apoyo: no abre la pestaña de las transferencias");
 p.errores.forEach(e => problemas.push(`politica.html, capítulos: ${e}`));
 
+// el libro de la Constitución (31 de diciembre de 2026): sin JavaScript, las siete versiones están en el HTML. Con el libro, las pestañas, pasar la hoja con
+// el botón y con el teclado, todas las imágenes, el texto completo de cada versión entero (cada artículo empieza una sola vez) y volver, y el celular
+const CONS = JSON.parse(readFileSync(new URL("../datos/manual/constitucion/versiones.json", import.meta.url), "utf8")).versiones;
+const LIBRO = `JSON.stringify((() => { const s = document.getElementById("constitucion"), v = x => !!x && x.getClientRects().length > 0, l = s.querySelector(".cons-libro");
+  return {libro: v(l), lista: v(s.querySelector(".cons-lista")), anios: s.querySelectorAll(".cons-an button").length, elegido: s.querySelector('.cons-an [aria-pressed="true"]')?.dataset.y || "",
+    cuenta: s.querySelector(".me span")?.textContent || "", tit: s.querySelector(".cons-tit").textContent.replace(/\\s/g, " "), hojas: s.querySelectorAll(".hoja").length, uno: s.classList.contains("uno"),
+    sale: [...s.querySelectorAll(".fija .cu, .fija .ind, .fija figcaption")].filter(c => v(c) && c.closest(".pg").scrollHeight > c.closest(".pg").clientHeight + 1).length, ancho: document.documentElement.scrollWidth - innerWidth}; })())`;
+const libro = async () => JSON.parse(await p.eval(LIBRO)), enLibro = (como, ok, r) => { if (!ok) problemas.push(`politica.html, la Constitución (${como}): ${JSON.stringify(r)}`); };
+const tocaLibro = async (sel, ms = 900) => { await p.eval(`document.querySelector('#constitucion ${sel}').click()`); await espera(ms); };
+await p.ir(B + "contacto.html", 300); await p.ir(B + "politica.html#g-constitucion", 1500);
+let li = await libro();
+enLibro("al llegar", li.libro && !li.lista && li.anios === CONS.length && !li.elegido && li.tit === "¿Qué cambió en la Constitución desde 1853?" && li.ancho <= 0, li);
+const primera = li.cuenta;
+await tocaLibro('[data-n="sig"]'); li = await libro();
+enLibro("Siguiente pasa la hoja y la hoja se asienta", li.cuenta !== primera && li.hojas === 0, li);
+await p.eval(`(() => { const l = document.querySelector("#constitucion .cons-libro"); l.focus(); l.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowLeft", bubbles: true, cancelable: true})); })()`); await espera(900);
+enLibro("la flecha del teclado vuelve", (await libro()).cuenta === primera, await libro());
+for (const v of CONS) { await tocaLibro(`.cons-an [data-y="${v.anio}"]`); li = await libro(); enLibro(`la pestaña de ${v.anio}`, li.elegido === v.anio && !li.sale, li); }
+enLibro("las imágenes", (await p.eval(`(async () => { const u = [...document.querySelectorAll("#constitucion .cons-ver")].flatMap(v => Object.entries(JSON.parse(v.dataset.img)).map(([k, h]) => "img/constitucion/" + k + "_" + v.dataset.y + ".webp?v=" + h));
+  const m = []; for (const x of u) { const i = new Image(); i.src = x; await i.decode().catch(() => m.push(x)); } return m.concat(u.length === 20 ? [] : ["son " + u.length]).join(", "); })()`)) === "", "no llegan");
+// el texto completo, hoja por hoja, en 1280 y en 390 píxeles
+const LEER = `(async () => { const s = document.getElementById("constitucion"), r = s.querySelector(".cons-na input"), n = [];
+  let mal = 0; for (let i = 0; i <= +r.max; i++) { r.value = i; r.dispatchEvent(new Event("input")); for (const f of s.querySelectorAll(".fija")) { if (!f.getClientRects().length) continue;
+    f.querySelectorAll(".nro").forEach(x => n.push(x.textContent)); const c = f.querySelector(".cu"); if (c && c.scrollHeight > c.clientHeight + 1) mal++; } }
+  return JSON.stringify({n, mal, ops: s.querySelectorAll(".cons-man option").length}); })()`;
+for (const [ancho, alto, anios] of [[1280, 900, CONS.map(v => v.anio)], [390, 844, ["1853", "1994"]]]) {
+  await p.tamano(ancho, alto); await espera(500);
+  for (const y of anios) {
+    await p.ir(B + "contacto.html", 200); await p.ir(B + "politica.html#g-constitucion", 1200);
+    await tocaLibro(`.cons-an [data-y="${y}"]`);
+    for (let i = 0; i < 8 && !(await p.eval(`!!document.querySelector('#constitucion .fija:not([hidden]) [data-l="${y}"]')?.getClientRects().length`)); i++) await tocaLibro('[data-n="sig"]', 800);
+    await tocaLibro(`.fija [data-l="${y}"]`, 900); li = await libro();
+    const t = JSON.parse(await p.eval(LEER)), arts = JSON.parse(readFileSync(join(SITIO, "datos", "constitucion", y + ".json"), "utf8")).b.filter(b => b.t === "a").map(b => "Artículo " + b.n);
+    enLibro(`el texto de ${y} en ${ancho}`, li.tit === "¿Qué dice la Constitución?" && li.elegido === y && li.uno === (ancho < 700) && li.ancho <= 0 && !t.mal && t.ops > 5 && t.n.join() === arts.join(), {...li, mal: t.mal, ops: t.ops, son: t.n.length, van: arts.length});
+  }
+  await tocaLibro(".cons-man button"); li = await libro();
+  enLibro(`volver a los originales en ${ancho}`, li.tit === "¿Qué cambió en la Constitución desde 1853?" && li.elegido === anios.at(-1), li);
+}
+await p.tamano(1280, 900);
+p.errores.forEach(e => problemas.push(`politica.html, la Constitución: ${e}`));
+
 // la Antártida (noviembre de 2026), un capítulo de Naturaleza: abre con su dirección, los dos mapas se dibujan, el país elegido cambia los nombres del mapa
 // y la vista de la Península los acerca. Cada ficha se dibuja recién al entrar en pantalla
 await p.ir(B + "naturaleza.html#g-antartida", 1500);
@@ -751,6 +792,29 @@ if ((await q.eval(`[...document.querySelectorAll(".dd-grupo")].filter(x => !x.hi
 // una ficha de una página con capítulos: el enlace abre su capítulo
 await q.ir(B + dd.datos.find(d => d.id === "f-ant-bases").dest, 1000);
 if (!(await q.eval(`!!document.getElementById("f-ant-bases")?.offsetParent`))) problemas.push("datos-destacados.html: el enlace a una ficha de otro capítulo no la deja a la vista");
+// El zócalo de efemérides de la portada (31 de diciembre de 2026): las del día en la Argentina, la cinta que corre, la pausa, el hecho elegido con el
+// teclado con sus años, sin correrse de costado y con el mismo alto antes y después de que lleguen
+const HOY_AR = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "America/Argentina/Buenos_Aires", month: "2-digit", day: "2-digit", year: "numeric"}).formatToParts(new Date()).map(x => [x.type, x.value]));
+const EFEM = JSON.parse(readFileSync(join(SITIO, "datos", "efemerides", `${HOY_AR.month}.json`), "utf8"))[HOY_AR.day];
+const EF = `JSON.stringify((() => { const z = document.getElementById("efemerides"), c = z.querySelector(".ef-cinta"), a = c?.getAnimations()[0];
+  return {alto: z.offsetHeight, reservado: parseFloat(getComputedStyle(z).minHeight), hechos: [...z.querySelectorAll(".ef-cinta > ul:first-child .ef-he")].map(h => [+h.dataset.a, h.querySelector(".ef-tx").textContent.replace(/\\s/g, " ")]),
+    ritmo: a?.playbackRate ?? null, boton: z.querySelector(".ef-ic")?.getAttribute("aria-label"), hace: z.classList.contains("ef-sel") ? z.querySelector(".ef-hace").textContent.replace(/\\s/g, " ") : "", ancho: document.documentElement.scrollWidth - innerWidth}; })())`;
+for (const [ancho, alto] of [[1280, 900], [390, 844]]) {
+  await q.tamano(ancho, alto); await q.ir(B + "index.html", 3600);
+  const ef = async () => JSON.parse(await q.eval(EF)), mal = (como, r) => problemas.push(`index.html, efemérides (${como}, ${ancho}): ${JSON.stringify(r)}`);
+  let r = await ef();
+  if (JSON.stringify(r.hechos) !== JSON.stringify(EFEM.map(x => x.slice(0, 2))) || r.alto !== r.reservado || r.ancho > 0) mal("las del día", r);
+  if (r.ritmo !== null && r.ritmo < .8) mal("la cinta no corre", r);
+  await q.eval(`document.querySelector("#efemerides .ef-ic").click()`); await espera(700); r = await ef();
+  if (r.ritmo !== null && (r.ritmo !== 0 || r.boton !== "Reanudar las efemérides")) mal("la pausa", r);
+  if (r.ritmo !== null) {
+    await q.eval(`(() => { const x = document.querySelector("#efemerides .ef-pista"); x.focus(); x.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true})); })()`); await espera(300); r = await ef();
+    if (!EFEM.some(([a]) => r.hace === `Hace ${HOY_AR.year - a} año${HOY_AR.year - a > 1 ? "s" : ""}` || (a === +HOY_AR.year && r.hace === "Este año"))) mal("el hecho elegido con el teclado", r);
+  }
+}
+await q.tamano(1280, 900);
+q.errores.forEach(e => problemas.push(`index.html, efemérides: ${e}`));
+
 // La portada (Fase 2, paso 2): los doce datos destacados con su cifra y su texto, y el buscador, que encuentra una provincia. Desde noviembre
 // de 2026 arranca compacto, se abre con el foco y Escape lo cierra
 await q.ir(B + "index.html", 1000);

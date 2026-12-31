@@ -333,3 +333,75 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
 @media (max-width: 359px) {
   .pb-graf__nota--fin { margin-bottom: 7px; }
 }
+
+/* ---------- El zócalo de efemérides, al pie del bloque azul (31 de diciembre de 2026, elegido por el autor: "Letras y línea", "Más baja") ----------
+   A la izquierda la fecha, después la cinta. Cada hecho es un año grande, con la letra del logo, y dos renglones. El alto va reservado
+   desde el comienzo, así nada se corre cuando llegan los datos. Lo dibuja scripts/partes/efemerides.js */
+.ef { --ef-out: cubic-bezier(.23,1,.32,1); --ef-sol: #FFD24A;
+  position: relative; background: var(--cabecera); color: #fff; min-height: 79px; }
+.ef[hidden], html:not(.js) .ef { display: none; }
+.ef-zoc { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; height: 79px;
+  width: calc(100% - 2 * var(--margen)); max-width: calc(var(--ancho-max) - 2 * var(--margen)); margin: 0 auto; border-top: 1px solid var(--en-azul-linea); }
+.ef-fe, .ef-an { font-weight: 500; line-height: 1; font-variation-settings: "wdth" 30,"opsz" 144; font-family: var(--f-c30); white-space: nowrap; }
+.ef-fe { display: grid; align-items: center; margin: 0; padding-right: var(--e-6); height: 42px; font-size: 24px; font-variant-numeric: tabular-nums;
+  text-transform: uppercase; letter-spacing: .01em; border-right: 1px solid var(--en-azul-linea); }
+.ef-fe > span { grid-area: 1/1; transition: opacity .2s ease, transform .25s var(--ef-out), filter .2s ease; }
+.ef-hace { opacity: 0; transform: translateY(60%); filter: blur(2px); color: var(--ef-sol); }
+.ef.ef-sel .ef-dia { opacity: 0; transform: translateY(-60%); filter: blur(2px); }
+.ef.ef-sel .ef-hace { opacity: 1; transform: none; filter: none; }
+.ef-pista { height: 100%; overflow: hidden; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  --m: linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 72px),transparent); -webkit-mask: var(--m); mask: var(--m); }
+.ef-pista.lleva { cursor: grabbing; }
+.ef-pista:focus-visible { outline: none; }
+.ef-cinta { position: relative; display: flex; width: max-content; height: 100%; will-change: transform; }
+.ef-cinta ul { flex: none; display: flex; margin: 0; padding: 0; list-style: none; }
+.ef-cinta li { position: relative; flex: none; display: flex; align-items: center; margin: 0; padding: 0 var(--e-3); }
+/* la marca de cada hecho cuelga de la línea, como en una regla */
+.ef-cinta li::before { content: ""; position: absolute; left: 28px; top: 0; width: 1px; height: 9px; background: currentColor; opacity: .6; }
+.ef-cinta li.ef-vuelta::before, .ef-luz li::before { display: none; }
+.ef-he { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 18px 0 16px; color: inherit; text-decoration: none; cursor: inherit; }
+a.ef-he { cursor: pointer; }
+a.ef-he:focus-visible { outline: none; }
+.ef-an { font-size: 40px; font-variant-numeric: tabular-nums; }
+.ef-tx { font-size: 15px; line-height: 18px; white-space: nowrap; }
+.ef-tx.dos { white-space: normal; text-wrap: balance; }
+a.ef-he .ef-tx { text-decoration: underline 1px; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+.ef-cinta li.ef-vuelta { padding: 0 26px; }
+.ef-vuelta svg { display: block; width: 28px; height: 28px; fill: #F6B40E; }
+.ef-luz { position: absolute; inset: 0; display: flex; background: var(--cabecera); color: var(--ef-sol); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.ef-luz .ef-tx { color: #fff; }
+.ef-luz.ve { opacity: 1; }
+.ef-luz.viaja { transition: opacity .15s ease, clip-path .28s var(--ef-out); }
+.ef-luz a.ef-he .ef-tx { text-decoration-color: currentColor; }
+.ef-raya { position: absolute; left: 0; top: 0; width: 100px; height: 4px; background: #F6B40E; transform-origin: 0 50%; opacity: 0; transition: opacity .15s ease; }
+.ef-raya.ve { opacity: 1; }
+.ef-raya.viaja { transition: opacity .15s ease, transform .28s var(--ef-out); }
+.ef-ic { position: relative; width: 44px; height: 44px; margin-right: -15px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer;
+  transition: transform .16s var(--ef-out), background-color .15s ease; }
+.ef-ic:active { transform: scale(.95); }
+.ef-ic:focus-visible { outline: 2px solid var(--sol); outline-offset: -2px; }
+.ef-ic svg { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; fill: currentColor; transition: opacity .15s ease, transform .15s var(--ef-out); }
+.ef-ic[data-p="0"] .pl, .ef-ic[data-p="1"] .pa { opacity: 0; transform: scale(.9); }
+@media (hover: hover) and (pointer: fine) { .ef-ic:hover { background-color: var(--en-azul-velo); } }
+/* entra después de los textos de la portada, que llegan hasta los 120 ms */
+.ef-zoc.entra { animation: aparece .3s var(--ef-out) .2s both; }
+@media (max-width: 760px) {
+  .ef { min-height: 115px; }
+  .ef-zoc { grid-template-columns: minmax(0,1fr) auto; height: 115px; padding-top: var(--e-2); align-content: start; }
+  .ef-fe { padding: 0; border: 0; height: 44px; font-size: 22px; }
+  .ef-pista { order: 3; grid-column: 1/-1; height: 62px; margin: 0 calc(-1 * var(--margen)); --m: linear-gradient(90deg,transparent,#000 7px,#000 calc(100% - 32px),transparent); }
+  .ef-cinta li { padding: 0 6px; }
+  .ef-cinta li:first-child { padding-left: var(--e-2); }
+  .ef-cinta li::before { display: none; }
+  .ef-he { height: 54px; }
+  .ef-an { font-size: 36px; }
+  .ef-cinta li.ef-vuelta { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-zoc.entra { animation: none; }
+  .ef-ic { display: none; }
+  .ef-pista { overflow-x: auto; cursor: auto; touch-action: auto; scrollbar-width: none; }
+  .ef-luz.viaja, .ef-raya.viaja { transition: opacity .15s ease; }
+  .ef-fe > span { transform: none !important; }
+}
+@media print { .ef { display: none; } }

@@ -386,6 +386,30 @@ for (const [que, f] of [["sin sus datos", "datos/gobiernos.json"], ["sin sus tex
 }
 FALLAR = [];
 
+// El zócalo de efemérides y el libro de la Constitución (31 de diciembre de 2026), en castellano y en inglés: sin sus datos el zócalo no se ve y la portada
+// sigue. Sin un texto, el libro lo dice y sigue con los originales. Sin su código, se lee la lista de las versiones, que está en el HTML
+for (const en of ["", "en/"]) {
+  FALLAR = ["datos/efemerides/"];
+  await p.ir(BASE + en, 1500);
+  r = JSON.parse(await p.eval(`JSON.stringify({z: document.getElementById("efemerides").offsetHeight, dd: document.querySelectorAll("#destacados article, #destacados li").length, t: document.querySelector("h1").textContent})`));
+  caso(`${en || "La portada "}sin las efemérides: no se ven`, r.z === 0 && !!r.t, JSON.stringify(r));
+  const CO = `JSON.stringify({libro: !!document.querySelector("#constitucion .cons-libro")?.offsetHeight, lista: document.querySelector("#constitucion .cons-lista").offsetHeight > 0, versiones: document.querySelectorAll("#constitucion .cons-ver h3").length,
+    aviso: document.querySelector("#constitucion .cons-aviso:not([hidden])")?.textContent || "", tit: document.querySelector("#constitucion .cons-tit").textContent})`;
+  FALLAR = ["datos/constitucion/"];
+  await p.ir(BASE + "contacto.html", 200); await p.ir(BASE + en + "politica.html#g-constitucion", 1500);
+  const antes = JSON.parse(await p.eval(CO)).tit;
+  await p.eval(`document.querySelector('#constitucion .cons-an [data-y="1994"]').click()`); await espera(900);
+  await p.eval(`document.querySelector('#constitucion .cons-na [data-n="sig"]').click()`); await espera(900);
+  await p.eval(`document.querySelector('#constitucion .fija [data-l="1994"]').click()`); await espera(700);
+  r = JSON.parse(await p.eval(CO));
+  caso(`${en}La Constitución sin el texto completo: aviso y el libro sigue`, r.libro && r.tit === antes && (en ? /could not be loaded/ : /No se pudo cargar el texto/).test(r.aviso), JSON.stringify(r));
+  FALLAR = ["partes/constitucion.js"];
+  await p.ir(BASE + "contacto.html", 200); await p.ir(BASE + en + "politica.html#g-constitucion", 1500);
+  r = JSON.parse(await p.eval(CO));
+  caso(`${en}La Constitución sin su código: la lista de las siete versiones`, !r.libro && r.lista && r.versiones === 7, JSON.stringify(r));
+}
+FALLAR = [];
+
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección
 // lo dice (una tabla cortada no es una provincia con menos escuelas) y vuelve a intentar sin recargar. Sin Leaflet, quedan el texto y la tabla
 const EST_IR = async () => { await p.ir(BASE + "provincia-chaco.html", 1200); await p.eval(`document.getElementById("prov-establecimientos").scrollIntoView()`); await espera(2500); };

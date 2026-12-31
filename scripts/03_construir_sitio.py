@@ -61,6 +61,9 @@ e = lambda t: html.escape(str(t), quote=True)
 texto = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
 plantilla = (RAIZ / "scripts" / "plantilla.html").read_text(encoding="utf-8")
+# el libro de la Constitución (31 de diciembre de 2026): lo que dice cada versión, escrito en el HTML
+import constitucion_sitio  # noqa: E402
+plantilla = constitucion_sitio.marcado(plantilla)
 # Consultas con IA (25 de octubre de 2026, pedido del autor, docs/ia/CONSULTAS.md): la página, su índice y su código van solo con
 # "consulta_ia": true en datos/manual/sitio.json. Apagadas, la sección de la plantilla (entre <!--IA--> y <!--/IA-->) no llega a ninguna
 # página, no va en los menús y se borra lo que haya quedado en sitio/ de un armado anterior
@@ -993,6 +996,12 @@ import relaciones  # noqa: E402
 # sitio/datos/ que salen de sitio/datos/mesas/, para el Catálogo, el MCP y la API de datos. Solo lo oficial: ver elecciones_oficiales.py
 import elecciones_oficiales  # noqa: E402
 _eo = elecciones_oficiales.escribir()
+# las efemérides del zócalo de la portada y el libro de la Constitución (31 de diciembre de 2026): docs/roadmap/EFEMERIDES.md y CONSTITUCION.md
+import efemerides_sitio  # noqa: E402
+import constitucion_sitio  # noqa: E402
+with open(RAIZ / "datos" / "manual" / "gobiernos" / "gobiernos.csv", encoding="utf-8", newline="") as _f:
+    print(f"Efemérides: {efemerides_sitio.escribir({x['id'] for x in csv.DictReader(_f)})}")
+print(f"Constitución: {constitucion_sitio.escribir()} versiones")
 print("Elecciones oficiales por jurisdicción: " + ", ".join(f"{t.removeprefix('elecciones_oficiales_')} {n}" for t, n in _eo.items()) + " filas")
 # Catálogo de datos (11 de octubre de 2026, propuesta aprobada por el autor): la lista de tablas con sus filtros la arma scripts/catalogo.py.
 # Si una tabla publicada no tiene dónde se usa o una evidencia de datos/manual/catalogo.json no está en el código, el sitio no se arma.
@@ -1273,6 +1282,9 @@ for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SI
 CSS_PORTADA = (RAIZ / "scripts" / "portada-b.css").read_text(encoding="utf-8")
 JS_PORTADA = achicar_js.achicar((RAIZ / "scripts" / "portada-b.js").read_text(encoding="utf-8"))
 (SITIO / "portada-b.css").write_text(CSS_PORTADA, encoding="utf-8", newline="\n")
+# el libro de la Constitución, que pide solo Instituciones políticas (pagina(), abajo)
+CSS_CONSTITUCION = (RAIZ / "scripts" / "constitucion.css").read_text(encoding="utf-8")
+(SITIO / "constitucion.css").write_text(CSS_CONSTITUCION, encoding="utf-8", newline="\n")
 (SITIO / "portada-b.js").write_text(JS_PORTADA, encoding="utf-8", newline="\n")
 # los menús de la barra, "Menú B" (29 de diciembre de 2026): sus estilos y el cambio de ficha, que pide toda página con la barra (pagina(), abajo)
 CSS_MENU = (RAIZ / "scripts" / "menu-b.css").read_text(encoding="utf-8")
@@ -1293,7 +1305,7 @@ JS_SITIO = achicar_js.achicar(js)
 # Los artículos (séptimo paso, 25 de noviembre de 2026) los piden solo sus páginas (a-coparticipacion.html...): la parte se llama "articulos",
 # pero la página Artículos no la pide (sus tarjetas y sus respuestas, y lo que se ve de los artículos en las demás páginas, los escribe el
 # armado: DATINA_ARMADO_ARTICULOS en la parte, que corre scripts/texto_en_html.mjs)
-PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS]}
+PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS], "efemerides": ["inicio"], "constitucion": ["politica"]}
 PARTES_V = {}
 (SITIO / "partes").mkdir(exist_ok=True)
 for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
@@ -2620,6 +2632,10 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
                         '<script src="datina.js?v=')]:
             assert h.count(_a) == 1, f"portada: {_a}"
             h = h.replace(_a, _b, 1)
+    if id_ == "politica":
+        _a = f'<link rel="stylesheet" href="datina.css?v={huella(css)}">'
+        assert h.count(_a) == 1
+        h = h.replace(_a, f'{_a}\n<link rel="stylesheet" href="constitucion.css?v={huella(CSS_CONSTITUCION)}">', 1)
     if id_ == "404":
         h = h.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
         # "Saltar al contenido" (29 de diciembre de 2026): con ese <base>, #contenido a secas es la portada. Con JavaScript lo corrige datina.js, y sin
@@ -2956,7 +2972,7 @@ assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
+CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/constitucion.css", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
