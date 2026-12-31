@@ -828,6 +828,14 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   const borde = s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.left) + " a " + Math.round(r.right); };
   if (borde(".pb-temas") !== borde("#herramientas-grid")) mal.push("Explorá de " + borde(".pb-temas") + " y Herramientas de " + borde("#herramientas-grid"));
   if (herr.length !== 8 || document.querySelectorAll("#art-grid-home .pb-historia").length !== 6) mal.push("no son ocho herramientas y seis historias");
+  // Historias, desde el 31 de diciembre de 2026 (opción C, elegida por el autor): la más nueva en grande con su gráfico y cinco en una lista del mismo alto, cada
+  // una con su gráfico chico y su dato en una frase, sin tema, y ninguna repetida
+  const G = document.querySelector("#art-grid-home > .pb-historia--g:first-child"), H = [...document.querySelectorAll("#art-grid-home > .pb-lista > .pb-historia")];
+  if (!G || !G.querySelector(".pb-graf path.lin, .pb-graf__tira i") || !G.querySelector("small").textContent.trim()) mal.push("Historias sin la nota grande con su gráfico");
+  if (H.length !== 5 || H.some(a => !a.querySelector(".pb-mini svg > *") || !a.querySelector("small")?.textContent.trim() || /NaN|undefined/.test(a.innerHTML) || a.querySelector(".pb-etq")))
+    mal.push("Historias sin sus cinco filas con gráfico y frase");
+  if (new Set([...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href"))).size !== 6) mal.push("Historias con una nota repetida");
+  if (G && Math.abs(G.getBoundingClientRect().height - document.querySelector(".pb-lista").getBoundingClientRect().height) > 2) mal.push("Historias con la nota grande y la lista de distinto alto");
   if (h !== d) mal.push("Herramientas en " + h + " y los datos destacados en " + d);
   // sin la lista de Provincias (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"): a cada provincia se
   // llega desde el mapa y, con el teclado, desde el menú Provincias de la barra
@@ -835,13 +843,24 @@ const grilla = await q.eval(`(() => { const L = s => [...new Set([...document.qu
   // tarjetas balanceadas (pedido del autor del 2 de diciembre de 2026): en cada bloque, las de una misma fila miden lo mismo (2 píxeles de margen)
   const fila = sel => { const g = {}; [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left >= 0 && r.right <= innerWidth)
     .forEach(r => { const t = Math.round(r.top + scrollY); (g[t] = g[t] || []).push(r.height); }); return Object.values(g).some(hs => Math.max(...hs) - Math.min(...hs) > 2); };
-  for (const [n, sel] of [["Datos destacados", ".pb-dato"], ["Historias", "#art-grid-home .pb-historia"], ["Herramientas", "#herramientas-grid .pb-herr"]])
+  for (const [n, sel] of [["Datos destacados", ".pb-dato"], ["Herramientas", "#herramientas-grid .pb-herr"]])
     if (fila(sel)) mal.push(n + " con tarjetas de distinto alto en una fila");
   if (herr.some(a => /^herramienta$/i.test(a.firstElementChild.nextElementSibling?.textContent.trim() || ""))) mal.push("Herramientas con el rótulo");
   // sin subtemas en Explorá (pedido del autor del 2 de diciembre de 2026): siguen en los menús y en el pie
   if (document.querySelector("#secciones .pb-item a, #secciones .pb-item + small")) mal.push("Explorá con subtemas");
   return mal.join(", "); })()`);
 if (grilla) problemas.push(`index.html en 1280 píxeles: ${grilla}`);
+// los textos del gráfico grande de Historias van en HTML sobre el dibujo: ni encimados ni afuera de la tarjeta, en la computadora y en el celular
+const textosGraf = () => q.eval(`(() => { const c = document.querySelector(".pb-historia--g").getBoundingClientRect(), T = [...document.querySelectorAll(".pb-graf__ref, .pb-graf__nota, .pb-graf__anios span, .pb-graf--tira span:not(:has(span, i))")].map(e => [e.textContent, e.getBoundingClientRect()]);
+  const mal = T.filter(([, r]) => r.left < c.left || r.right > c.right).map(([t]) => t + " afuera");
+  T.forEach(([a, x], i) => T.slice(i + 1).forEach(([b, y]) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) mal.push(a + " encima de " + b); }));
+  return T.length < 3 ? "sin textos" : mal.join(", "); })()`);
+for (const w of [1280, 390, 320]) {
+  await q.tamano(w, 900);
+  const g = await textosGraf();
+  if (g) problemas.push(`index.html en ${w} píxeles: el gráfico grande de Historias, ${g}`);
+}
+await q.tamano(1280, 900);
 // el texto de los cuatro bloques con 4,5 a 1 de contraste (3 a 1 desde 24 píxeles). Desde el 28 de diciembre de 2026 el fondo de los temas es un vidrio sobre
 // un degradé: el color de atrás se lee en una captura sin el texto, en el peor punto de cada renglón, y no en los estilos
 const contraste = async () => {
@@ -865,7 +884,8 @@ for (const i of [0, 1, 2, 3, 4]) {
   if (c) problemas.push(`index.html: texto con poco contraste con el tema ${i + 1} abierto: ${c}`);
 }
 await q.eval("scrollTo(0, 0)");
-// la bajada de cada artículo va en su tarjeta solo en la lista de Artículos, no en la portada (paso 4)
+// la bajada y la respuesta de cada artículo van en su tarjeta solo en la lista de Artículos, no en la portada (paso 4). Desde el 31 de diciembre de 2026 cada
+// fila de Historias lleva una frase con su dato (opción C, elegida por el autor), más corta que la respuesta
 if (await q.eval(`document.querySelectorAll("#art-grid-home .art-dek, #art-grid-home .art-resp").length`)) problemas.push("index.html: las tarjetas de artículos llevan bajada (va solo en Artículos)");
 // sin ventana, Chrome no avisa que el campo recibió el foco si la pestaña no está al frente: se lo simula mientras se prueba el buscador
 await q.send("Emulation.setFocusEmulationEnabled", {enabled: true});

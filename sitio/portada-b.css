@@ -216,16 +216,59 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
 .pb-item__txt span { font-size: 14px; line-height: 1.4; color: var(--pb-texto-2); }
 
 /* ---------- 3. Historias con datos ---------- */
-.pb-historias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.pb-historia, .pb-herr {
+/* La opción C (31 de diciembre de 2026, elegida por el autor): la nota más nueva en grande, con su gráfico, y las otras cinco en una lista, cada una con un
+   gráfico chico. El dibujo del gráfico grande se estira con la tarjeta y sus textos van en HTML encima, siempre del mismo tamaño */
+.pb-historias { display: grid; grid-template-columns: minmax(0, 532fr) minmax(0, 588fr); gap: 16px; }
+.pb-historia--g, .pb-lista, .pb-herr {
   background: var(--pb-sup); border: 1px solid var(--pb-borde); border-radius: var(--pb-r-card); padding: 20px;
   transition: border-color var(--pb-dur) ease-out;
 }
-.pb-historia:hover, .pb-herr:hover { border-color: var(--pb-sol-trazo); }
-.pb-historia { display: flex; align-items: flex-start; gap: 16px; }
-.pb-historia__txt { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.pb-historia__txt b { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.pb-historia--g:hover, .pb-herr:hover { border-color: var(--pb-sol-trazo); }
+.pb-lista { padding: 4px 20px; display: flex; flex-direction: column; }
+.pb-historia { display: flex; align-items: center; gap: 16px; }
+.pb-lista .pb-historia { flex: 1 0 auto; padding: 10px 0; }
+.pb-lista .pb-historia + .pb-historia { border-top: 1px solid var(--pb-linea); }
+.pb-historia__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pb-historia__txt b { font-size: 15.5px; line-height: 1.3; font-weight: 600; }
 .pb-historia__txt small { font-size: 13px; line-height: 1.4; color: var(--pb-texto-2); }
+.pb-mini { flex: none; display: flex; align-items: center; justify-content: center; width: 68px; height: 48px; border-radius: 10px; background: var(--pb-sup-2); transition: background-color var(--pb-dur) ease-out; }
+.pb-mini svg { display: block; width: 56px; height: 40px; }
+.pb-historia:hover .pb-mini { background: var(--pb-sol-fondo); }
+.pb-mini .f { fill: var(--pb-azul); }
+.pb-mini .c { fill: var(--pb-azul-claro); }
+.pb-mini .eje { fill: none; stroke: var(--pb-borde); stroke-width: 2; }
+.pb-mini .med { fill: var(--pb-sup); stroke: var(--pb-tinta); stroke-width: 2; }
+.pb-mini .vac { fill: none; stroke: var(--pb-texto-2); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.pb-mini .area, .pb-graf .area { fill: var(--pb-azul-claro); opacity: .35; }
+.pb-mini .lin, .pb-graf .lin { fill: none; stroke: var(--pb-azul); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pb-mini .ref, .pb-graf .ref { fill: none; stroke: var(--pb-texto-2); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+
+.pb-historia--g { flex-direction: column; align-items: stretch; gap: 14px; }
+.pb-historia--g .pb-historia__txt { gap: 8px; }
+.pb-historia--g .pb-historia__txt b { font-size: 22px; line-height: 1.2; }
+.pb-historia--g .pb-historia__txt small { font-size: 14px; }
+.pb-graf { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.3; color: var(--pb-texto-2); font-variant-numeric: tabular-nums; }
+.pb-graf b { font-weight: 600; }
+.pb-graf__area { position: relative; flex: 1 1 auto; min-height: 216px; margin-right: 4px; }
+.pb-graf__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pb-graf__area i { position: absolute; border-radius: 50%; }
+.pb-graf__ult { right: -4px; width: 8px; height: 8px; margin-top: -4px; background: var(--pb-azul); }
+.pb-graf__punto { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--pb-sup); border: 2px solid var(--pb-tinta); }
+.pb-graf__area .pb-graf__guia { width: 1px; margin-left: -.5px; height: 33%; border-radius: 0; background: var(--pb-texto-2); }
+.pb-graf__ref { position: absolute; right: 0; padding-bottom: 3px; text-align: right; }
+.pb-graf__nota { position: absolute; transform: translateX(-50%); white-space: nowrap; color: var(--pb-tinta); }
+.pb-graf__nota--fin { right: 0; transform: none; }
+.pb-graf__anios { position: relative; height: 16px; }
+.pb-graf__anios span { position: absolute; transform: translateX(-50%); }
+.pb-graf__anios span:first-child { transform: none; }
+.pb-graf__anios span:last-child { transform: translateX(-100%); }
+/* la nota grande por provincia: un punto por jurisdicción */
+.pb-graf--tira { position: relative; justify-content: center; gap: 12px; min-height: 140px; }
+.pb-graf--tira .pb-rango__prom { position: relative; align-self: flex-start; }
+.pb-graf--tira b { color: var(--pb-tinta); }
+.pb-graf__tira { position: relative; height: 16px; margin: 0 8px; background: linear-gradient(var(--pb-borde), var(--pb-borde)) center / 100% 2px no-repeat; }
+.pb-graf__tira i { position: absolute; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--pb-azul); opacity: .55; }
+.pb-graf__tira .pb-graf__pais { background: var(--pb-sup); border: 2px solid var(--pb-tinta); opacity: 1; }
 
 /* ---------- 4. Herramientas ---------- */
 .pb-herrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 16px; }
@@ -247,7 +290,7 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
   .pb-herrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pb-datos { grid-template-rows: repeat(10, auto); row-gap: 16px; }
   .pb-tanda { grid-row: span 10; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pb-historias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-historias { grid-template-columns: minmax(0, 1fr); }
   .pb-temas__panel { flex-direction: column; }
   .pb-temas__riel { width: auto; flex-direction: row; overflow-x: auto; padding: 12px; scrollbar-width: none; }
   .pb-temas__tab { width: auto; flex: none; height: 44px; white-space: nowrap; }
@@ -262,7 +305,10 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
   .pb-puntos { display: none; }
   .pb-dato { flex: 0 0 86%; scroll-snap-align: start; display: flex; flex-direction: column; }
   .pb-dato .pb-pie { margin-top: auto; }
-  .pb-historias, .pb-herrs, .pb-tema__lista { grid-template-columns: minmax(0, 1fr); }
+  .pb-herrs, .pb-tema__lista { grid-template-columns: minmax(0, 1fr); }
+  .pb-lista .pb-historia__txt b { font-size: 16px; }
+  .pb-graf__area { min-height: 150px; }
+  .pb-graf__ref { max-width: 104px; }
   .pb-herr { grid-row: auto; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; align-items: start; }
   .pb-herr .pb-caja { grid-row: span 2; margin: 0; }
   .pb-temas { padding: 12px; border-radius: 20px; }
@@ -282,4 +328,8 @@ html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
   .pb-tanda { display: grid; grid-template-rows: repeat(5, auto); break-inside: avoid; margin-bottom: 16px; }
   .pb-nav, .pb-temas__riel, .pb-temas__luz { display: none; }
   .pb-tema[hidden] { display: flex; }
+}
+/* el celular más angosto: el texto del final llega más a la izquierda, sobre una parte más alta de la línea */
+@media (max-width: 359px) {
+  .pb-graf__nota--fin { margin-bottom: 7px; }
 }

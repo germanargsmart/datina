@@ -86,6 +86,35 @@ def _cruce(m):
     return s + (f" Without {_nom(resto)}, the relationship becomes {_FUERZA[fza]}." if resto else "")
 
 
+_NUM_LETRAS = {"un": "one", "uno": "one", "dos": "two", "tres": "three", "cuatro": "four", "cinco": "five", "seis": "six", "siete": "seven", "ocho": "eight", "nueve": "nine"}
+
+
+def _mitades(m):
+    """"Mediana de 2022: 28,8% donde hay más departamentos, 20,3% donde menos" (la primera fila de las Historias de la portada)"""
+    if m["d1"] == m["d2"]:
+        raise FallaIngles(f"portada: la comparación de las dos mitades no cierra: {m[0]}")
+    x = _de(_LX, m["lx"], "el dato")
+    a, b = (x[0], x[3]) if m["d1"] == "más" else (x[1], x[2])
+    uni = f' {_de(_UY, m["uy"], "la unidad")}' if m["uy"] else ""
+    pres = re.fullmatch(r"los presupuestos de (\d{4}) a (\d{4})", m["per"])
+    per = f"the {pres[1]} through {pres[2]} budgets" if pres else periodo(m["per"])
+    return f'Median for {per}: {num(m["v1"])}{m["py"]}{uni} in places with {a}, {num(m["v2"])}{m["py2"]} in those with {b}'
+
+
+def _corte(m):
+    """"La Corte desde abril de 2025: dos por Mauricio Macri, uno por Néstor Kirchner y dos lugares vacantes": quién designó a los jueces de hoy (portada)"""
+    out = []
+    for parte in re.split(r", | y (?=(?:un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve) )", m[2]):
+        n, _, resto = parte.partition(" ")
+        en = _de(_NUM_LETRAS, n.lower(), "el número")
+        out.append(f"{en} vacant {'seat' if n == 'un' else 'seats'}" if resto.startswith("lugar") else f"{en} {'by' if out else 'justice appointed by' if en == 'one' else 'justices appointed by'} {resto[4:]}")
+    t = lista_en(out)
+    # con los lugares vacantes al final de tres partes o más va una coma: sin ella parecen del último presidente
+    if len(out) > 2 and "vacant" in out[-1]:
+        t = f"{', '.join(out[:-1])}, and {out[-1]}"
+    return f"The court since {periodo(m[1])}: {t}"
+
+
 def _pesos(s):
     m = re.fullmatch(rf"({_N}) (mil pesos|millones de pesos)", s)
     if not m:
@@ -100,10 +129,18 @@ _mas = lambda s, mas="more", menos="fewer": mas if s == "más" else menos
 # cada forma con su expresión exacta, y cómo se dice en inglés. Una respuesta puede ser la palabra de _RESP y una de estas, o una sola
 _FORMAS = [
     (_CRUCE, _cruce),
-    (rf"Del ({_N})% del PBI por habitante de Europa occidental en (\d{{4}})-(\d{{4}}) al ({_N})% en (\d{{4}})-(\d{{4}})\.",
-     lambda m: f"From {num(m[1])}% of Western Europe's GDP per capita in {m[2]}–{m[3]} to {num(m[4])}% in {m[5]}–{m[6]}."),
+    (rf"Del ({_N})% del PBI por habitante de Europa occidental en (\d{{4}})-(\d{{4}}) al ({_N})% en (\d{{4}})-(\d{{4}})(\.?)",
+     lambda m: f"From {num(m[1])}% of Western Europe's GDP per capita in {m[2]}–{m[3]} to {num(m[4])}% in {m[5]}–{m[6]}{m[7]}"),
     (rf"En ([^:]+): el ({_N})% de las mujeres de 25 a 54 años tiene empleo, frente al ({_N})% en ([^.]+)\.",
      lambda m: f"In {_nom(m[1])}: {num(m[2])}% of women ages 25 to 54 are employed, compared with {num(m[3])}% in {_nom(m[4])}."),
+    # las frases de las Historias de la portada (31 de diciembre de 2026)
+    (rf"Mediana del? (?P<per>[^:]+): (?P<v1>{_N})(?P<py>%?)(?: (?P<uy>[^:]+?))? donde hay (?P<d1>más|menos) (?P<lx>[^:]+), (?P<v2>{_N})(?P<py2>%?) donde (?P<d2>más|menos)", _mitades),
+    (rf"Con empleo, del ({_N})% en (.+) al ({_N})% en (.+) \((\d+) a (\d+) años, (\d{{4}})\)",
+     lambda m: f"From {num(m[1])}% employed in {_nom(m[2])} to {num(m[3])}% in {_nom(m[4])} (ages {m[5]} to {m[6]}, {m[7]})"),
+    (rf"En ({_FECHA}) compra (?:({_N})% (más|menos)|lo mismo) que en ({_FECHA}) \(sector privado registrado\)",
+     lambda m: f"In {periodo(m[1])}, it bought " + (f"{num(m[2])}% {_mas(m[3], 'more', 'less')} than" if m[2] else "the same as") + f" in {periodo(m[4])} (registered private-sector jobs)"),
+    (rf"La Corte desde ({_FECHA}): ((?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve) por .+)", _corte),
+    (r"(.+), el nombre de varón más elegido en (\d+) de las (\d+) jurisdicciones, en (\d{4})", lambda m: f"{m[1]}, the most popular boys' name in {m[2]} of the {m[3]} jurisdictions in {m[4]}"),
     (r"([^.]+) para los varones [ye] ([^.]+) para las nenas, en todo el país en (\d{4})\.", lambda m: f"{m[1]} for boys and {m[2]} for girls, nationwide in {m[3]}."),
     (rf"({_N}) mil barriles de petróleo por día, el ({_N})% del país, entre ({_FECHA}) y ({_FECHA})\.",
      lambda m: f"{num(m[1])} thousand barrels of oil a day, {num(m[2])}% of the country's output, from {periodo(m[3])} through {periodo(m[4])}."),

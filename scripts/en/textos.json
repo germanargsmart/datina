@@ -5998,6 +5998,10 @@
       "1 topic"
     ],
     [
+      "en (\\d{4})-(\\d{4})",
+      "in $1–$2"
+    ],
+    [
       "PBI por habitante de la Argentina como % del de Europa occidental, (\\d{4}) a (\\d{4})",
       "Argentina's GDP per capita as a percentage of Western Europe's, $1 through $2"
     ],
@@ -6388,6 +6392,7 @@
     "Lo que responden los artículos": "Questions the articles answer",
     "País": "Argentina",
     "El último artículo": "The latest article",
+    "Igual que Europa occidental": "Same as Western Europe",
     "Leer el artículo": "Read the article in Spanish",
     "Ver la herramienta": "Open the tool",
     "Sus datos, su puesto entre las 24 y cómo cambió.": "Its figures, its rank among the 24 jurisdictions and how that rank has changed.",
