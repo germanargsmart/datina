@@ -499,10 +499,10 @@ def _armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, a
         if pid == "catalogo":
             h, v = ingles_listas.catalogo_en(h, T, resumen, paginas_es, frec_en, frase_frecuencia, _atrasos(atraso_es, atraso_en, frecuencia), hechos)
             viejos += v
+        if pid == "inicio":
+            h = _articulos_portada(h, T, sitio, hechos, bool(os.environ.get("DATINA_INGLES_TOLERANTE")))
         h = _resto(h, pid, conf, T, cruda, viejos)
         h = re.sub(r"<!--en:(\d+)-->", lambda m: hechos[int(m[1])], h)
-        if pid == "inicio":
-            h = _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos)
         # la licencia de Creative Commons, en la página de su resumen en inglés
         h = h.replace("creativecommons.org/licenses/by/4.0/deed.es", "creativecommons.org/licenses/by/4.0/deed.en")
         if pid == "404":
@@ -998,48 +998,33 @@ def _dist_viejos(T):
     return viejos
 
 
-def _articulos_portada(h, T, sitio, frec_en, frase_frecuencia, viejos):
-    """Las tarjetas de artículos de la portada (paso 5, 28 de noviembre de 2026). Cuáles van lo calcula texto_en_html.mjs, que las escribe
-    en la portada castellana antes de este paso: se toman de ahí, con el título en inglés de "articulos" de textos.json (por artículo, con la
-    huella del castellano), la sección y la frecuencia en inglés y, en los que todavía no están en inglés, "In Spanish" (decisión
-    del autor del 28 de noviembre de 2026). Cada artículo del sitio tiene que tener su título: cuáles se ven cambia solo."""
+def _articulos_portada(h, T, sitio, hechos, tolerante):
+    """Las Historias de la portada (31 de diciembre de 2026, la nota más nueva en grande y cinco en una lista). La primera fila, la del artículo de la relación
+    más marcada, la calcula texto_en_html.mjs, que la escribe en la portada castellana antes de este paso: se toma de ahí. La frase de cada fila pasa por
+    las formas de respuesta_en (scripts/ingles_listas.py) y queda aparte en hechos, con un comentario en su lugar. Los títulos y los textos del gráfico
+    grande los pasa _resto, como los demás. Un artículo que todavía no está en inglés lleva "In Spanish" al final de su frase."""
     import ingles_listas
     es = (sitio / "index.html").read_text(encoding="utf-8")
-    grilla = r'<div class="pb-historias" id="art-grid-home">'
-    m = re.search(grilla + r'(.*?)</div>\s*<div class="pb-botones">', es, re.S)
-    if not m or len(re.findall(grilla, h)) != 1:
-        raise FallaIngles("portada: no se encontraron las tarjetas de artículos")
-    frases = {v.rstrip("."): k for k, v in frase_frecuencia.items()}
+    m = re.search(r'<div class="pb-lista">(<a class="pb-historia" href="a-[\w-]+">.*?</a>)', es, re.S)
+    if not m or h.count('<div class="pb-lista" data-art-fuerte>') != 1:
+        raise FallaIngles("portada: no se encontró la lista de las Historias")
+    h = h.replace('<div class="pb-lista" data-art-fuerte>', '<div class="pb-lista">' + m[1])
 
-    def tarjeta(c):
-        aid, etiqueta, titulo, nota = c["id"], html.unescape(c["etq"]), html.unescape(c["tit"]), html.unescape(c["nota"] or "")
-        if etiqueta not in T["comun"]:
-            raise FallaIngles(f'portada: falta en "comun" el tema de la tarjeta de {aid}: "{etiqueta}"')
-        # una pieza del Laboratorio (la Corte Suprema) en lugar de un artículo: su título está en "comun" y no dice cada cuánto se actualiza
-        if not aid.startswith("a-"):
-            if titulo not in T["comun"] or nota:
-                raise FallaIngles(f'portada: falta en "comun" el título de la tarjeta de {aid}: "{titulo}"')
-            en_tit, en_nota = T["comun"][titulo], "" if aid in T["paginas"] else T["ui"]["En castellano."]
-        else:
-            if aid not in T["articulos"]:
-                raise FallaIngles(f'portada: falta el título en inglés del artículo {aid} en "articulos" de textos.json')
-            hu, en_tit = T["articulos"][aid]
-            if hu != huella(titulo):
-                viejos.append(f"articulos.{aid}")
-            if nota not in frases:
-                raise FallaIngles(f'portada: no se entiende "{nota}" en la tarjeta de {aid} (frecuencia de FRASE_FRECUENCIA)')
-            en_nota = ingles_listas.nota_en(aid, frec_en[frases[nota]], T)
-        return (f'{c["pre"]}{html.escape(T["comun"][etiqueta], quote=False)}</span>{c["b"]}{html.escape(en_tit, quote=False)}</b>'
-                + (f'<small>{html.escape(en_nota, quote=False)}</small>' if en_nota else "") + '</span></a>')
-    tarjetas, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<span class="pb-etq pb-etq--azul">)(?P<etq>[^<]*)</span>'
-                          r'(?P<b><b[^>]*>)(?P<tit>[^<]*)</b>(?:<small>(?P<nota>[^<]*)</small>)?</span></a>', tarjeta, m[1], flags=re.S)
-    if n != m[1].count("<a "):
-        raise FallaIngles("portada: las tarjetas de artículos no tienen la forma de siempre")
-    # todo lo de la grilla sale de la portada castellana ya escrita: lo que 03 dejó adentro (la pieza de la Corte Suprema) iría repetido
-    h2, n = re.subn(rf'({grilla}).*?(</div>\s*<div class="pb-botones">)', lambda x: x[1] + tarjetas + x[2], h, count=1, flags=re.S)
-    if n != 1:
-        raise FallaIngles("portada: no se encontró dónde van las tarjetas de artículos")
-    return h2
+    def frase(x):
+        try:
+            en = ingles_listas.respuesta_en(html.unescape(x["t"]))
+        except FallaIngles as e:
+            # en la actualización automática, esa fila sale sin su frase y el resto del inglés se publica igual
+            if not tolerante:
+                raise
+            print(f"::warning::Inglés: portada: {e}")
+            en = ""
+        hechos.append(html.escape(ingles_listas.nota_en(x["id"], en, T), quote=False))
+        return f'{x["pre"]}<!--en:{len(hechos) - 1}--></small></span></a>'
+    h, n = re.subn(r'(?P<pre><a class="pb-historia" href="(?P<id>[\w-]+)">(?:(?!</a>).)*?<small>)(?P<t>[^<]*)</small></span></a>', frase, h, flags=re.S)
+    if n != 5:
+        raise FallaIngles(f"portada: se entendieron {n} filas de las Historias, y son cinco")
+    return h
 
 
 EXPLICADORES = RAIZ / "datos" / "manual" / "explicadores.json"
@@ -1290,6 +1275,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
     # las fichas de los menús que escribe 03 (Rutas, V-Dem y el último artículo, "Menú B", 29 de diciembre de 2026): las cifras con coma decimal
     cuerpo = re.sub(r'<a class="mn-ficha[^"]*" id="mn-f-(?:rutas|democracia|ultimo)".*?</a>', lambda m: re.sub(r">(\d+),(\d+)(%?)<", r">\1.\2\3<", m[0]),
                     cuerpo, flags=re.S)
+    # y las del gráfico de la nota grande de las Historias de la portada
+    cuerpo = re.sub(r'<span class="pb-graf.*?</a>', lambda m: re.sub(r">(\d+),(\d+)(%?)<", r">\1.\2\3<", m[0]), cuerpo, flags=re.S)
     cuerpo = re.sub(r"<\x00(\d+)\x00>", lambda m: guardado[int(m[1])], cuerpo)
     return cabeza + cuerpo
 

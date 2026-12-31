@@ -490,6 +490,17 @@ def articulos_catalogo_ia(problemas):
                   "Without Greater Mendoza, the relationship becomes weak."),
                  ("La Pampa y CABA votaron a la fórmula más votada del país en las 12 vueltas desde 1983.",
                   "La Pampa and Buenos Aires City voted for the ticket with the most votes nationwide in all 12 rounds since 1983."),
+                 # las frases de las Historias de la portada (31 de diciembre de 2026): un cruce con unidad y al revés, y otra composición de la Corte
+                 ("Mediana de 2022 a 2024: 76,5 años donde hay menos hogares con cloacas, 78 donde más",
+                  "Median for 2022 through 2024: 76.5 years in places with a lower share of households with sewer connections, 78 in those with a higher share"),
+                 ("Mediana de los presupuestos de 2006 a 2026: 41,2% donde hay más ATN por habitante, 29,3% donde menos",
+                  "Median for the 2006 through 2026 budgets: 41.2% in places with more ATN funding per resident, 29.3% in those with less"),
+                 ("Mediana de 2022: 28,8% de los hogares donde hay más departamentos, 20,3% donde menos", "Median for 2022: 28.8% of households in places with a higher share of apartments, 20.3% in those with a lower share"),
+                 ("La Corte desde abril de 2025: tres por Raúl Alfonsín, uno por Carlos Menem y un lugar vacante", "The court since April 2025: three justices appointed by Raúl Alfonsín, one by Carlos Menem, and one vacant seat"),
+                 ("La Corte desde abril de 2025: tres por Raúl Alfonsín y dos por Carlos Menem", "The court since April 2025: three justices appointed by Raúl Alfonsín and two by Carlos Menem"),
+                 ("Benjamín, el nombre de varón más elegido en 10 de las 24 jurisdicciones, en 2024", "Benjamín, the most popular boys' name in 10 of the 24 jurisdictions in 2024"),
+                 ("En octubre de 2026 compra lo mismo que en diciembre de 2016 (sector privado registrado)", "In October 2026, it bought the same as in December 2016 (registered private-sector jobs)"),
+                 ("En octubre de 2026 compra 1,5% más que en diciembre de 2016 (sector privado registrado)", "In October 2026, it bought 1.5% more than in December 2016 (registered private-sector jobs)"),
                  ("Lo mismo que en diciembre de 2016, en el sector privado registrado.", "The same as in December 2016, in registered private-sector jobs."),
                  ("Desde 2010, no hay un patrón claro. Antes, la relación era más marcada.", "Since 2010, there has been no clear pattern. Before that, the relationship was stronger."),
                  ("Desde el segundo trimestre de 2004, con el dólar más caro en términos reales, las máquinas y equipos importados pesaron menos en la inversión, y cuando construir fue más "

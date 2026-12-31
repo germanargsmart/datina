@@ -1857,11 +1857,25 @@ def _mn_provincias():
 # declara su gráfico en MINI_ART: "provincias" (la más baja, la más alta y el país) o "serie" (una línea por año, como la de V-Dem en Herramientas), sacado
 # de su tabla en sitio/datos/. El gráfico tiene que medir lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
 _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-lab".*?<h2[^>]*>(.*?)</h2>', base, re.S).group(1))
+# Desde el 31 de diciembre de 2026 también lo usan las Historias de la portada, que muestran los dos artículos más nuevos: el primero en grande y el otro en la
+# lista, con su gráfico chico y "corto", su dato en una frase (con su forma en inglés en _FORMAS de scripts/ingles_listas.py). En una "serie", "ref" es el
+# valor de la línea punteada con su rótulo, "anios", los años del eje además del primero y el último, y "notas", lo escrito sobre el gráfico: el año, la
+# cifra, a qué período corresponde y dónde va ("abajo" de la línea, con su punto y su guía, o al "fin", arriba del último punto)
+_MAD_PER, _MAD_FIN = RESUMEN["maddison"]["per"], RESUMEN["maddison"]["periodo_final"]
+_pct0 = lambda v: f"{decimal.Decimal(str(v)).quantize(decimal.Decimal('1'), decimal.ROUND_HALF_UP)}%"
 MINI_ART = {
     "a-paises-ricos": {"tipo": "serie", "tabla": "maddison_argentina", "x": "anio", "valor": "argentina_frente_europa_occidental", "desde": 1875,
-                       "rotulo": lambda: "PBI por habitante de la Argentina, como % del de Europa occidental"},
+                       "rotulo": lambda: "PBI por habitante de la Argentina, como % del de Europa occidental",
+                       "ref": (100, "Igual que Europa occidental"), "anios": [1950, 1990],
+                       "notas": lambda: [(1912, _pct0(_MAD_PER["1911-1913"]["eu"]), "en 1911-1913", "abajo"),
+                                         (RESUMEN["maddison"]["ultimo"], _pct0(_MAD_PER[_MAD_FIN]["eu"]), f"en {_MAD_FIN}", "fin")],
+                       "corto": lambda: (f"Del {_pct0(_MAD_PER['1911-1913']['eu'])} del PBI por habitante de Europa occidental en 1911-1913 "
+                                         f"al {_pct0(_MAD_PER[_MAD_FIN]['eu'])} en {_MAD_FIN}")},
     "a-empleo-mujeres": {"tipo": "provincias", "tabla": "empleo_mujeres_provincias", "valor": "pct_mujeres",
-                         "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %"},
+                         "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %",
+                         "corto": lambda: (lambda b, a: (f"Con empleo, del {_pct1(b[1])} en {b[0]} al {_pct1(a[1])} en {a[0]} "
+                                                         f"(25 a 54 años, {RESUMEN['empleo_mujeres']['anio']})"))(
+                             RESUMEN["empleo_mujeres"]["prov_bajas"][0], RESUMEN["empleo_mujeres"]["prov_top"][0])},
 }
 _ART_NUEVO = _ARTS_JS[0][0]
 assert NOTAS[0][0] == _ART_NUEVO, (f"el artículo más nuevo es el primero de la lista de scripts/partes/articulos.js ({_ART_NUEVO}) y tiene que ser "
@@ -1870,13 +1884,27 @@ assert _ART_NUEVO in MINI_ART, (f"el artículo más nuevo ({_ART_NUEVO}) va en l
                                 "(03_construir_sitio.py): qué tabla y qué columna, que midan lo mismo que su respuesta")
 
 
-def _mn_art_provincias(m):
-    """La jurisdicción más baja, la más alta y el país (la fila "00" de la tabla) en una línea, como el rango de los datos destacados de la portada"""
+def _mini_provincias(m):
+    """El valor del país (la fila "00" de la tabla) y los de las 24 jurisdicciones, de la más baja a la más alta: pares de código y valor"""
     with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
         v = {r["codigo_indec"]: float(r[m["valor"]]) for r in csv.DictReader(f)}
     pais = v.pop("00")
-    assert len(v) == 24, f"{m['tabla']}: la ficha del menú Historias necesita las 24 jurisdicciones"
-    (c0, bajo), *_, (c1, alto) = sorted(v.items(), key=lambda x: x[1])
+    assert len(v) == 24, f"{m['tabla']}: el gráfico del artículo más nuevo necesita las 24 jurisdicciones"
+    return pais, sorted(v.items(), key=lambda x: x[1])
+
+
+def _mini_serie(m):
+    """Los pares de año y valor desde m["desde"], sin huecos"""
+    with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
+        v = [(int(r[m["x"]]), float(r[m["valor"]])) for r in csv.DictReader(f) if r[m["valor"]] and int(r[m["x"]]) >= m["desde"]]
+    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: el gráfico del artículo más nuevo necesita {m['valor']} de todos los años"
+    return v
+
+
+def _mn_art_provincias(m):
+    """La jurisdicción más baja, la más alta y el país (la fila "00" de la tabla) en una línea, como el rango de los datos destacados de la portada"""
+    pais, orden = _mini_provincias(m)
+    (c0, bajo), *_, (c1, alto) = orden
     ext = "".join(f"<span>{e(NOMBRE_PROV[c])} <b>{_pct1(x)}</b></span>" for c, x in [(c0, bajo), (c1, alto)])
     return (f'<span class="pb-rango" style="--p:{(pais - bajo) / (alto - bajo) * 100:.1f}%"><span class="pb-rango__prom">País <b>{_pct1(pais)}</b></span>'
             f'<span class="pb-rango__eje"></span><i class="pb-rango__min"></i><i class="pb-rango__med"></i><i class="pb-rango__max"></i></span>'
@@ -1886,9 +1914,7 @@ def _mn_art_provincias(m):
 def _mn_art_serie(m):
     """Una línea por año desde m["desde"], con el primer y el último año debajo. Sin el último valor escrito: la respuesta del artículo, justo arriba, da
     las cifras (en el de los países ricos, promedios de tres años, que no son el punto del último año)"""
-    with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
-        v = [(int(r[m["x"]]), float(r[m["valor"]])) for r in csv.DictReader(f) if r[m["valor"]] and int(r[m["x"]]) >= m["desde"]]
-    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: la ficha del menú Historias necesita {m['valor']} de todos los años"
+    v = _mini_serie(m)
     return _mn_serie(v, max(p for _, p in v)) + f'<span class="pb-pie__ext"><span>{v[0][0]}</span><span>{v[-1][0]}</span></span>'
 
 
@@ -2105,22 +2131,146 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
 # Provincias ya no va en la portada (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"). Fue una
 # lista de las 24 jurisdicciones con su bandera, del 2 al 3 de diciembre por región y el 3 con la silueta de cada una. A cada perfil se
 # llega desde el mapa de la portada y, con el teclado (que saltea el mapa), desde el menú Provincias de la barra
-# Historias con datos: seis tarjetas desde el 28 de diciembre de 2026 (portada opción B). Los tres primeros artículos los agrega texto_en_html.mjs (el
-# de la relación más marcada primero, regla aprobada el 5 de octubre de 2026) y después van, escritos acá, las piezas del Laboratorio con página
-# propia y dos artículos elegidos por el autor (HISTORIAS_FIJAS, que scripts/partes/articulos.js no repite entre los tres primeros). Cada una
-# lleva su tema arriba y abajo cada cuánto se actualiza. La misma tarjeta está en tarjetaHome de scripts/partes/articulos.js
+# Historias con datos: seis notas desde el 28 de diciembre de 2026 (portada opción B). Desde el 31 de diciembre de 2026 (el autor eligió la opción C de una
+# maqueta con tres) la más nueva va en grande, con su gráfico, y las otras cinco en una lista, cada una con un gráfico chico de sus datos y su dato en
+# una frase, sin ícono, sin tema y sin cada cuánto se actualiza. La primera de la lista es el artículo de la relación más marcada (regla aprobada el 5 de
+# octubre de 2026), que cambia solo con los datos: la calcula y la dibuja filaHome, en scripts/partes/articulos.js, y la escribe texto_en_html.mjs. Las
+# demás se escriben acá: el segundo artículo más nuevo (MINI_ART, arriba), las piezas del Laboratorio con página propia y los dos artículos elegidos por
+# el autor (HISTORIAS_FIJAS, que scripts/partes/articulos.js no elige). Los gráficos chicos no llevan texto: la frase de al lado da las cifras
 HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"]
 
 
-def _tarjeta_historia(p, ico, etiqueta, titulo, nota="", vt=""):
-    return (f'<a class="pb-historia" href="{url_pagina(p)}">{_caja_home(ico)}<span class="pb-historia__txt"><span class="pb-etq pb-etq--azul">{e(etiqueta)}</span>'
-            f'<b{vt}>{e(titulo)}</b>{f"<small>{e(nota)}</small>" if nota else ""}</span></a>')
+# ---- los gráficos chicos: 72 por 52, sin texto
+_mini_svg = lambda dentro: f'<svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">{dentro}</svg>'
 
 
-_FREC_ART = {i: frec for i, frec, _ in _ARTS_JS}
-_historias_home = ("".join(_tarjeta_historia(i, ico, "Laboratorio", html.unescape(t)) for i, ico, t, _ in PIEZAS)
-                   + "".join(_tarjeta_historia(i, _NOTA_DE[i][0], _SEC[_NOTA_DE[i][1]][1], _NOTA_DE[i][2], _FREC_ART[i].rstrip("."),
-                                               f' style="view-transition-name:t-{i}"') for i in HISTORIAS_FIJAS))
+def _mini_linea(v, lo, hi, ref=None, area=False):
+    """Una línea de 72 por 52 con el último punto marcado. El área va solo si la escala arranca en cero"""
+    assert not area or lo == 0
+    X, Y = lambda i: 4 + i / (len(v) - 1) * 64, lambda y: 48 - (y - lo) / (hi - lo) * 44
+    d = "".join(f'{"L" if i else "M"}{X(i):.1f},{Y(y):.1f}' for i, y in enumerate(v))
+    return _mini_svg((f'<path class="area" d="{d}L68,48L4,48Z"/>' if area else "") + (f'<path class="ref" d="M4,{Y(ref):.1f}H68"/>' if ref is not None else "")
+                     + f'<path class="lin" d="{d}"/><circle class="f" cx="68" cy="{Y(v[-1]):.1f}" r="3.5"/>')
+
+
+def _mini_art(m):
+    if m["tipo"] == "serie":
+        v = [p for _, p in _mini_serie(m)]
+        return _mini_linea(v, 0, max(v) * 1.08, m["ref"][0] if "ref" in m else None, True)
+    pais, orden = _mini_provincias(m)
+    bajo, alto = orden[0][1], orden[-1][1]
+    return _mini_svg('<path class="eje" d="M6,26H66"/><circle class="c" cx="6" cy="26" r="6"/><circle class="f" cx="66" cy="26" r="6"/>'
+                     f'<circle class="med" cx="{6 + (pais - bajo) / (alto - bajo) * 60:.1f}" cy="26" r="5"/>')
+
+
+def _mini_corte():
+    """Un asiento por lugar de la Corte que fija la ley: llenos los ocupados y punteados los vacantes. Sin colores de partido"""
+    n, llenos = RESUMEN["corte"]["ley_hoy"], len(RESUMEN["corte"]["hoy"])
+    cols = -(-n // 2)
+    s = min(20, (72 - 6 * (cols - 1)) / cols)
+    return _mini_svg("".join(f'<rect class="{"f" if i < llenos else "vac"}" x="{i % cols * (s + 6) + 1:.1f}" y="{3 + i // cols * (s + 6) + 1:.1f}" '
+                             f'width="{s - 2:.1f}" height="{s - 2:.1f}" rx="3"/>' for i in range(n)))
+
+
+def _corto_corte():
+    """"La Corte desde abril de 2025: dos por Mauricio Macri, uno por Néstor Kirchner y dos lugares vacantes": quién designó a los jueces, de más a menos. La
+    fecha es la del último cambio de la tabla, que se carga a mano, y no la de hoy: el 1 de enero diría un año que nadie revisó"""
+    with open(RAIZ / "datos" / "manual" / "corte_jueces.csv", encoding="utf-8", newline="") as f:
+        ult = max(d for r in csv.DictReader(f) for d in (r["fecha_jura"], r["fecha_cese"]) if d)
+    desde = f"{'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()[int(ult[5:7]) - 1]} de {ult[:4]}"
+    num = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"]
+    por, vac = collections.Counter(j["designado_por"] for j in RESUMEN["corte"]["hoy"]).most_common(), RESUMEN["corte"]["vacantes"]
+    partes = [f"{num[k]} por {q}" for q, k in por] + ([f"{num[vac]} lugares vacantes" if vac > 1 else "un lugar vacante"] if vac else [])
+    t = " y ".join([", ".join(partes[:-1]), partes[-1]] if len(partes) > 1 else partes)
+    return f"La Corte desde {desde}: {t}"
+
+
+def _mini_nombres():
+    """Un cuadrado por jurisdicción: llenos, donde ganó el nombre de varón más elegido"""
+    return _mini_svg("".join(f'<rect class="{"f" if i < RESUMEN["curiosidades"]["varon_prov_n"] else "c"}" x="{.5 + i % 6 * 12.4:.1f}" y="{1.5 + i // 6 * 12.4:.1f}" '
+                             'width="9" height="9" rx="1.5"/>' for i in range(24)))
+
+
+def _hist_salario():
+    """El salario real del sector privado registrado, mes a mes: el gráfico y la frase, del primer mes de la tabla (= 100) al último"""
+    with open(SITIO / "datos" / "salario_real_mensual.csv", encoding="utf-8", newline="") as f:
+        v = [(r["periodo"], float(r["privado"])) for r in csv.DictReader(f) if r["privado"]]
+    ys = [y for _, y in v]
+    assert ys[0] == 100, "salario_real_mensual: el primer mes ya no es la base 100"
+    meses = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    mes = lambda p: f"{meses[int(p[5:7]) - 1]} de {p[:4]}"
+    dif = _pct1(abs(ys[-1] - 100))
+    compara = f"lo mismo que en {mes(v[0][0])}" if dif in ("0%", "0,0%") else f"{dif} {'menos' if ys[-1] < 100 else 'más'} que en {mes(v[0][0])}"
+    aire = (max(ys) - min(ys)) * .08
+    return _mini_linea(ys, min(ys) - aire, max(ys) + aire, 100), f"En {mes(v[-1][0])} compra {compara} (sector privado registrado)"
+
+
+HISTORIAS_MINI = {
+    "corte-suprema": lambda: (_mini_corte(), _corto_corte()),
+    "a-salario-real": _hist_salario,
+    "a-nombres-provincias": lambda: (_mini_nombres(), f"{RESUMEN['curiosidades']['varon_prov']}, el nombre de varón más elegido en "
+                                     f"{RESUMEN['curiosidades']['varon_prov_n']} de las 24 jurisdicciones, en {RESUMEN['curiosidades']['nom_anio']}"),
+}
+
+
+def _graf_serie(m):
+    """El gráfico de la nota grande: una línea por año desde cero. El dibujo se estira al ancho de la tarjeta y los textos van aparte, en HTML, así miden
+    lo mismo en la computadora y en el celular"""
+    v = _mini_serie(m)
+    (x0, _), (x1, ult), tope = v[0], v[-1], max(p for _, p in v) * 1.12
+    X, Y, val = lambda a: (a - x0) / (x1 - x0) * 100, lambda p: 100 - p / tope * 100, dict(v)
+    d = "".join(f'{"L" if i else "M"}{X(a):.2f},{Y(p):.2f}' for i, (a, p) in enumerate(v))
+    ref, sobre = m.get("ref"), []
+    if ref:
+        sobre.append(f'<span class="pb-graf__ref" style="bottom:{100 - Y(ref[0]):.1f}%">{e(ref[1])}</span>')
+    for anio, cifra, per, lado in m["notas"]():
+        texto_ = f"<b>{cifra}</b> <span>{e(per)}</span>"
+        if lado == "abajo":
+            sobre.append(f'<i class="pb-graf__guia" style="left:{X(anio):.1f}%;top:{Y(val[anio]):.1f}%"></i><i class="pb-graf__punto" style="left:{X(anio):.1f}%;top:{Y(val[anio]):.1f}%"></i>'
+                         f'<span class="pb-graf__nota" style="left:{X(anio):.1f}%;top:{Y(val[anio]) + 34:.1f}%">{texto_}</span>')
+        else:
+            # arriba de lo más alto del último tercio de la línea, que es lo que ocupa el texto en el celular (en 320 píxeles ocupa más y sube con el estilo)
+            alto = max(p for a, p in v if a >= x1 - (x1 - x0) / 3)
+            sobre.append(f'<i class="pb-graf__guia" style="left:100%;top:{Y(alto) - 1:.1f}%;height:{Y(val[anio]) - Y(alto) + 1:.1f}%"></i>'
+                         f'<span class="pb-graf__nota pb-graf__nota--fin" style="bottom:{100 - Y(alto) + 2:.1f}%">{texto_}</span>')
+    eje = sorted({x0, x1, *m.get("anios", []), *(a for a, _, _, lado in m["notas"]() if lado == "abajo")})
+    return ('<span class="pb-graf"><span class="pb-graf__area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L100,100L0,100Z"/>' + (f'<path class="ref" d="M0,{Y(ref[0]):.2f}H100"/>' if ref else "") + f'<path class="lin" d="{d}"/></svg>'
+            f'<i class="pb-graf__ult" style="top:{Y(ult):.1f}%"></i>{"".join(sobre)}</span><span class="pb-graf__anios" aria-hidden="true">'
+            + "".join(f'<span style="left:{X(a):.1f}%">{a}</span>' for a in eje) + "</span></span>")
+
+
+def _graf_provincias(m):
+    """El gráfico de la nota grande cuando es por provincia: un punto por jurisdicción en una línea, con nombre la más baja, la más alta y el país"""
+    pais, orden = _mini_provincias(m)
+    (c0, bajo), *_, (c1, alto) = orden
+    X = lambda p: (p - bajo) / (alto - bajo) * 100
+    return (f'<span class="pb-graf pb-graf--tira" style="--p:{X(pais):.1f}%"><span class="pb-rango__prom">País <b>{_pct1(pais)}</b></span><span class="pb-graf__tira">'
+            + "".join(f'<i style="left:{X(p):.1f}%"></i>' for _, p in orden) + '<i class="pb-graf__pais" style="left:var(--p)"></i></span><span class="pb-pie__ext">'
+            + "".join(f"<span>{e(NOMBRE_PROV[c])} <b>{_pct1(x)}</b></span>" for c, x in [(c0, bajo), (c1, alto)]) + "</span></span>")
+
+
+def _historia_fila(p, titulo, mini, corto):
+    return (f'<a class="pb-historia" href="{url_pagina(p)}"><span class="pb-mini">{mini}</span><span class="pb-historia__txt">'
+            f'<b style="view-transition-name:t-{p}">{e(titulo)}</b><small>{e(corto)}</small></span></a>')
+
+
+def _historia_grande(p):
+    m = MINI_ART[p]
+    return (f'<a class="pb-historia pb-historia--g" href="{url_pagina(p)}"><span class="pb-historia__txt"><span class="pb-etq pb-etq--azul">{e(_SEC[_NOTA_DE[p][1]][1])}</span>'
+            f'<b style="view-transition-name:t-{p}">{e(_NOTA_DE[p][2])}</b><small>{e(m["rotulo"]())}</small></span>'
+            f'{ {"serie": _graf_serie, "provincias": _graf_provincias}[m["tipo"]](m)}</a>')
+
+
+# los dos más nuevos, sin los dos fijos. Tienen que estar en MINI_ART: un artículo nuevo entra con su gráfico y su frase, y el que era el más nuevo ya los tiene
+_HIST_NUEVOS = [i for i, *_ in _ARTS_JS if i not in HISTORIAS_FIJAS][:2]
+for _i in _HIST_NUEVOS:
+    assert _i in MINI_ART and "corto" in MINI_ART[_i], f'{_i} va en las Historias de la portada y necesita su gráfico y su frase ("corto") en MINI_ART'
+assert set(HISTORIAS_MINI) == {i for i, *_ in PIEZAS} | set(HISTORIAS_FIJAS), "HISTORIAS_MINI: las piezas con página propia y los artículos fijos de la portada"
+_historias_home = (_historia_grande(_HIST_NUEVOS[0]) + '<div class="pb-lista" data-art-fuerte>'
+                   + _historia_fila(_HIST_NUEVOS[1], _NOTA_DE[_HIST_NUEVOS[1]][2], _mini_art(MINI_ART[_HIST_NUEVOS[1]]), MINI_ART[_HIST_NUEVOS[1]]["corto"]())
+                   + "".join(_historia_fila(i, html.unescape(t), *HISTORIAS_MINI[i]()) for i, _, t, _ in PIEZAS)
+                   + "".join(_historia_fila(i, _NOTA_DE[i][2], *HISTORIAS_MINI[i]()) for i in HISTORIAS_FIJAS) + "</div>")
 _js_articulos = (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8")
 assert f"const HISTORIAS_FIJAS = {json.dumps(HISTORIAS_FIJAS)};" in _js_articulos, "HISTORIAS_FIJAS no es la misma en 03 y en scripts/partes/articulos.js"
 

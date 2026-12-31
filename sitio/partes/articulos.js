@@ -354,11 +354,17 @@ const lim = [
 ...(ab < .2 ? [CR.casualidad(c.n, p, varias)] : ab < .4 ? [CR.debil(c.n, p, varias)] : []),
 ...(p.limites || []),
 ...(Mx.periodo !== My.periodo ? [CR.periodos(p, Mx, My)] : [])];
-return {respuesta, frase, gancho, caso, comun, propio, correlacion, lim, leer: CR.leer(c.n, U), vx, vy, Mx, My};
+const mitades = {menos, m1, m2, v1: CR.valor(fy(m1), p.uy), v2: cy(m2)};
+return {respuesta, frase, gancho, caso, comun, propio, correlacion, lim, leer: CR.leer(c.n, U), vx, vy, Mx, My, mitades};
 }
 const fuenteArt = m => m.fuentePer ? m.fuente : `${m.fuente} (${m.periodo})`;
-const tarjetaHome = a => `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-caja">${icono(a.icono)}</span><span class="pb-historia__txt">` +
-`<span class="pb-etq pb-etq--azul">${nombreSec(a.sec)}</span><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${a.frec.replace(/\.$/, "")}</small></span></a>`;
+const filaHome = a => {
+const p = partesArt(a)[0], {menos, m1, m2, v1, v2} = a.t[0].mitades, tope = Math.max(m1, m2), [d1, d2] = menos ? ["menos", "más"] : ["más", "menos"];
+const barra = (v, y, k) => { const w = v / tope * 72; return `<path class="${k}" d="M0,${y}h${(w - 4).toFixed(1)}a4,4 0 0 1 4,4v7a4,4 0 0 1 -4,4H0z"/>`; };
+return `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-mini"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">${barra(m1, 7, "f")}${barra(m2, 30, "c")}</svg></span>` +
+`<span class="pb-historia__txt"><b style="view-transition-name:t-${a.id}">${a.titulo}</b>` +
+`<small>Mediana ${delPer(a.t[0].My.periodo)}: ${v1} donde hay ${d1} ${p.lx}, ${v2} donde ${d2}</small></span></a>`;
+};
 const HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"];
 const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]) => [id, {titulo, icono, sec}]));
 const NOTA = textosDe("nota", {titulo: a => a.titulo, meta: a => `${nombreSec(a.sec)}. ${a.frec}`});
@@ -2629,8 +2635,9 @@ const ARTS = [...ART_SERIE, ...ART];
 const sinMarcas = t => String(t).replace(/<[^>]*>/g, "");
 window.DATINA_ARMADO_ARTICULOS = () => {
 const fijas = a => HISTORIAS_FIJAS.includes(a.id);
-const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
-const portada = [fuerte, ...ARTS.filter(a => a !== fuerte && !fijas(a))].slice(0, 3).map(tarjetaHome).join("");
+const nuevos = ARTS.filter(a => !fijas(a)).slice(0, 2);
+const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a) && !nuevos.includes(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
+const portada = filaHome(fuerte);
 const respuestas = Object.fromEntries(ARTS.map(a => {
 try {
 const t = a.c ? null : a.texto(), r = a.c ? `${a.t[0].respuesta} ${a.t[0].frase}` : t.respuesta;

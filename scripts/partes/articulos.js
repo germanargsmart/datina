@@ -420,14 +420,22 @@ function textoArt(a, c, p = a, varias = false) {
     ...(ab < .2 ? [CR.casualidad(c.n, p, varias)] : ab < .4 ? [CR.debil(c.n, p, varias)] : []),
     ...(p.limites || []),
     ...(Mx.periodo !== My.periodo ? [CR.periodos(p, Mx, My)] : [])];
-  return {respuesta, frase, gancho, caso, comun, propio, correlacion, lim, leer: CR.leer(c.n, U), vx, vy, Mx, My};
+  // para su fila de la portada (filaHome): las medianas de las dos mitades, en el sentido del título, como número y ya escritas
+  const mitades = {menos, m1, m2, v1: CR.valor(fy(m1), p.uy), v2: cy(m2)};
+  return {respuesta, frase, gancho, caso, comun, propio, correlacion, lim, leer: CR.leer(c.n, U), vx, vy, Mx, My, mitades};
 }
 const fuenteArt = m => m.fuentePer ? m.fuente : `${m.fuente} (${m.periodo})`;
-// la tarjeta de un artículo en la portada. La lista de Artículos, con la bajada de cada uno, la escribe el constructor (Fase 2, paso 4)
-// (portada opción B, 28 de diciembre de 2026) el tema arriba y cada cuánto se actualiza abajo. La misma tarjeta está en _tarjeta_historia de 03
-const tarjetaHome = a => `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-caja">${icono(a.icono)}</span><span class="pb-historia__txt">` +
-  `<span class="pb-etq pb-etq--azul">${nombreSec(a.sec)}</span><b style="view-transition-name:t-${a.id}">${a.titulo}</b><small>${a.frec.replace(/\.$/, "")}</small></span></a>`;
-// los dos artículos fijos de la portada, que escribe 03 después de los tres que se eligen acá abajo (HISTORIAS_FIJAS en 03: tiene que ser la misma)
+// La fila del artículo de la relación más marcada en las Historias de la portada (31 de diciembre de 2026, opción C elegida por el autor). Cuál es cambia solo
+// con los datos: por eso su gráfico (dos barras desde cero, la mediana del segundo dato en cada mitad) y su frase sirven para cualquier cruce. Las
+// demás filas las escribe 03 (_historia_fila, con la misma forma). En inglés la frase pasa por _FORMAS de scripts/ingles_listas.py
+const filaHome = a => {
+  const p = partesArt(a)[0], {menos, m1, m2, v1, v2} = a.t[0].mitades, tope = Math.max(m1, m2), [d1, d2] = menos ? ["menos", "más"] : ["más", "menos"];
+  const barra = (v, y, k) => { const w = v / tope * 72; return `<path class="${k}" d="M0,${y}h${(w - 4).toFixed(1)}a4,4 0 0 1 4,4v7a4,4 0 0 1 -4,4H0z"/>`; };
+  return `<a class="pb-historia" href="${urlPagina(a.id)}"><span class="pb-mini"><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">${barra(m1, 7, "f")}${barra(m2, 30, "c")}</svg></span>` +
+    `<span class="pb-historia__txt"><b style="view-transition-name:t-${a.id}">${a.titulo}</b>` +
+    `<small>Mediana ${delPer(a.t[0].My.periodo)}: ${v1} donde hay ${d1} ${p.lx}, ${v2} donde ${d2}</small></span></a>`;
+};
+// los dos artículos fijos de la portada, que escribe 03 y no se eligen acá abajo (HISTORIAS_FIJAS en 03: tiene que ser la misma)
 const HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"];
 // título, ícono y sección de cada artículo: de la plantilla (data-titulo, data-ico y data-sec), por el índice del sitio
 const DAT_ART = Object.fromEntries(SITIO.articulos.map(([id, titulo, icono, sec]) => [id, {titulo, icono, sec}]));
@@ -2897,9 +2905,8 @@ const ARTS = [...ART_SERIE, ...ART];
    scripts/texto_en_html.mjs la corre en las páginas que la tienen (las de los artículos, que piden esta parte), controla que todas den lo mismo
    y lo deja escrito en el HTML de cada página. Así las demás páginas no necesitan esta parte, y sin JavaScript también se ve. Ninguna de las tres cosas depende del día ni de la
    provincia elegida (se controló al hacer el cambio).
-   - La portada: una fila de tres, con el artículo de la relación más marcada primero (hasta el 10 de octubre de 2026 era el destacado
-     amarillo) y después los más nuevos. Los de política no se eligen por un cálculo automático. El resto, en "Todos los artículos". Van antes
-     de las piezas del Laboratorio, que escribe el constructor (Fase 2, paso 2).
+   - La portada: la primera fila de la lista de Historias, con el artículo de la relación más marcada (hasta el 10 de octubre de 2026 era el
+     destacado amarillo). Los de política no se eligen por un cálculo automático. Las otras cinco notas las escribe el constructor.
    - La página Artículos (etapa 5 del plan de mejora): la respuesta de cada artículo en su tarjeta, la misma que lo abre. En los de series,
      una respuesta corta ("En parte.") va con la primera oración de su bajada, que dice de qué. Si las cuentas de un artículo fallan, su
      tarjeta va sin respuesta (null).
@@ -2909,8 +2916,10 @@ const ARTS = [...ART_SERIE, ...ART];
 const sinMarcas = t => String(t).replace(/<[^>]*>/g, "");
 window.DATINA_ARMADO_ARTICULOS = () => {
   const fijas = a => HISTORIAS_FIJAS.includes(a.id);
-  const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
-  const portada = [fuerte, ...ARTS.filter(a => a !== fuerte && !fijas(a))].slice(0, 3).map(tarjetaHome).join("");
+  // los dos más nuevos ya van en la portada: los escribe 03 (_HIST_NUEVOS)
+  const nuevos = ARTS.filter(a => !fijas(a)).slice(0, 2);
+  const fuerte = ART.filter(a => a.sec !== "politica" && a.c && !fijas(a) && !nuevos.includes(a)).sort((p, q) => Math.abs(q.c[0].rs) - Math.abs(p.c[0].rs))[0];
+  const portada = filaHome(fuerte);
   const respuestas = Object.fromEntries(ARTS.map(a => {
     try {
       const t = a.c ? null : a.texto(), r = a.c ? `${a.t[0].respuesta} ${a.t[0].frase}` : t.respuesta;

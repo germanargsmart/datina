@@ -192,10 +192,10 @@ function pieArts(h, id, html) {
 let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0, nDest = 0;
 for (const f of PAGINAS) {
   let h = leer(f);
-  // lo de los artículos (DATINA_ARMADO_ARTICULOS): las tarjetas de la portada antes de las piezas del Laboratorio, la respuesta de cada
+  // lo de los artículos (DATINA_ARMADO_ARTICULOS): la primera fila de la lista de Historias de la portada, la respuesta de cada
   // tarjeta de Artículos (sin respuesta, la tarjeta va sin su lugar, como cuando la escribía datina.js) y los pies de las fichas
   if (!EN) {
-    h = h.replace(/(<div class="pb-historias" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
+    h = h.replace(/(<div class="pb-lista") data-art-fuerte>/, (_, a) => { nPortada++; return `${a}>${ARTS.portada}`; });
     h = h.replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) => { nResp++;
       return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
     for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
@@ -242,6 +242,7 @@ const deLaPortada = Object.fromEntries((resultado[CARPETA + "index.html"]?.dest 
 const deHtml = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&");
 const respMenu = EN ? Object.fromEntries([...leer(CARPETA + "articulos.html").matchAll(/<span class="art-resp" data-art="(a-[\w-]+)"[^>]*>([^<]+)<\/span>/g)].map(([, id, t]) => [id, deHtml(t)]))
   : ARTS.respuestas;
+if (!EN && nPortada !== 1) { console.error(`La fila de Historias que se calcula con los datos se escribió ${nPortada} veces en la portada, y va una: el texto no quedó completo.`); process.exit(1); }
 let nMenus = 0;
 for (const f of readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html")).map(f => CARPETA + f)) {
   const antes = leer(f);
