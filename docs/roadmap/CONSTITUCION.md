@@ -25,9 +25,7 @@ El último capítulo de Instituciones políticas (`politica.html#g-constitucion`
 
 - Documentos: Biblioteca del Congreso de la Nación (los manuscritos de 1853 a 1898) y Boletín Oficial (1949 y 1994).
 - Textos: Boletín Oficial (1949 y 1994), Ministerio de Justicia (reformas de 1860 a 1957), Casa Rosada y transcripciones de Wikisource.
-- Tapas: cada una dice qué edición es. Las fotos de 1853 (CC BY-SA 3.0) y 1860 (CC BY 2.5) son del Museo Casa Rosada, recortadas.
-
-**Pendiente del autor**: las fotos de las tapas de 1957 y 1994 las mandó el autor el 31 de diciembre de 2026 y falta anotar de dónde salieron y si se pueden publicar.
+- Tapas: cada una dice qué edición es. Las fotos de 1853 (CC BY-SA 3.0) y 1860 (CC BY 2.5) son del Museo Casa Rosada, recortadas. Las de 1957 y 1994 son del autor de Datina, que las mandó el 31 de diciembre de 2026 para publicarlas.
 
 ## Pruebas
 
