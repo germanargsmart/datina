@@ -806,6 +806,20 @@
     "contiene": "\"gobiernos_congreso\": c}"
    }
   },
+  "efemerides": {
+   "en": [
+    "inicio"
+   ],
+   "titulo": "¿Qué pasó un día como hoy?",
+   "sub": "Efemérides de cada día del año, con su año, su tema y sus fuentes. Son las que pasan en la portada",
+   "fuente": "Diarios, archivos oficiales y páginas de historia, reunidos por Datina",
+   "frecuencia": "Se actualiza a mano.",
+   "nota": "Es una selección de Datina, no una lista completa. Cada fecha se controló con las fuentes de la columna fuentes, que tienen su dirección en la columna url.",
+   "evidencia": {
+    "archivo": "scripts/efemerides_sitio.py",
+    "contiene": "with open(DATOS / \"efemerides.csv\", \"w\""
+   }
+  },
   "yerba_molino": {
    "en": [
     "f-yerba"

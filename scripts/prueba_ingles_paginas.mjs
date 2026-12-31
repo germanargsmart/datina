@@ -83,7 +83,7 @@ await p.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-m
 
 // lo que se ve: los textos (sin los resultados de la lupa ni los nombres de los documentos de las fuentes), los cuadros y los atributos
 const JUNTAR = `(() => {
-  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, .cat-dic [lang="es"], .cat-filas [lang="es"], .cat-otros [lang="es"], script, style');
+  const fuera = e => e.closest && e.closest('a[target="_blank"], .busca-res [role="option"], .idioma-btn, .lupa-atajo, #tendencias [lang="es"], .creditos li, .cat-dic [lang="es"], .cat-filas [lang="es"], .cat-otros [lang="es"], #constitucion [lang="es"], script, style');
   const t = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const s = n.nodeValue.trim(); if (s && !fuera(n.parentElement) && n.parentElement.getClientRects().length) t.push(s); }

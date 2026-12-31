@@ -159,7 +159,7 @@ ref = lambda i: "provincia" if i == "provincia" else f"#{i}"
 
 
 # las herramientas que tienen tablas en el Catálogo: la tabla lleva a su página ("Ver la página")
-HERRAMIENTAS = {"mesas", "rutas", "migracion-interna", "salud-democratica", "mapa-de-creencias", "gobiernos"}
+HERRAMIENTAS = {"mesas", "rutas", "migracion-interna", "salud-democratica", "mapa-de-creencias", "gobiernos", "inicio"}
 # lo que catalogo.json puede decir de una tabla que no sale de una ficha: la pregunta, la descripción, la fuente, la actualización y la nota
 PROPIOS = {"titulo", "sub", "fuente", "frecuencia", "nota"}
 
@@ -296,7 +296,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     # la sigla va entre paréntesis solo si no está ya en el nombre: "Datina (selección propia)", "¿Cómo Votó?" o "Secretaría de Hacienda", no
     # "Datina (Datina (selección propia))" ni "Hacienda (Secretaría de Hacienda)" (auditoría del 26 de octubre de 2026, R11)
     nom_org = lambda o: org[o]["nombre"] if not org[o].get("sigla") or re.search(rf"(^|\W){re.escape(norm(org[o]['sigla']))}($|\W)", norm(org[o]["nombre"])) else f'{org[o]["sigla"]} ({org[o]["nombre"]})'
-    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "laboratorio": "Laboratorio"}
+    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "laboratorio": "Laboratorio", "inicio": "Portada"}
     # la tabla del pie de cada ficha (la primera que ofrece)
     pie_de = {}
     for m in re.finditer(r'<article class="ficha[^"]*" id="(f-[\w-]+)"[^>]*>.*?<div class="pie">(.*?)</div>', plantilla, re.S):
@@ -307,7 +307,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     pagina_de = lambda i: sec_de_art.get(i) or {"pieza": "laboratorio", "pagina": i}.get(tipo_de(i)) or ubic.get(i, "")
     items, cuenta_org, anios, para_indice = [], {}, set(), []
     orden_sec = ([s for _, _, its in grupos for it in its for s in (it[1] if isinstance(it, tuple) else [it])]
-                 + [x[0] for x in secciones if x[4]] + ["provincia", "laboratorio"])
+                 + [x[0] for x in secciones if x[4]] + ["provincia", "laboratorio", "inicio"])
     for t, ruta in tablas.items():
         cols, filas = leer(ruta)
         us = usos[t]
@@ -322,7 +322,8 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
         if a0 is None:
             ys = [int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", d.get("sub", ""))]
             a0, a1 = (min(ys), max(ys)) if ys else (None, None)
-        if a0 is not None:
+        # las efemérides de la portada van de 1431 a hoy: no suman años al filtro, que tendría cientos sin otra tabla
+        if a0 is not None and prin != "inicio":
             anios.update(range(a0, a1 + 1))
         cob_k, cob = cobertura(cols, filas)
         orgs = organismos(t, us)

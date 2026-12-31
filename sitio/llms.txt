@@ -1,6 +1,6 @@
 # Datina
 
-> Estadísticas públicas de la Argentina y de sus 24 jurisdicciones: cada cifra con qué mide, de qué período es, de dónde sale y su tabla para descargar. 339 tablas con licencia Creative Commons Atribución 4.0. Datos actualizados el 23/12/2026.
+> Estadísticas públicas de la Argentina y de sus 24 jurisdicciones: cada cifra con qué mide, de qué período es, de dónde sale y su tabla para descargar. 340 tablas con licencia Creative Commons Atribución 4.0. Datos actualizados el 23/12/2026.
 
 Datina reúne datos de organismos públicos (el INDEC, los ministerios nacionales, el Banco Central y otros) y los compara entre las jurisdicciones. El texto de los artículos y la interpretación de cada ficha vienen escritos en cada página. Los gráficos, las tablas de las fichas y algunas cifras los arma el navegador al cargarla: para leer todos los datos sin ejecutar JavaScript, conviene ir a las tablas. Cada tabla en CSV tiene al lado un archivo .metadata.json con su fuente, su período, sus columnas, su licencia y cómo citarla (por ejemplo, https://datina.com.ar/datos/empleo_provincias.metadata.json).
 
@@ -619,3 +619,4 @@ The English edition covers the pages listed below: the home page, the key figure
 - [mudanzas_departamentos.csv](https://datina.com.ar/datos/mudanzas_departamentos.csv): ¿Cuánto cambió la población de cada departamento? Población de 2010 y 2022, personas que llegaron de otra provincia o de otro país entre 2017 y 2022 y viviendas sin personas en 2022, por departamento. Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos, y Censo 2010.
 - [mudanzas_matriz.csv](https://datina.com.ar/datos/mudanzas_matriz.csv): ¿De qué provincia a qué provincia se muda la gente? Personas según la jurisdicción donde vivían en 2017 y la jurisdicción donde vivían en 2022. Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos.
 - [mudanzas_provincias.csv](https://datina.com.ar/datos/mudanzas_provincias.csv): ¿Cuánta gente llegó y cuánta se fue de cada provincia? Personas que se mudaron entre 2017 y 2022 y población de 2010 y 2022 de cada jurisdicción. Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos, y Censo 2010.
+- [efemerides.csv](https://datina.com.ar/datos/efemerides.csv): ¿Qué pasó un día como hoy? Efemérides de cada día del año, con su año, su tema y sus fuentes. Son las que pasan en la portada. Período: 1431 a 2026. Fuente: Diarios, archivos oficiales y páginas de historia, reunidos por Datina.
