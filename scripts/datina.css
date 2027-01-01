@@ -1571,7 +1571,16 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .explora-txt{display:flex;flex-direction:column;gap:var(--e-1)}
 .explora-txt b{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:600}
 .explora-txt small{font-size:var(--t-2);font-weight:500;color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.explora:hover .sol-ir{transform:rotate(45deg)}}
+/* apoyada, enfocada o apretada, como los enlaces del menú (menu-b.css): el fondo en el amarillo suave del sol y el ícono en amarillo (1 de enero de
+   2027, pedido del autor). Hasta entonces no cambiaba: el gris de .tarjeta.explora, que va después y pesa lo mismo, tapaba el de .tarjeta:hover */
+.explora .iso path,.explora .iso ellipse,.explora .iso circle{transition:fill var(--dur-2) var(--ease-out),stroke var(--dur-2) var(--ease-out)}
+.tarjeta.explora:focus-visible,.tarjeta.explora:active{background:var(--sol-suave);border-color:transparent}
+.explora:focus-visible .iso,.explora:active .iso{--ic:var(--sol)}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta.explora:hover{background:var(--sol-suave);border-color:transparent}
+  .explora:hover .iso{--ic:var(--sol)}
+  .explora:hover .sol-ir{transform:rotate(45deg)}
+}
 @media (max-width:760px){
   .pasos-grid{grid-template-columns:1fr;gap:var(--e-3)}
   .tarjeta.explora{grid-template-columns:72px minmax(0,1fr);gap:var(--e-4);padding:var(--e-3)}

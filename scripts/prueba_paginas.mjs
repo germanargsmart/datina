@@ -9,7 +9,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { abrirChrome, espera } from "./cdp.mjs";
+import { abrirChrome, CON_MOUSE, espera } from "./cdp.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 // páginas que solo redirigen a otra (REDIRECCIONES en 03_construir_sitio.py: una sección vieja o un artículo que se juntó con otro)
@@ -1182,6 +1182,27 @@ await tecla("Tab");
 if (!(await q.eval(`document.activeElement.classList.contains("saltar")`))) problemas.push(`trabajo.html: la primera parada de Tab no es "Saltar al contenido" (${await enFoco()})`);
 await tecla("Enter");
 if (!(await q.eval(`document.activeElement.tagName === "H1"`))) problemas.push(`trabajo.html: "Saltar al contenido" no lleva el foco al título (${await enFoco()})`);
+// "Seguí explorando" (1 de enero de 2027, pedido del autor): con el puntero encima o con el foco del teclado, la tarjeta toma el fondo y el ícono
+// amarillos del menú, y las demás no. Hasta entonces otra regla de datina.css tapaba el cambio y ninguna se coloreaba. Va en un Chrome aparte, que
+// dice que hay mouse: la máquina de GitHub no tiene
+{
+  const cm = await abrirChrome(9900 + Math.floor(Math.random() * 90), CON_MOUSE), m = await cm.pestana();
+  await m.tamano(1280, 900); await m.ir(B + "trabajo.html", 1000);
+  await m.send("Emulation.setFocusEmulationEnabled", {enabled: true});
+  for (let i = 0; i < 2; i++) { await m.eval(`document.querySelector(".pasos").scrollIntoView({block: "center", behavior: "instant"})`); await espera(500); }
+  const colores = async () => JSON.parse(await m.eval(`JSON.stringify([...document.querySelectorAll(".explora")].map(a => getComputedStyle(a).backgroundColor + "|" +
+    getComputedStyle(a.querySelector(".iso") || a).getPropertyValue("--ic").trim()))`));
+  const [ex, ey] = JSON.parse(await m.eval(`JSON.stringify((() => { const r = document.querySelector(".explora").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())`));
+  const antes = await colores(), sola = v => { const [f0, i0] = antes[0].split("|"), [f1, i1] = v[0].split("|"); return f0 !== f1 && i0 !== i1 && v.slice(1).join() === antes.slice(1).join(); };
+  await m.send("Input.dispatchMouseEvent", {type: "mouseMoved", x: ex, y: ey}); await espera(500);
+  const puntero = await colores();
+  await m.send("Input.dispatchMouseEvent", {type: "mouseMoved", x: 1, y: 1}); await espera(500);
+  await m.eval(`document.querySelector(".explora").focus({focusVisible: true})`); await espera(500);
+  const teclado = await colores();
+  for (const [con, v] of [["el puntero", puntero], ["el teclado", teclado]])
+    if (!sola(v)) problemas.push(`trabajo.html: la tarjeta de "Seguí explorando" no se colorea sola con ${con} (${antes[0]} y ${v[0]}, con mouse: ${await m.eval(`matchMedia("(hover:hover) and (pointer:fine)").matches`)})`);
+  await cm.cerrar();
+}
 // en la 404, que se ve en cualquier dirección y tiene <base>, el salto se queda en la página, con JavaScript y sin él (29 de diciembre de 2026: sin
 // JavaScript llevaba a la portada). Un clic de verdad en el enlace enfocado, en los dos idiomas
 for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Esta página no existe"], ["en/a/b/no-existe", "This page does not exist"]]) {
