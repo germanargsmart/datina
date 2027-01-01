@@ -4801,6 +4801,26 @@ departamentos["escuelas"] = departamentos.id.map(_dpe.n)
 departamentos["escuelas_privadas"] = departamentos.id.map(_dpe.privadas / _dpe.n * 100)
 assert departamentos.escuelas.notna().all(), "hay departamentos del mapa sin escuelas en el padrón"
 DEP_PADRON = json.loads((_hosp_dir / "control.json").read_text(encoding="utf-8"))["fuentes"]["padron"]["actualizado"]
+# empleo privado registrado y sueldo por departamento (OEDE, desde el 1 de enero de 2027, docs/roadmap/MICRODATOS_PROVINCIAS.md, etapa 1): el promedio de
+# los últimos doce meses, con el sueldo de cada mes llevado a pesos del último con el IPC nacional. Cuenta los puestos donde se trabaja, no donde vive la
+# persona: por eso puede haber más empleos que habitantes de un lugar que trabajen. CABA viene entera y va igual en sus 15 comunas, como el RENAPER. Un
+# departamento con algún mes sin dato (secreto estadístico) queda sin dato. La población es la estimada por el INDEC para el año con más de esos meses
+_ode = pd.read_csv(CRUDO / "oede_departamentos.csv", dtype={"codigo_dep": str})
+_ode_m = sorted(_ode.mes.unique())[-12:]
+ODE_INI, ODE_FIN = _ode_m[0], _ode_m[-1]
+ODE_POB = int(pd.Series(_ode_m).str[:4].value_counts().index[0])
+_ode = _ode[_ode.mes.isin(_ode_m)].assign(codigo_dep=lambda t: t.codigo_dep.replace({"94007": "94008", "94014": "94015"}))  # Río Grande y Ushuaia, como el SNIC
+assert set(_ode_m) <= set(_ipc_ng.index), "falta el IPC de un mes del empleo por departamento"
+_ode["real"] = _ode.remuneracion * _ode.mes.map(_ipc_ng[ODE_FIN] / _ipc_ng)
+_ode_d = _ode.groupby("codigo_dep").agg(empleo=("empleo", "mean"), sueldo=("real", "mean"), n=("real", "count"))
+_ode_d = _ode_d[_ode_d.n == 12]
+_ode_sin = set(_ode_d.index) - set(departamentos.id) - {"02000"}
+assert not _ode_sin, f"departamentos del OEDE que no están en el mapa: {sorted(_ode_sin)}"
+departamentos["empleo_privado"] = clave_ren.map(_ode_d.empleo).round(0)
+departamentos["salario_privado_millones"] = clave_ren.map(_ode_d.sueldo / 1e6)
+_ode_pob = _ped[ODE_POB].groupby(lambda c: "02000" if c.startswith("02") else c).sum()
+departamentos["empleo_cada_100"] = clave_ren.map(_ode_d.empleo / _ode_pob * 100)
+assert departamentos.salario_privado_millones.notna().sum() >= 480, "faltan departamentos con sueldo"
 departamentos = departamentos.round(2)
 DEP_META = {
     "homicidios": ("Homicidios dolosos", f"víctimas cada 100.000 habitantes, promedio {ANIO_DEP - 2} a {ANIO_DEP}", "SNIC, Ministerio de Seguridad Nacional"),
@@ -4820,6 +4840,10 @@ DEP_META = {
                           "Padrón Oficial de Establecimientos Educativos, Secretaría de Educación"),
     "crec_pob": ("Crecimiento proyectado de la población", f"% de cambio entre {PED_INI} y {PED_FIN}, estimación",
                  "INDEC, estimaciones de población por departamento"),
+    "salario_privado_millones": ("Salario promedio del empleo privado registrado", f"millones de pesos por mes, antes de descuentos y con aguinaldo, promedio de 12 meses a precios de {MES[int(ODE_FIN[5:7]) - 1]} de {ODE_FIN[:4]}",
+                       "OEDE, Secretaría de Trabajo"),
+    "empleo_cada_100": ("Empleos privados registrados", f"cada 100 habitantes, promedio de los 12 meses hasta {MES[int(ODE_FIN[5:7]) - 1]} de {ODE_FIN[:4]}",
+                        "OEDE, Secretaría de Trabajo, e INDEC"),
 }
 departamentos.to_csv(SITIO / "departamentos.csv", index=False, lineterminator="\n")
 
@@ -11525,7 +11549,7 @@ if CAL_RES:
 resumen["departamentos"] = {"meta": {k: {"nombre": v[0], "unidad": v[1], "fuente": v[2]} for k, v in DEP_META.items()},
                             "anio_snic": ANIO_DEP, "n": int(len(departamentos)), "pob_ini": PED_INI, "pob_fin": PED_FIN,
                             # las listas de las escuelas privadas, solo con los departamentos con al menos tantas escuelas
-                            "min_esc": 20}
+                            "min_esc": 20, "min_emp": 1000, "emp_pob": ODE_POB}
 resumen["elecciones"] = el_meta
 resumen["elecciones_ult"] = max(x["anio"] for x in el_meta)   # el título de la ficha de elecciones
 # Elecciones por mesa (scripts/elecciones_mesas.py, 4 de noviembre de 2026): los años de la herramienta, para la plantilla

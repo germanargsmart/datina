@@ -49,6 +49,8 @@ jobs:
       - run: node scripts/prueba_escala.mjs
       # la captura de SEPA (scripts/sepa_captura.py, 29 de noviembre de 2026): ZIP de juguete, sin red, unos segundos
       - run: python scripts/prueba_sepa_captura.py
+      # el índice de supermercados (scripts/sepa_indice.py, 1 de enero de 2027): semanas de juguete, sin red
+      - run: python scripts/prueba_sepa_indice.py
       # la temporada de la Liga Profesional (scripts/futbol_lpf.py, 13 de diciembre de 2026): respuestas de juguete con la forma de las de
       # ESPN, sin red, menos de un segundo
       - run: python scripts/prueba_futbol_lpf.py

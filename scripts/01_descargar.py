@@ -1944,6 +1944,58 @@ def cammesa_demanda():
     return "https://cammesaweb.cammesa.com/?wpdmdl=41426"
 
 
+def oede_departamentos():
+    """Empleo asalariado registrado del sector privado y remuneración promedio por departamento y mes (OEDE, Secretaría de Trabajo, desde el 1 de
+    enero de 2027, docs/roadmap/MICRODATOS_PROVINCIAS.md, etapa 1): el boletín con los totales de cada departamento, doce hojas (T1 a T6, el empleo de
+    cada región, y T7 a T12, la remuneración). Cuenta cada puesto donde se trabaja, no donde vive la persona, y CABA entera, sin comunas. El organismo
+    lo publica como dato experimental. Se guardan los últimos 24 meses en oede_departamentos.csv. Si algo no cierra, queda el archivo anterior."""
+    import io, openpyxl, pandas as pd
+    pagina = leer("https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales", 60).decode("utf-8", "ignore")
+    enlace = re.search(r'href="(/sites/default/files/departamento_serie_empleo_remuneraciones[^"]*\.xlsx)"', pagina)
+    if not enlace:
+        raise ValueError("no se encontró el boletín por departamento en la página del OEDE")
+    url = "https://www.argentina.gob.ar" + enlace.group(1)
+    datos = leer(url, 120)
+    if datos[:2] != b"PK":
+        raise ValueError("el boletín por departamento del OEDE no es un Excel")
+    libro, salida = openpyxl.load_workbook(io.BytesIO(datos), read_only=True, data_only=True), []
+    for n in range(1, 13):
+        filas = list(libro[f"T{n}"].iter_rows(values_only=True))
+        enc = next((i for i, f in enumerate(filas) if any(isinstance(x, str) and x.strip() == "Departamento" for x in f)), None)
+        if enc is None:
+            raise ValueError(f"la hoja T{n} del boletín por departamento no tiene su encabezado")
+        col_codigo = next(j for j, x in enumerate(filas[enc]) if isinstance(x, str) and x.strip().startswith("Código"))
+        meses = {j: x.strftime("%Y-%m") for j, x in enumerate(filas[enc]) if hasattr(x, "strftime")}
+        for f in filas[enc + 1:]:
+            codigo = str(f[col_codigo] if f[col_codigo] is not None else "").strip().split(".")[0]
+            if codigo.isdigit():
+                # la edición de octubre de 2026 le pone a Lezama el código de Exaltación de la Cruz (06266): va con el suyo
+                if codigo.zfill(5) == "06266" and str(f[col_codigo - 1]).strip().upper() == "LEZAMA":
+                    codigo = "06466"
+                salida += [(codigo.zfill(5), m, "empleo" if n <= 6 else "remuneracion", f[j]) for j, m in meses.items()]
+    t = pd.DataFrame(salida, columns=["codigo_dep", "mes", "dato", "valor"])
+    if t.duplicated(["codigo_dep", "mes", "dato"]).any():
+        raise ValueError("el boletín por departamento del OEDE repite un departamento")
+    t["valor"] = pd.to_numeric(t.valor, errors="coerce")  # "s.d." (secreto estadístico) queda vacío
+    t = t.pivot(index=["codigo_dep", "mes"], columns="dato", values="valor").reset_index()
+    meses = sorted(t.mes.unique())
+    if len(pd.period_range(meses[0], meses[-1], freq="M")) != len(meses) or len(meses) < 24 or t.codigo_dep.nunique() < 450:
+        raise ValueError("el boletín por departamento del OEDE cambió de formato o le faltan meses")
+    if (pd.Period.now("M") - pd.Period(meses[-1], "M")).n > 14:
+        raise ValueError(f"el boletín por departamento del OEDE termina en {meses[-1]}")
+    t = t[t.mes.isin(meses[-24:])]
+    u = t[t.mes == meses[-1]]
+    if not 5_500_000 < u.empleo.sum() < 7_500_000 or u.empleo.isna().mean() > .05 or (u.empleo.isna() != u.remuneracion.isna()).any():
+        raise ValueError("el empleo por departamento del OEDE no cierra")
+    pais = t.assign(m=t.empleo * t.remuneracion).groupby("mes").agg(m=("m", "sum"), e=("empleo", "sum"))
+    r = (pais.m / pais.e).pipe(lambda s: s / s.shift(1)).dropna()
+    sac = r.index.str[5:7].isin(["06", "12"])
+    if (r[sac] < 1.2).any() or (r[~sac] > 1.3).any():
+        raise ValueError("el aguinaldo del boletín por departamento no está en junio y diciembre")
+    t.round({"empleo": 0, "remuneracion": 2}).to_csv(CRUDO / "oede_departamentos.csv", index=False, lineterminator="\n")
+    return url
+
+
 def oede_remuneraciones():
     """Remuneración promedio de los asalariados registrados del sector privado por provincia (OEDE, Secretaría de Trabajo, etapa 23):
     el Cuadro 1 (hoja Total) del boletín mensual de remuneraciones provinciales, desde enero de 1995, en pesos corrientes y por todo
@@ -3232,7 +3284,7 @@ SOLO_FUNCIONES = {"jus_sociedades_resumen.csv": sociedades, "eph_poblacion_aglom
                   "eph_informalidad.csv": eph_informalidad_sola, "eph_estado_conyugal.csv": eph_conyugal_sola,
                   "enre_cuadros.json.gz": enre_tarifas,
                   "riesgo_pais_bcrp.csv": riesgo_pais, "riesgo_pais_argentinadatos.csv": riesgo_pais,
-                  "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo,
+                  "indec_calendario.csv": indec_calendario, "oede_empleo_ramas.csv": oede_empleo, "oede_departamentos.csv": oede_departamentos,
                   "cnrt_trenes_cargas.csv": cnrt_trenes,
                   "se_ventas_combustibles_empresas.csv": ventas_combustibles_empresas, "dnrpa_marcas.csv": dnrpa_marcas, "bcra_sucursales.csv": bcra_sucursales,
                   "futbol_lpf_partidos.csv": lambda: futbol_lpf.bajar(CRUDO),
@@ -3290,6 +3342,7 @@ ARCHIVOS_DEL_REGISTRO = {
     "tipo de cambio real multilateral (BCRA)": ["bcra_itcrm.csv"],
     "riesgo_pais_bcrp.csv": ["riesgo_pais_argentinadatos.csv"],
     "remuneraciones por provincia (OEDE)": ["oede_remuneraciones_provincias.csv"],
+    "empleo y remuneraciones por departamento (OEDE)": ["oede_departamentos.csv"],
     "salario docente por provincia (CECE)": ["cgecse_salario_docente.csv"],
     "inversión educativa por provincia (CECE)": ["cgecse_inversion_educativa.csv"],
     "precio del petróleo Brent (EIA)": ["eia_brent_mensual.csv"],
@@ -3359,7 +3412,7 @@ for _nombre, _f in [("votaciones nominales", votaciones), ("exportaciones por se
                     ("enre_cuadros.json.gz", enre_tarifas),
                     ("demanda eléctrica por provincia y tipo de usuario (CAMMESA)", cammesa_demanda),
                     ("tipo de cambio real multilateral (BCRA)", tipo_cambio_real),
-                    ("remuneraciones por provincia (OEDE)", oede_remuneraciones), ("salario docente por provincia (CECE)", cgecse_salario_docente),
+                    ("remuneraciones por provincia (OEDE)", oede_remuneraciones), ("empleo y remuneraciones por departamento (OEDE)", oede_departamentos), ("salario docente por provincia (CECE)", cgecse_salario_docente),
                     ("inversión educativa por provincia (CECE)", cgecse_inversion), ("precio del petróleo Brent (EIA)", eia_brent),
                     ("canastas básicas por región (INDEC)", indec_canastas_regiones),
                     ("residencias otorgadas por la Dirección Nacional de Migraciones", dnm_radicaciones),

@@ -8729,7 +8729,10 @@
       "pob_fin": "Population, last year of the estimates",
       "crec_pob": "Projected population growth (%)",
       "escuelas": "Regular primary and secondary schools",
-      "escuelas_privadas": "Private schools (% of regular primary and secondary schools)"
+      "escuelas_privadas": "Private schools (% of regular primary and secondary schools)",
+      "empleo_privado": "Registered private-sector jobs, 12-month average",
+      "salario_privado_millones": "Average gross salary of registered private-sector jobs (millions of pesos per month), 12-month average at the latest month's prices",
+      "empleo_cada_100": "Registered private-sector jobs per 100 residents, 12-month average"
     },
     "f-diagnostico": {
       "n": "6th-grade students",
@@ -10919,6 +10922,12 @@
     "Hogares que cocinan con leña o carbón": "Households that cook with firewood or charcoal",
     "Viviendas de uso temporal": "Homes for temporary use",
     "Escuelas privadas": "Private schools",
+    "Salario promedio del empleo privado registrado": "Average salary in registered private-sector jobs",
+    "Empleos privados registrados": "Registered private-sector jobs",
+    "millones de pesos por mes, antes de descuentos y con aguinaldo": "millions of pesos per month, before deductions and including the annual bonus",
+    "cada 100 habitantes": "per 100 residents",
+    "OEDE, Secretaría de Trabajo": "Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor",
+    "OEDE, Secretaría de Trabajo, e INDEC": "Observatory of Employment and Business Dynamics (OEDE), Secretariat of Labor, and INDEC",
     "Crecimiento proyectado de la población": "Projected population growth",
     "% de la población identificada": "% of people registered with RENAPER",
     "% de la población en viviendas particulares": "% of people in private households",
@@ -15913,8 +15922,8 @@
     },
     "f-mapa": {
       "fuente": [
-        "6cbac7e8",
-        "Sources: National Criminal Information System, SNIC (Ministry of National Security), National Registry of Persons (RENAPER), 2022 census and population estimates (INDEC, the national statistics institute), Official Registry of Schools (Education Secretariat) and Georef (National Geographic Institute, IGN)"
+        "b368c776",
+        "Sources: National Criminal Information System, SNIC (Ministry of National Security), National Registry of Persons (RENAPER), 2022 census and population estimates (INDEC, the national statistics institute), Official Registry of Schools (Education Secretariat), OEDE (Secretariat of Labor) and Georef (National Geographic Institute, IGN)"
       ]
     },
     "f-indice": {

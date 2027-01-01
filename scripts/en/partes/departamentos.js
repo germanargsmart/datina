@@ -11,6 +11,8 @@ const unidad = u => {
   if ((m = u.match(/^% de cambio entre (\d{4}) y (\d{4}), estimación$/))) return `% change from ${m[1]} to ${m[2]}, estimate`;
   if ((m = u.match(/^(.+), promedio (\d{4} a \d{4})$/))) return `${val(m[1])}, average for ${EN.anios(m[2])}`;
   if ((m = u.match(/^(.+), Censo (\d{4})$/))) return `${val(m[1])}, ${m[2]} census`;
+  if ((m = u.match(/^(.+), promedio de 12 meses a precios de (.+)$/))) return `${val(m[1])}, 12-month average in ${per(m[2])} pesos`;
+  if ((m = u.match(/^(.+), promedio de los 12 meses hasta (.+)$/))) return `${val(m[1])}, average for the 12 months through ${per(m[2])}`;
   if ((m = u.match(/^(.+), padrón de (.+)$/))) return `${val(m[1])}, registry as of ${per(m[2])}`;
   if ((m = u.match(/^(.+), ([^,]+)$/))) return `${val(m[1])}, ${per(m[2])}`;
   throw new Error(`datina, inglés: la unidad "${u}" de Departamentos no se entiende (scripts/en/partes/departamentos.js)`);
@@ -22,7 +24,7 @@ EN.anotar("TX", () => ({
     `and there are ${n0(R.departamentos.n)} in the whole country. The map brings together data from several sources. Homicides, robberies and traffic deaths come from ` +
     `the National Criminal Information System (SNIC), and the age of the population from the National Registry of Persons (RENAPER). Place of birth, housing and ` +
     `households come from the 2022 census by INDEC, the national statistics institute, which also estimates population growth through ${R.departamentos.pob_fin}. ` +
-    `Schools come from the Education Secretariat's official registry. Click or tap a province to zoom in.`,
+    `Schools come from the Education Secretariat's official registry, and private-sector jobs and salaries from the Secretariat of Labor. Click or tap a province to zoom in.`,
 }));
 EN.anotar("TXP:departamentos", () => {
   // todos los indicadores al cargar, no solo el que se ve: uno sin inglés frena el armado
@@ -42,6 +44,7 @@ EN.anotar("TXP:departamentos", () => {
     escuelas: n => `${n} regular primary and secondary schools`,
     habitantes: (a, b) => `${a} residents in ${R.departamentos.pob_ini} and an estimated ${b} in ${R.departamentos.pob_fin}`,
     hogares: n => `${n} households in the 2022 census`,
+    empleos: n => `${n} registered private-sector jobs`,
     personas: n => `${n} people registered with RENAPER`,
     pais: "Argentina",
     lugar: (lugar, nombre) => `${lugar}: ${minus(nombre)}`,
@@ -49,12 +52,17 @@ EN.anotar("TXP:departamentos", () => {
     elegido: (v, u, quinto) => `${v} (${u}). It is in the ${QUINTO[quinto]} fifth of the country's departments.`,
     pocasEscuelas: " It has few schools, so a single one moves this figure a lot.",
     pocaPoblacion: " It has few people, so a handful of cases moves this figure a lot.",
+    pocosEmpleos: " It has few jobs, so a single company moves this figure a lot.",
     circulo: " On the map, it is circled.",
     altos: "Highest figures",
     bajos: "Lowest figures",
     nota: (nombre, u, fuente) => `${nombre}: ${u}. Source: ${fuente}. The colors divide the country's departments into five groups of the same size, from the lowest figures to the highest. `,
     notaEscuelas: min => `The figure counts the sites with regular primary or secondary education in the registry (each school and each annex), not the students. Community or cooperative-run ` +
       `schools do not count as private. Buenos Aires City's 15 comunas, or districts, are shown separately. The lists include only departments with at least ${min} schools.`,
+    notaEmpleo: (min, salario) => `The figure counts registered jobs at private companies by the place where people work, not where they live. In oil and mining areas, many workers commute from elsewhere. ` +
+      (salario ? `The salary is the gross pay reported by the employer, adjusted to the prices of the latest month with INDEC's consumer price index. ` : `The population is INDEC's estimate for ${R.departamentos.emp_pob}. `) +
+      `Public-sector jobs, informal work and self-employment are not included. Buenos Aires City is reported as a single unit, so its 15 comunas, or districts, all show the same figure. ` +
+      `The agency publishes these data as experimental and may revise them. The lists include only departments with at least ${min} jobs.`,
     notaEstim: min => `These are estimates that INDEC made from the 2022 census. They rest on assumptions about future births, deaths and moves in each department, so they are not ` +
       `measured data. Buenos Aires City's 15 comunas, or districts, are shown separately. The lists include only departments with at least ${min} households.`,
     notaCenso: min => `The census counts each person in the home where they usually live, and each percentage is calculated out of all the people, households or homes in the department, ` +

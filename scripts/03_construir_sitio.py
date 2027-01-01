@@ -1363,13 +1363,11 @@ for _f in (RAIZ / "scripts" / "banderas_paises").iterdir():
 for _f in (RAIZ / "scripts" / "emojis").iterdir():
     shutil.copyfile(_f, SITIO / "img" / "emojis" / _f.name)
 V_LIBS["__V_PIE__"] = hashlib.sha1((SITIO / "img" / "pie-llanura.webp").read_bytes()).hexdigest()[:10]
-# El mapa del mundo de la tarjeta de Rutas comerciales en el menú Temas (menús en cajas, elegidos por el autor el 30 de noviembre de 2026):
-# un SVG fijo con los recorridos de los cinco destinos principales del último año, que piden todas las páginas con su huella
+# Los países y los porcentajes de la ficha de Rutas comerciales en el menú Herramientas
 import menu_mundo  # noqa: E402
-MUNDO_ANIO, MUNDO_PARTES, _txt_mundo = menu_mundo.armar(RAIZ / "scripts" / "lib" / "world-atlas-2.0.2-countries-50m.json", SITIO / "datos" / "rutas.json",
-                                                        SITIO / "img" / "menu-mundo.svg")
-print(_txt_mundo)
-V_MUNDO = hashlib.sha1((SITIO / "img" / "menu-mundo.svg").read_bytes()).hexdigest()[:10]
+MUNDO_ANIO, MUNDO_PARTES = menu_mundo.partes(SITIO / "datos" / "rutas.json")
+# el mapa de los menús en cajas, que ya no se muestra (1 de enero de 2027)
+(SITIO / "img" / "menu-mundo.svg").unlink(missing_ok=True)
 # Las letras desde el propio sitio (16 de noviembre de 2026, decisión del autor): Roboto Flex y Roboto Mono, los mismos archivos que daba Google
 # Fonts (versión 31, con los mismos ejes: tamaño óptico, ancho de 25 a 151 y peso de 300 a 800 en Roboto Flex, peso de 400 a 600 en Roboto
 # Mono), solo latín y latín extendido, como los pedía el navegador. En scripts/fuentes/web/ con sus licencias (SIL Open Font License 1.1).

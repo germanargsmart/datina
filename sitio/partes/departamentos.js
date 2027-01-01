@@ -18,6 +18,7 @@ sinDato: "sin dato",
 escuelas: n => `${n} escuelas primarias y secundarias comunes`,
 habitantes: (a, b) => `${a} habitantes en ${R.departamentos.pob_ini} y ${b} estimados para ${R.departamentos.pob_fin}`,
 hogares: n => `${n} hogares en el Censo 2022`,
+empleos: n => `${n} empleos privados registrados`,
 personas: n => `${n} personas identificadas por el RENAPER`,
 pais: "Todo el país",
 lugar: (lugar, nombre) => `${lugar}: ${nombre.toLowerCase()}`,
@@ -25,12 +26,17 @@ elegidoSinDato: "sin dato.",
 elegido: (v, unidad, quinto) => `${v} (${unidad}). Está en ${["el quinto más bajo", "el segundo quinto", "el quinto del medio", "el cuarto quinto", "el quinto más alto"][quinto]} de los departamentos del país.`,
 pocasEscuelas: " Tiene pocas escuelas: una sola mueve mucho este valor.",
 pocaPoblacion: " Tiene poca población: unos pocos casos mueven mucho este valor.",
+pocosEmpleos: " Tiene pocos empleos: una sola empresa mueve mucho este valor.",
 circulo: " En el mapa, con un círculo.",
 altos: "Valores más altos",
 bajos: "Valores más bajos",
 nota: (nombre, unidad, fuente) => `${nombre}: ${unidad}. Fuente: ${fuente}. El color divide a los departamentos del país en cinco grupos del mismo tamaño, de menor a mayor valor. `,
 notaEscuelas: min => `Cuenta las sedes con primaria o secundaria común del padrón (cada escuela y cada anexo), no los alumnos. Las de gestión social o cooperativa no cuentan como privadas. ` +
 `Separa las 15 comunas de CABA. Las listas solo incluyen los departamentos con al menos ${min} escuelas.`,
+notaEmpleo: (min, salario) => `Cuenta los puestos de trabajo registrados en empresas privadas según el lugar donde se trabaja, no donde vive la persona: en una zona petrolera o minera, muchos viajan desde otro lado. ` +
+(salario ? `El salario es el bruto que declara el empleador, llevado a precios del último mes con el índice de precios del INDEC. ` : `La población es la que el INDEC estima para ${R.departamentos.emp_pob}. `) +
+`No entran el empleo público, el trabajo informal ni quienes trabajan por su cuenta. CABA viene sin separar por comuna, así que sus 15 comunas muestran el mismo valor. ` +
+`El organismo publica estos datos como experimentales y los puede corregir. Las listas solo incluyen los departamentos con al menos ${min} empleos.`,
 notaEstim: min => `Son estimaciones que el INDEC hizo a partir del Censo 2022: suponen cómo van a seguir los nacimientos, las muertes y las mudanzas en cada ` +
 `departamento, así que no son un dato medido. Separan las 15 comunas de CABA. Las listas solo incluyen los departamentos con al menos ${min} hogares.`,
 notaCenso: min => `El censo cuenta a cada persona en la vivienda donde vive habitualmente, y cada porcentaje se calcula sobre el total de personas, hogares o viviendas del departamento, según el indicador. ` +
@@ -77,7 +83,8 @@ const cargar = () => cargando || (cargando = Promise.all([d3.json(RAIZ + "datos/
 .then(([t, f]) => { topo = t; filas = Object.fromEntries(f.map(r => [String(r.id).padStart(5, "0"), r])); }, e => { cargando = null; throw e; }));
 const MIN_POB = 10000, MIN_HOG = 3000;
 const MIN_ESC = R.departamentos.min_esc || 20, esEsc = m => m.fuente.startsWith("Padrón");
-const alcanza = (m, r) => esEsc(m) ? (r.escuelas || 0) >= MIN_ESC : m.fuente.startsWith("INDEC") ? (r.hogares || 0) >= MIN_HOG : (r.poblacion_identificada || 0) >= MIN_POB;
+const MIN_EMP = R.departamentos.min_emp || 1000, esEmp = m => m.fuente.startsWith("OEDE");
+const alcanza = (m, r) => esEmp(m) ? (r.empleo_privado || 0) >= MIN_EMP : esEsc(m) ? (r.escuelas || 0) >= MIN_ESC : m.fuente.startsWith("INDEC") ? (r.hogares || 0) >= MIN_HOG : (r.poblacion_identificada || 0) >= MIN_POB;
 TABLA_PROPIA["f-mapa"] = () => cargar().then(() => {
 const m = META[ind], pv = cerca && cerca.de === prov ? cerca.c : prov;
 return topojson.feature(topo, topo.objects.departamentos).features.filter(f => !NOMBRES[pv] || f.properties.prov === pv)
@@ -89,7 +96,7 @@ function dibujar(anim) {
 refrescarTabla("f-mapa");
 const el = G("mapa-dep"); if (!el || !el.offsetParent) return;
 if (!topo) { cargar().then(() => dibujar(anim), () => sinDatos(el, L.sinMapa)); return; }
-const m = META[ind], censo = m.fuente.startsWith("INDEC"), estim = m.fuente.includes("estimaciones"), escu = esEsc(m), nombre = L.nombre(ind, m), unidad = L.unidad(ind, m), obj = topo.objects.departamentos, todos = topojson.feature(topo, obj).features;
+const m = META[ind], censo = m.fuente.startsWith("INDEC"), estim = m.fuente.includes("estimaciones"), escu = esEsc(m), emp = esEmp(m), nombre = L.nombre(ind, m), unidad = L.unidad(ind, m), obj = topo.objects.departamentos, todos = topojson.feature(topo, obj).features;
 const pv = cerca && cerca.de === prov ? cerca.c : prov;
 const enProv = NOMBRES[pv] ? todos.filter(f => f.properties.prov === pv) : todos;
 el.innerHTML = "";
@@ -108,17 +115,17 @@ marcado.each(f => { const [cx, cy] = camino.centroid(f); svg.append("circle").at
 .attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 2).attr("pointer-events", "none"); });
 const geoms = NOMBRES[pv] ? {type: "GeometryCollection", geometries: obj.geometries.filter(g => g.properties.prov === pv)} : obj;
 svg.append("path").attr("class", "limite").attr("d", camino(topojson.mesh(topo, geoms, (a, b) => a.properties.prov !== b.properties.prov || a === b)));
-const f1 = d3.format(",.1f"), fv = v => v == null ? L.sinDato : loc.format(",.1f")(v);
+const fm = loc.format(ind === "salario_privado_millones" ? ",.2f" : ",.1f"), fv = v => v == null ? L.sinDato : fm(v);
 deps.on("pointermove pointerdown", (ev, f) => {
 const r = filas[f.properties.id] || {}, [mx, my] = d3.pointer(ev, el);
-const abajo = escu ? r.escuelas && L.escuelas(n0(r.escuelas)) : estim ? r.pob_ini && L.habitantes(n0(r.pob_ini), n0(r.pob_fin))
+const abajo = emp ? r.empleo_privado && L.empleos(n0(r.empleo_privado)) : escu ? r.escuelas && L.escuelas(n0(r.escuelas)) : estim ? r.pob_ini && L.habitantes(n0(r.pob_ini), n0(r.pob_fin))
 : censo ? r.hogares && L.hogares(n0(r.hogares)) : r.poblacion_identificada && L.personas(n0(r.poblacion_identificada));
 mostrarTip(el, `<b>${f.properties.nombre}</b>, ${r.provincia ? L.prov(f.properties.prov) : ""}<br>${nombre}: ${fv(r[ind])}${abajo ? "<br>" + abajo : ""}`, mx, my);
 }).on("pointerleave", ocultarSiMouse)
 .on("click", (ev, f) => { if (!NOMBRES[pv]) { cerca = {c: f.properties.prov, de: prov}; ocultarTip(); cambiarVista("mapa-dep"); } });
 const paso = Math.min(50, (w - 12) / 5), ley = svg.append("g").attr("transform", `translate(${Math.max(6, w / 2 - paso * 2.5)},${h + 8})`);
 colores.forEach((c, i) => ley.append("rect").attr("x", i * paso).attr("width", paso - 2).attr("height", 10).attr("fill", c));
-["", ...cortes.map(v => loc.format(",.1f")(v))].forEach((t, i) => ley.append("text").attr("class", "mp-ley").attr("x", i * paso).attr("y", 26).attr("text-anchor", i ? "middle" : "start").text(t));
+["", ...cortes.map(v => fm(v))].forEach((t, i) => ley.append("text").attr("class", "mp-ley").attr("x", i * paso).attr("y", 26).attr("text-anchor", i ? "middle" : "start").text(t));
 const lugar = NOMBRES[pv] ? L.prov(pv) : L.pais;
 document.getElementById("mp-lugar").innerHTML = conBandera(NOMBRES[pv] ? pv : "00", L.lugar(lugar, nombre));
 document.getElementById("mp-pais").hidden = !NOMBRES[pv];
@@ -127,14 +134,14 @@ const fe = todos.find(f => f.properties.id === elegido), r = filas[elegido] || {
 const pocos = !alcanza(m, r);
 avisoDep.hidden = false;
 avisoDep.innerHTML = `<b>${fe.properties.nombre}</b> (${L.prov(fe.properties.prov)}). ${nombre}: ` + (v == null ? L.elegidoSinDato :
-L.elegido(fv(v), unidad, cortes.filter(q => v >= q).length) + (pocos ? (escu ? L.pocasEscuelas : L.pocaPoblacion) : "")) + (marcado.empty() ? "" : L.circulo);
+L.elegido(fv(v), unidad, cortes.filter(q => v >= q).length) + (pocos ? (emp ? L.pocosEmpleos : escu ? L.pocasEscuelas : L.pocaPoblacion) : "")) + (marcado.empty() ? "" : L.circulo);
 }
 const lista = enProv.map(f => ({f, r: filas[f.properties.id]})).filter(o => o.r && o.r[ind] != null && alcanza(m, o.r))
 .sort((a, b) => b.r[ind] - a.r[ind]);
 const item = o => `<li>${o.f.properties.nombre}${NOMBRES[pv] ? "" : ` (${L.prov(o.f.properties.prov)})`} <span>${fv(o.r[ind])}</span></li>`;
 document.getElementById("mp-lista").innerHTML = lista.length
 ? `<h3>${L.altos}</h3><ol>${lista.slice(0, 5).map(item).join("")}</ol><h3>${L.bajos}</h3><ol>${lista.slice(-5).reverse().map(item).join("")}</ol>` : "";
-document.getElementById("mp-nota").textContent = L.nota(nombre, unidad, L.fuente(ind, m)) + (escu ? L.notaEscuelas(n0(MIN_ESC)) : estim ? L.notaEstim(n0(MIN_HOG))
+document.getElementById("mp-nota").textContent = L.nota(nombre, unidad, L.fuente(ind, m)) + (emp ? L.notaEmpleo(n0(MIN_EMP), ind === "salario_privado_millones") : escu ? L.notaEscuelas(n0(MIN_ESC)) : estim ? L.notaEstim(n0(MIN_HOG))
 : censo ? L.notaCenso(n0(MIN_HOG)) : m.fuente.startsWith("SNIC") ? L.notaSnic(n0(MIN_POB), m.unidad.includes("promedio")) : L.notaRenaper(n0(MIN_POB)));
 }
 DIB["mapa-dep"] = dibujar;

@@ -34,7 +34,7 @@ Diseño del autor, con su instructivo, sus hojas (`menu-b.css` y `menu-b.js`) y 
 - **Inglés:** las mismas fichas, con las de la portada en inglés. Las respuestas de los artículos salen de la página Artículos en inglés (primero iban vacías, hasta que esa página tuvo su inglés, el mismo día).
 - **Noche:** los colores están en `noche.css`, con los de la portada.
 - **Pruebas:** `prueba_navegacion.py` (una sola ficha inicial por menú y cada fila con su ficha) y `prueba_paginas.mjs` (la ficha inicial, Salud, Educación, Tab, volver a abrir, la fila de la página, el último artículo y Rutas).
-- **Queda para un segundo cambio:** sacar de `datina.css` las reglas `.mx-…` que ya nadie usa (siguen en uso `.mx-filtro`, `.mx-tarj`, `.mx-tarj-t`, `.mx-pill`, `.mx-fuera` y `.mx-ir-ico`) y el mapa `sitio/img/menu-mundo.svg`, que ya no se ve (los porcentajes de Rutas sí salen de `menu_mundo.py`).
+- **Segundo cambio, hecho el 1 de enero de 2027:** se sacaron de `datina.css` las 31 clases `.mx-…` y las seis variables que nadie usaba, y el mapa `sitio/img/menu-mundo.svg`. Siguen `.mx-filtro`, `.mx-tarj`, `.mx-tarj-t`, `.mx-pill`, `.mx-fuera` y `.mx-ir-ico`. `menu_mundo.py` da solo los porcentajes de Rutas. El aspecto se comparó con `huella_estilos.mjs`: igual.
 
 ## Menús en cajas (30 de noviembre de 2026, reemplazados por el Menú B el 29 de diciembre)
 
@@ -152,7 +152,6 @@ Desde el 8 de diciembre de 2026 (decisión del autor, con capturas de Trabajo y 
 
 ## Pendiente
 
-- El segundo cambio del Menú B: sacar los estilos `.mx-…` sin uso y el mapa del mundo del menú (arriba).
 
 - Modo oscuro: PR aparte (respuesta del autor). Hace falta pasar a variables los colores fijos de los gráficos (`datina.js`, sus partes, `rutas.js`, `mesas.js`, `mudanzas.js`), los mapas de Leaflet y MapLibre y el consultor de pobreza, y después el botón en la barra.
 - Barra lateral en todas las páginas de temas y de provincias: hecho el 8 de diciembre de 2026. Excepción, desde el 23 de diciembre de 2026: Historia de los gobiernos va sin ella, porque su tablero se aprobó a todo el ancho (`LATERAL` en 03). En las páginas con capítulos, "En esta página" lista las fichas de todos los capítulos y el enlace abre el capítulo de la ficha.
