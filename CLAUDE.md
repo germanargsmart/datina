@@ -87,6 +87,9 @@ scripts/elecciones_jurisdiccion.py desde el 7 de noviembre de 2026, los gobernad
                                se corre después de los cinco anteriores (docs/roadmap/ELECCIONES_PROVINCIAS.md)
 scripts/elecciones_oficiales.py desde el 15 de noviembre de 2026, 03 lo corre en cada armado: los resultados oficiales por jurisdicción de esa herramienta,
                                en cinco tablas del Catálogo (elecciones_oficiales_*) para el MCP y la API. Qué entra y qué no: docs/ia/MCP.md
+scripts/sepa_indice.py         desde el 1 de enero de 2027, el índice de precios de supermercados con esa captura: clasifica los productos en las clases del IPC
+                               (datos/manual/sepa_categorias.csv) y calcula el índice semanal por región y jurisdicción (datos/manual/sepa_indice.csv). Se
+                               corre en la computadora del autor y todavía no se publica: docs/roadmap/SEPA.md
 scripts/sepa_captura.py        desde el 29 de noviembre de 2026, la captura de los precios de supermercados de SEPA (Precios Claros): baja los siete ZIP
                                de la última semana y guarda de cada día un resumen reducido. El portal bloquea a GitHub Actions: lo corre scripts/sepa_local.py
                                desde la computadora del autor, con la tarea programada de scripts/sepa_tarea.ps1, y lo sube a una release de GitHub por semana
@@ -124,6 +127,7 @@ sitio/                         lo único que se publica (Cloudflare Pages, _head
 docs/roadmap/                  plan vigente, estado, decisiones, criterios de aceptación e inventario
 .github/workflows/actualizar.yml  actualización automática, los días 5, 15 y 23 de cada mes (desde el 14 de noviembre de 2026): descarga, procesa, prueba, arma y publica
 .github/workflows/pruebas.yml     en cada PR: arma sin descargar y corre las pruebas (un PR en rojo no se une)
+.github/workflows/deportes.yml    desde el 1 de enero de 2027, los partidos de la Liga Profesional una vez por semana, a mano hasta que arranque el torneo (docs/roadmap/DEPORTES.md)
 .github/workflows/semanal.yml     desde el 24 de noviembre de 2026 (T2), los lunes sobre main: prueba_320.mjs, peso_paginas.mjs y linea_base.mjs
 ```
 

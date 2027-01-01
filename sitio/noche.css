@@ -26,8 +26,8 @@ html[data-tema="noche"]{
   --sombra-icono:none; --sombra-icono-adentro:none;
   /* los menús en cajas y los velos */
   --panel-menu:#1F2326; --pildora-fondo:transparent; --velo-dialogo:rgb(0 0 0 / .6); --velo-menu:rgb(0 0 0 / .55);
-  --mx-linea:#2B2F34; --mx-chev:#7B838C; --mx-eje:rgb(255 255 255 / .16); --mx-punto:#5F86A8; --mx-halo:#262A2F; --ic-relleno:#3F5668;
-  --mx-relieve:#2B3035; --mx-tarjeta:#262A2F; --mx-tarjeta-sobre:#2E3338;
+  --mx-linea:#2B2F34;
+  --mx-tarjeta:#262A2F; --mx-tarjeta-sobre:#2E3338;
   --vidrio-temas:rgb(31 35 38 / .9); --vidrio-temas-brillo:none; --hilo-vidrio:#363B41; --luz-vidrio:rgb(255 255 255 / .06);
   --vidrio-menu:rgb(26 29 32 / .92); --tarjeta-mapa:rgb(34 38 42 / .95);
   /* Rutas comerciales y Migración interna: las vías, más claras sobre el mapa oscuro. Los países que compran, de menos a más, del fondo al celeste */
