@@ -103,6 +103,7 @@ CLUBES = {
     "San Lorenzo de Mar del Plata": "Club Atlético San Lorenzo (Mar del Plata)",
     "Gimnasia y Esgrima de Mendoza": "Club Atlético Gimnasia y Esgrima (Mendoza)",
     "Deportivo Riestra": "Deportivo Riestra Asociación de Fomento Barrio Colón",
+    "Deportivo Madryn": "Club Social y Deportivo Madryn",
     "Estudiantes de Río Cuarto": "Asociación Atlética Estudiantes",
 }
 
