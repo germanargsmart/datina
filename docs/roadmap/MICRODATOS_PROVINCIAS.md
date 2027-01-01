@@ -40,6 +40,13 @@ Cada etapa es un PR. Todas usan el dato más nuevo y suman su tabla al Catálogo
 - **Por qué primero**: una sola fuente oficial, con dato de 2026 y las provincias enteras a la vista. Reemplaza la idea 5 de `ARGENDATA.md`, que contaba con los datos de 2021 y 2022 del CEP XXI (otro archivo del mismo organismo, el de puestos, llega a noviembre de 2023). Las empresas que lideran van en la etapa 3 porque necesitan maquetas aprobadas y juntar cuatro fuentes. Si el autor prefiere empezar por ahí, se puede: el petróleo y el gas ya están bajados.
 - **Cuidados**: es empleo privado registrado, no todo el empleo. Los sectores son solo siete. Una de cada cuatro celdas de marzo (805 de 3.220) dice "s.d.", sin dato, sobre todo en minería, electricidad y construcción (seguramente por secreto estadístico, a confirmar): no se muestra como cero. Marzo puede traer bonos o pagos extra, y conviene el promedio de doce meses. Hay que confirmar si cuenta donde vive o donde trabaja la persona, y sacar de la vista los departamentos con pocos empleos. Un sueldo alto en un departamento minero no dice cuánto gana la mayoría de sus vecinos. Los códigos de CABA y de los partidos no son todos los del INDEC.
 - **Descarga a aprobar**: 22 MB, resumidos al bajar.
+- **Hecho el 1 de enero de 2027, primera parte**: las dos capas del mapa de Departamentos ("Salario promedio del empleo privado registrado" y "Empleos privados registrados", cada 100 habitantes). En lugar del archivo por sector se usa el de totales (`departamento_serie_empleo_remuneraciones_N.xlsx`, 0,9 MB), que no tiene celdas tapadas: 496 códigos y 6,3 millones de puestos en marzo de 2026. `oede_departamentos()` de `01_descargar.py` guarda los últimos 24 meses en `oede_departamentos.csv`.
+  - Cuenta **donde se trabaja**, no donde se vive. El salario es el bruto, con aguinaldo y vacaciones. Se publica el promedio de 12 meses, cada mes llevado a precios del último con el IPC nacional.
+  - El organismo lo llama **experimental** y lo puede corregir: la nota del mapa lo dice.
+  - La edición de octubre de 2026 le pone a Lezama el código de Exaltación de la Cruz (06266). Se corrige por el nombre. Río Grande y Ushuaia llevan otro código que en el mapa, como en el SNIC. CABA viene entera y va igual en sus 15 comunas.
+  - Quedan sin dato 17 departamentos chicos. Las listas piden 1.000 empleos o más (`min_emp`).
+  - Contraste: en marzo de 2026, el promedio de los departamentos de cada provincia queda a menos de 9% del boletín provincial del mismo organismo (Buenos Aires, 2,07 contra 2,05 a 2,08 millones).
+- **Falta**: "¿De qué trabaja la gente en cada departamento?", con el archivo por sector (22 MB).
 
 ### Etapa 2. De qué vive cada provincia
 
