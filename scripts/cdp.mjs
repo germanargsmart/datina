@@ -12,11 +12,14 @@ const CHROME = process.env.CHROME || {
 }[process.platform] || "google-chrome";
 export const espera = ms => new Promise(r => setTimeout(r, ms));
 
-export async function abrirChrome(puerto = 9333) {
+// las opciones para que Chrome diga que la computadora tiene mouse, aunque no tenga: la máquina de GitHub no lo tiene, y ahí no se aplica nada de lo
+// que datina.css pone en @media (hover:hover) and (pointer:fine) (1 de enero de 2027)
+export const CON_MOUSE = ["--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"];
+export async function abrirChrome(puerto = 9333, opciones = []) {
   const perfil = mkdtempSync(join(tmpdir(), "cdp-"));
   // en Linux (la actualización automática de GitHub) Chrome no puede usar su aislamiento dentro de la máquina virtual
   const linux = process.platform === "linux" ? ["--no-sandbox", "--disable-dev-shm-usage"] : [];
-  const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${puerto}`, `--user-data-dir=${perfil}`, ...linux,
+  const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${puerto}`, `--user-data-dir=${perfil}`, ...linux, ...opciones,
     // WebGL por software (24 de noviembre de 2026): el mapa de Rutas comerciales es MapLibre GL, y desde Chrome 137 sin placa de video (la máquina
     // de GitHub) WebGL no anda si no se pide SwiftShader a mano
     "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--mute-audio", "--disable-gpu", "--enable-unsafe-swiftshader",
