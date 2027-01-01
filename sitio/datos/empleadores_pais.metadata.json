@@ -1,0 +1,46 @@
+{
+ "tabla": "empleadores_pais.csv",
+ "titulo": "¿Cuántos empleadores hay en cada provincia?",
+ "descripcion": "Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, septiembre de 2026",
+ "seccion": "Sector privado",
+ "ficha": "https://datina.com.ar/empresas#f-empresas",
+ "fuente": "Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población.",
+ "organismos": [
+  "SRT (Superintendencia de Riesgos del Trabajo)"
+ ],
+ "actualizacion": "Se actualiza cada mes.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "julio de 1996 a septiembre de 2026",
+ "anio_desde": 1996,
+ "anio_hasta": 2026,
+ "filas": 363,
+ "columnas": [
+  {
+   "nombre": "periodo",
+   "tipo": "Fecha",
+   "valores": "julio de 1996 a septiembre de 2026"
+  },
+  {
+   "nombre": "empleadores",
+   "tipo": "Número",
+   "valores": "301.101 a 540.282"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/srt_empleadores_domicilio_fiscal.xlsx",
+   "nombre": "Empleadores por jurisdicción del domicilio fiscal y total del país, por mes",
+   "organismo": "SRT",
+   "descargado": "2026-12-27",
+   "ultimo_intento": "2026-12-27",
+   "estado": "ok",
+   "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Fiscal%20-%20UP.xlsx"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos empleadores hay en cada provincia? Con datos de Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="noche">(function(d,w){
+var K="tema",L="tema-lugar",r=d.documentElement;
+function lee(){var t;try{t=localStorage.getItem(K)}catch(e){}return t==="noche"||t==="dia"?t:w.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"noche":"dia"}
+var t=r.dataset.tema=lee();
+if(t==="noche")d.write('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1A1D20"><link rel="stylesheet" href="../noche.css?v=84f563b7">');
+d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-noche]");if(!b)return;
+try{localStorage.setItem(K,t==="noche"?"dia":"noche");sessionStorage.setItem(L,JSON.stringify([location.pathname,scrollY,e.detail?0:1]))}catch(x){return}
+location.reload()});
+d.addEventListener("DOMContentLoaded",function(){d.querySelectorAll("[data-noche]").forEach(function(b){b.setAttribute("aria-pressed",t==="noche")});
+var l;try{l=JSON.parse(sessionStorage.getItem(L));sessionStorage.removeItem(L)}catch(e){}
+if(!l||l[0]!==location.pathname)return;
+if(l[2]){var b=[].find.call(d.querySelectorAll("[data-noche]"),function(b){return b.offsetWidth});b&&b.focus({preventScroll:true})}
+var fin=Date.now()+2500,para=function(){fin=0};["wheel","touchstart","keydown","pointerdown"].forEach(function(n){w.addEventListener(n,para,{once:true,passive:true})});
+(function va(){if(Date.now()>fin)return;if(Math.abs(scrollY-l[1])>1)w.scrollTo({top:l[1],behavior:"instant"});setTimeout(va,60)})()});
+w.addEventListener("pageshow",function(e){if(e.persisted&&lee()!==t)location.reload()})
+})(document,window)</script>
+<title>Relationship explorer: sources of every figure | Datina</title>
+<meta name="description" content="Relationship explorer: Where does each number come from? Which organization publishes each figure on Datina, which file the site downloads and which charts it builds from it, with the evidence in the code.">
+<meta property="og:site_name" content="Datina">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Relationship explorer: Where does each number come from?">
+<meta property="og:description" content="Relationship explorer: Where does each number come from? Which organization publishes each figure on Datina, which file the site downloads and which charts it builds from it, with the evidence in the code.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relationship explorer: Where does each number come from?">
+<meta name="twitter:description" content="Relationship explorer: Where does each number come from? Which organization publishes each figure on Datina, which file the site downloads and which charts it builds from it, with the evidence in the code.">
+<link rel="canonical" href="https://datina.com.ar/en/relaciones">
+<meta property="og:url" content="https://datina.com.ar/en/relaciones">
+<meta property="og:image" content="https://datina.com.ar/og/en-relaciones.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Relationship explorer: Where does each number come from?">
+<meta name="twitter:image" content="https://datina.com.ar/og/en-relaciones.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%23C8102E' d='M7,29 C5.5,17 10,6.5 19.5,4.2 C26.5,2.6 33.5,5.2 36,10.6 C37.2,13.2 35,15.4 32.6,13.8 C31,12.6 29.2,11.6 27,12.2 C31.6,16 33.8,21.6 33.6,29 Z'/%3E%3Cpath fill='%238A1422' d='M5.6,27.6 L35,27.6 Q35.8,31.6 35,33.4 Q20.3,35.6 5.6,33.4 Q4.8,31.6 5.6,27.6 Z'/%3E%3C/svg%3E">
+<!--letras--><link rel="preload" href="../fuentes/roboto-flex-latin.woff2?v=772438422e" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fuentes/roboto-mono-latin.woff2?v=ede7afbe88" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:300 800;font-stretch:25% 151%;font-display:swap;src:url(../fuentes/roboto-flex-latin-ext.woff2?v=5b9d3af6a2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:300 800;font-stretch:25% 151%;font-display:swap;src:url(../fuentes/roboto-flex-latin.woff2?v=772438422e) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(../fuentes/roboto-mono-latin-ext.woff2?v=af08bbde29) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(../fuentes/roboto-mono-latin.woff2?v=ede7afbe88) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style><!--/letras-->
+<script src="../lib/d3-7.8.5.min.js?v=a029baa963"></script>
+<link rel="stylesheet" href="../datina.css?v=7159429a8d">
+<link rel="stylesheet" href="../relaciones.css?v=ad96b71b55">
+<link rel="alternate" hreflang="es" href="https://datina.com.ar/relaciones">
+<link rel="alternate" hreflang="en" href="https://datina.com.ar/en/relaciones">
+</head>
+<body data-pagina="relaciones">
+<a class="saltar boton principal" href="#contenido">Skip to content</a>
+<a class="rx-saltar" href="#rx-buscar">Go to search</a>
+<!-- Página aparte (plan Datina Lab): la arma scripts/relaciones.py, no la plantilla, y no carga datina.js.
+     La barra y el pie son los del sitio, sin el menú, el buscador ni la provincia, que necesitan datina.js -->
+<header class="barra clara">
+  <div class="envoltura">
+    <div class="barra-izq"><a class="marca" href="./">Dat<span class="i-gorro">i<svg class="gorro" viewBox="0 0 40 40" aria-hidden="true"><path class="gorro-cuerpo" d="M8.5,33 C7.6,23.5 9.6,14.6 16,8.6 C21.2,3.8 29.4,2.8 34.6,6.8 C38.2,9.6 38,14.8 34.6,16.6 C32.2,17.9 29.6,16.8 28.6,14.6 C27.9,13.1 26.4,12.3 24.8,12.8 C29.4,17.4 31.6,24.4 31.6,33 Z"/><path class="gorro-brillo" d="M13.2,27 C13,20.6 14.8,15.2 18.6,11.4"/><path class="gorro-banda" d="M6.4,31.2 Q20,29.4 33.6,31.2 L33.6,36.6 Q20,38.4 6.4,36.6 Z"/></svg></span>na</a></div>
+    <nav class="temas" aria-label="Main topics">
+      <a href="./#secciones">Topics</a><a href="provincia">Provinces</a><a href="articulos">Stories</a><a href="./#herr-titulo">Tools</a>
+    </nav>
+    <div class="barra-der"><button type="button" class="noche-btn siempre" data-noche aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="ico noche-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico noche-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button>
+      <a class="idioma-btn" href="../relaciones" hreflang="es" lang="es" aria-label="Español"><img src="../img/paises/ar.svg" alt="" width="16" height="16"><span class="idioma-sigla">ESP</span></a>
+      <a class="boton chico" href="./">Back to Datina</a></div>
+  </div>
+</header>
+<main class="envoltura" id="contenido" tabindex="-1">
+<section class="tema rx" id="relaciones" data-datos="datos/relaciones.json?v=38e27dfddc">
+  <nav class="migas" aria-label="Breadcrumb"><ol><li><a href="./">Datina</a></li><li><span>Tools</span></li></ol></nav>
+  <h1>Relationship explorer</h1>
+  <div class="tema-intro">
+    <p class="pregunta">Where does each number come from?</p>
+    <p>See which organization publishes each figure, which file Datina downloads and which charts it builds from it. Each relationship comes with its evidence: the line of the site's code that confirms it. The code and the file names are in Spanish.</p>
+  </div>
+  <p class="rx-error" id="rx-error" role="alert" data-falla="The program that draws the explorer could not be loaded. Try reloading the page." hidden></p>
+  <p class="rx-aviso" id="rx-muestra" hidden>This is a sample: not all of the site's charts are here yet.</p>
+
+  <div class="rx-controles" role="search" aria-label="Search and filter">
+    <label class="cx-campo rx-buscar"><span>Search</span>
+      <input type="search" id="rx-buscar" placeholder="An organization, a file or a chart" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="cx-campo"><span>Topic</span><select id="rx-tema"><option value="">All topics</option></select></label>
+    <label class="cx-campo"><span>Organization</span><select id="rx-fuente"><option value="">All organizations</option></select></label>
+    <fieldset class="rx-tipos">
+      <legend>Show</legend>
+      <button type="button" class="rx-tipo" data-tipo="fuente" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="6"/></svg>Organizations</button>
+      <button type="button" class="rx-tipo" data-tipo="conjunto" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-5.5" y="-5.5" width="11" height="11"/></svg>Files</button>
+      <button type="button" class="rx-tipo" data-tipo="indicador" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L7 0 0 7-7 0Z"/></svg>Charts</button>
+    </fieldset>
+  </div>
+
+  <div class="rx-barra-vista">
+    <div class="conmutador" id="rx-vista" role="group" aria-label="View" style="--n:2">
+      <button type="button" data-vista="grafo" aria-pressed="true">Diagram</button>
+      <button type="button" data-vista="tabla" aria-pressed="false">Table</button>
+    </div>
+    <p class="rx-cuenta" id="rx-cuenta" aria-live="polite"></p>
+  </div>
+
+  <div class="rx-cuerpo" id="rx-cuerpo">
+    <div class="rx-vistas">
+      <div class="rx-grafo" id="rx-grafo">
+        <div class="rx-zoom" role="group" aria-label="Zoom in and out">
+          <button type="button" class="boton chico" id="rx-mas" aria-label="Zoom in">+</button>
+          <button type="button" class="boton chico" id="rx-menos" aria-label="Zoom out">−</button>
+          <button type="button" class="boton chico" id="rx-centrar" aria-label="Center on the selection">Center</button>
+          <button type="button" class="boton chico" id="rx-reset" aria-label="Reset: back to the initial view">Reset</button>
+        </div>
+        <svg id="rx-svg" tabindex="0" role="application" aria-roledescription="diagram" aria-describedby="rx-ayuda-grafo" aria-label="Diagram of organizations, files and charts"></svg>
+        <p class="rx-vacio" id="rx-vacio-grafo" hidden></p>
+      </div>
+        <p class="rx-ayuda" id="rx-ayuda-grafo">Select a point to see where it comes from and where it leads. Drag the diagram to move around. To zoom in or out, use the buttons or Ctrl and the mouse wheel. On the keyboard, the arrow keys move between points, Enter selects one, + zooms in and − zooms out. The Table view shows the same information in rows.</p>
+
+      <div class="rx-tabla" id="rx-tabla" hidden>
+        <a class="rx-saltar rx-saltar-tabla" id="rx-saltar-tabla" href="#rx-panel">Skip the table</a>
+        <p class="rx-vacio" id="rx-vacio-tabla" hidden></p>
+        <div class="rx-tabla-env"><table>
+          <caption class="rx-oculto">Organizations, files and charts with their relationships</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Topic</th><th scope="col">Comes from</th><th scope="col">Leads to</th></tr></thead>
+          <tbody id="rx-filas"></tbody>
+        </table></div>
+        <button type="button" class="boton ver-todos" id="rx-mas-filas" hidden></button>
+      </div>
+      <ul class="rx-leyenda" aria-label="What each shape means">
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="6" class="rx-n-fuente"/></svg>Organization that publishes</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-5.5" y="-5.5" width="11" height="11" class="rx-n-conjunto"/></svg>File that Datina downloads or builds</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0-7L7 0 0 7-7 0Z" class="rx-n-indicador"/></svg>Chart on the site</li>
+        <li><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5H27" class="rx-l-calcula"/></svg>Calculated from another chart</li>
+      </ul>
+    </div>
+    <section class="rx-panel" id="rx-panel" aria-labelledby="rx-p-titulo" tabindex="-1" hidden>
+      <div class="rx-panel-cab">
+        <p class="rx-p-tipo" id="rx-p-tipo"></p>
+        <button type="button" class="rx-cerrar" id="rx-cerrar" aria-label="Close the details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <h2 id="rx-p-titulo"></h2>
+      <div id="rx-p-cuerpo"></div>
+    </section>
+  </div>
+  <p class="rx-estado rx-oculto" id="rx-estado" aria-live="polite"></p>
+
+  <section class="rx-definiciones" id="rx-definiciones" aria-labelledby="rx-def-tit" tabindex="-1">
+    <h2 id="rx-def-tit">What each relationship means</h2>
+    <dl>
+      <dt>Publishes</dt><dd>The organization publishes the file that Datina downloads. The evidence is the download address or the program that builds the file.</dd>
+      <dt>Feeds</dt><dd>One of the site's programs reads the file to build the table behind the chart. The evidence is the line that reads it.</dd>
+      <dt>Calculated from</dt><dd>The figure in one chart uses the figure in another chart on the site.</dd>
+    </dl>
+    <p>What it does not show: whether one indicator influences another, or whether two indicators go together. To see whether they do, go to the <a class="enlace" href="cruces">Correlations</a> page and the <a class="enlace" href="articulos">articles</a>. Being on the same topic does not link two charts in the explorer. The charts about suicide are not in the explorer.</p>
+  </section>
+</section>
+</main>
+<footer class="pie-sitio">
+  <div class="envoltura">
+    <div class="pie-marca">
+      <a class="marca" href="./">Dat<span class="i-gorro">i<svg class="gorro" viewBox="0 0 40 40" aria-hidden="true"><path class="gorro-cuerpo" d="M8.5,33 C7.6,23.5 9.6,14.6 16,8.6 C21.2,3.8 29.4,2.8 34.6,6.8 C38.2,9.6 38,14.8 34.6,16.6 C32.2,17.9 29.6,16.8 28.6,14.6 C27.9,13.1 26.4,12.3 24.8,12.8 C29.4,17.4 31.6,24.4 31.6,33 Z"/><path class="gorro-brillo" d="M13.2,27 C13,20.6 14.8,15.2 18.6,11.4"/><path class="gorro-banda" d="M6.4,31.2 Q20,29.4 33.6,31.2 L33.6,36.6 Q20,38.4 6.4,36.6 Z"/></svg></span>na</a>
+      <p class="pie-lema">Argentina, province by province</p>
+    </div>
+    <!-- sin "Los datos" (fecha de la actualización, catálogo y tabla completa) desde el 10 de noviembre de 2026, pedido del autor: el catálogo
+         está en Herramientas y la tabla completa en el catálogo -->
+    <nav class="pie-mapa" aria-label="Site map"><div class="pie-col"><h2>People and well-being</h2><ul><li><a href="poblacion">Population</a></li><li><a href="migraciones">Migration</a></li><li><a href="salud">Health</a></li><li><a href="educacion">Education</a></li><li><a href="diagnostico">Education diagnostic</a></li><li><a href="pobreza">Poverty and households</a></li></ul></div><div class="pie-col"><h2>Work and the economy</h2><ul><li><a href="trabajo">Jobs</a></li><li><a href="economia">Prices and output</a></li><li><a href="empresas">Private sector</a></li><li><a href="construccion">Construction and housing</a></li><li><a href="gobierno">Public finances</a></li><li><a href="externo">External sector</a></li><li><a href="turismo">Tourism</a></li></ul></div><div class="pie-col"><h2>State and society</h2><ul><li><a href="politica">Political institutions</a></li><li><a href="gobiernos">History of governments</a></li><li><a href="justicia">Justice</a></li><li><a href="seguridad">Public safety</a></li></ul></div><div class="pie-col"><h2>Land and resources</h2><ul><li><a href="energia">Energy</a></li><li><a href="petroleo">Oil and gas</a></li><li><a href="movilidad">Transportation</a></li><li><a href="naturaleza">Nature and environment</a></li></ul></div><div class="pie-col"><h2>Culture and sports</h2><ul><li><a href="deportes">Sports</a></li></ul></div><div class="pie-col"><h2>Provinces</h2><ul><li><a href="provincia">Your province</a></li><li><a href="indice">Rank the 24 jurisdictions</a></li><li><a href="departamentos">Departments (counties)</a></li></ul></div><div class="pie-col"><h2>Data stories</h2><ul><li><a href="articulos">Articles</a></li><li><a href="laboratorio">Lab</a></li><li><a href="corte-suprema">The Supreme Court</a></li><li><a href="curiosidades">Odd facts</a></li></ul></div><div class="pie-col"><h2>Tools</h2><ul><li><a href="cruces">Correlations</a></li><li><a href="mesas">Elections by polling station</a></li><li><a href="rutas">Trade routes</a></li><li><a href="migracion-interna">Internal migration</a></li><li><a href="salud-democratica">Health of democracy</a></li><li><a href="mapa-de-creencias">Map of religious beliefs</a></li><li><a href="catalogo">Data catalog</a></li><li><a href="consulta-ia">Ask the data with AI</a></li></ul></div><div class="pie-col"><h2>Datina</h2><ul><li><a href="nosotros">About us</a></li><li><a href="nosotros#como-se-hace">How we make it</a></li><li><a href="nosotros#fuentes">Where the data comes from</a></li><li><a href="usar-datos">Using the data</a></li><li><a href="datos-destacados">Key figures</a></li><li><a href="relaciones">Relationship explorer</a></li><li><a href="contacto">Contact</a></li></ul></div></nav>
+  </div>
+  <!-- el paisaje del pie (24 de noviembre de 2026, elección del autor entre doce maquetas): la llanura pampeana grabada en celeste, con el
+       sol de otra versión de la misma escena. Es decorativo (alt vacío) y se pide recién cuando el pie se acerca a la pantalla -->
+  <div class="pie-paisaje"><img src="../img/pie-llanura.webp?v=428617e745" width="1990" height="250" alt="" loading="lazy" decoding="async"></div>
+</footer>
+<script src="partes/relaciones.js?v=61f4db8888"></script>
+<script src="../relaciones.js?v=7b23512db2"></script>
+</body>
+</html>

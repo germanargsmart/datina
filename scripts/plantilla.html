@@ -109,42 +109,50 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="mapa-lado" id="mapa-lado" aria-hidden="true"><p class="ml-tit">Las 24 jurisdicciones</p><p class="ml-txt">Tocá una provincia para ver sus datos</p></div>
     </div>
   </div>
+  <!-- las efemérides del día (31 de diciembre de 2026, elegido por el autor): las dibuja scripts/partes/efemerides.js. Si no hay o no llegan, no se ve -->
+  <div class="ef" id="efemerides"></div>
 </section>
 
 <main class="envoltura">
-  <!-- la portada, de arriba abajo (Fase 2, paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md): datos
-       destacados, temas, provincias, historias con datos y herramientas, en el orden de la barra. Lo escribe el constructor -->
-  <section class="destacados ancho" aria-labelledby="dest-tit">
-    <h2 class="bloque-tit" id="dest-tit">Datos destacados</h2>
-    <!-- doce datos, de a cuatro (pedido del autor, 6 y 10 de noviembre de 2026; hasta 1180 píxeles de a tres y en el celular de a uno): se pasan a mano, con los botones, las flechas del
-         teclado o deslizando. Nunca pasan solos (el autor sacó el carrusel viejo, que rotaba, el 10 de octubre de 2026). Los controles los completa datina.js -->
-    <div class="dest-carrusel" id="dest-carrusel" role="region" aria-roledescription="carrusel" aria-labelledby="dest-tit">
-      <div class="dest-control">
-        <button type="button" class="boton chico dest-ant">Anterior</button>
-        <div class="dest-puntos" id="dest-puntos" role="group" aria-label="Elegir qué datos ver"></div>
-        <span class="dest-cuenta" id="dest-cuenta" aria-hidden="true"></span>
-        <button type="button" class="boton chico dest-sig">Siguiente</button>
+  <!-- la portada, de arriba abajo: datos destacados, temas, historias con datos y herramientas. Desde el 28 de diciembre de 2026, con el diseño
+       "opción B" del autor: los estilos están en scripts/portada-b.css (todo con el prefijo pb-) y las pestañas de los temas en
+       scripts/portada-b.js, que 03 pide solo en la portada, donde este <main> lleva la clase pb. Las fichas las escribe el constructor -->
+  <section class="destacados pb-seccion" id="dest-carrusel" aria-roledescription="carrusel" aria-labelledby="dest-tit">
+    <!-- doce fichas en tres páginas de cuatro (en el celular, de a una): se pasan a mano, con los botones, los puntos, las flechas del teclado o
+         deslizando. Nunca pasan solas (el autor sacó el carrusel viejo, que rotaba, el 10 de octubre de 2026). Los controles los completa datina.js -->
+    <div class="pb-cab">
+      <h2 class="pb-tit" id="dest-tit">Datos destacados</h2>
+      <div class="pb-nav">
+        <div class="pb-puntos" id="dest-puntos" role="group" aria-label="Elegir qué datos ver"></div>
+        <span class="pb-etq pb-etq--gris pb-cuenta" id="dest-cuenta" aria-hidden="true"></span>
+        <button type="button" class="pb-boton dest-ant">Anterior</button>
+        <button type="button" class="pb-boton pb-boton--primario dest-sig">Siguiente</button>
       </div>
-      <div class="destacados-grid" id="destacados"><!--DESTACADOS--></div>
-      <p class="solo-lector" id="dest-estado" role="status"></p>
     </div>
-    <p class="dest-todos"><a class="enlace" href="datos-destacados">Ver todos los datos destacados</a></p>
+    <div class="pb-datos" id="destacados"><!--DESTACADOS--></div>
+    <p class="solo-lector" id="dest-estado" role="status"></p>
+    <a class="pb-enlace" href="datos-destacados">Ver todos los datos destacados</a>
   </section>
 
-  <section class="secciones ancho" id="secciones" aria-labelledby="sec-titulo">
-    <h2 class="bloque-tit" id="sec-titulo">Explorá la Argentina por tema</h2>
-    <div class="secciones-grid" id="secciones-grid"></div>
+  <section class="secciones pb-seccion" id="secciones" aria-labelledby="sec-titulo">
+    <h2 class="pb-tit" id="sec-titulo">Explorá la Argentina por tema</h2>
+    <div class="pb-temas" data-pb-temas>
+      <span class="pb-temas__luz pb-temas__luz--azul" aria-hidden="true"></span>
+      <span class="pb-temas__luz pb-temas__luz--sol" aria-hidden="true"></span>
+      <span class="pb-temas__luz pb-temas__luz--blanca" aria-hidden="true"></span>
+      <div class="pb-temas__panel"><!--TEMAS-HOME--></div>
+    </div>
   </section>
 
-  <section class="articulos-home ancho" aria-labelledby="arth-tit">
-    <h2 class="bloque-tit" id="arth-tit">Historias con datos</h2>
-    <div class="art-grid" id="art-grid-home"><!--HISTORIAS-HOME--></div>
-    <p class="hist-mas"><a class="boton" href="articulos">Todos los artículos</a><a class="boton" href="laboratorio">Laboratorio</a><a class="boton" href="curiosidades">Curiosidades</a></p>
+  <section class="articulos-home pb-seccion" aria-labelledby="arth-tit">
+    <h2 class="pb-tit" id="arth-tit">Historias con datos</h2>
+    <div class="pb-historias" id="art-grid-home"><!--HISTORIAS-HOME--></div>
+    <div class="pb-botones"><a class="pb-boton pb-boton--primario" href="articulos">Todos los artículos</a><a class="pb-boton" href="laboratorio">Laboratorio</a><a class="pb-boton" href="curiosidades">Curiosidades</a></div>
   </section>
 
-  <section class="herramientas-home ancho" aria-labelledby="herr-titulo">
-    <h2 class="bloque-tit" id="herr-titulo">Herramientas</h2>
-    <div class="secciones-grid" id="herramientas-grid" aria-labelledby="herr-titulo"><!--HERRAMIENTAS-HOME--></div>
+  <section class="herramientas-home pb-seccion" aria-labelledby="herr-titulo">
+    <h2 class="pb-tit" id="herr-titulo">Herramientas</h2>
+    <div class="pb-herrs" id="herramientas-grid"><!--HERRAMIENTAS-HOME--></div>
   </section>
 
   <section class="provincias" id="provincias" aria-labelledby="prov-titulo">
@@ -176,6 +184,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <section class="prov-puestos" id="prov-puestos" aria-labelledby="prov-puestos-t" hidden></section>
     <!-- F12 (plan de mejora, 31 de octubre de 2026): cómo cambió la provincia entre los censos 2010 y 2022, con los tres cambios más grandes -->
     <section class="prov-censos" id="prov-censos" aria-labelledby="prov-censos-t" hidden></section>
+    <!-- las grandes empresas que producen en la provincia (28 de diciembre de 2026): las tres del mapa de Sector privado, con su fuente -->
+    <section class="prov-empresas" id="prov-empresas" aria-labelledby="prov-empresas-t" hidden></section>
     <!-- Escuelas y hospitales (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md): las escuelas primarias y secundarias y los hospitales
          públicos con internación de la jurisdicción, en un mapa de sus departamentos. El marcado es fijo (pintarPanel no lo rehace al cambiar el
          ancho): datina.js lo llena una vez por provincia y el mapa solo se acomoda. 03 le agrega la versión de las tablas y la fecha de cada
@@ -750,18 +760,24 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="empresas">
     <h2>Sector privado</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántas empresas abren y cierran?">¿Cuántas empresas privadas hay en cada provincia y cuántas abren y cierran?</p>
-      <p>Las fichas cuentan las empresas privadas que declaran personal en relación de dependencia ante la seguridad social: cuántas hay en cada provincia en relación con su población y cuántas abren y cierran cada año en el país desde {{empresas.ini}}. Por provincia, muestran también el saldo entre aperturas y cierres del último año. No incluyen a quienes trabajan por su cuenta sin empleados.</p>
+      <p class="pregunta" data-corta="¿Cuántas empresas abren y cierran?">¿Cuántos empleadores hay en cada provincia y cuántas empresas abren y cierran?</p>
+      <p>La primera ficha cuenta a los empleadores, las empresas y entidades con personal que tienen cobertura de riesgos del trabajo: cuántos hay en cada provincia en relación con su población y cómo cambió la cantidad en el último año. Es el registro más reciente. Las dos que siguen salen de otro, el de la seguridad social, que se publica más tarde y cuenta solo empresas privadas: de qué sector y de qué tamaño son, y cuántas abren y cierran cada año en el país desde {{empresas.ini}}. Ninguna incluye a quienes trabajan por su cuenta sin empleados.</p>
     </div>
     <!--EXPLICADOR:empresas-->
 
     <article class="ficha" id="f-empresas">
-      <h2>¿Cuántas empresas privadas hay en cada provincia?</h2>
-      <p class="ficha-sub">Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, por provincia, {{empresas.anio}}</p>
+      <h2>¿Cuántos empleadores hay en cada provincia?</h2>
+      <p class="ficha-sub">Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, {{empleadores.mes}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="empresas" style="--n:3">
+        <button type="button" data-m="cada_1000" aria-pressed="true">Cada 1.000 habitantes</button>
+        <button type="button" data-m="var_12m" aria-pressed="false">Variación en un año</button>
+        <button type="button" data-m="serie" aria-pressed="false">Evolución del país</button>
+      </div>
+      <p class="clave-color" id="clave-empresas" hidden><span class="c-bueno">En verde</span>, donde la cantidad de empleadores creció. <span class="c-malo">En rojo</span>, donde cayó.</p>
       <div class="grafico" data-g="empresas" data-forma="barras"></div>
       <p class="lead" data-t="empresas"></p>
       <p class="nota" data-t="empresas-nota"></p>
-      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_provincias.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuentes: Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población</span><a href="datos/empleadores_provincias.csv" download>Por provincia (CSV)</a><a href="datos/empleadores_pais.csv" download>Total del país, por mes (CSV)</a></div>
     </article>
 
     <!-- las empresas por tamaño y por sector (plan de mejora, etapa 4, 27 de octubre de 2026): cuadros 1 y 3 del OEDE -->
@@ -790,7 +806,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="grafico" data-g="dinamica" data-forma="lineas"></div>
       <p class="lead" data-t="dinamica"></p>
       <p class="nota" data-t="dinamica-nota"></p>
-      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_serie_pais.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuente: Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA)</span><a href="datos/empresas_serie_pais.csv" download>Serie del país (CSV)</a><a href="datos/empresas_provincias.csv" download>Por provincia (CSV)</a></div>
     </article>
 
     <!-- las sociedades nuevas (plan de mejora, sección 10, aprobada por el autor el 28 de octubre de 2026): del Registro Nacional de Sociedades -->
@@ -805,6 +821,37 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="lead" data-t="sociedades"></p>
       <p class="nota" data-t="sociedades-nota"></p>
       <div class="pie"><span>Fuentes: Registro Nacional de Sociedades, Ministerio de Justicia, e INDEC, proyecciones de población</span><a href="datos/sociedades_provincias.csv" download>Por provincia (CSV)</a><a href="datos/sociedades_pais.csv" download>Del país, por año (CSV)</a></div>
+    </article>
+
+    <!-- las grandes empresas de cada provincia (28 de diciembre de 2026, docs/roadmap/GRANDES_EMPRESAS.md): el mapa con nombres que eligió el autor.
+         La lista está en datos/manual/grandes_empresas.csv y se revisa a mano cada seis meses -->
+    <article class="ficha ancha" id="f-grandes-empresas">
+      <h2>¿Qué grandes empresas producen en cada provincia?</h2>
+      <p class="ficha-sub">Hasta tres grandes empresas con una fábrica, un yacimiento, una mina, un campo, una central eléctrica o un puerto en cada provincia, según una lista que Datina revisó en {{grandes_empresas.revisado}}</p>
+      <label class="selector-ficha"><span>Provincia</span><select id="grandes-prov-sel"></select></label>
+      <div class="grafico" data-g="grandes-empresas" data-forma="mapa" style="--alto:1161px;--alto-c:2896px;--alto-m:2420px"></div>
+      <p class="lead" data-t="grandes-empresas"></p>
+      <p class="nota" data-t="grandes-empresas-nota"></p>
+      <div class="pie"><span>Fuentes: Agencia de Recaudación y Control Aduanero (ARCA), lista de empresas grandes, Secretaría de Energía, y una fuente pública por establecimiento, enlazada en la tabla</span><a href="datos/grandes_empresas.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <!-- Quién lidera en cada provincia (29 de diciembre de 2026, segunda parte de docs/roadmap/MICRODATOS_PROVINCIAS.md): el mismo mapa con nombres, con un
+         botón por rubro. Los datos se actualizan solos con cada fuente -->
+    <article class="ficha ancha" id="f-empresas-lideres">
+      <h2>¿Qué empresas lideran en cada provincia?</h2>
+      <p class="ficha-sub">La empresa con la parte más grande de la producción de petróleo y de gas, de la venta de nafta y gasoil, de las sucursales bancarias y de los autos nuevos en cada provincia, {{empresas_lideres.desde}} a {{empresas_lideres.hasta}}</p>
+      <div class="conmutador" role="group" aria-label="Rubro" data-g="empresas-lideres" style="--n:5;--i:4">
+        <button type="button" data-m="petroleo" aria-pressed="false">Petróleo</button>
+        <button type="button" data-m="gas" aria-pressed="false">Gas</button>
+        <button type="button" data-m="nafta" aria-pressed="false">Nafta y gasoil</button>
+        <button type="button" data-m="bancos" aria-pressed="false">Bancos</button>
+        <button type="button" data-m="autos" aria-pressed="true">Autos nuevos</button>
+      </div>
+      <label class="selector-ficha"><span>Provincia</span><select id="lideres-prov-sel"></select></label>
+      <div class="grafico" data-g="empresas-lideres" data-forma="mapa" style="--alto:1202px;--alto-c:2719px;--alto-m:2676px"></div>
+      <p class="lead" data-t="empresas-lideres"></p>
+      <p class="nota" data-t="empresas-lideres-nota"></p>
+      <div class="pie"><span>Fuentes: Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA)</span><a href="datos/empresas_lideres.csv" download>Descargar tabla (CSV)</a></div>
     </article>
   </section>
 
@@ -1932,6 +1979,10 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p data-panel="pan-f-atn-2" hidden class="nota" data-t="transferencias-nota"></p>
       <div class="pie"><span>Fuentes: Presupuesto Abierto, Secretaría de Hacienda (crédito devengado), INDEC y Banco Mundial</span><a href="datos/transferencias_provincias.csv" data-panel="pan-f-atn-1" download>Descargar tabla (CSV)</a><a href="datos/transferencias_serie.csv" data-panel="pan-f-atn-2" hidden download>Total por año, en miles de millones de pesos (CSV)</a><a href="datos/transferencias_provincias.csv" data-panel="pan-f-atn-2" hidden download>Por provincia, en millones de pesos (CSV)</a></div>
     </article>
+
+    <!-- el libro de la Constitución (31 de diciembre de 2026, maqueta elegida por el autor): lo escribe scripts/constitucion_sitio.py y lo arma scripts/partes/constitucion.js -->
+    <h2 class="bloque-grupo" id="g-constitucion">La Constitución</h2>
+    <!--CONSTITUCION-->
 
   </section>
 
@@ -3565,7 +3616,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <h2>Curiosidades</h2>
     <div class="tema-intro">
       <p class="pregunta" data-corta="¿Cuánta carne y yerba consumimos?">¿Qué nombres se eligen para los bebés y cuánta carne, vino y yerba consumimos?</p>
-      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne vacuna come cada habitante y cuánto vino y cuánta yerba mate salen al mercado. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
+      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne vacuna come cada habitante, cuánto vino se vende, si se consume más café o yerba mate y de dónde vienen los dos. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
     </div>
     <!--EXPLICADOR:curiosidades-->
 
@@ -3612,15 +3663,6 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Fuente: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura</span><a href="datos/vino_mercado_interno.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
-    <article class="ficha" id="f-yerba">
-      <h2>¿Cuánta yerba mate despachan los molinos por año?</h2>
-      <p class="ficha-sub">Yerba mate elaborada que despachan los molinos (salida de molino), en millones de kilos por año, {{curiosidades.yerba_ini}} a {{curiosidades.yerba_anio}}</p>
-      <div class="grafico" data-g="yerba" data-forma="lineas"></div>
-      <p class="lead" data-t="yerba"></p>
-      <p class="nota" data-t="yerba-nota"></p>
-      <div class="pie"><span>Fuente: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate</span><a href="datos/yerba_molino.csv" download>Descargar tabla (CSV)</a></div>
-    </article>
-
     <article class="ficha" id="f-precio-consumo">
       <h2>¿Se consume menos carne, yerba y vino cuando suben de precio?</h2>
       <p class="ficha-sub">Precio en el Gran Buenos Aires descontada la inflación y consumo, índice {{precio_consumo.carne.ini}} = 100, {{precio_consumo.carne.ini}} a {{precio_consumo.carne.fin}}</p>
@@ -3634,6 +3676,63 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p class="nota" data-t="precio-consumo-nota"></p>
       <div class="pie"><span>Fuentes: INDEC, precios promedio de la canasta del IPC e índice de precios al consumidor, y Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, el Instituto Nacional de la Yerba Mate y el Instituto Nacional de Vitivinicultura</span><a href="datos/precio_consumo.csv" download>Descargar tabla (CSV)</a></div>
     </article>
+
+    <!-- Mate y café (pedido del autor del 29 de diciembre de 2026: "si consumimos más café o yerba", con la serie, de dónde viene cada uno, la
+         exportación y si somos los que más consumimos). La primera reemplaza a la de los despachos de los molinos y conserva su dirección -->
+    <h2 class="bloque-grupo">Mate y café</h2>
+
+    <article class="ficha" id="f-yerba">
+      <h2>¿Se consume más café o yerba?</h2>
+      <p class="ficha-sub">Café y yerba mate, en kilos por año, por persona y en total, café de {{cafe_yerba.ini}} a {{cafe_yerba.anio}} y yerba de {{cafe_yerba.yerba_ini}} a {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="yerba">
+        <button type="button" data-m="hab" aria-pressed="true">Por persona</button>
+        <button type="button" data-m="total" aria-pressed="false">Total del país</button>
+      </div>
+      <div class="grafico" data-g="yerba" data-forma="lineas"></div>
+      <p class="lead" data-t="yerba"></p>
+      <p class="nota" data-t="yerba-nota"></p>
+      <div class="pie"><span>Fuentes: INDEC, comercio exterior y población, y Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate</span><a href="datos/cafe_yerba.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-origen-cafe-yerba">
+      <h2>¿De dónde vienen la yerba y el café?</h2>
+      <p class="ficha-sub">Yerba: parte de la hoja verde cosechada en cada departamento, {{cafe_yerba.hoja_anio}}. Café: parte de los kilos importados de cada país, {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Producto" data-g="origen-cafe-yerba">
+        <button type="button" data-m="yerba" aria-pressed="true">Yerba</button>
+        <button type="button" data-m="cafe" aria-pressed="false">Café</button>
+      </div>
+      <div class="grafico" data-g="origen-cafe-yerba" data-forma="barras" style="--filas:19"></div>
+      <p class="lead" data-t="origen-cafe-yerba"></p>
+      <p class="nota" data-t="origen-cafe-yerba-nota"></p>
+      <div class="pie"><span>Fuentes: Ministerio de Economía (SSPMI), con datos del Ministerio de Agricultura, e INDEC, comercio exterior</span><a href="datos/origen_yerba_cafe.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-yerba-exportacion">
+      <h2>¿Cuánta yerba se exporta y a qué países?</h2>
+      <p class="ficha-sub">Yerba mate exportada, en millones de kilos por año, {{cafe_yerba.ini}} a {{cafe_yerba.anio}}, y parte de cada destino, {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="yerba-exportacion">
+        <button type="button" data-m="anio" aria-pressed="true">Por año</button>
+        <button type="button" data-m="pais" aria-pressed="false">A qué países</button>
+      </div>
+      <div class="grafico" data-g="yerba-exportacion" data-forma="lineas"></div>
+      <p class="lead" data-t="yerba-exportacion"></p>
+      <p class="nota" data-t="yerba-exportacion-nota"></p>
+      <div class="pie"><span>Fuente: INDEC, comercio exterior</span><a href="datos/yerba_exportacion.csv" download>Por año (CSV)</a><a href="datos/yerba_exportacion_destinos.csv" download>Por país (CSV)</a></div>
+    </article>
+
+    <article class="ficha" id="f-yerba-paises">
+      <h2>¿Se consume más yerba en la Argentina o en Uruguay?</h2>
+      <p class="ficha-sub">Yerba mate por persona y en total, en kilos por año, promedio de {{cafe_yerba.p1_ini}} a {{cafe_yerba.anio}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="yerba-paises">
+        <button type="button" data-m="hab" aria-pressed="true">Por persona</button>
+        <button type="button" data-m="total" aria-pressed="false">Total</button>
+      </div>
+      <div class="grafico" data-g="yerba-paises" data-forma="barras" style="--filas:5"></div>
+      <p class="lead" data-t="yerba-paises"></p>
+      <p class="nota" data-t="yerba-paises-nota"></p>
+      <div class="pie"><span>Fuentes: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de la Yerba Mate, INDEC, comercio exterior, Naciones Unidas (Comtrade) y Banco Mundial</span><a href="datos/yerba_paises.csv" download>Descargar tabla (CSV)</a></div>
+    </article>
+
     <!-- F16 (plan de mejora, aprobado por el autor el 28 de octubre de 2026, en Curiosidades por su respuesta del 1 de noviembre): "¿Cuánto
          creés que es?", cinco datos del país con su respuesta y su ficha, que arma datina.js desde el resumen. Nunca con suicidio ni muertes violentas -->
     <div class="juego" id="juego">
@@ -3816,6 +3915,8 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <p>Los resultados de presidente, diputados y senadores nacionales, de todo el país a cada mesa, y los de gobernador por jurisdicción. El total del país y el de cada jurisdicción son el escrutinio definitivo. Por mesa y por circuito hay datos de {{mesas.desde_mesa}} a {{mesas.hasta}}, y por departamento desde {{mesas.desde}}.</p>
     </div>
     <!--EXPLICADOR:mesas-->
+    <!-- el aviso si faltan los textos de la página en inglés (30 de diciembre de 2026). Las demás fallas las escribe mesas.js en #ms-resultado -->
+    <div class="ms-falla" id="ms-falla" role="alert" hidden><p>No se pudo cargar la herramienta. Probá de nuevo en unos minutos. La explicación de los datos sigue en esta página.</p></div>
     <div class="ms" id="ms" aria-busy="true">
       <div class="ms-filtros" role="group" aria-label="Qué elección y qué lugar ver">
         <label class="selector-ficha"><span>Cargo</span><select id="ms-cargo"></select></label>
@@ -4123,7 +4224,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
           <li>El Censo {{migraciones.mudanzas.censo_antes}} contó a cada persona donde pasó la noche anterior y el de {{migraciones.mudanzas.anio}}, donde vive habitualmente. El cambio de población de los lugares con muchos turistas o trabajadores de paso incluye esa diferencia.</li>
           <li>El cambio de población junta nacimientos, muertes y mudanzas. No dice cuánto es por cada uno.</li>
           <li>Una vivienda sin personas no es una vivienda abandonada: puede ser de vacaciones, estar en venta, en obra o usarse como oficina, o sus habitantes pueden no haber estado ese día.</li>
-          <li>Lezama y Tolhuin se crearon entre los dos censos. Su cambio se calcula junto con Chascomús y con Río Grande. La Antártida y las Islas del Atlántico Sur no tienen dato por departamento: en las Malvinas no se pudo censar por la ocupación del Reino Unido.</li>
+          <li>El Censo {{migraciones.mudanzas.censo_antes}} no separa a Lezama de Chascomús ni a Tolhuin de Río Grande. Su cambio de población se calcula junto con el de esos lugares. La Antártida y las Islas del Atlántico Sur no tienen dato por departamento: en las Malvinas no se pudo censar por la ocupación del Reino Unido.</li>
           <li>En los departamentos con poca gente, unas decenas de personas cambian mucho el porcentaje.</li>
         </ul>
       </details>

@@ -614,8 +614,19 @@
  "empresas": {
   "bloques": [
    {
-    "titulo": "Qué se mide",
-    "texto": "Las fichas cuentan empresas privadas que tienen al menos una persona en relación de dependencia. Los datos salen del Observatorio de Empleo y Dinámica Empresarial (OEDE), que usa las declaraciones mensuales que cada empresa presenta ante la seguridad social para pagar los aportes de su personal. La unidad es la empresa como unidad legal, identificada por su CUIT, y no cada local o sucursal. Quienes trabajan por su cuenta sin empleados no aparecen en este registro.",
+    "titulo": "Qué es un empleador",
+    "texto": "La primera ficha usa el registro de la Superintendencia de Riesgos del Trabajo (SRT), el organismo que controla el seguro obligatorio contra accidentes y enfermedades laborales. Cuenta a cada empresa o entidad con al menos una persona en su nómina y con un contrato vigente con una aseguradora (ART), o con autoseguro. Se publica todos los meses, con unos tres meses de demora. Un empleador con personal en varias provincias cuenta en todas ellas, y una sola vez en el total del país. No es lo mismo que una empresa privada: también hay organismos públicos.",
+    "fuentes": [
+     {
+      "nombre": "SRT, serie histórica de unidades productivas",
+      "url": "https://www.srt.gob.ar/estadisticas/cf_serie_historica_up.php",
+      "cita": "Empresas o entidades que registran al menos una persona trabajadora en su nómina y mantienen un contrato vigente con una ART"
+     }
+    ]
+   },
+   {
+    "titulo": "Qué cuentan las otras fichas",
+    "texto": "Las fichas de tamaño y sector y de aperturas y cierres cuentan empresas privadas que tienen al menos una persona en relación de dependencia. Los datos salen del Observatorio de Empleo y Dinámica Empresarial (OEDE), que usa las declaraciones mensuales que cada empresa presenta ante la seguridad social para pagar los aportes de su personal. La unidad es la empresa como unidad legal, identificada por su CUIT, y no cada local o sucursal. Quienes trabajan por su cuenta sin empleados no aparecen en este registro.",
     "fuentes": [
      {
       "nombre": "OEDE, estadísticas provinciales, nota metodológica",
@@ -648,7 +659,7 @@
    },
    {
     "titulo": "Empresas locales y empresas en varias provincias",
-    "texto": "Una empresa que tiene personal en varias provincias figura en cada una de ellas, por eso la suma de las provincias supera a la cantidad de empresas del país. La cifra destacada de la primera ficha es el total del país, que cuenta a cada empresa una sola vez. Para ese total y para estudiar aperturas y cierres, el Observatorio usa las empresas locales: cada empresa es local en la provincia donde declara la mayor parte de su empleo. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
+    "texto": "Una empresa puede tener personal en varias provincias. Para contarla una sola vez, el Observatorio la considera local en la provincia donde declara más empleo. La ficha de aperturas y cierres usa las empresas locales, y por eso sus provincias suman el total del país. La ficha por tamaño y por sector cuenta a cada empresa en todas las provincias donde tiene personal, y por eso suma más. La entrada y salida de las empresas no locales es más volátil y refleja menos el crecimiento del tejido productivo de cada región.",
     "fuentes": [
      {
       "nombre": "OEDE, estadísticas provinciales, nota metodológica",
@@ -663,6 +674,14 @@
    }
   ],
   "glosario": [
+   {
+    "termino": "Empleador",
+    "definicion": "Empresa o entidad con al menos una persona en su nómina y cobertura de riesgos del trabajo.",
+    "fuente": {
+     "nombre": "SRT, serie histórica de unidades productivas",
+     "url": "https://www.srt.gob.ar/estadisticas/cf_serie_historica_up.php"
+    }
+   },
    {
     "termino": "Empresa",
     "definicion": "Unidad legal independiente identificada por su CUIT. Puede tener varios locales o plantas.",
@@ -4529,6 +4548,22 @@
       "nombre": "Resolución INYM 147/2003",
       "url": "https://www.argentina.gob.ar/normativa/nacional/norma-91763/texto",
       "cita": "IMPLEMENTASE las Declaraciones Juradas Mensuales de Industrias Molineras, Fraccionadoras e Importadoras de Yerba Mate"
+     }
+    ]
+   },
+   {
+    "titulo": "Café: por qué se cuenta lo que entra al país",
+    "texto": "En la Argentina casi no se cultiva café, así que el consumo se calcula con el comercio exterior: lo que se importa menos lo que se exporta, con los datos del INDEC. Se suman el café verde, el tostado, el soluble y las preparaciones a base de café, en los kilos con que cada uno pasa por la aduana. No todos pesan lo mismo por taza: para compararlos, la Organización Internacional del Café los pasa a grano verde, multiplicando por 1,19 los kilos de café tostado y por 2,6 los de soluble.",
+    "fuentes": [
+     {
+      "nombre": "INDEC, sistema de consulta de comercio exterior de bienes",
+      "url": "https://comex.indec.gob.ar/",
+      "cita": null
+     },
+     {
+      "nombre": "Organización Internacional del Café, factores de conversión",
+      "url": "https://ico.org/documents/Key%20documents/kd-conversion-factors-e.pdf",
+      "cita": "multiply the net weight of roasted coffee by 1.19"
      }
     ]
    }

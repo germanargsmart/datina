@@ -21,6 +21,8 @@ const PAIS = "el gráfico y «Ver tabla» muestran cada provincia, y el valor de
 const TOTAL = "el gráfico y «Ver tabla» muestran cada provincia, y el total del país, que contesta la pregunta, va en el texto";
 // ficha -> motivo. Solo fichas cuya cifra destacada es, a propósito, un dato que no está escrito en la vista inicial
 const EXCEPCIONES = {
+  // la yerba (29 de diciembre de 2026)
+  "f-origen-cafe-yerba": "el gráfico y «Ver tabla» muestran la parte de cada departamento, y la de Misiones, que contesta la pregunta y sale de sumarlos, va en el texto",
   "f-envejecimiento": "el gráfico y «Ver tabla» muestran cada provincia en los dos años, y el valor del país, que contesta la pregunta, va en el texto",
   "f-pensiones-invalidez": "el mapa y «Ver tabla» muestran cada provincia, y el valor del país cada 1.000 habitantes, que contesta la pregunta, va en el texto",
   // la superficie protegida (24 de noviembre de 2026, decisión del autor)
@@ -47,7 +49,7 @@ const EXCEPCIONES = {
   "f-salario-real": "es la variación de los últimos doce meses del índice del gráfico: «Ver tabla» la da con dos decimales y signo",
   "f-escolarizacion": PAIS,
   "f-inversion-educativa": PAIS,
-  "f-empresas": "el gráfico muestra las empresas cada 1.000 habitantes de cada provincia y la tabla, la cantidad de cada una: el total del país va en el texto",
+  "f-empresas": "el gráfico muestra los empleadores cada 1.000 habitantes de cada provincia y la tabla, la cantidad en cada una: el total del país, que cuenta a cada uno una sola vez, va en la vista «Serie del país»",
   "f-hogares": "es el índice de la demanda eléctrica del gráfico en su último año menos 100",
   "f-electricidad-sectores": "el gráfico muestra la demanda por habitante de cada provincia, y la cifra, la parte de la electricidad del país que usan las industrias y los grandes comercios, que el texto explica",
   "f-meses": "compara dos barras del gráfico, enero y abril: es la diferencia entre las dos, en porcentaje",
@@ -91,6 +93,8 @@ const EXCEPCIONES = {
   "f-vacunas": "cuenta las barras del gráfico que quedan a la izquierda de la línea del 95%",
   // fuentes nuevas de la sección 10 (31 de octubre de 2026)
   "f-cobertura-suelo": PAIS,
+  // grandes empresas de cada provincia (29 de diciembre de 2026)
+  "f-grandes-empresas": "está a la vista en el botón del grupo, «Arcor (9)», que esta prueba no lee: el mapa muestra los nombres y «Ver tabla», cada establecimiento",
 };
 // D8 (28 de octubre de 2026): toda ficha lleva cifra destacada, salvo las de estas excepciones, que dice la regla de .claude/rules/visualizaciones.md.
 // La prueba falla si una ficha no tiene cifra y no está acá, o si una de acá tiene cifra

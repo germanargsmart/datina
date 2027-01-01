@@ -2,7 +2,7 @@
    Colores por tipo: organismo en azul hondo, archivo en celeste y ficha en el amarillo del sol, con su borde fuerte para pasar 3 a 1 sobre el
    blanco. Nunca el verde y el rojo de bueno y malo ni el violeta de la OCDE. La forma también dice el tipo (círculo, cuadrado y rombo). */
 .rx{--rx-fuente:var(--azul-hondo);--rx-fuente-borde:var(--azul-hondo);--rx-conjunto:var(--celeste);--rx-conjunto-borde:var(--celeste-fuerte);
-  --rx-indicador:var(--sol);--rx-indicador-borde:var(--sol-fuerte);--rx-linea:#7F91A6;--rx-alto:min(72vh,760px);padding-bottom:var(--ritmo)}
+  --rx-indicador:var(--sol);--rx-indicador-borde:var(--sol-fuerte);--rx-linea:#7F91A6;--rx-error-fondo:#FBE9EC;--rx-alto:min(72vh,760px);padding-bottom:var(--ritmo)}
 .rx-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rx-saltar{position:absolute;left:var(--e-4);top:-60px;z-index:50;padding:var(--e-2) var(--e-4);background:var(--bg);border:1px solid var(--azul);border-radius:var(--r-control)}
 .rx-saltar:focus{top:var(--e-4)}
@@ -55,7 +55,7 @@
 .rx-ayuda{margin:var(--e-3) 0 0;font-size:var(--t-2);color:var(--muted)}
 .rx-vacio{margin:var(--e-6) 0;padding:var(--e-4);background:var(--superficie-2);border-radius:var(--r-interno);font-size:var(--t-3)}
 .rx-grafo .rx-vacio{position:absolute;top:30%;left:50%;transform:translateX(-50%);width:min(90%,28em);text-align:center}
-.rx-leyenda{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-5);margin:var(--e-3) 0 0;padding:0;list-style:none;font-size:var(--t-2);color:var(--muted)}
+.rx-leyenda{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-4);margin:var(--e-3) 0 0;padding:0;list-style:none;font-size:var(--t-2);color:var(--muted)}
 .rx-leyenda li{display:inline-flex;align-items:center;gap:6px}
 .rx-leyenda svg{width:14px;height:14px}
 .rx-leyenda li:last-child svg{width:28px;height:10px}
@@ -73,7 +73,7 @@
 .rx-toque{fill:transparent}
 .rx-anillo{fill:none;stroke:var(--celeste-fuerte);stroke-width:2.5px;vector-effect:non-scaling-stroke;opacity:0}
 .rx-nodo.foco .rx-anillo{opacity:1}
-.rx-nodo text{font-family:var(--f);font-weight:500;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none;opacity:0;
+.rx-nodo text{font-family:var(--f);font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none;opacity:0;
   transition:opacity var(--dur-1) var(--ease-out)}
 .rx-nodo.fuente text,.rx-fichas-con-nombre .rx-nodo.indicador text,.rx-nodo.foco text,.rx-nodo.vecina text,.rx-nodo.elegido text,.rx-nodo.encontrado text,.rx-nodo:hover text,.rx-cerca .rx-nodo text{opacity:1}
 .rx-nodo.fuente text{font-weight:700}
@@ -98,7 +98,7 @@
 .rx-tabla td:nth-child(2) .enlace{font-weight:500}
 
 /* panel de detalle */
-.rx-panel{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:var(--e-5) var(--e-6) var(--e-6);background:var(--bg);
+.rx-panel{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:var(--e-6);background:var(--bg);
   border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta)}
 .rx-panel:focus{outline:none}
 .rx-panel:focus-visible{outline:2px solid var(--celeste-fuerte);outline-offset:3px}
@@ -110,7 +110,7 @@
 .rx-panel dl{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-1);margin:0 0 var(--e-4);font-size:var(--t-3)}
 .rx-panel dt{margin-top:var(--e-3);font:500 var(--t-1)/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .rx-panel dd{margin:0;line-height:var(--i-chico);overflow-wrap:anywhere}
-.rx-panel h3{margin:var(--e-5) 0 var(--e-2);font-size:var(--t-3);font-weight:600}
+.rx-panel h3{margin:var(--e-4) 0 var(--e-2);font-size:var(--t-3);font-weight:600}
 .rx-panel ul{margin:0;padding:0;list-style:none}
 .rx-panel li{padding:var(--e-2) 0;border-top:1px solid var(--line);font-size:var(--t-3)}
 .rx-panel li:first-child{border-top:0}
@@ -119,8 +119,8 @@
 .rx-ev{margin-top:var(--e-2);font-size:var(--t-2);color:var(--muted)}
 .rx-ev p{margin:0}
 .rx-nota{display:block;margin:var(--e-1) 0 0;font-size:var(--t-2);color:var(--muted)}
-.rx-error{max-width:var(--medida);margin:0 0 var(--e-6);padding:var(--e-3) var(--e-4);border-left:4px solid var(--rojo);background:#FBE9EC;border-radius:0 var(--r-interno) var(--r-interno) 0;font-size:var(--t-3)}
-.rx-acciones{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-5)}
+.rx-error{max-width:var(--medida);margin:0 0 var(--e-6);padding:var(--e-3) var(--e-4);border-left:4px solid var(--rojo);background:var(--rx-error-fondo);border-radius:0 var(--r-interno) var(--r-interno) 0;font-size:var(--t-3)}
+.rx-acciones{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-4)}
 .rx-acciones .boton{text-decoration:none}
 
 /* definiciones */

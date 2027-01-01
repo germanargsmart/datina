@@ -1,0 +1,281 @@
+# Lo que las notas y las fuentes de Elecciones por mesa citan en castellano dentro del inglés: títulos de libros, diarios y publicaciones, organismos,
+# personas y palabras entre comillas de un documento. La lista salió de un programa y se leyó entera el 30 de diciembre de 2026. scripts/prueba_ingles.py y
+# scripts/prueba_ingles_paginas.mjs los sacan antes de buscar castellano: si una nota nueva cita otro, se suma acá después de leerlo
+19 de Abril
+1930 (Taller de Impresiones Oficiales, 1930)
+AFIRMACIÓN P/ UNA REP. IGUALITARIA
+ALIANZA FRENTE P/LA VICTORIA
+Acuerdo Santacruceño
+Agustín Madueño
+Albariño - Carulla
+Aldo Argañaraz
+Alejandra Luzi, Las elecciones en la provincia de Buenos Aires (1910-1918) y la reforma de la ley electoral de 1913, Anuario del Instituto de Historia Argentina 7
+Anuario Estadístico de Córdoba
+Anuario Estadístico de Córdoba (1920)
+Anuario La Razón
+Archivo General de la Nación
+Armendáriz - Barreiro de Roulet (Unión Cívica Radical)
+Arrechea - de Haro
+Azucena del Valle Michel, Vidal Arnaldo Andrés Sulca
+Año 2007 (Elecciones Generales)
+Año 2011 (Elecciones Generales)
+Año 2015 (Elecciones Generales)
+Año 2015, Elecciones Generales
+Benjamín Villafañe
+Blanca, Azul y Blanca
+Boletín Electoral Elecciones 2003
+Boletín Electoral Elecciones 2007
+Boletín Electoral Elecciones 2011
+Boletín Electoral Elecciones 2015
+Boletín Electoral Elecciones 2019
+Boletín Oficial
+Boletín Oficial de Salta
+Catamarca - Gobernador y Vice - 24 de agosto de 2003
+Catamarca, Elecciones Catamarca 11 de marzo de 2007
+Catamarca, Escrutinio Definitivo Elecciones 2011
+Centro de Historia Política
+Centro de Historia Política de la Universidad Nacional de San Martín
+Comicios Provinciales - 26 de Abril de 2015
+Conc. Just. Nac. y Todo p/E.R
+Confirmación electoral de la voluntad justicialista del pueblo argentino (1952)
+Consulta de Escrutinios Definitivos
+Creo en Santa Fe
+Creo en Santa Fe, Ocho de Setiembre, Alianza Ucedeísta
+Cruzada de Bases
+Darío Cantón, Materiales para el estudio de la sociología política en la Argentina
+De la Rúa
+De la Rúa (Unión Cívica Radical)
+De la Sota
+De la Sota - Pregno
+De la Sota - Schiaretti (Unión por Córdoba)
+De la Vega - Villar (Unión Cívica Radical)
+Demócrata Progresista y Comunista
+Desarrollo y Libertad: Desarrollo y Unidad
+Diario de Sesiones
+Diario de Sesiones (1952)
+Dieron los cómputos definitivos en la elección de esta Provincia
+Dirección General de Estadística y Censos
+Dirección Provincial de Estadística y Censos
+Dirección de Estadística y Censos de Entre Ríos
+El Cambio Verdadero
+El Día
+El Día (Jujuy)
+El Día (La Plata)
+El Liberal
+El Litoral
+El Litoral (Corrientes)
+El Litoral (Santa Fe)
+El Litoral, El Orden
+El Orden
+El Orden (Santa Fe)
+El Provincial
+El Tribuno
+El voto liberado, Biblos, 2004
+Elecciones Catamarca 11 de marzo de 2007
+Elecciones Nacionales - 09 - Distrito Formosa
+Elecciones Nacionales 1983
+Elecciones Nacionales 1983: escrutinio definitivo
+Elecciones Nacionales 1987
+Elecciones Nacionales 1987: escrutinio definitivo
+Elecciones Nacionales 1991
+Elecciones Nacionales 1991: escrutinio definitivo
+Elecciones Nacionales 1995
+Elecciones Nacionales 1995: escrutinio definitivo
+Elecciones Nacionales 1999
+Elecciones Nacionales 1999: escrutinio definitivo
+Elecciones Nacionales y Provinciales de 1973
+Elecciones Nacionales: Presidenciales y Legislativas 1958. Elecciones Provinciales: Gobernadores y Legislativas 1958 (Archivo General de la Nación)
+Elecciones Nacionales: Presidenciales y Legislativas 1963. Elecciones Provinciales: Gobernadores y Legislativas 1963 (Archivo General de la Nación)
+Elecciones Nacionales: Presidenciales y Legislativas 1973. Elecciones Provinciales: Gobernadores y Legislativas 1973 (Archivo General de la Nación)
+Elecciones Provinciales - 29 de Agosto de 2021
+Elecciones Provinciales 1995: escrutinio definitivo
+Elecciones anteriores, JSON/Escrutinio/2015G/1/
+Elecciones anteriores, JSON/Escrutinio/2019G/1/
+Elecciones anteriores, JSON/Escrutinio/2023G/1/
+Elena Piñeiro
+Elena T. Piñeiro, Los radicales antipersonalistas. Historia de una disidencia. 1916-1943
+En Cambio Justo
+Entre Ríos
+Entre Ríos 1922
+Entre Ríos, Archivo digital de la historia política e institucional de Entre Ríos
+Escrutinio Definitivo 2003, Entre Ríos
+Escrutinio Definitivo 2007, Entre Ríos
+Escrutinio Definitivo Elecciones 2011
+Escrutinio definitivo del 30 de junio de 1996
+Escrutinios de Cargos Provinciales 1983 - 2003
+Evans - de la Torre
+FTE. AMPLIO DE LIBERACIÓN
+Fe y Unidad Provincial
+Federico Martínez de Hoz
+Filiberto Reula, Historia de Entre Ríos
+Finalizó el escrutinio en San Juan y La Rioja
+Frente Humanista y Verde
+Frente Juntos por la Ciudad
+Frente Justicialista de la Unidad: La Fuerza para Crecer
+Frente Más Buenos Aires
+Frente Nacional y Popular
+Frente Progresista Desarrollista y de los Jubilados
+Frente Renovador and UNA
+Fuerza Porteña
+Gabriel Alejandro López Pepa, Elecciones, candidatos y estrategias. Santiago del Estero 2008-2013 (SlideShare, 2015)
+Gabriel Vommaro, La política santiagueña en las postrimerías del juarismo
+Garramuño - Blanco
+Generación para un Encuentro Mayor
+Hipólito Yrigoyen. Pueblo y Gobierno. Intervención a Jujuy
+Historia de Entre Ríos
+Historia institucional de Mendoza
+Historia institucional de Mendoza (Google Books)
+Independents (Peña)
+Instituto de Estadística y Censos
+José Manuel de la Sota
+Juan José de Caminos (UCRP)
+Junta Electoral Provincial de Tucumán
+Junta Electoral de Corrientes
+Junta Electoral de la Provincia de Buenos Aires
+Junta Electoral de la Provincia de Corrientes
+Junta Electoral de la Provincia de Mendoza
+Junta Electoral de la Provincia del Neuquén
+Junta Electoral de la Provincia del Neuquén (Escrutinios de cargos provinciales 1983 - 2003)
+Juzgado Electoral de Tierra del Fuego
+Juzgado Electoral de la Provincia de Córdoba
+Juzgado Electoral y de Registro de Tierra del Fuego
+LA RIOJA.pdf
+La Corriente
+La Escondida
+La Gaceta
+La Opción Justicialista
+La Pampa
+La Prensa
+La Rioja
+La dinámica política en la provincia de Río Negro (Argentina) desde mediados del siglo XX
+Lab. de Salta
+Las Fuerzas Armadas restituyen el imperio de la soberanía popular
+Las juntas escrutadoras finalizaron sus tareas en Mendoza y Corrientes
+Ledesma de Zamora - Neder (Frente Cívico por Santiago)
+Los Angeles
+Lucini - de Uña
+MOV. IND. DE JUB. Y DESOCUPADOS
+MOV. SOC. DE LOS TRABAJADORES
+Manuel María de Iriondo
+María Silvia Fleitas, Democracia, ciudadanía y cuestión social en Jujuy (Argentina) en la década de 1920
+María del Mar Solís Carnicer, La cultura política en Corrientes. Partidos, elecciones y prácticas electorales (1909-1930)
+Memoria presentada a la Legislatura
+Memoria presentada al Congreso de la Nación 1921-1922
+Memoria presentada al Congreso de la Nación 1923-1924
+Memoria presentada al Congreso de la Nación 1924-1925
+Memoria presentada al Congreso de la Nación 1925-1926
+Memoria presentada al Congreso de la Nación 1926-1927
+Memoria presentada al Congreso de la Nación 1927-1928
+Memoria presentada al Congreso de la Nación 1940
+Mendoza (Ministerio de Gobierno, Trabajo y Justicia)
+Ministerio de Gobierno
+Miríada (Universidad del Salvador)
+Movimiento Evita, Tierra, Techo y Trabajo
+Movimiento de Recuperación de Jujuy
+Movimiento de Solidaridad y Unidad Popular
+Movimiento de Unidad Santacruceña
+Más Obras y Justicia para Jujuy
+Nace Una Esperanza
+Noemí Argañarás
+Norberto Folino, Barceló, Ruggierito y el populismo oligárquico (Ediciones de la Flor, 1983)
+Oscar E. Frávega, Historia de la Unión Cívica Radical de Córdoba, 1890-2000 (Brujas, 2006)
+PARTIDO IND. DEL CHUBUT (PICH)
+Paradelo - Madroñal (Unión Cívica Radical Intransigente)
+Participación y Lealtad Peronista
+Partido Bases y Principios del Chaco
+Partido Votos en Blanco de los Trabajadores
+Partido de la Generación Intermedia
+Por La Rioja
+Primero Jujuy, un Proyecto de Vida
+Procesos de reforma electoral en las provincias de Catamarca y Jujuy: 1983 - 1999
+Propuesta para el Cambio
+Rafael Núñez (Partido Demócrata)
+Registro de Electores Residentes en el Exterior
+Ricardo J. G. Harvey, Acerca de la elección del doctor Pedro Numa Soto
+Ricardo de Aparici
+Riera - del Río
+Rio de Janeiro
+Rodolfo Acuña (Partido Demócrata Nacional)
+Rugido de la Libertad
+SOCIALISTA AUT. DEL CHUBUT
+Salta de Pie
+Samuel Amaral, Perón presidente: las elecciones del 24 de febrero de 1946
+Santiago H. del Castillo (Unión Cívica Radical)
+Santiago del Estero
+Sapag - Del Vas (Movimiento Popular Neuquino)
+Sapag - Mendaña
+Se conoció el escrutinio definitivo
+Secretaría Electoral Nacional (Registro de Electores Jujuy)
+Secretaría Electoral Nacional (Registro de Electores Misiones)
+Secretaría Electoral Permanente del Chubut, Resultados Históricos
+Sergio A. Quintana Villacorta, Ley Sáenz Peña y reforma electoral provincial en clave oligárquica. Salta, 1912, Estudios Sociales 43 (2012)
+Silvia Marcela Espinosa, El Consejo Superior del Partido Peronista y las elecciones generales del año 1951 en la provincia de Salta, Revista Escuela de Historia
+Sistema de Participación Abierta Democrática (SiPAD)
+Subdirección de Cómputos
+Subdirección de Cómputos de la Provincia de Corrientes
+Sáenz Peña
+Tiempo de San Juan
+Tribunal Electoral Permanente de Formosa
+Tribunal Electoral Permanente de Formosa (Compilado de actas de adjudicación de cargos públicos 1957-2021)
+Tribunal Electoral Permanente de Formosa, Resultados Electorales 2015
+Tribunal Electoral Permanente de Formosa, Resultados Electorales 2019
+Tribunal Electoral Permanente de Formosa, Resultados Electorales 2023
+Tribunal Electoral Permanente de la Provincia de Jujuy
+Tribunal Electoral Provincial Ad Hoc de Córdoba
+Tribunal Electoral Provincial de Río Negro
+Tribunal Electoral Provincial de San Luis
+Tribunal Electoral de Entre Ríos
+Tribunal Electoral de La Pampa
+Tribunal Electoral de Salta
+Tribunal Electoral de la Provincia de Jujuy
+Tribunal Electoral de la Provincia de La Pampa
+Tribunal Electoral de la Provincia de La Rioja
+Tribunal Electoral de la Provincia de Misiones
+Tribunal Electoral de la Provincia de Río Negro
+Tribunal Electoral de la Provincia de Salta
+Tribunal Electoral de la Provincia de Santa Fe
+Tribunal Electoral de la Provincia de Santiago del Estero
+Tribunal Electoral de la Provincia de Santiago del Estero, Resultados Electorales Provinciales 2017
+Tribunal Electoral de la Provincia del Chaco
+Tribunal Electoral del Chaco
+Tribunal Superior de Justicia
+U.CE.DE
+U.Ce.De
+UCR Formoseña
+UCR de La Rioja
+UCR de Tucumán
+Universidad Católica de Santiago del Estero
+Universidad Nacional de Cuyo (2006)
+Universidad Nacional de Salta
+Universidad Nacional de San Martín
+Universidad Nacional de San Martín, Centro de Historia Política, Materiales sobre procesos electorales bonaerenses (1912-1943)
+Universidad Pablo de Olavide (2007)
+Universidad de San Martín
+Universidad de Sevilla
+Unión Cívica Radical (Y)
+Unión Cívica Radical de Salta
+Unión Cívica Radical del Pueblo
+Unión del Pueblo Argentino
+Urtubey - Isa (Fte. Justicialista Renovador para la Victoria)
+Uñac (Frente Todos)
+Villafañe - Navea
+Virginia Mellado, Civitistas, populares, radicales y lencinistas: partidos y competencia electoral en Mendoza (1912-1918), Estudios Sociales 43 (2012)
+Votos en Blanco de Río Negro
+Zink, Orden institucional y construcción de ciudadanía en La Pampa (1946-1966)
+compensación de diferencias de actas
+consulta provisoria de totales
+de facto
+elecciones.gov.ar, Formosa_19_de_octubre_2003.pdf
+elecciones.gov.ar, Formosa_28_Oct_07.pdf
+elecciones.gov.ar, resultados_nacionales_2011_formosa.pdf
+elecciones.gov.ar/estadistica/archivos/2001/Corrientes2001.pdf
+elecciones.gov.ar/estadistica/archivos/2003/Entre_Rios/EntreRios23-11-03.pdf
+elecciones.gov.ar/estadistica/archivos/2007_NO_SIMULTANEAS/EntreRios_18 Mar_07.pdf
+elecciones2011
+elecciones2021.corrientes.gob.ar/escrutinio
+ley de lemas
+mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1987.pdf
+mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1991.pdf
+mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1995.pdf
+mininterior.gov.ar/asuntos_politicos_y_alectorales/dine/infogral/RESULTADOS%20HISTORICOS/1999.pdf
+transcriptos según Acta General

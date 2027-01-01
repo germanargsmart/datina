@@ -61,6 +61,9 @@ e = lambda t: html.escape(str(t), quote=True)
 texto = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
 plantilla = (RAIZ / "scripts" / "plantilla.html").read_text(encoding="utf-8")
+# el libro de la Constitución (31 de diciembre de 2026): lo que dice cada versión, escrito en el HTML
+import constitucion_sitio  # noqa: E402
+plantilla = constitucion_sitio.marcado(plantilla)
 # Consultas con IA (25 de octubre de 2026, pedido del autor, docs/ia/CONSULTAS.md): la página, su índice y su código van solo con
 # "consulta_ia": true en datos/manual/sitio.json. Apagadas, la sección de la plantilla (entre <!--IA--> y <!--/IA-->) no llega a ninguna
 # página, no va en los menús y se borra lo que haya quedado en sitio/ de un armado anterior
@@ -243,7 +246,7 @@ FRECUENCIA = {
     # Economía y precios
     "f-inflacion": "mes", "f-inflacion-rubros": "mes", "f-mayoristas": "mes", "f-socios-que": "anio", "f-valor-kilo": "anio", "f-canastas": "mes", "f-salario-minimo": "mes", "f-crianza": "mes", "f-salario-real": "mes", "f-emae": "mes", "f-sectores-empleo": "trimestre", "f-industria": "mes", "f-socios": "mes", "f-socios-hist": "anio", "f-supermercados": "mes", "f-bcra": "mes", "f-expectativas": "mes", "f-confianza-consumidor": "mes",
     # Empresas y oportunidades
-    "f-empresas": "anio", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio",
+    "f-empresas": "mes", "f-empresas-tamano": "anio", "f-dinamica-empresas": "anio", "f-sociedades": "anio", "f-grandes-empresas": "semestre", "f-empresas-lideres": "mes",
     # Pobreza y hogares
     "f-pobreza": "semestre", "f-pobreza-ninez": "semestre", "f-ingresos-aglomerados": "trimestre", "f-censo": "censo", "f-internet": "trimestre", "f-telefonia": "trimestre", "f-tv-paga": "trimestre",
     # Salud
@@ -295,7 +298,7 @@ FRECUENCIA = {
     # la Antártida: datos fijos, a pedido del autor (fuera de la descarga del día 5). Sin aviso de atraso, porque nada los actualiza solo
     "f-ant-mapa": "a_mano", "f-ant-bases": "a_mano", "f-ant-paises": "a_mano", "f-ant-reclamos": "a_mano", "f-ant-tratado": "a_mano", "f-ant-zonas": "a_mano",
     "f-ant-temperatura": "a_mano", "f-ant-hielo": "a_mano", "f-ant-turismo": "a_mano", "f-ant-presupuesto": "a_mano",
-    "f-nombres": "anio", "f-precio-consumo": "anio", "f-carne": "mes", "f-vino": "mes", "f-yerba": "mes", "f-glaciares": "inventario", "f-clima": "anio",
+    "f-nombres": "anio", "f-precio-consumo": "anio", "f-carne": "mes", "f-vino": "mes", "f-yerba": "anio", "f-origen-cafe-yerba": "anio", "f-yerba-exportacion": "anio", "f-yerba-paises": "anio", "f-glaciares": "inventario", "f-clima": "anio",
 }
 # Frescura (plan de mejora, T3, 27 de octubre de 2026, aprobado por el autor): si el último período de una ficha está más atrasado
 # que el doble de su frecuencia frente a la última actualización de los datos, el pie lo dice después de la frecuencia
@@ -304,6 +307,7 @@ FRECUENCIA = {
 # dice hasta cuándo llega el dato
 DEMORA_HABITUAL = {
     "f-empleo": 2,                 # el SIPA por provincia llegaba a junio de 2026 (4 meses)
+    "f-empresas": 2,               # la SRT llegaba a septiembre de 2026 el 27 de diciembre (3 meses, y 4 al empezar el mes que sigue)
     "f-ingresos-aglomerados": 1,   # la EPH llegaba al primer trimestre de 2026 (7 meses)
     "f-permisos": 1,               # los permisos de edificación llegaban a julio de 2026 (3 meses)
     "f-empleo-construccion": 1,    # el empleo registrado por rama llegaba al primer trimestre de 2026 (7 meses)
@@ -878,10 +882,10 @@ DIFERIDAS = ["antartida_instalaciones", "antartida_bases", "antartida_paises", "
              # D2, segunda parte (4 de noviembre de 2026): más tablas que solo usa su ficha o el perfil de una provincia. nombres_top y censos_provincias no
              # pueden pasar: el texto de un artículo o una parte del perfil las leen apenas carga la página
              "puestos_provincias", "reservas_bcra", "riesgo_pais", "voto_legisladores_y_provincia", "dengue_provincias", "inflacion_personal",
-             "empresas_tamano_sector", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
+             "empresas_tamano_sector", "empleadores_pais", "bcra_variables_lista", "congreso_composicion", "justicia_provincias", "ingresos_aglomerados",
              "mortalidad_infantil_causas", "divorcios_matrimonios", "divorcios_provincias", "divorcios_jurisdicciones", "divorcios_duracion", "estado_conyugal_serie", "estado_conyugal_aglomerados",
              "hijos_padres_separados", "vial_red", "vial_historia", "vial_rutas", "vial_provincias", "trenes_vias", "trenes_vias_provincias", "trenes_pasajeros", "trenes_cargas",
-             "trenes_operadores", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
+             "trenes_operadores", "grandes_empresas", "empresas_lideres", "deuda_provincias", "informalidad_aglomerados", "informalidad_grupos", "empleo_puestos", "empleo_registrado_modalidad", "cobertura_tipo_provincias",
              "empleo_mujeres_departamentos", "empleo_mujeres_provincias", "empleo_mujeres_edad",
              "maddison_argentina", "maddison_paises", "maddison_crisis", "maddison_periodos", "maddison_fuentes",
              # el capítulo "De qué se muere" de Salud (7 de diciembre de 2026): solo las usan sus fichas
@@ -992,6 +996,12 @@ import relaciones  # noqa: E402
 # sitio/datos/ que salen de sitio/datos/mesas/, para el Catálogo, el MCP y la API de datos. Solo lo oficial: ver elecciones_oficiales.py
 import elecciones_oficiales  # noqa: E402
 _eo = elecciones_oficiales.escribir()
+# las efemérides del zócalo de la portada y el libro de la Constitución (31 de diciembre de 2026): docs/roadmap/EFEMERIDES.md y CONSTITUCION.md
+import efemerides_sitio  # noqa: E402
+import constitucion_sitio  # noqa: E402
+with open(RAIZ / "datos" / "manual" / "gobiernos" / "gobiernos.csv", encoding="utf-8", newline="") as _f:
+    print(f"Efemérides: {efemerides_sitio.escribir({x['id'] for x in csv.DictReader(_f)})}")
+print(f"Constitución: {constitucion_sitio.escribir()} versiones")
 print("Elecciones oficiales por jurisdicción: " + ", ".join(f"{t.removeprefix('elecciones_oficiales_')} {n}" for t, n in _eo.items()) + " filas")
 # Catálogo de datos (11 de octubre de 2026, propuesta aprobada por el autor): la lista de tablas con sus filtros la arma scripts/catalogo.py.
 # Si una tabla publicada no tiene dónde se usa o una evidencia de datos/manual/catalogo.json no está en el código, el sitio no se arma.
@@ -1263,11 +1273,24 @@ print(rutas_sitio.armar_cosecha(SITIO / "datos" / "rutas_cosecha.csv", SITIO / "
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_importaciones.csv", SITIO / "datos" / "rutas_imp.json", RESUMEN["externo"]["rutas_imp"]["anio"], "imp"))
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_servicios.csv", SITIO / "datos" / "rutas_ser.json", RESUMEN["externo"]["rutas_ser"]["anio"], "ser"))
 EN_CATALOGO = sorted(re.findall(r'<li class="cat-item" id="cat-(\w+)"', _catalogo))
-for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SIN_RELACIONES*/[]": sorted(relaciones.EXCLUIDAS),
+for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SIN_RELACIONES*/[]": sorted(relaciones.SIN_MOSTRAR),
                      "/*EN_CATALOGO*/[]": EN_CATALOGO, "/*RELIEVE*/{}": RELIEVE_V}.items():
     assert marca in js, marca
     js = js.replace(marca, json.dumps(valor, ensure_ascii=False))
 (SITIO / "datina.css").write_text(css, encoding="utf-8", newline="\n")
+# la portada, opción B (28 de diciembre de 2026): sus estilos y las pestañas de los temas, que pide solo la portada (pagina(), abajo)
+CSS_PORTADA = (RAIZ / "scripts" / "portada-b.css").read_text(encoding="utf-8")
+JS_PORTADA = achicar_js.achicar((RAIZ / "scripts" / "portada-b.js").read_text(encoding="utf-8"))
+(SITIO / "portada-b.css").write_text(CSS_PORTADA, encoding="utf-8", newline="\n")
+# el libro de la Constitución, que pide solo Instituciones políticas (pagina(), abajo)
+CSS_CONSTITUCION = (RAIZ / "scripts" / "constitucion.css").read_text(encoding="utf-8")
+(SITIO / "constitucion.css").write_text(CSS_CONSTITUCION, encoding="utf-8", newline="\n")
+(SITIO / "portada-b.js").write_text(JS_PORTADA, encoding="utf-8", newline="\n")
+# los menús de la barra, "Menú B" (29 de diciembre de 2026): sus estilos y el cambio de ficha, que pide toda página con la barra (pagina(), abajo)
+CSS_MENU = (RAIZ / "scripts" / "menu-b.css").read_text(encoding="utf-8")
+JS_MENU = achicar_js.achicar((RAIZ / "scripts" / "menu-b.js").read_text(encoding="utf-8"))
+(SITIO / "menu-b.css").write_text(CSS_MENU, encoding="utf-8", newline="\n")
+(SITIO / "menu-b.js").write_text(JS_MENU, encoding="utf-8", newline="\n")
 # D2 (4 de noviembre de 2026): lo que se publica va sin comentarios ni sangría. Las comprobaciones de abajo siguen leyendo `js`, el código entero
 JS_SITIO = achicar_js.achicar(js)
 (SITIO / "datina.js").write_text(JS_SITIO, encoding="utf-8", newline="\n")
@@ -1282,7 +1305,7 @@ JS_SITIO = achicar_js.achicar(js)
 # Los artículos (séptimo paso, 25 de noviembre de 2026) los piden solo sus páginas (a-coparticipacion.html...): la parte se llama "articulos",
 # pero la página Artículos no la pide (sus tarjetas y sus respuestas, y lo que se ve de los artículos en las demás páginas, los escribe el
 # armado: DATINA_ARMADO_ARTICULOS en la parte, que corre scripts/texto_en_html.mjs)
-PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS]}
+PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS], "efemerides": ["inicio"], "constitucion": ["politica"]}
 PARTES_V = {}
 (SITIO / "partes").mkdir(exist_ok=True)
 for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
@@ -1691,44 +1714,12 @@ _ART_MENU = next(i for b in ("pais", "provincias") for i, *_ in _ARTS_JS if _ART
 # barra al vidrio con capítulos del 28 de noviembre: cada grupo en su caja, con un ícono en un cuadrado celeste y su nombre en azul, sus
 # páginas en renglones con › a la derecha (la de la página actual marcada: lo hace datina.js con aria-current), una tarjeta a la derecha con
 # datos de verdad y una fila de accesos abajo. Los capítulos de cada tema quedan en su página y en el menú del celular, que no cambia.
-# Desde el 1 de diciembre de 2026 (maqueta combinada, elegida por el autor después de una prueba de usabilidad con dos lotes): el aspecto de
-# la maqueta con el estilo de su imagen (íconos de dos tonos, el cuadrado con relieve, una tarjeta distinta en cada menú y el botón redondeado)
-# con los renglones y todos los destinos de los menús en cajas. Los íconos son dibujos propios de dos tonos: la línea en azul hondo, un
-# relleno celeste (ic-r), a veces un detalle en el amarillo del sol (ic-s) o en blanco (ic-b). Nada de mapas de la Argentina ni estrellas
-# (pedidos del autor: "parece demasiado IA")
-LINEA = {
-    "personas": '<circle class="ic-r" cx="9" cy="8" r="3.5"/><path class="ic-r" d="M3 20a6 6 0 0 1 12 0z"/><path d="M15.5 4.7a3.3 3.3 0 0 1 0 6.6"/><path d="M17.5 14.3a5.6 5.6 0 0 1 3.5 5.7"/>',
-    "economia": '<rect class="ic-r" x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3 12.5h18"/><rect class="ic-s" x="10.5" y="11" width="3" height="3" rx=".8"/>',
-    "estado": '<path d="M12 3.5v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.5 6"/><path d="M5 7l2.5 6"/><path class="ic-r" d="M2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6"/><path d="M19 7l2.5 6"/><path class="ic-r" d="M16.5 13a2.5 2.5 0 0 0 5 0z"/><circle class="ic-s" cx="12" cy="4" r="1.3"/>',
-    "cultura": '<path class="ic-r" d="M7 3.5h3.5l3 6.2h-3.5z"/><path class="ic-r" d="M17 3.5h-3.5l-1.2 2.5 1.75 3.7z"/><circle class="ic-r" cx="12" cy="15" r="5.5"/><circle class="ic-s" cx="12" cy="15" r="2.3"/>',
-    "territorio": '<circle class="ic-s" cx="17" cy="6.5" r="2.5"/><path class="ic-r" d="M2.5 19.5l6-10 4 6.5 2.5-3.5 6.5 7z"/><path d="M6.5 13l2 1.2 1.6-1.4"/>',
-    "barras": '<path d="M3.5 20.5h17"/><rect class="ic-r" x="5" y="12" width="3.5" height="6.5" rx="1"/><rect class="ic-r" x="10.25" y="7.5" width="3.5" height="11" rx="1"/><rect class="ic-s" x="15.5" y="4" width="3.5" height="14.5" rx="1"/>',
-    "capas": '<path class="ic-r" d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="M3.5 12.2l8.5 4.6 8.5-4.6"/><path d="M3.5 16.2l8.5 4.6 8.5-4.6"/>',
-    "tabla": '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path class="ic-r" d="M5.5 4h13a2 2 0 0 1 2 2v3h-17V6a2 2 0 0 1 2-2z"/><path d="M3.5 14.5h17"/><path d="M9.5 9v11"/>',
-    "podio": '<path d="M2.5 20.5h19"/><rect class="ic-r" x="4" y="13" width="5" height="7.5" rx=".8"/><rect class="ic-s" x="9.5" y="8" width="5" height="12.5" rx=".8"/><rect class="ic-r" x="15" y="15" width="5" height="5.5" rx=".8"/>',
-    "diario": '<rect class="ic-r" x="3" y="4" width="14" height="16" rx="1.5"/><path d="M17 8h3.5v10a2 2 0 0 1-2 2H17"/><path d="M6.5 8h7"/><path d="M6.5 11.5h7"/><path d="M6.5 15h4"/>',
-    "matraz": '<path class="ic-r" d="M7.4 14.5h9.2l2.4 3.8a1.5 1.5 0 0 1-1.3 2.2H6.3A1.5 1.5 0 0 1 5 18.3z"/><path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.5L5 18.3a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2L13.5 9V3.5"/><circle class="ic-s" cx="10.5" cy="17.3" r="1"/>',
-    "escribir": '<rect class="ic-r" x="3.5" y="3.5" width="13" height="17" rx="2"/><path d="M7 8h6"/><path d="M7 11.5h6"/><path d="M7 15h2.5"/><path class="ic-b" d="M13.5 19.5l7-7-2-2-7 7-.5 2.5z"/>',
-    "mapa": '<path class="ic-r" d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5l-5.5 2.5-6-2.5-5.5 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/><circle class="ic-s" cx="12" cy="10" r="1.6"/>',
-    "encuesta": '<rect class="ic-r" x="4.5" y="4.5" width="15" height="16" rx="2"/><rect class="ic-b" x="8.5" y="2.8" width="7" height="3.4" rx="1"/><path d="M8 11l1.3 1.3L11.5 10"/><path d="M13.5 11.3h3"/><path d="M8 16l1.3 1.3L11.5 15"/><path d="M13.5 16.3h3"/>',
-    "urna": '<path class="ic-r" d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z"/><rect class="ic-b" x="8" y="3.5" width="8" height="9.5" rx="1"/><path d="M10 6.5h4"/><path d="M10 9h2.5"/><path d="M4 13h16"/>',
-    "barco": '<path class="ic-r" d="M3 14h18l-2.5 5h-13z"/><path d="M6.5 14V10h11v4"/><path class="ic-s" d="M10 10V6.5h4V10"/><path d="M2.5 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
-    "mudanza": '<path class="ic-r" d="M2.5 13l4.5-4 4.5 4v7.5h-9z"/><path d="M13 16l3.75-3.25L20.5 16v4.5H13z"/><path d="M8 5.5c3.5-2 8-1.5 10.5 2.5"/><path d="M18.8 4.5v3.8H15"/>',
-    "dialogo": '<path class="ic-r" d="M3.5 5h11A1.5 1.5 0 0 1 16 6.5v6a1.5 1.5 0 0 1-1.5 1.5H8.5L5 17v-3H3.5A1.5 1.5 0 0 1 2 12.5v-6A1.5 1.5 0 0 1 3.5 5z"/><path d="M18.5 9h2A1.5 1.5 0 0 1 22 10.5v6a1.5 1.5 0 0 1-1.5 1.5H20v3l-3.5-3h-4"/>',
-    "torta": '<circle cx="12" cy="12" r="8.5"/><path class="ic-r" d="M12 3.5a8.5 8.5 0 0 1 8.1 11.1L12 12z"/><path class="ic-s" d="M20.1 14.6a8.5 8.5 0 0 1-6 5.7L12 12z"/>',
-    "puntos": '<path d="M3.5 3.5v17h17"/><path d="M6.5 17.5L19.5 6" stroke-dasharray="1.5 2.3"/><circle class="ic-r" cx="8" cy="14.5" r="1.6"/><circle class="ic-r" cx="11.5" cy="13" r="1.6"/><circle class="ic-r" cx="12.5" cy="9" r="1.6"/><circle class="ic-s" cx="17" cy="8" r="1.6"/><circle class="ic-r" cx="16" cy="13.5" r="1.6"/>',
-    "mosaico": '<rect class="ic-r" x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect class="ic-s" x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
-    # las cinco regiones, con algo propio de cada una (pedido del autor: "dibujá otro ícono", en lugar del mapa con la región pintada)
-    "molino": '<path d="M2.5 21.5h19"/><path d="M8 21.5l2.6-11"/><path d="M14 21.5l-2.6-11"/><path d="M9 17.5h4"/><path d="M9.8 14h2.4"/><circle class="ic-r" cx="11" cy="7.5" r="5"/><path d="M11 2.5v10"/><path d="M6 7.5h10"/><path d="M7.5 4l7 7"/><path d="M14.5 4l-7 7"/><circle class="ic-b" cx="11" cy="7.5" r="1.3"/><path class="ic-s" d="M16 6.4h4l1-1.9v6l-1-1.9h-4z"/>',
-    "cardon": '<path d="M3 21h18"/><circle class="ic-s" cx="19" cy="4.5" r="1.7"/><rect class="ic-r" x="10.25" y="3.5" width="3.5" height="17.5" rx="1.75"/><path class="ic-r" d="M10.25 15H7.5a2.25 2.25 0 0 1-2.25-2.25v-3.5a1.25 1.25 0 0 1 2.5 0v3.25h2.5z"/><path class="ic-r" d="M13.75 12h2.5V7.75a1.25 1.25 0 0 1 2.5 0v3.75A2.75 2.75 0 0 1 16 14.25h-2.25z"/>',
-    "cataratas": '<path class="ic-r" d="M2.5 21.5V11h8.5v10.5"/><path class="ic-b" d="M2.5 6.5h8.5c2.6 0 4 1.8 4 4.5v8h-4v-8H2.5z"/><path d="M13 12.5v4.5"/><path d="M11 21.5c1.3-1 2.7-1 4 0s2.7 1 4 0 1.8-.7 2.5-.3"/><path d="M17.5 15.5h.01"/><path d="M19.5 17.5h.01"/><path d="M18 12.5h.01"/><circle class="ic-s" cx="19" cy="5" r="1.7"/>',
-    "uvas": '<path d="M12 7V3.5"/><path class="ic-s" d="M12 5.2c1.4-1.9 4.3-2.4 6-1.6-1 2-3.9 3-6 1.6z"/><circle class="ic-r" cx="8.2" cy="9.3" r="2.1"/><circle class="ic-r" cx="12" cy="9.3" r="2.1"/><circle class="ic-r" cx="15.8" cy="9.3" r="2.1"/><circle class="ic-r" cx="10.1" cy="12.9" r="2.1"/><circle class="ic-r" cx="13.9" cy="12.9" r="2.1"/><circle class="ic-r" cx="12" cy="16.5" r="2.1"/>',
-    "fitzroy": '<path class="ic-r" d="M2.5 19.5l5-8 2 2 3.5-9.5 3 6.5 2-2 3.5 11z"/><path class="ic-b" d="M11.4 8.8L13 4l1.9 4.2-1.6-.7z"/><path d="M2 21.5h20"/>',
-}
-linea_svg = lambda n: f'<svg class="mx-li" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{LINEA[n]}</svg>'
-_MX_CHEV = '<svg class="mx-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>'
-_MX_IR = '<svg class="mx-ir-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
-_MX_LUPA = '<svg class="mx-ir-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>'
+# Los cuatro menús de la barra, "Menú B" (29 de diciembre de 2026, diseño del autor, docs/roadmap/NAVEGACION.md): una lista de enlaces a la izquierda
+# y, a la derecha, una ficha blanca que muestra el enlace que se apoya con el mouse o se enfoca con el teclado. Reemplaza a los menús en cajas del 30 de
+# noviembre y del 1 de diciembre de 2026. El estilo está en scripts/menu-b.css y el cambio de ficha en scripts/menu-b.js: los pide toda página con la
+# barra (pagina(), abajo). Abrir, cerrar y el filtro de provincias siguen en datina.js, que busca .prov-filtro.mx-filtro, #mc-prov-cajas, a[data-cod],
+# .mx-tarj, .mx-tarj-t, .mx-pill y .prov-vacio: no cambiar esos nombres. El menú del celular ("mp") no cambia
+_MN_LUPA = '<svg class="mx-ir-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>'
 
 
 def _r1(v):
@@ -1741,217 +1732,269 @@ def _pct1(v):
     return re.sub(r",0$", "", _r1(v)) + "%"
 
 
-def _mx_caja(pre, clave, nombre, icono, renglones, href=None):
-    """Una caja de un menú en cajas: el ícono, el nombre del grupo y sus renglones (enlaces con › a la derecha). El nombre es un enlace, en azul y
-    con una flecha, cuando hay adónde ir (los grupos de Temas, a su lugar en la portada, el Laboratorio y Artículos), y si no, un rótulo en tinta
-    (en la prueba de usabilidad del 1 de diciembre de 2026, un nombre que parecía enlace y no lo era confundía)"""
-    t = (f'<a class="mx-gt-a" href="{href}">{e(nombre)}{_MX_IR}</a>' if href else e(nombre))
-    return (f'<div class="mx-caja" role="group" aria-labelledby="{pre}-{clave}"><span class="mx-cuad">{icono}</span><div class="mx-cuerpo">'
-            f'<p class="mx-gt{"" if href else " mx-gt-rot"}" id="{pre}-{clave}">{t}</p><ul class="mx-lista">{renglones}</ul></div></div>')
-
-
-def _mx_renglon(p, nombre=None):
-    return f'<li><a href="{url_menu(p)}">{e(nombre or nombre_menu(p))}{_MX_CHEV}</a></li>'
-
-
-def _mx_pie(items):
-    """La fila de abajo: un acceso por columna, con su ícono, su nombre y una línea que dice qué hay. El primero lleva la clase del pie de
-    Temas de antes (mp-pie), que buscan las pruebas"""
-    return ('<div class="mp-pie">' + "".join(f'<a class="mx-acc" href="{u}"><span class="mx-cuad">{linea_svg(i)}</span><span class="mx-acc-txt">'
-                                                   f'<span class="mx-acc-t">{e(t)}</span><span class="mx-acc-d">{e(d)}</span></span></a>' for u, i, t, d in items)
-            + "</div>")
-
-
-# el botón de las tarjetas: el secundario del sitio, redondeado y sin mayúsculas (boton mx-pill, maqueta combinada del 1 de diciembre de 2026)
-_mx_boton = lambda t: f'<span class="boton mx-pill">{e(t)}{_MX_IR}</span>'
-
-
-def _mx_rutas():
-    """La tarjeta de Rutas comerciales: el mapa del mundo con los recorridos y la parte de los cuatro destinos principales, del último año"""
-    partes = "".join(f'<span>{e(n)} <b>{_pct1(v)}</b></span>' for _, n, v in MUNDO_PARTES)
-    return (f'<a class="mx-tarj" href="{url_menu("rutas")}"><img class="mx-mundo" src="img/menu-mundo.svg?v={V_MUNDO}" width="280" height="170" alt="" '
-            f'loading="lazy" decoding="async"><span class="mx-tarj-t">{e(nombre_menu("rutas"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("rutas"))}</span>'
-            f'<span class="mx-partes"><span class="mx-partes-t">De lo exportado en {MUNDO_ANIO}:</span>{partes}</span>{_mx_boton("Ver el mapa")}</a>')
-
-
 _SEC_PREG = lambda p: next(s[7] or s[2] for s in SECCIONES if s[0] == p)
 
 
-def _temas_cajas(pre):
-    cajas = "".join(_mx_caja(pre, g, n, linea_svg(g), "".join(_mx_renglon(p) for it in items for p in _paginas_item(it)), f"./#tg-{g}")
-                    for g, n, items in GRUPOS)
-    pie = _mx_pie([*[(url_menu(p), "barras", nombre_menu(p), "La cifra clave de cada ficha, tema por tema") for p in TEMAS_EXTRA],
-                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS),
-                   (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   (url_menu("indice"), "podio", nombre_menu("indice"), _preg_pagina("indice"))])
-    return f'<div class="mx mx-temas">{cajas}{_mx_rutas()}</div>{pie}'
+def _mn_fila(href, nombre, sub="", ico="", cls="", ficha="", **datos):
+    """Una fila de la lista: el ícono, el nombre y, si tiene, su pregunta. menu-b.js lee de ella lo que muestra la ficha: data-ficha es el id de una ficha
+    ya armada y, sin ella, la genérica se arma con el ícono, data-etq (la etiqueta), el nombre, la segunda línea (o data-txt) y data-ver (el botón)"""
+    atr = (f' data-ficha="{ficha}"' if ficha else "") + "".join(f' data-{k.replace("_", "-")}="{e(v)}"' for k, v in datos.items() if v)
+    return (f'<li><a class="mn-item{cls}" href="{href}"{atr}>{ico}<span class="mn-item__txt"><b>{e(nombre)}</b>'
+            f'{f"<span>{e(sub)}</span>" if sub else ""}</span></a></li>')
 
 
-def _preg_o(p):
-    """La pregunta de entrada de una página o, si no tiene (las herramientas), la de su sección en el índice"""
-    try:
-        return _preg_pagina(p)
-    except AssertionError:
-        return _SEC_PREG(p)
+def _mn_ul(filas, rotulo="", ident=""):
+    """Las filas de un grupo, con su rótulo arriba si lo tiene"""
+    if not rotulo:
+        return f'<ul>{"".join(filas)}</ul>'
+    return f'<p class="mn-rot" id="mn-r-{ident}">{e(rotulo)}</p><ul aria-labelledby="mn-r-{ident}">{"".join(filas)}</ul>'
 
 
-def _mx_renglon2(p, linea, ico=None):
-    """Un renglón de dos líneas: el nombre y la pregunta de su página (Historias y Herramientas). En Herramientas, con el ícono de cada una"""
-    i = f'<span class="mx-mini">{linea_svg(ico)}</span>' if ico else ""
-    return (f'<li><a class="mx-dos" href="{url_menu(p)}">{i}<span class="mx-dos-t"><span class="mx-dos-n">{e(nombre_menu(p))}</span>'
-            f'<span class="mx-dos-d">{e(linea)}</span></span>{_MX_CHEV}</a></li>')
+def _mn_panel(clase, titulo, lista, lado, botones=(), pie=""):
+    """Las tres franjas de un panel: el título con sus botones, la lista con la columna de la ficha y el pie. El título es un <p>, para no sumar un
+    encabezado a cada página"""
+    acc = "".join(f'<a class="mn-boton{"" if k else " mn-boton--primario"}" href="{u}">{e(t)}</a>' for k, (u, t) in enumerate(botones))
+    return (f'<div class="mn {clase}"><div class="mn-cab"><p class="mn-tit">{e(titulo)}</p>{f"""<div class="mn-acc">{acc}</div>""" if acc else ""}</div>'
+            f'<div class="mn-cuerpo">{lista}{lado}</div>{pie}</div>')
 
 
-# Provincias: las 24 jurisdicciones por región estadística del INDEC, con CABA junto a la pampeana (la región Gran Buenos Aires del INDEC parte
-# la provincia de Buenos Aires en dos), aprobadas por el autor el 30 de noviembre de 2026. Cada región con su ícono. A la derecha, desde el 1 de
-# diciembre de 2026, un buscador en lugar del mapa: las banderas ya están en los renglones. datina.js apaga las que no coinciden con lo escrito
-# y, si queda una, la tarjeta lleva a su página (sin JavaScript, el campo no se ve y la tarjeta lleva a la página de provincia)
-REGIONES = [("pampeana", "CABA y región pampeana", ["02", "06", "14", "30", "42", "82"], "molino"),
-            ("noroeste", "Noroeste", ["10", "38", "46", "66", "86", "90"], "cardon"),
-            ("noreste", "Noreste", ["22", "18", "34", "54"], "cataratas"), ("cuyo", "Cuyo", ["50", "70", "74"], "uvas"),
-            ("patagonia", "Patagonia", ["26", "58", "62", "78", "94"], "fitzroy")]
-assert sorted(c for _, _, cs, _ in REGIONES for c in cs) == sorted(c for c in NOMBRE_PROV if c != "00"), "las regiones no tienen las 24 jurisdicciones"
+_mn_cols = lambda cols: f'<div class="mn-lista mn-lista--{len(cols)}">' + "".join(f'<div class="mn-col">{c}</div>' for c in cols) + "</div>"
+# la ficha genérica, vacía: la rellena menu-b.js con lo que trae la fila
+_MN_MOLDE = ('<a class="mn-ficha mn-ficha--molde" href="#"><span class="mn-ficha__ico" aria-hidden="true"></span><span class="mn-etq"></span>'
+             '<span class="mn-ficha__tit"></span><span class="mn-ficha__txt"></span><span class="mn-boton mn-boton--primario"></span></a>')
 
 
-def _provincias_cajas(pre):
-    fila = lambda c: (f'<li><a class="con-bandera" href="{PAG_PROV[c]}" data-cod="{c}"><span class="mx-ban"><img class="bandera" src="datos/banderas/{c}.png" alt="" '
-                      f'width="24" height="16" loading="lazy" decoding="async">{e(NOMBRE_PROV[c])}</span>{_MX_CHEV}</a></li>')
-    cajas = "".join(_mx_caja(pre, f"r-{k}", n, linea_svg(ico), "".join(fila(c) for c in cs)) for k, n, cs, ico in REGIONES)
-    items = next(x[4] for x in MENUS if x[0] == "provincias")
-    comparar = _mx_caja(pre, "comparar", "Para comparar las provincias", linea_svg("podio"), "".join(_mx_renglon(p) for p in items))
+def _mn_lado(nombre, fichas, ver="", suelto=False):
+    return (f'<aside class="mn-lado{" mn-lado--suelto" if suelto else ""}" aria-label="{e(nombre)}"{f""" data-ver="{e(ver)}" """.rstrip() if ver else ""}>'
+            f'{fichas}</aside>')
+
+
+def _mn_ficha(ident, href, adentro, inicial=False, extra=""):
+    return f'<a class="mn-ficha{" es-actual" if inicial else ""}" id="mn-f-{ident}" href="{href}"{" data-inicial" if inicial else ""}{extra}>{adentro}</a>'
+
+
+def _mn_dato(etq, fecha, preg, cifra, ctx, pie, clase=""):
+    """El interior de una ficha de dato: el mismo marcado que el de las fichas de la portada (pb-dato). ctx y pie ya vienen como HTML"""
+    return (f'<span class="pb-dato__meta"><span class="pb-etq pb-etq--azul">{e(etq)}</span><span class="pb-etq pb-etq--gris">{e(fecha)}</span></span>'
+            f'<p class="pb-dato__preg">{e(preg)}</p><span class="pb-dato__cifra">{cifra}</span><p class="pb-dato__ctx">{ctx}</p>'
+            f'<span class="pb-pie{clase}">{pie}</span>')
+
+
+_mn_pie_tit = lambda t: f'<span class="pb-pie__tit"><span>{e(t)}</span></span>'
+
+
+def _mn_serie(v, tope):
+    """Una línea por año (pares de año y valor), sin textos: los años y el último valor van debajo, en pb-pie__ext"""
+    W, H = 240, 84
+    (x0, _), (x1, ult) = v[0], v[-1]
+    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
+    Y = lambda p: H - 4 - p / tope * (H - 12)
+    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
+    return (f'<svg class="mn-serie" viewBox="0 6 240 76" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
+            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/></svg>')
+
+
+# Datos destacados: fijos, que se pasan a mano (pedido del autor del 6 de noviembre de 2026, que además pidió uno de la Antártida). Son los cuatro que
+# eligió el 23 de octubre de 2026 (esperanza de vida, salarios, homicidios y petróleo) y cinco más, y desde el 10 de noviembre de 2026 (pedido del autor:
+# cuatro por vista y doce en total) la desocupación, los cargos de juez federal sin titular y la nafta. En la computadora se ven de a cuatro y cada tanda
+# lleva los cuatro grupos. La cifra es la cifra destacada de la ficha (CLAVE en datina.js), que se calcula en el navegador: el constructor escribe el
+# grupo, la pregunta y el enlace, y deja reservado el lugar de la cifra para que la portada no salte. Nunca una ficha de suicidio ni de muertes violentas
+DESTACADOS = [("personas", "f-nacimientos"), ("economia", "f-salarios"), ("estado", "f-homicidios"), ("territorio", "f-petroleo"),
+              ("personas", "f-esperanza"), ("economia", "f-inflacion"), ("estado", "f-sin-condena"), ("territorio", "f-ant-bases"),
+              ("personas", "f-pobreza"), ("economia", "f-desocupacion"), ("estado", "f-jueces-federales"), ("territorio", "f-combustibles")]
+assert len(DESTACADOS) % 4 == 0 and all(len({g for g, _ in DESTACADOS[i:i + 4]}) == 4 for i in range(0, len(DESTACADOS), 4)), \
+    "datos destacados: cada tanda de cuatro tiene que llevar los cuatro grupos"
+# Temas: los 15 temas en tres columnas, en el orden de la portada. La ficha de cada tema es el primer dato destacado de la portada que sea de ese tema o,
+# si no hay, de uno de sus subtemas (Energía: Petróleo y gas). Un tema sin dato muestra la ficha genérica. Las fichas van vacías: texto_en_html.mjs copia
+# adentro las de la portada, ya escritas, en todas las páginas (data-mn-dato), así el menú y la portada dicen siempre lo mismo. Los subtemas, en el pie
+MN_TEMAS_INICIAL = "f-inflacion"  # la ficha que se ve al abrir
+
+
+def _mn_dato_de(subs):
+    return next((i for s in subs for _, i in DESTACADOS if UBIC[i] == s), None)
+
+
+def _mn_temas():
+    filas, fichas, subtemas = [], [], []
+    for _, grupo, items in GRUPOS:
+        for it in items:
+            nom, subs = it if isinstance(it, tuple) else (None, [it])
+            s = next(x for x in SECCIONES if x[0] == subs[0])
+            nombre = s[1] if nom and nom != s[1] else nom or s[1]  # el mismo de la portada (_tema_portada)
+            dato = _mn_dato_de(subs)
+            clave = dato and dato.removeprefix("f-")
+            filas.append(_mn_fila(url_menu(subs[0]), nombre, s[7] or s[2], icono_svg(SEC_ICONO[subs[0]]), ficha=dato and f"mn-f-{clave}", etq=grupo))
+            if dato:
+                fichas.append(_mn_ficha(clave, f"{url_pagina(UBIC[dato])}#{dato}", "", dato == MN_TEMAS_INICIAL, f' data-mn-dato="{dato}"'))
+            subtemas += subs[1:]
+    assert sum("data-inicial" in f for f in fichas) == 1, f"menú Temas: {MN_TEMAS_INICIAL} no es la ficha de ningún tema"
+    alto = math.ceil(len(filas) / 3)
+    pie = ('<p class="mn-pie">También: ' + ", ".join(f'<a href="{url_menu(p)}">{e(nombre_menu(p))}</a>' for p in subtemas) + "</p>")
+    return _mn_panel("mn-temas", "¿Qué querés saber?", _mn_cols([_mn_ul(filas[i:i + alto]) for i in range(0, len(filas), alto)]),
+                     _mn_lado("Dato destacado", "".join(fichas) + _MN_MOLDE, "Ver el tema"),
+                     [*[(url_menu(p), nombre_menu(p)) for p in TEMAS_EXTRA], ("./#secciones", "Todos los temas")], pie)
+
+
+# Provincias: las 24 en orden alfabético, en una sola lista que fluye por columnas. Cada una lleva su región estadística del INDEC, con CABA junto a la
+# pampeana (la región Gran Buenos Aires del INDEC parte la provincia de Buenos Aires en dos), aprobadas por el autor el 30 de noviembre de 2026. Una sola
+# ficha, con el buscador adentro: datina.js apaga las que no coinciden con lo escrito y, si queda una, el botón lleva a su página (sin JavaScript, el campo
+# no se ve y el botón lleva a la página de provincia)
+REGIONES = [("CABA y región pampeana", ["02", "06", "14", "30", "42", "82"]), ("Noroeste", ["10", "38", "46", "66", "86", "90"]),
+            ("Noreste", ["22", "18", "34", "54"]), ("Cuyo", ["50", "70", "74"]), ("Patagonia", ["26", "58", "62", "78", "94"])]
+_REGION_DE = {c: n for n, cs in REGIONES for c in cs}
+assert sorted(c for _, cs in REGIONES for c in cs) == sorted(c for c in NOMBRE_PROV if c != "00"), "las regiones no tienen las 24 jurisdicciones"
+
+
+def _mn_provincias():
+    bandera = lambda c: f'<img class="bandera" src="datos/banderas/{c}.png" alt="" width="24" height="16" loading="lazy" decoding="async">'
+    filas = [_mn_fila(PAG_PROV[c], NOMBRE_PROV[c], ico=bandera(c), cls=" mn-item--prov", cod=c, etq=_REGION_DE[c]) for c in _PROVS]
     ir = url_menu("provincia")
-    tarjeta = (f'<div class="mx-tarj mx-tarj-busca"><p class="mx-rot">Las 24 jurisdicciones</p>'
-               f'<div class="prov-filtro mx-filtro" hidden><label class="solo-lector" for="{pre}-prov-q">Buscar provincia</label>{_MX_LUPA}'
-               f'<input type="search" id="{pre}-prov-q" placeholder="Buscar provincia" autocomplete="off" spellcheck="false" aria-controls="{pre}-prov-cajas">'
-               f'<p class="prov-vacio solo-lector" role="status"></p></div>'
-               f'<p class="mx-tarj-t">Cada provincia frente al país</p>'
-               f'<p class="mx-tarj-d">Sus datos, su puesto entre las 24 y cómo cambió.</p>'
-               f'<a class="boton mx-pill" href="{ir}" data-ir="{ir}">Ver la provincia{_MX_IR}</a></div>')
-    pie = _mx_pie([(url_menu("mesas"), "urna", nombre_menu("mesas"), _SEC_PREG("mesas")),
-                   (url_menu("migracion-interna"), "mudanza", nombre_menu("migracion-interna"), _SEC_PREG("migracion-interna")),
-                   (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS)])
-    return f'<div class="mx mx-prov" id="{pre}-prov-cajas">{cajas}{comparar}{tarjeta}</div>{pie}'
+    ficha = ('<div class="mn-ficha es-actual mx-tarj" data-inicial><img class="mn-ficha__band" alt="" width="45" height="30" hidden><span class="mn-etq" hidden></span>'
+             '<p class="mn-ficha__tit mx-tarj-t">Cada provincia frente al país</p><p class="mn-ficha__txt">Sus datos, su puesto entre las 24 y cómo cambió.</p>'
+             f'<div class="prov-filtro mx-filtro" hidden><label class="solo-lector" for="mc-prov-q">Buscar provincia</label>{_MN_LUPA}'
+             '<input type="search" id="mc-prov-q" placeholder="Buscar provincia" autocomplete="off" spellcheck="false" aria-controls="mc-prov-cajas">'
+             '<p class="prov-vacio solo-lector" role="status"></p></div>'
+             f'<a class="mn-boton mn-boton--primario mx-pill" href="{ir}" data-ir="{ir}">Ver la provincia</a></div>')
+    items = [p for p in next(x[4] for x in MENUS if x[0] == "provincias") if p != "provincia"]
+    return _mn_panel("mn-provincias", "Las 24 jurisdicciones", f'<div class="mn-lista mn-lista--flujo" id="mc-prov-cajas">{_mn_ul(filas)}</div>',
+                     _mn_lado("Buscar provincia", ficha), [(url_menu(p), nombre_menu(p)) for p in items])
 
 
-# Historias: las partes de Historias con datos, el Laboratorio con sus piezas (la de la Corte Suprema, con página propia, como li.sub debajo
-# del Laboratorio), ocho artículos en dos columnas y, a la derecha, el último artículo (1 de diciembre de 2026, decisión del autor: "siempre el
-# más nuevo"): su pregunta, un gráfico chico de su tabla y su respuesta, que escribe en cada página scripts/texto_en_html.mjs (span.art-resp, la
-# misma de la lista de Artículos; en la edición en inglés va vacía). El más nuevo es el primero de la lista de artículos (ART_SERIE de
-# scripts/partes/articulos.js), que tiene que ser también el primero de la plantilla. Cada artículo que pueda quedar primero declara su gráfico
-# en MINI_ART: "provincias" (las 24 de mayor a menor, con la línea del país) o, desde el 1 de diciembre de 2026, "serie" (una línea por año,
-# como la de V-Dem en Herramientas), sacado de su tabla en sitio/datos/. El gráfico tiene que medir
-# lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
+# Historias: las partes de Historias con datos y las piezas del Laboratorio (la de la Corte Suprema, con página propia) en una columna, y ocho artículos en
+# la otra. La ficha que se ve al abrir es el último artículo (1 de diciembre de 2026, decisión del autor: "siempre el más nuevo"): su pregunta, su
+# respuesta y un gráfico chico de su tabla. La respuesta de cada artículo, la misma de la lista de Artículos, la escribe en cada página
+# scripts/texto_en_html.mjs (data-mn-art), en castellano y en inglés. El más nuevo es el primero de la lista de
+# artículos (ART_SERIE de scripts/partes/articulos.js), que tiene que ser también el primero de la plantilla. Cada artículo que pueda quedar primero
+# declara su gráfico en MINI_ART: "provincias" (la más baja, la más alta y el país) o "serie" (una línea por año, como la de V-Dem en Herramientas), sacado
+# de su tabla en sitio/datos/. El gráfico tiene que medir lo mismo que la respuesta del artículo. Si el primero no tiene gráfico, el armado frena
 _TITULO_CORTE = texto(re.search(r'<article class="lab-pieza[^"]*" id="l-corte-lab".*?<h2[^>]*>(.*?)</h2>', base, re.S).group(1))
+# Desde el 31 de diciembre de 2026 también lo usan las Historias de la portada, que muestran los dos artículos más nuevos: el primero en grande y el otro en la
+# lista, con su gráfico chico y "corto", su dato en una frase (con su forma en inglés en _FORMAS de scripts/ingles_listas.py). En una "serie", "ref" es el
+# valor de la línea punteada con su rótulo, "anios", los años del eje además del primero y el último, y "notas", lo escrito sobre el gráfico: el año, la
+# cifra, a qué período corresponde y dónde va ("abajo" de la línea, con su punto y su guía, o al "fin", arriba del último punto)
+_MAD_PER, _MAD_FIN = RESUMEN["maddison"]["per"], RESUMEN["maddison"]["periodo_final"]
+_pct0 = lambda v: f"{decimal.Decimal(str(v)).quantize(decimal.Decimal('1'), decimal.ROUND_HALF_UP)}%"
 MINI_ART = {
     "a-paises-ricos": {"tipo": "serie", "tabla": "maddison_argentina", "x": "anio", "valor": "argentina_frente_europa_occidental", "desde": 1875,
-                       "rotulo": lambda: f"PBI por habitante de la Argentina como % del de Europa occidental, 1875 a {RESUMEN['maddison']['ultimo']}"},
+                       "rotulo": lambda: "PBI por habitante de la Argentina, como % del de Europa occidental",
+                       "ref": (100, "Igual que Europa occidental"), "anios": [1950, 1990],
+                       "notas": lambda: [(1912, _pct0(_MAD_PER["1911-1913"]["eu"]), "en 1911-1913", "abajo"),
+                                         (RESUMEN["maddison"]["ultimo"], _pct0(_MAD_PER[_MAD_FIN]["eu"]), f"en {_MAD_FIN}", "fin")],
+                       "corto": lambda: (f"Del {_pct0(_MAD_PER['1911-1913']['eu'])} del PBI por habitante de Europa occidental en 1911-1913 "
+                                         f"al {_pct0(_MAD_PER[_MAD_FIN]['eu'])} en {_MAD_FIN}")},
     "a-empleo-mujeres": {"tipo": "provincias", "tabla": "empleo_mujeres_provincias", "valor": "pct_mujeres",
-                         "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %"},
+                         "rotulo": lambda: f"Mujeres de 25 a 54 años con empleo en {RESUMEN['empleo_mujeres']['anio']}, por provincia, en %",
+                         "corto": lambda: (lambda b, a: (f"Con empleo, del {_pct1(b[1])} en {b[0]} al {_pct1(a[1])} en {a[0]} "
+                                                         f"(25 a 54 años, {RESUMEN['empleo_mujeres']['anio']})"))(
+                             RESUMEN["empleo_mujeres"]["prov_bajas"][0], RESUMEN["empleo_mujeres"]["prov_top"][0])},
 }
 _ART_NUEVO = _ARTS_JS[0][0]
 assert NOTAS[0][0] == _ART_NUEVO, (f"el artículo más nuevo es el primero de la lista de scripts/partes/articulos.js ({_ART_NUEVO}) y tiene que ser "
                                    f"también el primero de la plantilla ({NOTAS[0][0]})")
-assert _ART_NUEVO in MINI_ART, (f"el artículo más nuevo ({_ART_NUEVO}) va en la tarjeta del menú Historias y necesita su gráfico en MINI_ART "
+assert _ART_NUEVO in MINI_ART, (f"el artículo más nuevo ({_ART_NUEVO}) va en la ficha del menú Historias y necesita su gráfico en MINI_ART "
                                 "(03_construir_sitio.py): qué tabla y qué columna, que midan lo mismo que su respuesta")
 
 
-def _mx_mini_provincias(m):
-    """Las 24 jurisdicciones de mayor a menor como puntos, con la más alta y la más baja nombradas y la línea del país (la fila "00" de la tabla)"""
+def _mini_provincias(m):
+    """El valor del país (la fila "00" de la tabla) y los de las 24 jurisdicciones, de la más baja a la más alta: pares de código y valor"""
     with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
-    pais = next(float(r[m["valor"]]) for r in filas if r["codigo_indec"] == "00")
-    v = sorted(((r["codigo_indec"], float(r[m["valor"]])) for r in filas if r["codigo_indec"] != "00"), key=lambda x: -x[1])
-    assert len(v) == 24, f"{m['tabla']}: la tarjeta del menú Historias necesita las 24 jurisdicciones"
-    W, H = 240, 124
-    lo, hi = math.floor((v[-1][1] - 5) / 5) * 5, math.ceil((v[0][1] + 4) / 5) * 5
-    X = lambda i: 6 + i * (W - 12) / 23
-    Y = lambda p: H - (p - lo) / (hi - lo) * H
-    puntos = "".join(f'<circle{" class=" + chr(34) + "ext" + chr(34) if i in (0, 23) else ""} cx="{X(i):.1f}" cy="{Y(p):.1f}" r="{4.5 if i in (0, 23) else 3.5}"/>'
-                     for i, (_, p) in enumerate(v))
-    nom = lambda c: e(NOMBRE_PROV[c])
-    return (f'<svg class="mx-graf" viewBox="0 0 {W} {H + 6}" aria-hidden="true" focusable="false">'
-            f'<path class="pais" d="M0,{Y(pais):.1f}H{W}"/><text class="p" x="{W}" y="{Y(pais) - 5:.1f}" text-anchor="end">País <tspan class="val">{_pct1(pais)}</tspan></text>{puntos}'
-            f'<text x="{X(0) + 9:.1f}" y="{Y(v[0][1]) + 4:.1f}">{nom(v[0][0])} <tspan class="val">{_pct1(v[0][1])}</tspan></text>'
-            f'<text x="{X(23) - 9:.1f}" y="{Y(v[23][1]) + 4:.1f}" text-anchor="end">{nom(v[23][0])} <tspan class="val">{_pct1(v[23][1])}</tspan></text></svg>')
+        v = {r["codigo_indec"]: float(r[m["valor"]]) for r in csv.DictReader(f)}
+    pais = v.pop("00")
+    assert len(v) == 24, f"{m['tabla']}: el gráfico del artículo más nuevo necesita las 24 jurisdicciones"
+    return pais, sorted(v.items(), key=lambda x: x[1])
 
 
-def _mx_mini_serie(m):
-    """Una línea por año desde m["desde"], con el primer y el último año abajo, como la de V-Dem. Sin el último valor escrito: la respuesta del
-    artículo, justo debajo, da las cifras (en el de los países ricos, promedios de tres años, que no son el punto del último año)"""
+def _mini_serie(m):
+    """Los pares de año y valor desde m["desde"], sin huecos"""
     with open(SITIO / "datos" / f"{m['tabla']}.csv", encoding="utf-8", newline="") as f:
         v = [(int(r[m["x"]]), float(r[m["valor"]])) for r in csv.DictReader(f) if r[m["valor"]] and int(r[m["x"]]) >= m["desde"]]
-    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: la tarjeta del menú Historias necesita {m['valor']} de todos los años"
-    W, H = 240, 84
-    (x0, _), (x1, ult) = v[0], v[-1]
-    tope = max(p for _, p in v)
-    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
-    Y = lambda p: H - 4 - p / tope * (H - 12)
-    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
-    return (f'<svg class="mx-graf mx-serie" viewBox="0 0 {W} {H + 16}" aria-hidden="true" focusable="false">'
-            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
-            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/><text x="4" y="{H + 12}">{x0}</text><text x="{W - 4}" y="{H + 12}" text-anchor="end">{x1}</text></svg>')
+    assert len(v) > 100 and all(b[0] - a[0] == 1 for a, b in zip(v, v[1:])), f"{m['tabla']}: el gráfico del artículo más nuevo necesita {m['valor']} de todos los años"
+    return v
 
 
-def _mx_ultimo():
+def _mn_art_provincias(m):
+    """La jurisdicción más baja, la más alta y el país (la fila "00" de la tabla) en una línea, como el rango de los datos destacados de la portada"""
+    pais, orden = _mini_provincias(m)
+    (c0, bajo), *_, (c1, alto) = orden
+    ext = "".join(f"<span>{e(NOMBRE_PROV[c])} <b>{_pct1(x)}</b></span>" for c, x in [(c0, bajo), (c1, alto)])
+    return (f'<span class="pb-rango" style="--p:{(pais - bajo) / (alto - bajo) * 100:.1f}%"><span class="pb-rango__prom">País <b>{_pct1(pais)}</b></span>'
+            f'<span class="pb-rango__eje"></span><i class="pb-rango__min"></i><i class="pb-rango__med"></i><i class="pb-rango__max"></i></span>'
+            f'<span class="pb-pie__ext">{ext}</span>')
+
+
+def _mn_art_serie(m):
+    """Una línea por año desde m["desde"], con el primer y el último año debajo. Sin el último valor escrito: la respuesta del artículo, justo arriba, da
+    las cifras (en el de los países ricos, promedios de tres años, que no son el punto del último año)"""
+    v = _mini_serie(m)
+    return _mn_serie(v, max(p for _, p in v)) + f'<span class="pb-pie__ext"><span>{v[0][0]}</span><span>{v[-1][0]}</span></span>'
+
+
+def _mn_ultimo():
     m = MINI_ART[_ART_NUEVO]
-    graf = {"provincias": _mx_mini_provincias, "serie": _mx_mini_serie}[m["tipo"]](m)
-    return (f'<a class="mx-tarj mx-tarj-art" href="{url_pagina(_ART_NUEVO)}"><span class="mx-rot">El último artículo</span>'
-            f'<span class="mx-tarj-t">{e(_NOTA_DE[_ART_NUEVO][2])}</span>{graf}<span class="mx-eje">{e(m["rotulo"]())}</span>'
-            f'<span class="art-resp" data-art="{_ART_NUEVO}"></span>{_mx_boton("Leer el artículo")}</a>')
+    graf = {"provincias": _mn_art_provincias, "serie": _mn_art_serie}[m["tipo"]](m)
+    return _mn_ficha("ultimo", url_pagina(_ART_NUEVO),
+                     f'<span class="mn-etq">El último artículo</span><span class="mn-ficha__tit">{e(_NOTA_DE[_ART_NUEVO][2])}</span>'
+                     f'<span class="mn-ficha__txt" data-mn-art="{_ART_NUEVO}"></span><span class="pb-pie">{_mn_pie_tit(m["rotulo"]())}{graf}</span>', True)
 
 
-def _historias_cajas(pre):
-    items = next(x[4] for x in MENUS if x[0] == "historias")
-    # cada parte con la pregunta de su página debajo, como en Herramientas (1 de diciembre de 2026, pedido del autor: el menú "quedó feo",
-    # con tres renglones cortos al lado de las tres piezas largas del Laboratorio). Las dos cajas de arriba quedan del mismo alto
-    partes = _mx_caja(pre, "h-partes", "Historias con datos", linea_svg("diario"),
-                      "".join(_mx_renglon2(p, _preg_pagina(p)) for p in items if p != "corte-suprema"))
-    lab = _mx_caja(pre, "h-lab", nombre_menu("laboratorio"), linea_svg("matraz"),
-                   f'<li class="sub"><a href="{url_menu("corte-suprema")}" class="mx-largo">{e(_TITULO_CORTE)}{_MX_CHEV}</a></li>'
-                   + "".join(f'<li><a class="mx-largo" href="{url_menu("laboratorio")}#{i}">{e(t)}{_MX_CHEV}</a></li>' for i, t in LAB_PIEZAS_IDX),
-                   url_menu("laboratorio"))
-    arts = [i for i, *_ in _ARTS_JS]
-    lista = _mx_caja(pre, "h-arts", nombre_menu("articulos"), linea_svg("escribir"),
-                     "".join(f'<li><a class="mx-largo" href="{url_pagina(i)}">{e(_NOTA_DE[i][2])}{_MX_CHEV}</a></li>' for i in arts[:8]), url_menu("articulos"))
-    pie = _mx_pie([(url_menu("cruces"), "puntos", nombre_menu("cruces"), _SEC_PREG("cruces")),
-                   (url_menu("salud-democratica"), "dialogo", nombre_menu("salud-democratica"), _SEC_PREG("salud-democratica")),
-                   (url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   ("./#secciones", "capas", "Todos los temas", TODOS_LOS_GRUPOS)])
-    return f'<div class="mx mx-hist">{partes}{lab}{lista}{_mx_ultimo()}</div>{pie}'
+# el ícono de cada pieza del Laboratorio, el de la página de su tema. Una pieza nueva sin el suyo lleva el del Laboratorio
+MN_LAB_ICONO = {"l-pozos": "petroleo", "l-cruces": "cruces"}
 
 
-# Herramientas: dos cajas de tres herramientas, cada una con su ícono y la pregunta de su página, y abajo el Catálogo y las herramientas de las
-# provincias. A la derecha, desde el 1 de diciembre de 2026, la línea de la democracia electoral de V-Dem desde 1810 (Salud democrática) en
-# lugar del mapa de la Argentina, de salud_democratica_vdem.csv
-def _mx_vdem():
+def _mn_historias():
+    items, titulo = next((x[4], x[2]) for x in MENUS if x[0] == "historias")
+    lab, arts = nombre_menu("laboratorio"), nombre_menu("articulos")
+    partes = [_mn_fila(url_menu(p), nombre_menu(p), _preg_pagina(p), icono_svg(SEC_ICONO[p]), etq=titulo, ver="Ver la sección") for p in items if p != "corte-suprema"]
+    piezas = [("corte-suprema", url_menu("corte-suprema"), _TITULO_CORTE)] + [(i, f'{url_menu("laboratorio")}#{i}', t) for i, t in LAB_PIEZAS_IDX]
+    piezas = [_mn_fila(u, t, ico=icono_svg(SEC_ICONO[MN_LAB_ICONO.get(i, i if i in SEC_ICONO else "laboratorio")]), cls=" mn-item--largo", etq=lab,
+                       ver="Ver el gráfico") for i, u, t in piezas]
+    notas = [_mn_fila(url_pagina(i), _NOTA_DE[i][2], ico=icono_svg(_NOTA_DE[i][0]), cls=" mn-item--largo",
+                      **({"ficha": "mn-f-ultimo"} if i == _ART_NUEVO else {"etq": arts, "mn_art": i})) for i, *_ in _ARTS_JS[:8]]
+    return _mn_panel("mn-historias", titulo, _mn_cols([_mn_ul(partes) + _mn_ul(piezas, lab, "lab"), _mn_ul(notas, arts, "art")]),
+                     _mn_lado("Destacado", _mn_ultimo() + _MN_MOLDE, "Leer el artículo", True))
+
+
+# Herramientas: tres grupos, cada herramienta con su ícono y la pregunta de su página. "Datos" es nuevo (29 de diciembre de 2026) y suma Consultas con IA,
+# que desde la etapa 6 del plan de mejora no estaba en ningún menú (decisión del autor: vuelve solo a este, no al del celular). La ficha que se ve al
+# abrir es la línea de la democracia electoral de V-Dem desde 1810 (Salud democrática), y Rutas comerciales tiene la suya, con sus cuatro destinos
+MN_HERRAMIENTAS = [[("mapas", "Mapas", ["mesas", "rutas", "migracion-interna"]), ("datos", "Datos", ["consulta-ia"] * CONSULTA_IA + ["catalogo"])],
+                   [("enc", "Encuestas y cruces", ["salud-democratica", "mapa-de-creencias", "cruces"])]]
+assert sorted(p for col in MN_HERRAMIENTAS for _, _, ps in col for p in ps) == sorted(
+    [*next(x[4] for x in MENUS if x[0] == "herramientas"), *[p for p, m in FUERA_DE_MENU.items() if m == "herramientas"]]), \
+    "el menú Herramientas (MN_HERRAMIENTAS) no tiene las mismas páginas que MENUS y FUERA_DE_MENU"
+
+
+def _mn_democracia():
+    p = "salud-democratica"
     with open(SITIO / "datos" / "salud_democratica_vdem.csv", encoding="utf-8", newline="") as f:
         v = [(int(r["anio"]), float(r["valor"])) for r in csv.DictReader(f) if r["variable"] == "v2x_polyarchy"]
     assert len(v) > 100, "salud_democratica_vdem.csv: falta la serie de v2x_polyarchy"
-    W, H = 240, 84
-    (x0, _), (x1, ult) = v[0], v[-1]
-    X = lambda a: (a - x0) / (x1 - x0) * (W - 8) + 4
-    Y = lambda p: H - 4 - p * (H - 12)
-    d = "".join(f'{"L" if i else "M"}{X(a):.1f},{Y(p):.1f}' for i, (a, p) in enumerate(v))
-    val = str(decimal.Decimal(str(ult)).quantize(decimal.Decimal("0.01"), decimal.ROUND_HALF_UP)).replace(".", ",")
-    return (f'<svg class="mx-graf mx-serie" viewBox="0 0 {W} {H + 16}" aria-hidden="true" focusable="false">'
-            f'<path class="area" d="{d}L{X(x1):.1f},{H - 4}L{X(x0):.1f},{H - 4}Z"/><path class="eje" d="M4,{H - 4}H{W - 4}"/><path class="lin" d="{d}"/>'
-            f'<circle class="ext" cx="{X(x1):.1f}" cy="{Y(ult):.1f}" r="3.5"/><text x="4" y="{H + 12}">{x0}</text><text x="{W - 4}" y="{H + 12}" text-anchor="end">{x1}</text>'
-            f'<text class="val" x="{X(x1) - 10:.1f}" y="{Y(ult) + 16:.1f}" text-anchor="end">{val}</text></svg>')
+    anio, val = v[-1][0], str(decimal.Decimal(str(v[-1][1])).quantize(decimal.Decimal("0.01"), decimal.ROUND_HALF_UP)).replace(".", ",")
+    pie = (_mn_pie_tit("Índice de democracia electoral") + _mn_serie(v, 1)
+           + f'<span class="pb-pie__ext"><span>{v[0][0]}</span><span>{anio} <b>{val}</b></span></span>')
+    return _mn_ficha("democracia", url_menu(p), _mn_dato(nombre_menu(p), str(anio), _SEC_PREG(p), val,
+                                                         f"es el índice de democracia electoral de V-Dem para la Argentina en {anio}, en una escala de 0 a 1", pie), True)
 
 
-def _herramientas_cajas(pre):
-    mapas = _mx_caja(pre, "t-mapas", "Mapas", linea_svg("mapa"),
-                     "".join(_mx_renglon2(p, _SEC_PREG(p), i) for p, i in [("mesas", "urna"), ("rutas", "barco"), ("migracion-interna", "mudanza")]))
-    opinion = _mx_caja(pre, "t-opinion", "Encuestas y cruces", linea_svg("encuesta"),
-                       "".join(_mx_renglon2(p, _SEC_PREG(p), i) for p, i in [("salud-democratica", "dialogo"), ("mapa-de-creencias", "torta"), ("cruces", "puntos")]))
-    tarjeta = (f'<a class="mx-tarj mx-tarj-dem" href="{url_menu("salud-democratica")}"><span class="mx-rot">Índice de democracia electoral de V‑Dem, de 0 a 1</span>'
-               f'{_mx_vdem()}<span class="mx-tarj-t">{e(nombre_menu("salud-democratica"))}</span><span class="mx-tarj-d">{e(_SEC_PREG("salud-democratica"))}</span>'
-               f'{_mx_boton("Ver la herramienta")}</a>')
-    pie = _mx_pie([(url_menu("catalogo"), "tabla", nombre_menu("catalogo"), _SEC_PREG("catalogo")),
-                   (url_menu("indice"), "podio", nombre_menu("indice"), _preg_pagina("indice")),
-                   (url_menu("departamentos"), "mosaico", nombre_menu("departamentos"), _preg_o("departamentos"))])
-    return f'<div class="mx mx-herr">{mapas}{opinion}{tarjeta}</div>{pie}'
+def _mn_rutas():
+    """La parte de los cuatro destinos principales de lo exportado, del último año (los mismos datos que tenía la tarjeta del menú Temas)"""
+    tope = max(v for *_, v in MUNDO_PARTES)
+    barras = "".join(f'<span class="pb-barra{"" if k else " pb-barra--mayor"}" style="--v:{v / tope * 100:.1f}%"><span class="pb-barra__txt"><span>{e(n)}</span>'
+                     f'<b>{_pct1(v)}</b></span><span class="pb-barra__pista"><span class="pb-barra__valor"></span></span></span>' for k, (_, n, v) in enumerate(MUNDO_PARTES))
+    _, pais, parte = MUNDO_PARTES[0]
+    # el país, en su propia etiqueta: así pasa al inglés por su nombre (scripts/ingles.py traduce cada texto entre etiquetas)
+    return _mn_ficha("rutas", url_menu("rutas"), _mn_dato(nombre_menu("rutas"), str(MUNDO_ANIO), _SEC_PREG("rutas"), _pct1(parte),
+                                                          f"de lo exportado por la Argentina en {MUNDO_ANIO} fue a <span>{e(pais)}</span>",
+                                                          _mn_pie_tit(f"De lo exportado en {MUNDO_ANIO}") + barras, " pb-pie--barras"))
+
+
+def _mn_herramientas():
+    fichas = {"salud-democratica": "mn-f-democracia", "rutas": "mn-f-rutas"}
+    col = lambda grupos: "".join(_mn_ul([_mn_fila(url_menu(p), nombre_menu(p), _SEC_PREG(p), icono_svg(SEC_ICONO[p]), ficha=fichas.get(p), etq=n)
+                                         for p in ps], n, i) for i, n, ps in grupos)
+    return _mn_panel("mn-herramientas", next(x[2] for x in MENUS if x[0] == "herramientas"), _mn_cols([col(c) for c in MN_HERRAMIENTAS]),
+                     _mn_lado("Herramienta destacada", _mn_democracia() + _mn_rutas() + _MN_MOLDE, "Ver la herramienta"))
 
 
 def contenido_menu(m, pre):
@@ -1959,22 +2002,14 @@ def contenido_menu(m, pre):
     celular (pre "mp") llevan los mismos enlaces en el mismo orden: en el celular, los grupos de Temas se pliegan y en Provincias los atajos
     van antes de la lista, para no quedar debajo de 24 nombres"""
     movil = pre == "mp"
-    if m == "temas" and not movil:
-        return _temas_cajas(pre)
+    if not movil:
+        return {"temas": _mn_temas, "provincias": _mn_provincias, "historias": _mn_historias, "herramientas": _mn_herramientas}[m]()
     if m == "temas":
-        if movil:
-            cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></details>'
-                           for g, n, items in GRUPOS)
-        else:
-            cols = ('<div class="tm-grupos">' + "".join(
-                f'<div class="tm-g{" tm-ancho" if g == _GRUPO_ANCHO else ""}" role="group" aria-labelledby="{pre}-{g}"><p class="tm-gt" id="{pre}-{g}">{e(n)}</p>'
-                f'<ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></div>' for g, n, items in GRUPOS)
-                + '</div><span class="tm-luz" aria-hidden="true"></span>')
+        cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></details>'
+                       for g, n, items in GRUPOS)
         # el pie del menú: la cifra clave de cada tema (Datos destacados) y la entrada de Temas en la portada
         return cols + ('<div class="mp-pie">' + "".join(_enlace_desc(p, "La cifra clave de cada ficha, tema por tema", "mp-pie-a") for p in TEMAS_EXTRA)
                        + _enlace_desc_url("./#secciones", "Todos los temas", TODOS_LOS_GRUPOS, "mp-pie-a") + "</div>")
-    if not movil:
-        return {"provincias": _provincias_cajas, "historias": _historias_cajas, "herramientas": _herramientas_cajas}[m](pre)
     items = next(x[4] for x in MENUS if x[0] == m)
     if m == "provincias":
         # un campo filtra la lista mientras se escribe (lo activa datina.js: sin JavaScript no se ve). La lista sigue en orden alfabético
@@ -2018,47 +2053,44 @@ _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hi
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
          + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
-# Los temas de la portada (etapa 36): cada grupo con sus secciones (ícono, nombre y pregunta corta). Hasta el 2 de diciembre de 2026, debajo de
-# una categoría iban sus otras secciones (Migraciones, Sector privado, Petróleo y gas...): ese día el autor pidió sacarlas de la portada, y siguen
-# en los menús, en el pie y en la fila de su categoría. Desde la etapa 39 los escribe el constructor: van justo debajo de lo azul y, si los pusiera datina.js al llegar, Artículos saltaba
-# hacia abajo. Cada grupo es una columna (hasta el 11 de octubre de 2026, "Y además" iba debajo del grupo con menos secciones)
+# Los temas de la portada: desde el 28 de diciembre de 2026 (portada opción B, diseño del autor), un solo bloque con un riel de pestañas, una por
+# grupo, y al lado sus temas (ícono, nombre y pregunta corta). Los enlaces de los cinco grupos están siempre en el HTML: scripts/portada-b.js
+# esconde los que no son del grupo elegido, y sin JavaScript se ven todos. El título de cada grupo conserva su id (tg-economia), al que llevan los
+# menús y las migas. Los subtemas (Migraciones, Sector privado...) siguen solo en los menús, en el pie y en la fila de su categoría (pedido del
+# autor del 2 de diciembre de 2026). Los escribe el constructor: si los pusiera datina.js al llegar, lo de abajo saltaría
 _SEC = {s[0]: s for s in SECCIONES}
+
+
+def _caja_home(ico, grande=False):
+    return f'<span class="pb-caja{" pb-caja--g" if grande else ""}">{icono_svg(ico)}</span>'
 
 
 def _tema_portada(it):
     nom, subs = it if isinstance(it, tuple) else (None, [it])
     s = _SEC[subs[0]]
-    ico = icono_svg(SEC_ICONO[s[0]]).replace('class="iso ', 'class="iso tg-ico ', 1)
     # Fase 2, paso 2: si la entrada de la categoría no se llama como ella (Economía: Precios y actividad), el tema lleva el nombre de su
     # página, como en los menús
     cat = bool(nom and nom != s[1])
-    return (f'<li class="tg-item"><a class="tg-link" href="{url_pagina(s[0])}">{ico}<span class="tg-txt">'
-            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span class="tg-preg">{e(s[7] or s[2])}</span></span></a></li>')
+    return (f'<a class="pb-item" href="{url_pagina(s[0])}">{_caja_home(SEC_ICONO[s[0]], True)}<span class="pb-item__txt">'
+            f'<b style="view-transition-name:t-{s[0]}">{e(s[1] if cat else nom or s[1])}</b><span>{e(s[7] or s[2])}</span></span></a>')
 
 
-_grupo_portada = lambda g, n, items: (f'<section class="tg tg-{g}" aria-labelledby="tg-{g}"><h3 class="tg-tit" id="tg-{g}">{e(n)}</h3>'
-                                      '<ul class="tg-lista">' + "".join(_tema_portada(it) for it in items) + "</ul></section>")
-# cuatro columnas: desde el 12 de diciembre de 2026 hay cinco grupos, y el quinto (Cultura y deportes) va debajo de la columna con menos temas
-_cols_portada = [[x] for x in GRUPOS[:4]]
-for _x in GRUPOS[4:]:
-    min(_cols_portada, key=lambda c: sum(len(_secs_de(it[2])) for it in c)).append(_x)
-_temas_portada = "".join(f'<div class="tg-col">{"".join(_grupo_portada(*x) for x in c)}</div>' for c in _cols_portada)
+def _tab_portada(k, g, n, items):
+    return (f'<button class="pb-temas__tab" type="button" role="tab" id="pb-tab-{g}" aria-controls="pb-tema-{g}" aria-selected="{"false" if k else "true"}">'
+            f'<span>{e(n)}</span><small aria-hidden="true">{len(items)}</small><span class="solo-lector">{len(items)} tema{"" if len(items) == 1 else "s"}</span></button>')
+
+
+_temas_portada = ('<div class="pb-temas__riel" role="tablist" aria-labelledby="sec-titulo" aria-orientation="vertical">'
+                  + "".join(_tab_portada(k, *x) for k, x in enumerate(GRUPOS)) + '</div><div class="pb-temas__detalle">'
+                  + "".join(f'<div class="pb-tema" role="tabpanel" id="pb-tema-{g}" aria-labelledby="pb-tab-{g}"><h3 class="pb-tema__tit" id="tg-{g}">{e(n)}</h3>'
+                            f'<div class="pb-tema__lista">{"".join(_tema_portada(it) for it in items)}</div></div>' for g, n, items in GRUPOS) + "</div>")
 
 # ---------- la portada de la Fase 2 (paso 2, diseño aprobado por el autor el 23 de octubre de 2026, docs/rediseno_fase2.md) ----------
 # Preguntas de ejemplo del buscador (EJEMPLOS, arriba): cada una lleva a su ficha, y tiene que seguir en la lista del buscador
 _preg_js = js[js.index("const PREG = ["):js.index("\n];", js.index("const PREG = ["))]
 for _id, _q in EJEMPLOS:
     assert f'["{_q}"' in _preg_js and f'"#{_id}"' in _preg_js, f"la pregunta de ejemplo {_q} ya no está en PREG"
-# Datos destacados: fijos, que se pasan a mano (pedido del autor del 6 de noviembre de 2026, que además pidió uno de la Antártida). Son los cuatro que
-# eligió el 23 de octubre de 2026 (esperanza de vida, salarios, homicidios y petróleo) y cinco más, y desde el 10 de noviembre de 2026 (pedido del autor:
-# cuatro por vista y doce en total) la desocupación, los cargos de juez federal sin titular y la nafta. En la computadora se ven de a cuatro y cada tanda
-# lleva los cuatro grupos. La cifra es la cifra destacada de la ficha (CLAVE en datina.js), que se calcula en el navegador: el constructor escribe el
-# grupo, la pregunta y el enlace, y deja reservado el lugar de la cifra para que la portada no salte. Nunca una ficha de suicidio ni de muertes violentas
-DESTACADOS = [("personas", "f-nacimientos"), ("economia", "f-salarios"), ("estado", "f-homicidios"), ("territorio", "f-petroleo"),
-              ("personas", "f-esperanza"), ("economia", "f-inflacion"), ("estado", "f-sin-condena"), ("territorio", "f-ant-bases"),
-              ("personas", "f-pobreza"), ("economia", "f-desocupacion"), ("estado", "f-jueces-federales"), ("territorio", "f-combustibles")]
-assert len(DESTACADOS) % 4 == 0 and all(len({g for g, _ in DESTACADOS[i:i + 4]}) == 4 for i in range(0, len(DESTACADOS), 4)), \
-    "datos destacados: cada tanda de cuatro tiene que llevar los cuatro grupos"
+# Datos destacados: cuáles son, en DESTACADOS (arriba: el menú Temas también los usa)
 # la pregunta de cada dato destacado (D7 del plan del 26 de octubre de 2026): la cifra es la del país, así que la pregunta también. La de
 # la ficha pregunta por las provincias, que muestra su gráfico
 _PREG_DEST = {"f-esperanza": "¿Cuántos años se vive en la Argentina?", "f-salarios": "¿Cuánto se gana en un empleo privado registrado?",
@@ -2074,9 +2106,12 @@ for _g, _id in DESTACADOS:
     assert f'"{_id}":' in _clave_js, f"{_id}: el dato destacado necesita una cifra destacada (CLAVE)"
     assert _id not in TEXTO_ANTES and _ficha[_id][2], f"{_id}: no puede ser un dato destacado o le falta la pregunta fija"
     assert GRUPO_DE[_ficha[_id][1]][0] == _g, f"{_id}: no es del grupo {_g}"
-_destacados = "".join(f'<a class="tarjeta destacado" href="{url_pagina(UBIC[i])}#{i}" data-clave="{i}" data-grupo="{g}"><span class="c-lab">{e(_nombre_grupo[g])}</span>'
-                      f'<span class="c-preg">{e(_PREG_DEST[i])}</span><span class="c-num"></span><span class="c-pie"><span class="c-txt"></span><span class="c-rango"></span></span></a>'
-                      for g, i in DESTACADOS)
+# Desde el 28 de diciembre de 2026 (portada opción B), tres páginas de cuatro fichas con cinco lugares: el grupo y la fecha, la pregunta, la cifra, el
+# contexto y el pie, un gráfico chico. La fecha, la cifra, el contexto y el pie los calcula datina.js y los deja escritos texto_en_html.mjs
+_destacados = "".join('<div class="pb-tanda">' + "".join(
+    f'<a class="pb-dato" href="{url_pagina(UBIC[i])}#{i}" data-clave="{i}"><span class="pb-dato__meta"><span class="pb-etq pb-etq--azul">{e(_nombre_grupo[g])}</span>'
+    f'<span class="pb-etq pb-etq--gris pb-dato__fecha"></span></span><h3 class="pb-dato__preg">{e(_PREG_DEST[i])}</h3><span class="pb-dato__cifra"></span>'
+    '<p class="pb-dato__ctx"></p><span class="pb-pie"></span></a>' for g, i in DESTACADOS[k:k + 4]) + "</div>" for k in range(0, len(DESTACADOS), 4))
 # La página de datos destacados (segunda fase del brief de pulido, 6 de noviembre de 2026): la cifra destacada de cada ficha de los cuatro grupos de temas, en
 # el orden de GRUPOS y de la página de cada tema. Respuestas del autor de ese día: una sola columna, sin tarjetas, el grupo una vez como título y en cada dato
 # su tema, con la pregunta de su ficha. Los doce de la portada llevan la misma pregunta que allá, para que un dato no tenga dos. Las fichas sin cifra
@@ -2108,17 +2143,155 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
 # Provincias ya no va en la portada (3 de diciembre de 2026, pedido del autor: "ya está en el mapa, queda muy redundante"). Fue una
 # lista de las 24 jurisdicciones con su bandera, del 2 al 3 de diciembre por región y el 3 con la silueta de cada una. A cada perfil se
 # llega desde el mapa de la portada y, con el teclado (que saltea el mapa), desde el menú Provincias de la barra
-# Historias con datos: los tres artículos los agrega datina.js (el de la relación más marcada primero, regla aprobada el 5 de octubre de
-# 2026) antes de las piezas del Laboratorio con página propia, que escribe el constructor
-_historias_home = "".join(f'<a class="tarjeta art-card" href="{i}"><span class="art-ico">{icono_svg(ico)}</span><span class="art-txt">'
-                          f'<b>{e(html.unescape(t))}</b><small>Laboratorio</small></span></a>' for i, ico, t, _ in PIEZAS)
-# Herramientas: Consultas con IA y las del menú, en su orden, con el mismo dibujo que las tarjetas de antes (las armaba datina.js). Desde
-# la etapa 6 del plan de mejora Ordenar las 24 y Departamentos están en Provincias (arriba), el Diagnóstico educativo en Educación y el
-# consultor de pobreza en Pobreza y hogares
+# Historias con datos: seis notas desde el 28 de diciembre de 2026 (portada opción B). Desde el 31 de diciembre de 2026 (el autor eligió la opción C de una
+# maqueta con tres) la más nueva va en grande, con su gráfico, y las otras cinco en una lista, cada una con un gráfico chico de sus datos y su dato en
+# una frase, sin ícono, sin tema y sin cada cuánto se actualiza. La primera de la lista es el artículo de la relación más marcada (regla aprobada el 5 de
+# octubre de 2026), que cambia solo con los datos: la calcula y la dibuja filaHome, en scripts/partes/articulos.js, y la escribe texto_en_html.mjs. Las
+# demás se escriben acá: el segundo artículo más nuevo (MINI_ART, arriba), las piezas del Laboratorio con página propia y los dos artículos elegidos por
+# el autor (HISTORIAS_FIJAS, que scripts/partes/articulos.js no elige). Los gráficos chicos no llevan texto: la frase de al lado da las cifras
+HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"]
+
+
+# ---- los gráficos chicos: 72 por 52, sin texto
+_mini_svg = lambda dentro: f'<svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">{dentro}</svg>'
+
+
+def _mini_linea(v, lo, hi, ref=None, area=False):
+    """Una línea de 72 por 52 con el último punto marcado. El área va solo si la escala arranca en cero"""
+    assert not area or lo == 0
+    X, Y = lambda i: 4 + i / (len(v) - 1) * 64, lambda y: 48 - (y - lo) / (hi - lo) * 44
+    d = "".join(f'{"L" if i else "M"}{X(i):.1f},{Y(y):.1f}' for i, y in enumerate(v))
+    return _mini_svg((f'<path class="area" d="{d}L68,48L4,48Z"/>' if area else "") + (f'<path class="ref" d="M4,{Y(ref):.1f}H68"/>' if ref is not None else "")
+                     + f'<path class="lin" d="{d}"/><circle class="f" cx="68" cy="{Y(v[-1]):.1f}" r="3.5"/>')
+
+
+def _mini_art(m):
+    if m["tipo"] == "serie":
+        v = [p for _, p in _mini_serie(m)]
+        return _mini_linea(v, 0, max(v) * 1.08, m["ref"][0] if "ref" in m else None, True)
+    pais, orden = _mini_provincias(m)
+    bajo, alto = orden[0][1], orden[-1][1]
+    return _mini_svg('<path class="eje" d="M6,26H66"/><circle class="c" cx="6" cy="26" r="6"/><circle class="f" cx="66" cy="26" r="6"/>'
+                     f'<circle class="med" cx="{6 + (pais - bajo) / (alto - bajo) * 60:.1f}" cy="26" r="5"/>')
+
+
+def _mini_corte():
+    """Un asiento por lugar de la Corte que fija la ley: llenos los ocupados y punteados los vacantes. Sin colores de partido"""
+    n, llenos = RESUMEN["corte"]["ley_hoy"], len(RESUMEN["corte"]["hoy"])
+    cols = -(-n // 2)
+    s = min(20, (72 - 6 * (cols - 1)) / cols)
+    return _mini_svg("".join(f'<rect class="{"f" if i < llenos else "vac"}" x="{i % cols * (s + 6) + 1:.1f}" y="{3 + i // cols * (s + 6) + 1:.1f}" '
+                             f'width="{s - 2:.1f}" height="{s - 2:.1f}" rx="3"/>' for i in range(n)))
+
+
+def _corto_corte():
+    """"La Corte desde abril de 2025: dos por Mauricio Macri, uno por Néstor Kirchner y dos lugares vacantes": quién designó a los jueces, de más a menos. La
+    fecha es la del último cambio de la tabla, que se carga a mano, y no la de hoy: el 1 de enero diría un año que nadie revisó"""
+    with open(RAIZ / "datos" / "manual" / "corte_jueces.csv", encoding="utf-8", newline="") as f:
+        ult = max(d for r in csv.DictReader(f) for d in (r["fecha_jura"], r["fecha_cese"]) if d)
+    desde = f"{'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()[int(ult[5:7]) - 1]} de {ult[:4]}"
+    num = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"]
+    por, vac = collections.Counter(j["designado_por"] for j in RESUMEN["corte"]["hoy"]).most_common(), RESUMEN["corte"]["vacantes"]
+    partes = [f"{num[k]} por {q}" for q, k in por] + ([f"{num[vac]} lugares vacantes" if vac > 1 else "un lugar vacante"] if vac else [])
+    t = " y ".join([", ".join(partes[:-1]), partes[-1]] if len(partes) > 1 else partes)
+    return f"La Corte desde {desde}: {t}"
+
+
+def _mini_nombres():
+    """Un cuadrado por jurisdicción: llenos, donde ganó el nombre de varón más elegido"""
+    return _mini_svg("".join(f'<rect class="{"f" if i < RESUMEN["curiosidades"]["varon_prov_n"] else "c"}" x="{.5 + i % 6 * 12.4:.1f}" y="{1.5 + i // 6 * 12.4:.1f}" '
+                             'width="9" height="9" rx="1.5"/>' for i in range(24)))
+
+
+def _hist_salario():
+    """El salario real del sector privado registrado, mes a mes: el gráfico y la frase, del primer mes de la tabla (= 100) al último"""
+    with open(SITIO / "datos" / "salario_real_mensual.csv", encoding="utf-8", newline="") as f:
+        v = [(r["periodo"], float(r["privado"])) for r in csv.DictReader(f) if r["privado"]]
+    ys = [y for _, y in v]
+    assert ys[0] == 100, "salario_real_mensual: el primer mes ya no es la base 100"
+    meses = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    mes = lambda p: f"{meses[int(p[5:7]) - 1]} de {p[:4]}"
+    dif = _pct1(abs(ys[-1] - 100))
+    compara = f"lo mismo que en {mes(v[0][0])}" if dif in ("0%", "0,0%") else f"{dif} {'menos' if ys[-1] < 100 else 'más'} que en {mes(v[0][0])}"
+    aire = (max(ys) - min(ys)) * .08
+    return _mini_linea(ys, min(ys) - aire, max(ys) + aire, 100), f"En {mes(v[-1][0])} compra {compara} (sector privado registrado)"
+
+
+HISTORIAS_MINI = {
+    "corte-suprema": lambda: (_mini_corte(), _corto_corte()),
+    "a-salario-real": _hist_salario,
+    "a-nombres-provincias": lambda: (_mini_nombres(), f"{RESUMEN['curiosidades']['varon_prov']}, el nombre de varón más elegido en "
+                                     f"{RESUMEN['curiosidades']['varon_prov_n']} de las 24 jurisdicciones, en {RESUMEN['curiosidades']['nom_anio']}"),
+}
+
+
+def _graf_serie(m):
+    """El gráfico de la nota grande: una línea por año desde cero. El dibujo se estira al ancho de la tarjeta y los textos van aparte, en HTML, así miden
+    lo mismo en la computadora y en el celular"""
+    v = _mini_serie(m)
+    (x0, _), (x1, ult), tope = v[0], v[-1], max(p for _, p in v) * 1.12
+    X, Y, val = lambda a: (a - x0) / (x1 - x0) * 100, lambda p: 100 - p / tope * 100, dict(v)
+    d = "".join(f'{"L" if i else "M"}{X(a):.2f},{Y(p):.2f}' for i, (a, p) in enumerate(v))
+    ref, sobre = m.get("ref"), []
+    if ref:
+        sobre.append(f'<span class="pb-graf__ref" style="bottom:{100 - Y(ref[0]):.1f}%">{e(ref[1])}</span>')
+    for anio, cifra, per, lado in m["notas"]():
+        texto_ = f"<b>{cifra}</b> <span>{e(per)}</span>"
+        if lado == "abajo":
+            sobre.append(f'<i class="pb-graf__guia" style="left:{X(anio):.1f}%;top:{Y(val[anio]):.1f}%"></i><i class="pb-graf__punto" style="left:{X(anio):.1f}%;top:{Y(val[anio]):.1f}%"></i>'
+                         f'<span class="pb-graf__nota" style="left:{X(anio):.1f}%;top:{Y(val[anio]) + 34:.1f}%">{texto_}</span>')
+        else:
+            # arriba de lo más alto del último tercio de la línea, que es lo que ocupa el texto en el celular (en 320 píxeles ocupa más y sube con el estilo)
+            alto = max(p for a, p in v if a >= x1 - (x1 - x0) / 3)
+            sobre.append(f'<i class="pb-graf__guia" style="left:100%;top:{Y(alto) - 1:.1f}%;height:{Y(val[anio]) - Y(alto) + 1:.1f}%"></i>'
+                         f'<span class="pb-graf__nota pb-graf__nota--fin" style="bottom:{100 - Y(alto) + 2:.1f}%">{texto_}</span>')
+    eje = sorted({x0, x1, *m.get("anios", []), *(a for a, _, _, lado in m["notas"]() if lado == "abajo")})
+    return ('<span class="pb-graf"><span class="pb-graf__area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<path class="area" d="{d}L100,100L0,100Z"/>' + (f'<path class="ref" d="M0,{Y(ref[0]):.2f}H100"/>' if ref else "") + f'<path class="lin" d="{d}"/></svg>'
+            f'<i class="pb-graf__ult" style="top:{Y(ult):.1f}%"></i>{"".join(sobre)}</span><span class="pb-graf__anios" aria-hidden="true">'
+            + "".join(f'<span style="left:{X(a):.1f}%">{a}</span>' for a in eje) + "</span></span>")
+
+
+def _graf_provincias(m):
+    """El gráfico de la nota grande cuando es por provincia: un punto por jurisdicción en una línea, con nombre la más baja, la más alta y el país"""
+    pais, orden = _mini_provincias(m)
+    (c0, bajo), *_, (c1, alto) = orden
+    X = lambda p: (p - bajo) / (alto - bajo) * 100
+    return (f'<span class="pb-graf pb-graf--tira" style="--p:{X(pais):.1f}%"><span class="pb-rango__prom">País <b>{_pct1(pais)}</b></span><span class="pb-graf__tira">'
+            + "".join(f'<i style="left:{X(p):.1f}%"></i>' for _, p in orden) + '<i class="pb-graf__pais" style="left:var(--p)"></i></span><span class="pb-pie__ext">'
+            + "".join(f"<span>{e(NOMBRE_PROV[c])} <b>{_pct1(x)}</b></span>" for c, x in [(c0, bajo), (c1, alto)]) + "</span></span>")
+
+
+def _historia_fila(p, titulo, mini, corto):
+    return (f'<a class="pb-historia" href="{url_pagina(p)}"><span class="pb-mini">{mini}</span><span class="pb-historia__txt">'
+            f'<b style="view-transition-name:t-{p}">{e(titulo)}</b><small>{e(corto)}</small></span></a>')
+
+
+def _historia_grande(p):
+    m = MINI_ART[p]
+    return (f'<a class="pb-historia pb-historia--g" href="{url_pagina(p)}"><span class="pb-historia__txt"><span class="pb-etq pb-etq--azul">{e(_SEC[_NOTA_DE[p][1]][1])}</span>'
+            f'<b style="view-transition-name:t-{p}">{e(_NOTA_DE[p][2])}</b><small>{e(m["rotulo"]())}</small></span>'
+            f'{ {"serie": _graf_serie, "provincias": _graf_provincias}[m["tipo"]](m)}</a>')
+
+
+# los dos más nuevos, sin los dos fijos. Tienen que estar en MINI_ART: un artículo nuevo entra con su gráfico y su frase, y el que era el más nuevo ya los tiene
+_HIST_NUEVOS = [i for i, *_ in _ARTS_JS if i not in HISTORIAS_FIJAS][:2]
+for _i in _HIST_NUEVOS:
+    assert _i in MINI_ART and "corto" in MINI_ART[_i], f'{_i} va en las Historias de la portada y necesita su gráfico y su frase ("corto") en MINI_ART'
+assert set(HISTORIAS_MINI) == {i for i, *_ in PIEZAS} | set(HISTORIAS_FIJAS), "HISTORIAS_MINI: las piezas con página propia y los artículos fijos de la portada"
+_historias_home = (_historia_grande(_HIST_NUEVOS[0]) + '<div class="pb-lista" data-art-fuerte>'
+                   + _historia_fila(_HIST_NUEVOS[1], _NOTA_DE[_HIST_NUEVOS[1]][2], _mini_art(MINI_ART[_HIST_NUEVOS[1]]), MINI_ART[_HIST_NUEVOS[1]]["corto"]())
+                   + "".join(_historia_fila(i, html.unescape(t), *HISTORIAS_MINI[i]()) for i, _, t, _ in PIEZAS)
+                   + "".join(_historia_fila(i, _NOTA_DE[i][2], *HISTORIAS_MINI[i]()) for i in HISTORIAS_FIJAS) + "</div>")
+_js_articulos = (RAIZ / "scripts" / "partes" / "articulos.js").read_text(encoding="utf-8")
+assert f"const HISTORIAS_FIJAS = {json.dumps(HISTORIAS_FIJAS)};" in _js_articulos, "HISTORIAS_FIJAS no es la misma en 03 y en scripts/partes/articulos.js"
+
+
+# Herramientas: Consultas con IA y las del menú, en su orden. Desde la etapa 6 del plan de mejora Ordenar las 24 y Departamentos están en Provincias
+# (arriba), el Diagnóstico educativo en Educación y el consultor de pobreza en Pobreza y hogares
 def _tarjeta_herr(p):
-    titulo, preg, ico = _SEC[p][1], _SEC[p][7] or _SEC[p][2], SEC_ICONO[p]
-    return (f'<a class="tarjeta sec-tarjeta herr" href="{url_menu(p)}">{icono_svg(ico).replace(chr(34) + "iso ", chr(34) + "iso sec-ico ", 1)}'
-            f'<span class="sec-tipo">Herramienta</span><b style="view-transition-name:t-{p}">{e(titulo)}</b><span class="sec-preg">{e(preg)}</span></a>')
+    return (f'<a class="pb-herr" href="{url_menu(p)}">{_caja_home(SEC_ICONO[p])}<b style="view-transition-name:t-{p}">{e(_SEC[p][1])}</b>'
+            f'<span>{e(_SEC[p][7] or _SEC[p][2])}</span></a>')
 
 
 _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_MENU.items() if m == "herramientas"]
@@ -2126,13 +2299,14 @@ _herramientas_home = "".join(_tarjeta_herr(p) for p in [q for q, m in FUERA_DE_M
 for marca, valor in {"<!--TEMAS-BARRA-->": _barra, "<!--TEMAS-MENU-->": _menu, "<!--GRUPOS-MENU-->": _grupos_menu, "<!--CATALOGO-->": _catalogo,
                      "<!--DESTACADOS-->": _destacados, "<!--DATOS-DESTACADOS-->": _datos_destacados,
                      "<!--HISTORIAS-HOME-->": _historias_home, "<!--HERRAMIENTAS-HOME-->": _herramientas_home,
-                     '<div class="secciones-grid" id="secciones-grid"></div>': f'<div class="secciones-grid" id="secciones-grid">{_temas_portada}</div>'}.items():
+                     "<!--TEMAS-HOME-->": _temas_portada}.items():
     assert base.count(marca) == 1, marca
     base = base.replace(marca, valor)
 # Formularios de contacto y suscripción: los recibía Netlify. Desde el 23 de octubre de 2026 el sitio va a Cloudflare Pages, que no los
 # recibe, y el autor decidió ocultarlos hasta elegir otro servicio. Con "formularios" vacío en datos/manual/sitio.json, el armado saca la
 # suscripción del pie y el formulario de Contacto, que da el correo de "correo_contacto" o dice que todavía no está disponible. Con "netlify", quedan como estaban
 SITIO_CONF = json.loads((RAIZ / "datos" / "manual" / "sitio.json").read_text(encoding="utf-8"))
+NOCHE = SITIO_CONF.get("noche", False)  # el modo nocturno (docs/roadmap/NOCHE.md)
 FORMULARIOS = SITIO_CONF.get("formularios", "").strip()
 assert FORMULARIOS in ("", "netlify"), 'datos/manual/sitio.json: "formularios" tiene que ser "netlify" o quedar vacío'
 if not FORMULARIOS:
@@ -2205,7 +2379,7 @@ def perfil_menu():
     orden en que aparecen. datina.js esconde lo que no se ve con la provincia elegida y copia los títulos de las secciones. Mismo aspecto que
     la fila de capítulos: una letra, un tamaño y sin negrita, con la marca amarilla en lo que se está viendo."""
     grupos = [[("prov-destaca", "Dónde se destaca"), ("prov-compara", "Comparar con otra provincia"), ("prov-puestos", "Cómo cambió su puesto"),
-               ("prov-censos", "Cómo cambió entre los censos 2010 y 2022"), ("prov-establecimientos", "Escuelas y hospitales")],
+               ("prov-censos", "Cómo cambió entre los censos 2010 y 2022"), ("prov-empresas", "Grandes empresas"), ("prov-establecimientos", "Escuelas y hospitales")],
               [(f"pg-{g}", t) for g, t in PERFIL_GRUPOS],
               [("prov-historia", "Historia")]]
     listas = "".join("<ul>" + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in g) + "</ul>" for g in grupos)
@@ -2283,7 +2457,7 @@ _R = RESUMEN
 OG_DATO = {
     "trabajo": lambda: (_og_n(_R["empleo"]["cada_100_pais"], 1), f"personas asalariadas registradas en el sector privado cada 100 habitantes, {_R['empleo']['mes']}"),
     "economia": lambda: (_og_pct(_R["economia"]["ipc"]["interanual"]), f"subieron los precios al consumidor en los doce meses hasta {_R['economia']['ipc']['mes']}"),
-    "empresas": lambda: (_og_n(_R["empresas"]["total_pais"]), f"empresas privadas con personal en relación de dependencia en {_R['empresas']['anio']}"),
+    "empresas": lambda: (_og_n(_R["empleadores"]["total"]), f"empleadores con personal en relación de dependencia en el país, {_R['empleadores']['mes']}"),
     "pobreza": lambda: (_og_pct(_R["pobreza"]["pob"]), f"de las personas de los 31 aglomerados urbanos bajo la línea de pobreza, {_R['pobreza']['sem']}"),
     "salud": lambda: (_og_n(_R["mortalidad"]["tasa"], 1), f"muertes de menores de un año cada 1.000 nacidos vivos en {_R['mortalidad']['anio']}"),
     "seguridad": lambda: (_og_n(_R["seguridad"]["hom_tasa"], 1), f"víctimas de homicidios dolosos cada 100.000 habitantes en {_R['seguridad']['anio']}"),
@@ -2443,8 +2617,31 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
     for parte_n in PARTES_DE.get(id_, []):  # sus partes de datina.js, antes: datina.js corre cada una en su lugar
         assert h.count('<script src="datina.js?v=') == 1
         h = h.replace('<script src="datina.js?v=', f'<script src="partes/{parte_n}.js?v={PARTES_V[parte_n]}" defer></script>\n<script src="datina.js?v=', 1)
+    # los menús de la barra: sus estilos después de datina.css. Si menu-b.js no llega, los menús andan igual y la ficha de cada uno queda fija
+    for _a, _b in [(f'<link rel="stylesheet" href="datina.css?v={huella(css)}">', f'<link rel="stylesheet" href="datina.css?v={huella(css)}">\n'
+                    f'<link rel="stylesheet" href="menu-b.css?v={huella(CSS_MENU)}">'),
+                   ('<script src="datina.js?v=', f'<script src="menu-b.js?v={huella(JS_MENU)}" defer></script>\n<script src="datina.js?v=')]:
+        assert h.count(_a) == 1, f"menús: {_a}"
+        h = h.replace(_a, _b, 1)
+    if id_ == "inicio":
+        # la portada, opción B: <main> a todo el ancho, con sus estilos después de datina.css y sus pestañas. Si portada-b.js no llega, se ven los cinco temas
+        for _a, _b in [('<main class="envoltura">', '<main class="pb">'),
+                       (f'<link rel="stylesheet" href="datina.css?v={huella(css)}">', f'<link rel="stylesheet" href="datina.css?v={huella(css)}">\n'
+                        f'<link rel="stylesheet" href="portada-b.css?v={huella(CSS_PORTADA)}">'),
+                       ('<script src="datina.js?v=', f'<script src="portada-b.js?v={huella(JS_PORTADA)}" defer onerror="document.documentElement.classList.add(\'pb-abierto\')"></script>\n'
+                        '<script src="datina.js?v=')]:
+            assert h.count(_a) == 1, f"portada: {_a}"
+            h = h.replace(_a, _b, 1)
+    if id_ == "politica":
+        _a = f'<link rel="stylesheet" href="datina.css?v={huella(css)}">'
+        assert h.count(_a) == 1
+        h = h.replace(_a, f'{_a}\n<link rel="stylesheet" href="constitucion.css?v={huella(CSS_CONSTITUCION)}">', 1)
     if id_ == "404":
         h = h.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
+        # "Saltar al contenido" (29 de diciembre de 2026): con ese <base>, #contenido a secas es la portada. Con JavaScript lo corrige datina.js, y sin
+        # él (o antes de que llegue) el enlace va a /404, que Cloudflare sirve con esta misma página. En inglés, ingles.py lo deja en /en/404
+        assert h.count('href="#contenido"') == 1, "404: el enlace para saltar al contenido"
+        h = h.replace('href="#contenido"', 'href="404#contenido"', 1)
     if titulo:
         h = h.replace(TITULO, f"<title>{e(titulo)} | Datina</title>", 1)
         h = h.replace(DESCR, f'<meta name="description" content="{e(descripcion)}">', 1)
@@ -2563,23 +2760,26 @@ for _tipo, _fn in (("pobreza", seo_indicadores.pobreza), ("salarios", seo_indica
         pagina(_id, _tit, _desc, {"contacto"},
                recorte=lambda h, s=_sec: re.sub(r'<section class="contacto".*?</section>', lambda _: s, h, count=1, flags=re.S), titulo_social=_tit)
 # Sobre nosotros: proposito, principios y forma de trabajo de Datina
-pagina("nosotros", "Sobre nosotros",
+# (estas, Contacto y la 404 quedan en memoria para la edición en inglés, HTML_ES, desde el 29 de diciembre de 2026)
+_HTML_SITIO = {}
+_HTML_SITIO["nosotros"] = pagina("nosotros", "Sobre nosotros",
        "Qué es Datina, para qué existe, de dónde salen sus datos y cómo se hace. Estadísticas públicas de las 24 jurisdicciones de la Argentina.",
        {"nosotros"})
 # Usar los datos (F2 y F3): la licencia, cómo citar y qué se puede descargar
-pagina("usar-datos", "Usar los datos",
+_HTML_SITIO["usar-datos"] = pagina("usar-datos", "Usar los datos",
        "Cómo reutilizar los datos de Datina: la licencia, cómo citar una ficha, qué tablas y metadatos se pueden descargar y de dónde sale cada dato.",
        {"usar-datos"})
 # Laboratorio (etapa 33): piezas visuales grandes, como The Viz Lab de USAFacts
-pagina("laboratorio", "Laboratorio",
+# (quedan en memoria para la edición en inglés, HTML_ES, desde el 29 de diciembre de 2026)
+_HTML_LAB = {"laboratorio": pagina("laboratorio", "Laboratorio",
        "Piezas visuales con datos públicos: cada juez de la Corte Suprema, cada pozo de Vaca Muerta y las 24 jurisdicciones año por año, con sus fuentes.",
-       {"laboratorio"})
+       {"laboratorio"})}
 for id_, _, titulo, descr in PIEZAS:
-    pagina(id_, html.unescape(titulo), html.unescape(descr), {id_}, tipo="article")
+    _HTML_LAB[id_] = pagina(id_, html.unescape(titulo), html.unescape(descr), {id_}, tipo="article")
 # Contacto: formulario del proyecto (se activa al publicar en Netlify)
-pagina("contacto", "Contacto", "Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.", {"contacto"})
+_HTML_SITIO["contacto"] = pagina("contacto", "Contacto", "Para avisar de un error en un dato, sugerir una fuente o una pregunta, o contar cómo usás Datina.", {"contacto"})
 # Página para las direcciones que no existen
-pagina("404", "Página no encontrada", "Esta página no existe.", {"404"})
+_HTML_SITIO["404"] = pagina("404", "Página no encontrada", "Esta página no existe.", {"404"})
 sin_notas = lambda h: re.sub(r'\s*<div class="notas">.*?</div>', "", h, count=1, flags=re.S)
 
 
@@ -2641,6 +2841,8 @@ for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     descr = f"{titulo}: {preg}{'' if preg.endswith('?') else '.'} {cola}" if preg else f"{titulo} en Datina."
     HTML_ES[id_] = pagina(id_, titulo, descr, {id_}, lista_articulos if id_ == "articulos" else None, titulo_social=f"{titulo}: {preg}" if preg else None)
 HTML_ES.update(_HTML_PROV)
+HTML_ES.update(_HTML_LAB)
+HTML_ES.update(_HTML_SITIO)
 
 
 # Una pagina por articulo (a-....html): solo esa nota, sin el indice de articulos
@@ -2675,7 +2877,7 @@ CRUZA = lambda id_: ("datos oficiales de las 24 jurisdicciones y sus departament
                      "datos oficiales de las 23 capitales de provincia y de CABA" if id_ in ART_CAPITALES else "datos oficiales de las 24 jurisdicciones")
 for id_, _, _, titulo in NOTAS:
     descr = f"{html.unescape(titulo)} Compara {CRUZA(id_)} y dice de dónde salen y qué no permiten concluir."
-    pagina(id_, html.unescape(titulo), descr, {"articulos"}, solo_nota(id_), tipo="article")
+    HTML_ES[id_] = pagina(id_, html.unescape(titulo), descr, {"articulos"}, solo_nota(id_), tipo="article")
 # cada página que pide una parte de datina.js se armó (PARTE_EN, arriba): una parte pedida por una página que no existe no correría nunca
 _parte_sin_pagina = sorted(set(PARTES_DE) - PAGINAS_ARMADAS)
 assert not _parte_sin_pagina, f"partes de datina.js para páginas que no se arman: {[(p, PARTES_DE[p]) for p in _parte_sin_pagina]} (PARTE_EN en 03)"
@@ -2762,17 +2964,86 @@ if 'property="og:title"' not in _rxh:
     _rxd = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', _rxh).group(1))
     _rxh = _rxh.replace('<meta name="description"', metadatos("relaciones", "Explorador de relaciones: ¿de dónde sale cada número?", _rxd, "website") + '\n<meta name="description"', 1)
     _rxp.write_text(_rxh, encoding="utf-8", newline="\n")
-imagen_social.terminar()
-# sitemap.xml y robots.txt solo con la dirección definitiva (datos/manual/sitio.json). Sin ella se borran, si quedaron de antes
-for _f in ("sitemap.xml", "robots.txt"):
-    (SITIO / _f).unlink(missing_ok=True)
+HTML_ES["relaciones"] = _rxh  # para la edición en inglés (scripts/ingles.py), desde el 30 de diciembre de 2026
 # lastmod (plan técnico, fase 1, 11 de noviembre de 2026): la fecha de la última actualización de los datos, la misma para todas las páginas.
 # No la del día del armado: armar otro día tiene que dar los mismos archivos
 LASTMOD = "-".join(reversed(RESUMEN["actualizado"].split("/")))
 assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización no se entiende: {RESUMEN['actualizado']}"
+# Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
+# netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
+# cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
+CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/constitucion.css", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
+               + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
+# Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
+# texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
+MESAS_TEXTO = "/datos/mesas/*\n  Content-Type: text/plain; charset=utf-8\n"
+# lo mismo con las escuelas y los hospitales de cada provincia (9 de noviembre de 2026): Buenos Aires son 1,4 MB de CSV y unos 400 KB comprimidos
+EST_TEXTO = "/datos/establecimientos/*\n  Content-Type: text/plain; charset=utf-8\n"
+(SITIO / "_headers").write_text("".join(f"{r}\n  Cache-Control: public, max-age=31536000, immutable\n" for r in CACHE_LARGO) + MESAS_TEXTO + EST_TEXTO
+                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n",
+                                encoding="utf-8", newline="\n")
+# El texto en el HTML (plan técnico, fase 4, 16 de noviembre de 2026): el cuerpo de los artículos y la interpretación de cada ficha los
+# escribe datina.js al cargar, y los rastreadores de los buscadores de IA no ejecutan JavaScript. scripts/texto_en_html.mjs abre cada página en
+# Chrome sin ventana, con el reloj en la fecha de los datos (armar otro día da los mismos archivos), y deja ese texto escrito en el HTML. Necesita
+# Node 22 o más y Chrome, como la prueba de páginas. Va antes de las pruebas de metadatos, encabezados y navegación, que revisan lo que escribe
+import subprocess  # noqa: E402
+try:
+    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+except FileNotFoundError:
+    sys.exit("Falta Node (22 o más) para escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.")
+if _txt.returncode:
+    sys.exit("No se pudo escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.\n" + (_txt.stderr or _txt.stdout)[-3000:])
+print(_txt.stdout.strip())
+# La edición en inglés (docs/roadmap/INGLES.md, etapa 1, 28 de noviembre de 2026): sitio/en/, armada desde las páginas castellanas en memoria
+# (HTML_ES) por scripts/ingles.py, y después su texto en el HTML, como el castellano (texto_en_html.mjs --en). Va después de todo el castellano,
+# que ya quedó escrito y no cambia. Si falla, el armado frena, salvo con DATINA_INGLES_TOLERANTE (la actualización automática, actualizar.yml):
+# ahí sitio/en/ vuelve a como estaba y el castellano se publica igual. Con "ingles" apagado en datos/manual/sitio.json las páginas en inglés
+# se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
+import ingles, os  # noqa: E402
+INGLES_PUBLICADO, _en_bien = SITIO_CONF.get("ingles", False), True
+def _escribir_ingles():
+    r = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    if not r.returncode:
+        print(r.stdout.strip())
+    return r.returncode, r.stderr or r.stdout
+
+
+try:
+    # (con DATINA_INGLES_TOLERANTE, si lo que falla es un artículo, queda en castellano y el resto del inglés se arma igual: ingles.armar)
+    _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
+                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, atraso_es=aviso_atraso, publicar=INGLES_PUBLICADO,
+                                                    url_sitio=URL_SITIO or "", codigos={v: k for k, v in PAG_PROV.items()}, escribir=_escribir_ingles)
+    print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
+    if _en_viejos:
+        # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
+        # huellas nuevas con python scripts/ingles.py --anotar). En la actualización, el inglés se publica igual y el aviso queda en el registro
+        if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+            raise ingles.FallaIngles("inglés viejo (el castellano cambió y el inglés no): " + ", ".join(_en_viejos) +
+                                     ". Poné al día el inglés y, si son textos del código, anotá las huellas: python scripts/ingles.py --anotar")
+        print("AVISO: inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
+except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
+    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
+        sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
+    respaldo_sitio.reponer(SITIO, "en")
+    _en_bien = False
+    print(f"AVISO: la edición en inglés no se pudo armar y sitio/en/ quedó como estaba. El castellano se armó igual.\n{type(_ex).__name__}: {_ex}")
+# Lo que lleva las páginas en inglés va después de su paso (28 de diciembre de 2026, cuando se publicó la edición en inglés): el botón y los hreflang de
+# las castellanas, las imágenes al compartir, el sitemap y llms.txt. Mira las páginas que hay en sitio/en/, también si el paso falló y volvió a la de antes
+EN_PUBLICADAS = ingles.enlazar_gemelas(SITIO, URL_SITIO or "") if INGLES_PUBLICADO else []
+# El modo nocturno (28 de diciembre de 2026, docs/roadmap/NOCHE.md), con las páginas ya escritas: su texto sale siempre de las de día. Con "noche" apagado
+# en datos/manual/sitio.json las páginas no cambian
+import noche  # noqa: E402
+_noches = noche.aplicar(SITIO, NOCHE)
+if NOCHE:
+    print(f"Modo nocturno: en {_noches} páginas")
+imagen_social.terminar(conservar="" if _en_bien else "en-")
+# sitemap.xml y robots.txt solo con la dirección definitiva (datos/manual/sitio.json). Sin ella se borran, si quedaron de antes
+for _f in ("sitemap.xml", "robots.txt"):
+    (SITIO / _f).unlink(missing_ok=True)
+_en_dirs = ["en/" + ("" if p == "inicio" else p) for p, _, _ in EN_PUBLICADAS]
 if URL_SITIO:
     (SITIO / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                                     "".join(f"  <url><loc>{URL_SITIO}/{a}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for a in INDEXADAS) + "</urlset>\n",
+                                     "".join(f"  <url><loc>{URL_SITIO}/{a}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for a in INDEXADAS + _en_dirs) + "</urlset>\n",
                                      encoding="utf-8", newline="\n")
     (SITIO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITIO}/sitemap.xml\n", encoding="utf-8", newline="\n")
 # llms.txt (plan técnico, fase 1, 11 de noviembre de 2026): la guía del sitio para los asistentes de IA (formato de llmstxt.org). Sale de GRUPOS,
@@ -2821,65 +3092,19 @@ if URL_SITIO:
     _llresto = [a for a in INDEXADAS if a and a not in _llista]
     if _llresto:
         _ll += ["", "## Sobre Datina", ""] + [_llpag(a) for a in _llresto]
+    if EN_PUBLICADAS:
+        # los artículos se pasan al inglés de a poco: los que están en inglés se listan acá, y la frase dice si queda alguno en castellano
+        _en_arts = sum(p.startswith("a-") for p, _, _ in EN_PUBLICADAS)
+        _en_falta = "The articles, the other tools" if not _en_arts else "Some of the articles, the other tools" if _en_arts < len(ORDEN_ARTS) else "The other tools"
+        _en_que = "" if not _en_arts else "some of the articles, " if _en_arts < len(ORDEN_ARTS) else "the articles, "
+        _ll += ["", "## In English", "", f"The English edition covers the pages listed below: the home page, the key figures, the topic pages, the profiles of the 24 jurisdictions, {_en_que}some of the tools, and the pages about Datina and its data. {_en_falta} and the downloadable CSV tables are in Spanish.", ""] + [
+            f"- [{_t}]({_llu(_a)}): " + _d.removeprefix(_t).lstrip(". ").strip() for (_, _t, _d), _a in zip(EN_PUBLICADAS, _en_dirs)]
     _ll += ["", "## Optional", ""] + [
         f"- [{t['tabla']}.csv]({_llu('datos/' + t['tabla'] + '.csv')}): " + " ".join(
             x if x.endswith((".", "?")) else x + "." for x in (s.strip().rstrip(",:") for s in
             (t["titulo"], t["descripcion"], f"Período: {t['periodo']}" if t["periodo"] else "", f"Fuente: {fuente_corta(t['fuente'])}")) if x)
         for t in _lltab]
     (SITIO / "llms.txt").write_text("\n".join(_ll) + "\n", encoding="utf-8", newline="\n")
-# Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
-# netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
-# cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/datina.css", "/datina.js", "/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json"]
-               + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
-# Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
-# texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
-MESAS_TEXTO = "/datos/mesas/*\n  Content-Type: text/plain; charset=utf-8\n"
-# lo mismo con las escuelas y los hospitales de cada provincia (9 de noviembre de 2026): Buenos Aires son 1,4 MB de CSV y unos 400 KB comprimidos
-EST_TEXTO = "/datos/establecimientos/*\n  Content-Type: text/plain; charset=utf-8\n"
-(SITIO / "_headers").write_text("".join(f"{r}\n  Cache-Control: public, max-age=31536000, immutable\n" for r in CACHE_LARGO) + MESAS_TEXTO + EST_TEXTO
-                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n",
-                                encoding="utf-8", newline="\n")
-# El texto en el HTML (plan técnico, fase 4, 16 de noviembre de 2026): el cuerpo de los artículos y la interpretación de cada ficha los
-# escribe datina.js al cargar, y los rastreadores de los buscadores de IA no ejecutan JavaScript. scripts/texto_en_html.mjs abre cada página en
-# Chrome sin ventana, con el reloj en la fecha de los datos (armar otro día da los mismos archivos), y deja ese texto escrito en el HTML. Necesita
-# Node 22 o más y Chrome, como la prueba de páginas. Va antes de las pruebas de metadatos, encabezados y navegación, que revisan lo que escribe
-import subprocess  # noqa: E402
-try:
-    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-except FileNotFoundError:
-    sys.exit("Falta Node (22 o más) para escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.")
-if _txt.returncode:
-    sys.exit("No se pudo escribir el texto en el HTML (scripts/texto_en_html.mjs): el sitio no se dio por armado.\n" + (_txt.stderr or _txt.stdout)[-3000:])
-print(_txt.stdout.strip())
-# La edición en inglés (docs/roadmap/INGLES.md, etapa 1, 28 de noviembre de 2026): sitio/en/, armada desde las páginas castellanas en memoria
-# (HTML_ES) por scripts/ingles.py, y después su texto en el HTML, como el castellano (texto_en_html.mjs --en). Va después de todo el castellano,
-# que ya quedó escrito y no cambia. Si falla, el armado frena, salvo con DATINA_INGLES_TOLERANTE (la actualización automática, actualizar.yml):
-# ahí sitio/en/ vuelve a como estaba y el castellano se publica igual. Con "ingles" apagado en datos/manual/sitio.json las páginas en inglés
-# se arman y se prueban, pero llevan noindex, ninguna página castellana las enlaza y no van al sitemap ni a llms.txt
-import ingles, os  # noqa: E402
-INGLES_PUBLICADO = SITIO_CONF.get("ingles", False)
-try:
-    _en_pags, _en_fichas, _en_viejos = ingles.armar(HTML_ES, PLANTILLA_CRUDA, RESUMEN, SITIO, frecuencia=FRECUENCIA,
-                                                    frase_frecuencia=FRASE_FRECUENCIA, atraso_en=aviso_atraso_en, publicar=INGLES_PUBLICADO,
-                                                    url_sitio=URL_SITIO or "")
-    _txt = subprocess.run(["node", str(RAIZ / "scripts" / "texto_en_html.mjs"), LASTMOD, "--en"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-    if _txt.returncode:
-        raise ingles.FallaIngles("el texto en el HTML (texto_en_html.mjs --en): " + (_txt.stderr or _txt.stdout)[-3000:])
-    print(_txt.stdout.strip())
-    print(f"Inglés: {len(_en_pags)} páginas ({', '.join(_en_pags)}), {_en_fichas} fichas" + ("" if INGLES_PUBLICADO else ", sin publicar (noindex)"))
-    if _en_viejos:
-        # fuera de la actualización automática, el inglés viejo frena: hay que ponerlo al día (y, si es lo que escribe el código, anotar las
-        # huellas nuevas con python scripts/ingles.py --anotar). En la actualización, el inglés se publica igual y el aviso queda en el registro
-        if not os.environ.get("DATINA_INGLES_TOLERANTE"):
-            raise ingles.FallaIngles("inglés viejo (el castellano cambió y el inglés no): " + ", ".join(_en_viejos) +
-                                     ". Poné al día el inglés y, si son textos del código, anotá las huellas: python scripts/ingles.py --anotar")
-        print("AVISO: inglés viejo (el castellano cambió después): " + ", ".join(_en_viejos))
-except Exception as _ex:  # cualquier falla del inglés: el castellano ya está escrito
-    if not os.environ.get("DATINA_INGLES_TOLERANTE"):
-        sys.exit(f"La edición en inglés no se pudo armar: el sitio no se dio por armado.\n{type(_ex).__name__}: {_ex}")
-    respaldo_sitio.reponer(SITIO, "en")
-    print(f"AVISO: la edición en inglés no se pudo armar y sitio/en/ quedó como estaba. El castellano se armó igual.\n{type(_ex).__name__}: {_ex}")
 # los datos de Elecciones por mesa (scripts/prueba_mesas.py): 03 no los arma, los arma scripts/elecciones_mesas.py, pero si no suman lo que tienen que sumar
 # el sitio no se da por armado
 import prueba_mesas
@@ -2922,6 +3147,6 @@ if _grandes:
 respaldo_sitio.terminado()
 print(f"Listo: sitio/index.html, {len(SECCIONES)} paginas de seccion y {len(NOTAS)} articulos")
 if ATRASADAS:
-    print("Fichas con el dato más atrasado que lo habitual (el pie lo dice): " + ", ".join(ATRASADAS))
+    print("Fichas con el dato más atrasado que lo habitual (el pie lo dice): " + ", ".join(dict.fromkeys(ATRASADAS)))
 if AVISO_POBREZA:
     print(AVISO_POBREZA)

@@ -23,6 +23,12 @@ const per = (s, corto = false) => {
   // dos años sueltos ("2025 y 2026": las visitas a cada parque de Naturaleza)
   if ((m = s.match(/^(\d{4}) y (\d{4})$/))) return `${m[1]} and ${m[2]}`;
   if ((m = s.match(new RegExp(`^(\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[2])]} ${+m[1]}, ${m[3]}`;
+  // los días de los últimos partidos de un torneo ("el 12 de diciembre de 2026", "del 6 al 9 de noviembre de 2026"...: Deportes)
+  const mm = x => MES_EN[MES_ES.indexOf(x)];
+  if ((m = s.match(new RegExp(`^el (\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${mm(m[2])} ${+m[1]}, ${m[3]}`;
+  if ((m = s.match(new RegExp(`^del (\\d{1,2}) al (\\d{1,2}) de ${MES} de (\\d{4})$`)))) return `${mm(m[3])} ${+m[1]} through ${+m[2]}, ${m[4]}`;
+  if ((m = s.match(new RegExp(`^del (\\d{1,2}) de ${MES}(?: de (\\d{4}))? al (\\d{1,2}) de ${MES} de (\\d{4})$`))))
+    return `${mm(m[2])} ${+m[1]}${m[3] ? `, ${m[3]}` : ""} through ${mm(m[5])} ${+m[4]}, ${m[6]}`;
   if ((m = s.match(new RegExp(`^${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} ${m[2]}`;
   if ((m = s.match(new RegExp(`^${MES} a ${MES} de (\\d{4})$`)))) return `${MES_EN[MES_ES.indexOf(m[1])]} through ${MES_EN[MES_ES.indexOf(m[2])]} ${m[3]}`;
   if ((m = s.match(new RegExp(`^${MES}$`)))) return MES_EN[MES_ES.indexOf(m[1])];
@@ -62,9 +68,13 @@ const CORTO = {"Buenos Aires Province": "Buenos Aires Prov.", "Buenos Aires City
 // en tr() de datina.js
 // "columnas_ficha": el nombre de una columna en la tabla de una ficha, cuando no es el de todo el sitio ("casos" son "Responses" en la rotación)
 const COL_FICHA = "__COL_FICHA__";
+// (el nombre de otra ficha en lugar de sus columnas: las mismas que esa. Cruces y Ordenar las 24 leen los mismos indicadores)
+const COL_DE = f => typeof COL_FICHA[f] === "string" ? COL_FICHA[COL_FICHA[f]] : COL_FICHA[f];
 // "tal_cual": las columnas de una ficha con nombres propios, que quedan como están (los legisladores, los bloques y los partidos de
 // Instituciones políticas: etapa 3)
 const TAL_CUAL = "__TAL_CUAL__";
+// las columnas con el nombre de un club nunca pasan por "valores": Independiente y Comercio son clubes en Deportes, y otra cosa en otras páginas
+const COL_CLUB = /^(club|club_a|club_b|el otro club|local|visitante|pasa|campeon|campeones)$/;
 // las leyes y los proyectos clave de Instituciones políticas, por su clave: nombre, qué cambia y cómo terminó ("leyes" de textos.json)
 const LEYES = "__LEYES__";
 // las columnas que una tabla armada por el código ya trae en inglés (EN.colYa: la del BCRA lleva el nombre de la variable)
@@ -103,10 +113,21 @@ const tramos = s => String(s).split(/, | y /).map(t => t.replace(/^desde (\d{4})
 const Y_ADENTRO = ["Cambiemos y Juntos por el Cambio", "UCR y aliados"];
 const sepY = s => { let t = String(s); Y_ADENTRO.forEach((x, i) => { t = t.split(x).join(`§${i}§`); });
   return t.split(/, | y | e /).map(x => x.replace(/§(\d)§/g, (_, i) => Y_ADENTRO[+i])); };
+// las celdas compuestas de Deportes: las listas con " · " y las fuentes con su fecha y su dirección. Las mismas reglas que _compuesta en
+// scripts/ingles.py, que decide cuáles se pueden pasar. Lo que no es una celda compuesta da null
+const FUENTE_FECHADA = new RegExp(`^(.+), (\\d{1,2} de ${MES} de \\d{4}) \\((\\S+)\\)$`);
+const compuesta = s => {
+  const m = String(s).match(FUENTE_FECHADA);
+  if (m) return `${m[1]}, ${per(m[2])} (${m[4]})`;
+  const xs = String(s).split(" · ");
+  if (xs.length < 2 || !xs.every(x => /^\d+$/.test(x) || x.replace(/^\d{4} /, "") in VAL)) return null;
+  // "1996 silver, 2000 silver": con el año adelante, en minúscula
+  return xs.map(x => /^\d+$/.test(x) ? x : /^\d{4} /.test(x) ? x.slice(0, 5) + VAL[x.slice(5)].toLowerCase() : VAL[x]).join(", ");
+};
 const HECHO = new Set();
 const anotarHecho = (momento, r) => { if (r && typeof r === "object") Object.keys(r).forEach(k => HECHO.add(momento + "." + k)); return r; };
 window.EN = {
-  per,
+  per, ordinalP,
   nom,
   UI,
   // las páginas que ya están en inglés (enlaceIdioma en datina.js): las demás direcciones llevan a la castellana
@@ -116,10 +137,12 @@ window.EN = {
   tramos,
   esTramo: s => TRAMOS.test(s),
   sepY,
+  compuesta,
   nac,
   frente,
   mes: mesN,
-  corto: s => CORTO[s] || s,
+  // (y la de un departamento con su provincia, "Comuna 13 (Buenos Aires City)")
+  corto: s => CORTO[s] || String(s).replace("(Buenos Aires City)", "(BA City)").replace("(Buenos Aires Province)", "(BA Prov.)"),
   // una región de la EPH dentro de una oración (REG_ART en datina.js): en las barras y las tablas va sin artículo (nom)
   reg: r => ({"Gran Buenos Aires": "Greater Buenos Aires", "Pampeana": "the Pampas region", "Noreste": "the Northeast", "Noroeste": "the Northwest",
     "Cuyo": "Cuyo", "Patagonia": "Patagonia"})[r] ?? falta("regiones de la EPH (EN.reg en nucleo.js)", r),
@@ -133,19 +156,21 @@ window.EN = {
   trim: (t, corto = false) => trimestre(t[1], t[0], corto),
   // el encabezado de una columna de "Ver tabla"
   colYa: c => (COL_YA.add(c), c),
-  col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_FICHA[ficha]?.[c]) return COL_FICHA[ficha][c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
+  col: (c, ficha) => { if (COL_YA.has(c)) return c; if (COL_DE(ficha)?.[c]) return COL_DE(ficha)[c]; if (COL[c]) return COL[c]; for (const [re, en] of COL_PATRON) if (re.test(c)) return c.replace(re, en); return falta("columnas", c); },
   // el texto de una celda: los nombres de lugares con su nombre en inglés, los trimestres ("2T2016"), los códigos y los números como
   // están, y lo demás de "valores"
   // (un "nombre" o un "territorio" que está en "valores" no es un lugar: las asignaciones familiares de la AUH, los insumos de la construcción. "aglomerados" es una lista de lugares, "clave"
   // un código, y "1S2026" un semestre, como en las series cortas: "Jan.–June 2026")
-  celda: (c, v, ficha) => talCual(ficha).includes(c) ? (v in VAL ? VAL[v] : v) : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
+  celda: (c, v, ficha) => talCual(ficha).some(x => x === c || (x[0] === "^" && new RegExp(x).test(c))) ? (v in VAL && !COL_CLUB.test(c) ? VAL[v] : v) : /^(departamento|clave|codigo)$/.test(c) ? (c === "codigo" && v in VAL ? VAL[v] : v) : (c === "nombre" || c === "territorio") && v in VAL ? VAL[v] : c === "aglomerados" ? String(v).split(", ").map(nom).join(", ")
     : /^(territorio|nombre|provincia|jurisdiccion)$/.test(c) ? nom(v) : /^[1-4]T\d{4}$/.test(v) ? `Q${v[0]} ${v.slice(2)}`
     : /^[12]S\d{4}$/.test(v) ? `${v[0] === "1" ? "Jan.–June" : "July–Dec."} ${v.slice(2)}`
+    // (un día escrito 23/10/2026, que en Estados Unidos se lee mes y día)
+    : /^\d\d\/\d\d\/\d{4}$/.test(v) ? `${EN.f.mesCorto(+v.slice(3, 5))} ${+v.slice(0, 2)}, ${v.slice(6)}`
     : /^[\d\s.,;:\/+−-]*$/.test(v) ? v : c === "nacionalidad" ? nac(v) : v in VAL ? VAL[v]
     // (Instituciones políticas: los tramos de años y las listas de espacios políticos y de provincias)
     : TRAMOS.test(v) ? tramos(v) : c === "espacios" ? EN.lista(sepY(v).map(val)) : c === "provincias" ? EN.lista(sepY(v).map(nom))
     // (un valor que el código de la página ya puso en inglés, como los espacios y las leyes de las tablas propias de Instituciones políticas)
-    : VAL_EN.has(v) ? v : val(v),
+    : VAL_EN.has(v) ? v : compuesta(v) ?? val(v),
   // la comparación con la OCDE de una ficha (su botón propio) o de un indicador
   ocde: k => OCDE[k] ?? falta("ocde", k),
   // la fuerza de una correlación: la misma escala del castellano (fuerza() en datina.js, la única, que controla prueba_escala.mjs) con su palabra en inglés

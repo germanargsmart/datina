@@ -17,7 +17,7 @@ const t = GBN.gasto_tipos;
 if (v === "gasto") return `In ${GBN.anio}, ${pct(t[0][1])} of the national government's primary spending, which excludes interest on the debt, went ` +
 `to ${low(val(t[0][0]))}, ${pct(t[1][1])} to ${low(val(t[1][0]))} and ${pct(t[2][1])} to ${low(val(t[2][0]))}, according to the Secretariat ` +
 `of the Treasury. The national government's non-automatic transfers to each province are on the Political institutions page, and energy ` +
-`subsidies are on the Energy page, both in Spanish.`;
+`subsidies are on the Energy page.`;
 return `In ${GBN.anio}, national public sector revenue equaled ${pct(GBN.ingresos)} of GDP, and spending excluding interest on the debt, ` +
 `${pct(GBN.gasto)}. After interest payments (${pct(GBN.intereses)} of GDP), the overall balance was a ${saldo(GBN.financiero)} of ` +
 `${pct(Math.abs(GBN.financiero))} of GDP, according to the Secretariat of the Treasury. From ${GBN.desde} through ${GBN.anio}, the largest ` +
@@ -122,7 +122,7 @@ EN.notas({
 "coparticipacion-nota": `Taxes of national origin in each province's accounts in the savings-investment-financing format, the ` +
 `standard presentation of Argentina's public accounts, according to the Ministry of Economy: federal revenue sharing (Law 23,548, including the share Law 26,075 allocates to education) and other national taxes shared by ` +
 `law. It does not include what goes through the national budget, such as National Treasury Contributions (ATN) and other non-automatic ` +
-`transfers, which are on the Political institutions page, in Spanish. The division among provinces does not follow population: Law 23,548, ` +
+`transfers, which are on the Political institutions page. The division among provinces does not follow population: Law 23,548, ` +
 `from 1988, sets a percentage for each one. Buenos Aires City and Tierra del Fuego, which were not provinces in 1988, receive their share ` +
 `from the national government's portion, with percentages set by other rules: Buenos Aires City's changed in 2016 and in 2020. In ` +
 `current pesos of each year. Per resident, with the population of INDEC (National Institute of Statistics and Censuses) for that year.`,
@@ -138,7 +138,7 @@ EN.notas({
 `revenue: current revenue minus taxes of national origin, such as federal revenue sharing, and minus transfers, plus own capital revenue, as ` +
 `a share of total revenue. It includes provincial taxes and royalties. Overall balance: total revenue minus total spending, as a share of ` +
 `total revenue. Payroll: salaries and payroll taxes as a share of total spending. The series since ${FZ.ini} is on the Correlations ` +
-`page, in Spanish.` + Object.entries(FZ.atrasadas).map(([p, a]) => atrasada(p, FZ.anio, a)).join(""),
+`page.` + Object.entries(FZ.atrasadas).map(([p, a]) => atrasada(p, FZ.anio, a)).join(""),
 });
 const gasto = {"Jubilaciones, pensiones y otras prestaciones sociales": "Social benefits", "Transferencias corrientes a las provincias": "To provinces",
 "Otros gastos de funcionamiento": "Other operating"};

@@ -62,7 +62,9 @@ def limpio(s):
     s = re.sub(r"\s*;", ",", s or "")
     s = re.sub(r"\b(1[789]\d\d|20\d\d)-(\d\d)-(\d\d)\b", lambda m: "el " + fecha(dd(m[0])), s)
     s = re.sub(r"\b(desde|hasta) el el\b", r"\1 el", s)
-    return re.sub(r"\bel el\b", "el", s.replace(" a el ", " al ").replace(" de el ", " del "))
+    s = re.sub(r"\bel el\b", "el", s.replace(" a el ", " al ").replace(" de el ", " del "))
+    # "(1862-10-12 a 1868-01-02" es "(del 12 de octubre de 1862 al 2 de enero de 1868", y "(1945-10 a ...", "(de octubre de 1945 al"
+    return re.sub(r"\((?=\w+ de \d{4} al? )", "(de ", re.sub(r"\((?=el \S+ de \w+ de \d{4} al? )", "(d", s))
 
 
 def mayus(s):

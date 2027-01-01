@@ -1,18 +1,17 @@
 {
  "tabla": "empresas_provincias.csv",
- "titulo": "¿Cuántas empresas privadas hay en cada provincia?",
- "descripcion": "Empresas privadas con personal en relación de dependencia, cada 1.000 habitantes, por provincia, 2024",
+ "titulo": "¿Cuántas empresas abren y cuántas cierran?",
+ "descripcion": "Empresas privadas que abrieron y que cerraron cada año, en % de las empresas activas, 1996 a 2024",
  "seccion": "Sector privado",
- "ficha": "https://datina.com.ar/empresas#f-empresas",
+ "ficha": "https://datina.com.ar/empresas#f-dinamica-empresas",
  "fuente": "Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA).",
  "organismos": [
-  "INDEC (Instituto Nacional de Estadística y Censos)",
-  "OEDE (Observatorio de Empleo y Dinámica Empresarial)"
+  "INDEC (Instituto Nacional de Estadística y Censos)"
  ],
  "actualizacion": "Se actualiza cada año.",
  "cobertura": "Las 24 jurisdicciones",
  "periodo": "",
- "anio_desde": 2024,
+ "anio_desde": 1996,
  "anio_hasta": 2024,
  "filas": 24,
  "columnas": [
@@ -29,12 +28,12 @@
   {
    "nombre": "empresas",
    "tipo": "Número",
-   "valores": "2.719 a 193.912"
+   "valores": "2.233 a 154.864"
   },
   {
    "nombre": "cada_1000_hab",
    "tipo": "Número",
-   "valores": "4,5 a 43,71"
+   "valores": "3,63 a 37,25"
   },
   {
    "nombre": "aperturas_2024",
@@ -68,17 +67,8 @@
   }
  ],
  "unidades": [],
- "como_se_calcula": "",
+ "como_se_calcula": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
  "origen": [
-  {
-   "archivo": "datos/crudo/oede_empresas_provincias.xlsx",
-   "nombre": "Empresas empleadoras, aperturas y cierres por provincia",
-   "organismo": "OEDE",
-   "descargado": "2026-12-23",
-   "ultimo_intento": "2026-12-23",
-   "estado": "ok",
-   "url": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales"
-  },
   {
    "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
    "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
@@ -91,6 +81,6 @@
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
- "como_citar": "Datina (año de la consulta). ¿Cuántas empresas privadas hay en cada provincia? Con datos de Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta.",
+ "como_citar": "Datina (año de la consulta). ¿Cuántas empresas abren y cuántas cierran? Con datos de Observatorio de Empleo y Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano, con datos del Sistema Integrado Previsional Argentino (SIPA). https://datina.com.ar/empresas#f-dinamica-empresas. Consultado el día de la consulta.",
  "datos_actualizados": "23/12/2026"
 }

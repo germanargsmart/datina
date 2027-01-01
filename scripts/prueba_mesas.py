@@ -10,19 +10,25 @@ el sitio por armado si falla. Controla que:
   reúne del definitivo queda dentro de lo medido al armar (COBERTURA_MIN y COBERTURA_MAX);
 - el escrutinio definitivo de cada elección por mesa (5 de noviembre de 2026, scripts/elecciones_definitivo.py): que esté, con todas las jurisdicciones, que cada una
   cierre sus sumas y que el resultado nacional conocido dé lo mismo;
-- las secciones de Santa Fe con su código y su nombre oficial en todas las elecciones (cambió la numeración en 2023), el padrón del exterior y el fondo del mapa.
+- las secciones de Santa Fe con su código y su nombre oficial en todas las elecciones (cambió la numeración en 2023), el padrón del exterior y el fondo del mapa;
+- los nombres de listas, fuerzas y secciones de la página en inglés (30 de diciembre de 2026): cada uno lo traduce scripts/en/herramientas/mesas.js, porque no es
+  un nombre propio ("Otros partidos"), o está en scripts/en/mesas_nombres.txt, los que se revisaron y quedan en castellano. Uno nuevo se revisa y se anota.
 
 Uso: python scripts/prueba_mesas.py [-v]. Devuelve 1 si hay problemas.
+     python scripts/prueba_mesas.py --anotar-nombres reescribe scripts/en/mesas_nombres.txt, después de revisar los nuevos.
 """
 import csv
 from collections import defaultdict
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "sitio" / "datos" / "mesas"
+NOMBRES = RAIZ / "scripts" / "en" / "mesas_nombres.txt"
+NOMBRES_JS = RAIZ / "scripts" / "en" / "herramientas" / "mesas.js"
 CONTROL = RAIZ / "datos" / "manual" / "mesas_control.json"
 PRESIDENCIALES = RAIZ / "datos" / "manual" / "presidenciales_provincia.csv"
 LIMITE_ARCHIVO = 25 * 1024 * 1024
@@ -105,6 +111,51 @@ ANTIGUAS_CONOCIDAS = {"1946-general-presidente": ("Juan Domingo Perón", 53.7), 
 def leer(ruta):
     with open(ruta, encoding="utf-8", newline="") as f:
         return list(csv.reader(f))
+
+
+def nombres_en_castellano():
+    """Los nombres de listas, fuerzas y secciones de todos los archivos que la página en inglés deja en castellano: {grupo: [nombres]}."""
+    todos = {"Lista": set(), "Fuerza": set(), "Seccion": set()}
+    for f in SALIDA.glob("mapa/**/*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        todos["Lista"].update(d["listas"])
+        todos["Fuerza"].update(x["n"] for x in d["fuerzas"])
+        for p in d["provincias"].values():
+            todos["Seccion"].update((p.get("secciones") or {}).values())
+    for f in SALIDA.glob("*/*.csv"):
+        if f.parent.name == "exterior":  # países y consulados: "datos" de textos.json
+            continue
+        filas = leer(f)
+        c = {n: i for i, n in enumerate(filas[0])}
+        if filas[0][:4] == FIJAS[:4]:
+            todos["Lista"].update(filas[0][8:])
+        for columna, grupo in (("lista", "Lista"), ("primera", "Lista"), ("segunda", "Lista"), ("seccion", "Seccion")):
+            if columna in c:
+                todos[grupo].update(r[c[columna]] for r in filas[1:])
+    # los que traduce el programa salen distintos
+    js = ("const T = {}; globalThis.DATINA_HERR = {en: (p, t) => Object.assign(T, t)}; let s = ''; process.stdin.setEncoding('utf8').on('data', x => s += x).on('end', () => {"
+          "(0, eval)(require('fs').readFileSync(process.argv[1], 'utf8')); const d = JSON.parse(s);"
+          "process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.filter(n => T['nombre' + k](n) === n)]))))})")
+    r = subprocess.run(["node", "-e", js, str(NOMBRES_JS)], input=json.dumps({k: sorted(x for x in v if re.search(r"[^\W\d_]", x)) for k, v in todos.items()}, ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(f"scripts/en/herramientas/mesas.js no corre: {r.stderr[-300:]}")
+    return json.loads(r.stdout)
+
+
+def revisar_nombres():
+    revisados, grupo = {}, None
+    for l in NOMBRES.read_text(encoding="utf-8").splitlines() if NOMBRES.exists() else []:
+        if l.startswith("["):
+            grupo = revisados.setdefault(l[1:-1], set())
+        elif l and not l.startswith("#"):
+            grupo.add(l)
+    problemas = []
+    for k, v in nombres_en_castellano().items():
+        if nuevos := [n for n in v if n not in revisados.get(k, ())]:
+            problemas.append(f"página en inglés: {len(nuevos)} nombres nuevos en {k} sin revisar, por ejemplo {nuevos[:5]}. Los que no son un nombre propio van en "
+                             "scripts/en/herramientas/mesas.js, y después python scripts/prueba_mesas.py --anotar-nombres")
+    return problemas
 
 
 def revisar(detalle=False):
@@ -502,12 +553,22 @@ def revisar(detalle=False):
     n = sum(1 for f in (RAIZ / "sitio").rglob("*") if f.is_file())
     if n > LIMITE_SITIO:
         problemas.append(f"sitio/ tiene {n:,} archivos: Cloudflare Pages admite {LIMITE_SITIO:,}")
+    problemas += revisar_nombres()
     if detalle:
         print(f"{len(idx['elecciones'])} elecciones, {n:,} archivos en sitio/")
     return problemas
 
 
 if __name__ == "__main__":
+    if "--anotar-nombres" in sys.argv:
+        grupos = nombres_en_castellano()
+        with open(NOMBRES, "w", encoding="utf-8", newline="\n") as f:
+            f.write("# Los nombres propios de Elecciones por mesa que la página en inglés deja en castellano, revisados uno por uno. Los controla y los escribe\n"
+                    "# scripts/prueba_mesas.py (--anotar-nombres). Los que no son un nombre propio (\"Otros partidos\") van en scripts/en/herramientas/mesas.js\n")
+            for k, v in grupos.items():
+                f.write(f"\n[{k}]\n" + "".join(f"{n}\n" for n in v))
+        print({k: len(v) for k, v in grupos.items()})
+        sys.exit(0)
     mal = revisar("-v" in sys.argv)
     for m in mal:
         print(m)

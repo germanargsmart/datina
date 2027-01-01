@@ -1,6 +1,9 @@
 # Pruebas en cada PR (plan de mejora, etapa 0, T1, 27 de octubre de 2026): arma el sitio sin descargar nada y corre las pruebas
 # antes de que el PR se una. Hasta entonces solo las corria la actualizacion del dia 5, y un PR podia romper el sitio sin que nadie
 # se enterara. No guarda ni publica nada: Cloudflare Pages publica la carpeta sitio/ tal como queda en main.
+# Desde el 28 de diciembre de 2026 corren repartidas en varias maquinas a la vez: con 46 paginas en ingles, una sola tardaba 77 minutos, y 55
+# eran de prueba_ingles_paginas.mjs. "armado" arma el sitio y controla que sitio/ sea el que arman las fuentes. Las demas prueban ese mismo
+# sitio/, el que se subio, sin volver a armarlo. El PR esta en verde solo si todas dan bien
 name: Pruebas
 on:
   pull_request:
@@ -12,14 +15,10 @@ concurrency:
   group: pruebas-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  pruebas:
+  armado:
     # la misma maquina y las mismas versiones que la actualizacion mensual (actualizar.yml)
     runs-on: ubuntu-24.04
-    # las pruebas tardaban unos 10 minutos. Con la edición en inglés, cada página en inglés suma unos 2 minutos (prueba_ingles_paginas.mjs:
-    # 17 minutos y medio con dos páginas, el 29 de noviembre de 2026). Con once páginas en inglés tardó 38 minutos, y Sector externo suma
-    # unos 10 más porque recorre los 85 países de sus dos selectores (1 de diciembre de 2026). Con dieciséis páginas tardó 63 minutos (8 de
-    # diciembre de 2026), y las cuatro de Territorio y recursos suman unos 15: si algo se cuelga, se corta a los 100
-    timeout-minutes: 100
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -56,18 +55,8 @@ jobs:
       # el historial entre clubes (scripts/futbol_historial.py y futbol_historial_sitio.py, 14 de diciembre de 2026): páginas de juguete
       # con las formas de escribir de las de la RSSSF, sin red, unos segundos
       - run: python scripts/prueba_futbol_historial.py
-      # las pruebas de Chrome usan el que trae la maquina de GitHub: queda anotada su version por si un dia cambia y fallan
-      - name: Version de Chrome
-        run: google-chrome --version
-      - run: node scripts/prueba_paginas.mjs
-      # la cifra destacada de cada ficha, en su vista inicial (plan de mejora, E11 y T7): poco más de un minuto
-      - run: node scripts/prueba_cifras.mjs
-      # la edicion en ingles (docs/roadmap/INGLES.md, 28 de noviembre de 2026): sin Chrome (periodos, controles del armado, palabras) y en Chrome
-      # (cada pagina en ingles y su gemela en castellano: castellano a la vista, cifras, errores y enlaces), unos 2 minutos por pagina.
-      # No las corre la actualizacion automatica: ahi un problema del ingles no frena el castellano
+      # la edicion en ingles sin Chrome (periodos, controles del armado, palabras). En Chrome, en "ingles", abajo
       - run: python scripts/prueba_ingles.py
-      - run: node scripts/prueba_ingles_paginas.mjs
-      - run: node scripts/prueba_fallas.mjs
       - run: node scripts/prueba_consulta_ia.mjs
       # el MCP y la API de datos (functions/_datos, plan tecnico, fase 3, 14 de noviembre de 2026): contra el sitio recien armado, sin red.
       # Controla el protocolo, las consultas y que nunca salga nada sensible
@@ -78,8 +67,62 @@ jobs:
       - run: node scripts/prueba_contacto.mjs
       # la descarga de la API del INDEC (scripts/indec_api.py, 2 de noviembre de 2026): con una API simulada, sin red ni token
       - run: python scripts/prueba_indec_api.py
+      # la planilla de empleo por provincia y rama del OEDE (scripts/oede_ramas.py, 28 de diciembre de 2026): planillas de juguete, sin red
+      - run: python scripts/prueba_oede_ramas.py
       # las escuelas y los hospitales de cada provincia (scripts/establecimientos.py, 9 de noviembre de 2026): archivos de juguete y lo
       # escrito en datos/manual/establecimientos/ contra su control.json, sin red
       - run: python scripts/prueba_establecimientos.py
       # el último paso de la actualización mensual (scripts/guardar_actualizacion.sh, 5 de noviembre de 2026): con repositorios de juguete, sin red
       - run: bash scripts/prueba_guardar_actualizacion.sh
+  paginas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # las pruebas de Chrome usan el que trae la maquina de GitHub: queda anotada su version por si un dia cambia y fallan
+      - name: Version de Chrome
+        run: google-chrome --version
+      - run: node scripts/prueba_paginas.mjs
+      # la cifra destacada de cada ficha, en su vista inicial (plan de mejora, E11 y T7): unos tres minutos
+      - run: node scripts/prueba_cifras.mjs
+      - run: node scripts/prueba_fallas.mjs
+  # la edicion en ingles en Chrome (docs/roadmap/INGLES.md, 28 de noviembre de 2026): cada pagina en ingles y su gemela en castellano
+  # (castellano a la vista, cifras, errores y enlaces), unos 2 minutos por pagina. No la corre la actualizacion automatica: ahi un
+  # problema del ingles no frena el castellano. Las paginas se reparten solas entre las partes: si se suman muchas, se agregan partes aca
+  ingles:
+    strategy:
+      # que una parte falle no corta las otras: se ven todos los problemas juntos
+      fail-fast: false
+      matrix:
+        parte: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # las pruebas de Chrome usan el que trae la maquina de GitHub: queda anotada su version por si un dia cambia y fallan
+      - name: Version de Chrome
+        run: google-chrome --version
+      - run: node scripts/prueba_ingles_paginas.mjs --parte ${{ matrix.parte }}
+  # el modo nocturno (docs/roadmap/NOCHE.md, 29 de diciembre de 2026): cada pagina con el sistema en modo oscuro (el contraste de cada texto, los
+  # fondos blancos que queden, el boton y la imagen descargada). Con "noche": false en datos/manual/sitio.json no hay nada que probar
+  noche:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ["1/2", "2/2"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Version de Chrome
+        run: google-chrome --version
+      - run: node scripts/prueba_noche.mjs --parte ${{ matrix.parte }}

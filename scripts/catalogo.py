@@ -159,7 +159,7 @@ ref = lambda i: "provincia" if i == "provincia" else f"#{i}"
 
 
 # las herramientas que tienen tablas en el Catálogo: la tabla lleva a su página ("Ver la página")
-HERRAMIENTAS = {"mesas", "rutas", "migracion-interna", "salud-democratica", "mapa-de-creencias", "gobiernos"}
+HERRAMIENTAS = {"mesas", "rutas", "migracion-interna", "salud-democratica", "mapa-de-creencias", "gobiernos", "inicio"}
 # lo que catalogo.json puede decir de una tabla que no sale de una ficha: la pregunta, la descripción, la fuente, la actualización y la nota
 PROPIOS = {"titulo", "sub", "fuente", "frecuencia", "nota"}
 
@@ -216,6 +216,7 @@ def validar(cat_uso, auto, ids, tablas):
             err.append(f"catalogo.json: {t}: {problema}")
         if all((i, tipo_de(i)) in auto.get(t, []) for i in x["en"]):
             err.append(f"catalogo.json: {t} sobra, sus usos ya salen de la plantilla, de datina.js o del Explorador de relaciones")
+    err += [f"catalogo.json: la nota de {t} es de una tabla que no se publica" for t in sorted(cat_uso.get("notas", {})) if t not in tablas]
     for t in sorted(tablas):
         if not auto.get(t) and t not in cat_uso.get("tablas", {}):
             # 02_procesar.py no borra las tablas que deja de armar (estabilización, P2-6): el mensaje dice qué hacer en los dos casos
@@ -236,7 +237,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     info = datos_de_usos(plantilla, js)
     # las fichas que están en el Explorador de relaciones: su tabla lleva "De dónde sale", como el pie de la ficha (etapa 6 del plan de
     # mejora: el Explorador sale del menú y se llega desde cada tabla)
-    en_rx = set(cat_rel.get("alcance") or relaciones.fichas_de(plantilla))
+    en_rx = set(cat_rel.get("alcance") or relaciones.fichas_de(plantilla)) - relaciones.SIN_MOSTRAR
     # las tablas de suicidio (las de las fichas que el Explorador de relaciones deja afuera) no van
     fuera = {t for t, us in auto.items() if all(i in relaciones.EXCLUIDAS for i, _ in us)}
     tablas = {p.stem: p for p in sorted((sitio / "datos").glob("*.csv")) if p.stem != "tabla_larga" and p.stem not in fuera}
@@ -295,7 +296,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     # la sigla va entre paréntesis solo si no está ya en el nombre: "Datina (selección propia)", "¿Cómo Votó?" o "Secretaría de Hacienda", no
     # "Datina (Datina (selección propia))" ni "Hacienda (Secretaría de Hacienda)" (auditoría del 26 de octubre de 2026, R11)
     nom_org = lambda o: org[o]["nombre"] if not org[o].get("sigla") or re.search(rf"(^|\W){re.escape(norm(org[o]['sigla']))}($|\W)", norm(org[o]["nombre"])) else f'{org[o]["sigla"]} ({org[o]["nombre"]})'
-    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "laboratorio": "Laboratorio"}
+    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "laboratorio": "Laboratorio", "inicio": "Portada"}
     # la tabla del pie de cada ficha (la primera que ofrece)
     pie_de = {}
     for m in re.finditer(r'<article class="ficha[^"]*" id="(f-[\w-]+)"[^>]*>.*?<div class="pie">(.*?)</div>', plantilla, re.S):
@@ -306,19 +307,23 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     pagina_de = lambda i: sec_de_art.get(i) or {"pieza": "laboratorio", "pagina": i}.get(tipo_de(i)) or ubic.get(i, "")
     items, cuenta_org, anios, para_indice = [], {}, set(), []
     orden_sec = ([s for _, _, its in grupos for it in its for s in (it[1] if isinstance(it, tuple) else [it])]
-                 + [x[0] for x in secciones if x[4]] + ["provincia", "laboratorio"])
+                 + [x[0] for x in secciones if x[4]] + ["provincia", "laboratorio", "inicio"])
     for t, ruta in tablas.items():
         cols, filas = leer(ruta)
         us = usos[t]
         prin = us[0][0]
         # una tabla de una herramienta (Elecciones por mesa) no tiene ficha de donde sacar su pregunta: la trae catalogo.json
         d = {**info.get(prin, {}), **{k: v for k, v in cat_uso["tablas"].get(t, {}).items() if k in PROPIOS}}
+        # la aclaración propia de una tabla (27 de diciembre de 2026): la nota de una ficha que escribe el código no llega acá
+        if t in cat_uso.get("notas", {}):
+            d["nota"] = cat_uso["notas"][t]
         sec = pagina_de(prin)
         per, a0, a1 = periodo(cols, filas)
         if a0 is None:
             ys = [int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", d.get("sub", ""))]
             a0, a1 = (min(ys), max(ys)) if ys else (None, None)
-        if a0 is not None:
+        # las efemérides de la portada van de 1431 a hoy: no suman años al filtro, que tendría cientos sin otra tabla
+        if a0 is not None and prin != "inicio":
             anios.update(range(a0, a1 + 1))
         cob_k, cob = cobertura(cols, filas)
         orgs = organismos(t, us)

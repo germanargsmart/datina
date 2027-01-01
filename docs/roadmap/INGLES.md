@@ -32,7 +32,7 @@ Para verla de nuevo, desde la raíz del repositorio, con el sitio armado:
 - **Los textos que arma el código, con su versión en inglés al lado**, escrita como en castellano y no frase por frase: la misma información (qué mide, unidad, año, población de referencia), con la redacción de un medio de datos en inglés. Las funciones de apoyo (`cambio`, `de24`, la comparación con el país, las fechas) tienen su versión en inglés en el núcleo, y cada página en inglés pide su parte en inglés.
 - **La lupa, "En cifras" y la imagen al compartir**, con su índice y su título en inglés.
 - **Las direcciones relativas, a resolver en la etapa 1.** Todas las páginas piden sus archivos y enlazan a las otras con direcciones relativas (`datina.js`, `datos/...`, `href="trabajo"`). En `/en/` llevarían a `/en/datina.js` y `/en/datos/...`, que no existen. La muestra se sirvió en la raíz y no lo probó. Opciones: direcciones desde la raíz (`/datina.js`) en las páginas en inglés, o una etiqueta `base`.
-- **Lo que queda en castellano** (para decidir): las tablas descargables, la API, el MCP, `llms.txt` y el Explorador de relaciones.
+- **Lo que queda en castellano** (para decidir): las tablas descargables, la API, el MCP y `llms.txt`.
 
 ## El inglés: reglas contra el "AI slop"
 
@@ -187,7 +187,7 @@ Cambio de enfoque del mismo día, revisado por el asesor: **cada página en ingl
 - **Al tocarlo**, `datina.js` le suma la ficha (`#`) y la provincia elegida (`?prov=`) de la página: se llega al mismo lugar en el otro idioma.
 - **En el celular** (hasta 520 píxeles) queda solo la bandera, en un cuadrado como el de la lupa. Con la sigla, el nombre de la provincia elegida quedaba ilegible: de 0 a 29 píxeles, contra 35 a 78 en castellano. Así queda de 13 a 62. El autor lo aprobó el 29 de noviembre de 2026, con las capturas.
 - **Con `"ingles"` prendido** se suman también los `hreflang` en las dos versiones, con la dirección completa de `datos/manual/sitio.json`, como piden los buscadores. Se probó en un armado de prueba, sin guardar.
-- **Con `"ingles"` apagado** (hoy), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
+- **Con `"ingles"` apagado** (hasta el 28 de diciembre de 2026), el castellano no tiene el botón. La prueba de metadatos lo controla, y también que cada página en inglés tenga uno solo, a su gemela. Navegación y la prueba en Chrome no lo cuentan como parte de los menús.
 - **Comprobado**:
   - El castellano solo cambia en las huellas, y la huella de estilos es la misma.
   - Ninguna página se corre de costado en 320, 360 ni 390 píxeles.
@@ -205,14 +205,15 @@ El editor revisó esos textos (quinta revisión, 29 de noviembre de 2026) y se t
   - "Ingresos" nombra un capítulo donde la mitad de las fichas son costos.
   - "¿Qué cuentan los datos cuando se los cruza?" (Artículos) no tiene una respuesta medible, y muchos artículos no cruzan datos.
 
-**Para publicar** (cuando el autor lo decida):
+**Publicado el 28 de diciembre de 2026** (pedido del autor: "Pasá a producción de lo inglés y el botón de inglés"). `"ingles": true` en `datos/manual/sitio.json`, y lo que faltaba:
 
-- Poner `"ingles": true` en `datos/manual/sitio.json`.
-- Antes, hay que resolver tres cosas:
-  - Sumar las páginas en inglés al sitemap y a `llms.txt`. Hoy las pruebas controlan lo contrario.
-  - Darles su imagen al compartir y sus etiquetas para compartir, con su propia clave.
-  - Si el inglés falla la primera vez que se publica, las páginas castellanas quedarían con un botón a páginas que todavía no existen: conviene publicar en un armado a mano.
-- El alcance que decidió el autor (los temas, las 24 provincias y Datos destacados) todavía no está completo: hoy hay 46 páginas en inglés: la portada, los cuatro grupos de temas (Personas y bienestar, Trabajo y economía, Estado y sociedad y Territorio y recursos), Datos destacados, Tu provincia y las 24 páginas de las provincias (desde la etapa 5, 10 de diciembre de 2026). Siguen los artículos y las herramientas.
+- **Buscadores.** Cada página en inglés lleva su canonical, su título para Google (`titulo_google` en `textos.json`) y los `hreflang`, iguales en las dos versiones. Van al sitemap y a `llms.txt` (sección "In English").
+- **Compartir.** Etiquetas en inglés y una imagen propia, `sitio/og/en-<página>.png`: la pregunta de la página y, en las provincias, su bandera. Sin el dato de las castellanas, porque sus leyendas no están en inglés.
+- **El botón** lo pone `ingles.enlazar_gemelas()` después del paso del inglés, mirando qué páginas hay en `sitio/en/`. Si el inglés falla en la actualización automática, esas páginas vuelven a como estaban y el botón, el sitemap, `llms.txt` y las imágenes se conservan.
+- **Páginas que siguen en castellano.** Los enlaces que llevan a una de ellas tienen `hreflang="es"` y, al lado del nombre, una marca chica, "ESP", la sigla del botón del idioma ("in Spanish" para los lectores de pantalla). Las tarjetas de los artículos ya decían "In Spanish".
+- `prueba_metadatos.py` controla todo eso en las 46 páginas. Con `"ingles": false` vuelve a controlar lo contrario.
+
+El alcance que decidió el autor está completo: la portada, los cuatro grupos de temas, Datos destacados, Tu provincia y las 24 provincias. Desde el 28 de diciembre de 2026 también Deportes, y desde el 29, Diagnóstico educativo, Departamentos, Ordenar las 24, Curiosidades, el Laboratorio, la Corte Suprema, Cruces, Sobre nosotros, Usar los datos, Contacto, la 404, la lista de Artículos, el Catálogo de datos, la página de Consultas con IA (que contesta en castellano), Salud democrática, el Mapa de creencias, Gobiernos, Migración interna y Rutas comerciales, y desde el 30, Elecciones por mesa, el Explorador de relaciones y los 9 artículos de cruces. Siguen en castellano los 17 artículos de series, el consultor de pobreza y los resultados de la lupa que llevan a esas páginas.
 
 Lo que el mapa mostró que hay que cuidar:
 
@@ -399,6 +400,162 @@ El autor pidió seguir con "la etapa 5" cuando se uniera el PR #219. Los PR del 
 
     Compara las cifras de las tarjetas, de los censos y de las escuelas y los hospitales. Los puestos no se comparan, porque en inglés van con letras ("third"). Los párrafos de la historia no pasan por las palabras castellanas, porque nombran en castellano lugares y personas.
 - Revisión del editor: `ingles/revision_editor_23.md`, con lo que queda para el autor (tres nombres de Tierra del Fuego y siete cosas del castellano).
+
+**Deportes (28 de diciembre de 2026, rama `claude/ingles-deportes`)**: `sitio/en/deportes` entera en inglés, con sus 19 fichas, el historial entre dos clubes y los paneles de cada fila. El castellano quedó igual en todas las vistas, en 1440 y 390 píxeles. Lo que se sumó:
+
+- **Las piezas del historial entre clubes** (`hc-grupo`, `hc-rotulo`, `hc-desde`, `hc-club`, `hc-cambiar` y `hc-vs` en `piezas()` de `ingles.py`): los dos selectores, "VS" y el botón de cambiar de lado. Los nombres de los clubes no forman parte de la huella (`_NOMBRES_HC`): un club nuevo no pide inglés nuevo.
+- **Formas de período nuevas** en `ingles.py` y en `EN.per`: "el 12 de diciembre de 2026", "del 5 al 12 de diciembre de 2026" y las que cruzan de mes o de año. Las fechas de las tablas ("23/10/2026") son "Oct. 23, 2026" en "Ver tabla".
+- **Una fuente con su fecha** (el medio, el día y su dirección entre paréntesis, en las marcas de las deportistas) se traduce por partes (`_compuesta` en `ingles.py` y `EN.compuesta` en `nucleo.js`).
+- **`"tablas_mas"`** de una página en `textos.json`: las tablas que la página muestra y ninguna ficha ofrece en su pie, con las columnas que se ven. Sus valores tienen que tener inglés como los demás.
+- **Una celda con su propia regla** (`CELDA_PROPIA` en la parte en inglés): la prueba "Individual" es *Singles* en tenis y *Individual* en los demás deportes.
+- **Los torneos y las fases**: Apertura y Clausura no se traducen ("the 2026 Clausura tournament"), la fase regular es *group stage*, las zonas son *Group A* y *Group B* y "clásicos" es *classic rivalries*. La Primera División es *first division* en las preguntas y las interpretaciones, y "Argentina's top division (Primera División)" en la descripción de cada ficha.
+- **La prueba en Chrome** aprieta "Ver todos" y abre el panel de cada fila en cada vista (`PANELES`), y toma los nombres de personas y de clubes uno por uno de las tablas.
+- **Los capítulos**: la prueba en Chrome no abría los capítulos de las páginas largas y solo leía las fichas del primero. En Deportes ya los abre. Falta lo mismo en las demás páginas con capítulos (Población, Salud, Precios y actividad, Construcción y vivienda, Sector externo, Instituciones políticas, Movilidad, Energía, Petróleo y gas y Naturaleza). `foto_textos.mjs` tiene el mismo límite.
+- El agente `editor-ingles` revisó los textos: marcó 31 puntos.
+
+**Diagnóstico educativo, Departamentos y Ordenar las 24 (29 de diciembre de 2026, rama `claude/ingles-diagnostico`)**: `sitio/en/diagnostico`, `sitio/en/departamentos` y `sitio/en/indice` enteras en inglés. Los textos que escribe el código de cada una pasaron juntos a `textosDe("<página>", ...)` en su parte, y el castellano dice lo mismo en los 168 estados comparados. Lo que se sumó:
+
+- **Las piezas de una herramienta** en `piezas()` de `ingles.py`: el texto escrito en la plantilla (`lead`), el rótulo de sus controles (`campo`), el desplegable de los límites (`limites`), "Ver todo el mapa" (`alejar`) y el nombre del grupo de los pesos (`pesos`). Las fichas "explorador" no dicen cada cuánto se actualizan, tampoco en castellano, y ya no se les pide.
+- **La unidad de un indicador con su período** ("víctimas cada 100.000 habitantes, promedio 2023 a 2025", en `R.departamentos.meta`): la parte en inglés la separa en la medida, que sale de "valores", y el período, que pasa por `EN.per`. Lee los quince indicadores al cargar y una forma nueva frena el armado. Por eso está en `"periodos_no"`.
+- **Los encabezados de "Ver tabla" de las tres fichas** van en `"columnas_ficha"`, con su unidad: las mismas columnas miden otra cosa en otras páginas ("salario", "hogares", "n").
+- **Vocabulario**: sobreedad es *students over-age for 6th grade*, matrícula neta *net rate*, y departamento *department*, con *similar to a county* la primera vez.
+- **La prueba en Chrome** recorre además cada tema del Diagnóstico con ocho grupos de provincias, los quince indicadores del mapa con tres departamentos elegidos y uno que no existe, y cinco repartos de pesos, y compara las cifras de cada estado con las del castellano.
+- El agente `editor-ingles` revisó unos 308 textos y marcó 29 puntos (`docs/roadmap/ingles/revision_editor_24.md`).
+
+**Curiosidades, Laboratorio y Corte Suprema (29 de diciembre de 2026, rama `claude/ingles-curiosidades`)**: `sitio/en/curiosidades`, `sitio/en/laboratorio` y `sitio/en/corte-suprema` enteras en inglés. Los textos que escribe el código pasaron juntos a `textosDe(...)`, sin cambios a la vista en castellano. Lo que se sumó:
+
+- **Una parte para dos páginas**: los textos de la Corte van una sola vez, en `scripts/partes/corte.js` y `scripts/en/partes/corte.js`, para el Laboratorio y para su página. `"partes": ["corte"]` en `textos.json` guarda la huella de esa parte en cada una.
+- **Una página sin parte castellana**: los textos del Laboratorio están en `datina.js` (`LAB_TX`), y su inglés, en `scripts/en/partes/laboratorio.js`, que la página pide por `"partes_en"`. `03_construir_sitio.py` guarda ahora también el Laboratorio y sus piezas en `HTML_ES`, de donde sale el inglés.
+- **El mapa de los pozos**, que está en Petróleo y gas y en el Laboratorio, tiene su inglés en `comun.js` (`TXP:pozos`), uno solo para las dos.
+- **Las búsquedas de Google**: los títulos y las noticias llegan en castellano y quedan así. La página en inglés lo dice, los marca con `lang="es"` y da las horas de la Argentina, aclarándolo. El aviso de que en la computadora no hay conexión también está en inglés.
+- **"Cargando los datos" y "No se pudieron cargar los datos"** pasan por `tr()`: salían en castellano en todas las páginas en inglés mientras cargaba un gráfico o cuando fallaba.
+- **La tarjeta de la Corte en la portada** ya no dice *In Spanish* (`_articulos_portada`).
+- **El título al compartir de la Corte** va en `"social"` de `textos.json`, con la pregunta de la página: "The Supreme Court" solo se confunde con la de Estados Unidos.
+- **Vocabulario**: acuerdo del Senado es *the Senate's consent*, jura *swearing-in*, juicio político *impeached and removed*, gobierno de facto *de facto government* (explicado la primera vez), y salida de molino *mill shipments*. Los partidos quedan con su nombre, y los de un solo presidente, con el de ese presidente al lado.
+- **La prueba en Chrome** recorre además el cuadro de cada juez, cada presidente, cada año, cada jurisdicción y cientos de pozos, el juego con cinco respuestas en cada pregunta y las búsquedas en cinco estados (con títulos en castellano aceptados solo ahí), y compara las cifras con las del castellano.
+- El agente `editor-ingles` revisó unos 212 textos y marcó 31 puntos (`docs/roadmap/ingles/revision_editor_25.md`).
+
+**Cruces, Sobre nosotros, Usar los datos, Contacto y la 404 (29 de diciembre de 2026, rama `claude/ingles-datina`)**: `sitio/en/cruces`, `nosotros`, `usar-datos`, `contacto` y `404`, enteras en inglés. Los textos castellanos no cambian a la vista. Lo que se sumó:
+
+- **Cruces**: sus textos pasaron juntos a `textosDe("cruces", ...)` en `datina.js`, y su inglés está en `scripts/en/partes/cruces.js`. Los 62 indicadores van por su clave, cada uno con su nombre y su unidad en castellano al lado del inglés. La página los compara todos al cargar: uno nuevo, o uno que cambió, frena el armado. `prueba_escala.mjs` sigue mirando la única `fuerza()`.
+- **La matriz y la regresión** cortan los nombres (a 16 letras en el celular), y en inglés algunos quedaban iguales: los largos llevan un nombre corto (`ROTULOS`), y dos iguales frenan el armado. Un rótulo corto no puede decir otra cosa que su indicador: "Government support" es la ayuda que da un gobierno, no el apoyo que recibe.
+- **"Ver tabla" de Cruces** usa los encabezados de Ordenar las 24: en `"columnas_ficha"`, el nombre de otra ficha quiere decir "las mismas que esa" (`_col_ficha` en `ingles.py` y `COL_DE` en `nucleo.js`).
+- **Los créditos de las imágenes**, en Sobre nosotros (258 líneas): los nombres quedan como están y se traduce solo lo que 03 escribe en castellano (`_creditos` en `ingles.py`: autor desconocido, obra derivada, dominio público). Un autor o una licencia de forma nueva frena el armado.
+- **El calendario del INDEC**, en Usar los datos: el nombre de cada informe está en `scripts/en/partes/usar-datos.js` y la pregunta de cada ficha la pone `ingles.py` desde `textos.json`. Un informe nuevo, o una ficha sin su pregunta, frena el armado. En la actualización automática solo queda viejo el inglés.
+- **La 404**: Cloudflare Pages contesta una dirección que no existe con el `404.html` más cercano hacia arriba en las carpetas (su documentación, "Serving Pages"), así que `sitio/en/404.html` es la de todo lo que empieza con `/en/`, sin tocar la configuración ni `_headers`. Lleva `<base href="/en/">`, porque se ve en cualquier dirección. Como la castellana, no se indexa, no se comparte y no está en el sitemap ni en `llms.txt`: `prueba_metadatos.py` lo controla aparte. Su botón de idioma va a la portada castellana. Mirada en la vista previa de Cloudflare del PR #249 (29 de diciembre de 2026): contesta 404 con el texto en inglés, también en `/en/a/b/no-existe`. Ese día se arregló en los dos idiomas "Saltar al contenido", que sin JavaScript llevaba a la portada por la etiqueta `base`: apunta a `404#contenido`, y la prueba de páginas lo toca de verdad, con y sin JavaScript.
+- **Los enlaces a "Report an error"** de cada ficha van a Contacto en inglés, con la pregunta de la ficha. Los formularios siguen apagados.
+- **La licencia Creative Commons** lleva a su resumen en inglés (`deed.en`).
+- **Vocabulario**: dispersión es *scatter plot*, fuera del cálculo *left out of the calculation*, participación electoral *turnout*, recursos propios *own-source revenue*, y escrutinio provisorio *provisional count*.
+- **La prueba en Chrome** recorre además los 62 indicadores de Cruces en tres combinaciones, los logaritmos, lo que se deja afuera, los años de tres pares, el cuadro de las celdas de la matriz y la regresión con hasta cinco variables, los créditos línea por línea, todo el calendario y cada aviso del formulario de Contacto (con respuestas de ejemplo, sin mandar nada).
+- Al comparar las cifras, en Cruces no cuentan "6° grado", "Q1" a "Q4" ni "in 12 months": un idioma las escribe con números y el otro con letras (`NO_CIFRAS`).
+- El agente `editor-ingles` revisó unos 350 textos y marcó 31 puntos, y en una segunda vuelta, los rótulos cortos (`docs/roadmap/ingles/revision_editor_26.md`).
+
+**La lista de Artículos, el Catálogo de datos y Consultas con IA (29 de diciembre de 2026, rama `claude/ingles-catalogo`)**: `sitio/en/articulos`, `catalogo` y `consulta-ia`, enteras en inglés. Los textos castellanos no cambian a la vista. Lo que se sumó:
+
+- **`scripts/ingles_listas.py`**: el inglés de las dos listas que se arman solas en cada actualización.
+  - **La respuesta de cada artículo** se toma del castellano ya escrito en `sitio/articulos.html` y pasa por una lista cerrada de formas (`_FORMAS`): las cifras son las mismas porque salen del mismo texto. Una forma nueva frena el armado. En la actualización automática, esa tarjeta sale sin respuesta y el resto del inglés se publica igual.
+  - **El Catálogo** toma la pregunta, la descripción, la fuente y la nota de cada tabla de lo que su ficha ya tiene en inglés. Lo que no sale de una ficha está en `"catalogo"` y `"organismos"` de `textos.json`, por su huella. Una tabla, un organismo, una cobertura o un tipo nuevos sin inglés frenan el armado y la lista de lo que falta sale en el aviso.
+- **Lo que queda en castellano y la página lo dice**: los artículos ("In Spanish." en cada tarjeta. Desde el 30 de diciembre de 2026 solo los de series, abajo), los archivos, los nombres de sus columnas y lo que traen (marcados con `lang="es"`), y los enlaces a páginas que no están en inglés, con la marca "ESP" de todo el sitio.
+- **Datos breves** usa los textos de las secciones: los que comparten están en `scripts/en/partes/breves.js`, que piden Artículos y las seis secciones (`"partes_en"`).
+- **Consultas con IA**: la función no cambia. Busca las tablas por las palabras de la pregunta y contesta en castellano. Con tres preguntas de prueba a la función publicada, dos en inglés no encontraron tablas y la tercera se contestó en castellano. La página lo dice en la segunda oración, en el campo y en el aviso cuando no hay tablas. Los avisos de la función pasan al inglés por su texto exacto, y `prueba_ingles.py` frena si `functions/_ia/consulta.mjs` tiene uno sin inglés. Para que entienda preguntas en inglés hay que cambiar `functions/`: lo decide el autor.
+- **Las pruebas**: `prueba_ingles.py` compara las cifras de cada respuesta y de cada tabla del Catálogo, rompe a propósito cada control y prueba cinco formas que hoy no salen. `prueba_ingles_paginas.mjs` recorre los filtros y los datos breves de Artículos, las 365 tablas del Catálogo con su diccionario abierto y tres vistas previas. `prueba_consulta_ia_pagina.mjs` hace en inglés el mismo recorrido que en castellano (también se pusieron al día dos controles que esperaban enlaces con `.html`).
+- El agente `editor-ingles` revisó unos 400 textos y marcó 47 puntos (`docs/roadmap/ingles/revision_editor_27.md`).
+
+**Salud democrática y Mapa de creencias (29 de diciembre de 2026, rama `claude/ingles-encuestas`)**: `sitio/en/salud-democratica` y `mapa-de-creencias`, enteras en inglés. Son las primeras herramientas con programa propio y dejan armado el mecanismo para las que siguen. El castellano no cambia: se compararon los textos y los nombres accesibles de 2.114 estados de las dos páginas, en 1440 y 390 píxeles, antes y después.
+
+- **Los textos del programa**: cada programa (`scripts/encuestas.js`, `salud.js` y `creencias.js`) tiene todos sus textos juntos al comienzo, en un objeto `ES`, con las frases enteras como funciones. El resto del código no escribe ninguno. El inglés está en `scripts/en/herramientas/<programa>.js`, con las mismas claves.
+- **`scripts/en/herramienta.js`** es lo común a todas las herramientas. Cada programa le pide sus textos con `DATINA_HERR.usar("programa", ES)`, que da los textos (`TX`), el inglés de un dato (`dato()`) y el camino hasta los datos (`RAIZ`). Si falta o sobra una clave, la página muestra su aviso de falla en inglés.
+- **Los datos**: la página en inglés pide el mismo archivo que la castellana (`../datos/...`), sin copias. El inglés de lo que trae está en `"datos"` de `textos.json`, por su castellano exacto, y en `"datos_patrones"` lo que cambia solo en un número. Se traduce al mostrar: por dentro, las claves siguen en castellano.
+- **El armado**: `ingles.py` junta todo en un solo archivo por página (`sitio/en/partes/<página>.js`), que va antes que sus programas. Frena si un texto de los datos no tiene inglés o cambió, si las claves no son las mismas (`scripts/claves_herramientas.mjs` corre los programas sin navegador y las compara) o si un programa cambió después de su inglés (huella del archivo entero en `huellas.json`). En la actualización automática, como siempre: el castellano se publica igual y, si falta un texto, `sitio/en/` queda como estaba.
+- **La redacción de las fuentes**: los nombres de los índices, de las clasificaciones y de las respuestas de V-Dem son los suyos, y las respuestas de Latinobarómetro, LAPOP y Pew siguen sus cuestionarios en inglés donde se pudieron leer. La página dice que lo demás es traducción nuestra. Los trabajos académicos quedan citados como se publicaron.
+- **Las pruebas**: `prueba_ingles.py` rompe a propósito cada control nuevo en las dos páginas. `prueba_ingles_paginas.mjs` recorre con `scripts/recorrido_encuestas.mjs` cada vista, pregunta, encuesta, período, punto y año, y la tabla, y compara las cifras de cada estado con el castellano. `prueba_fallas.mjs` tiene cinco casos en inglés de cada una.
+- El agente `editor-ingles` revisó unos 260 textos y marcó 34 puntos (`docs/roadmap/ingles/revision_editor_28.md`).
+
+**Gobiernos y Migración interna (29 de diciembre de 2026, rama `claude/ingles-gobiernos`)**: `sitio/en/gobiernos` y `migracion-interna`, enteras en inglés, con el mismo mecanismo. El castellano no cambia: se compararon los textos y los nombres accesibles de unos 1.100 estados de Gobiernos y 1.990 de Migración interna, en 1440 y 390 píxeles.
+
+- **Gobiernos** es casi todo datos: 1.543 textos de `gobiernos.json` (épocas, biografías, cómo gobernó cada uno, sus hechos y los créditos de los retratos), que están en `"datos"` de `textos.json`. La página en inglés pide el mismo archivo y baja además su diccionario, `sitio/en/partes/gobiernos.js`: unos 350 KB sin comprimir y unos 100 KB comprimidos, porque lleva cada texto en los dos idiomas.
+- **Los nombres**: los partidos y las alianzas van en castellano, con una aclaración corta la primera vez de cada época. Los cargos y las instituciones, en inglés, con su explicación entre paréntesis si hace falta.
+- **Las fechas**: "27/10/1777" sale "Oct. 27, 1777", y "1976 a 1983", "1976–1983". Un patrón de `"datos_patrones"` o `"comun_patrones"` con `[[$1]]` da la fecha en inglés.
+- **Migración interna** no tiene textos en sus datos, salvo los nombres. Las provincias salen de los del sitio y los departamentos quedan como son. "Partidos" y "comunas" también.
+- **Donde el castellano dice algo que sus propios datos desmienten**, el inglés dice lo que muestran los datos. La lista, en `docs/roadmap/ingles/revision_editor_29.md`.
+- **Las pruebas**: `scripts/recorrido_tableros.mjs` recorre las dos páginas (cada época, gobierno y pestaña, y cada provincia, par, medida y tabla). `prueba_ingles_paginas.mjs` compara las cifras de cada estado con el castellano, con los meses y las cantidades en letras pasados a números, así que ve también una fecha mal traducida. `prueba_fallas.mjs` tiene cuatro casos de Migración interna y dos de Gobiernos en inglés.
+- El agente `editor-ingles` revisó unos 1.600 textos (`docs/roadmap/ingles/revision_editor_29.md`).
+
+**Rutas comerciales (29 de diciembre de 2026, rama `claude/ingles-rutas`)**: `sitio/en/rutas` entera en inglés (exportaciones, importaciones, servicios, la cosecha, el mapa y las tablas), con el mismo mecanismo. El castellano no cambia: se compararon los textos y los nombres accesibles de 2.963 estados.
+
+- **Los nombres** de productos, categorías y servicios están en `"datos"` de `textos.json`. No se encontró una lista oficial en inglés de los subrubros del INDEC: qué sale de cada fuente y qué es traducción nuestra, en `docs/roadmap/ingles/revision_editor_30.md`. El buscador encuentra por el nombre en inglés.
+- **Buenos Aires, puerto y provincia**: en `"datos"`, "Buenos Aires" es "Buenos Aires Province". Por eso los puertos argentinos nunca pasan por `dato()`, y las salidas que no son un puerto (el ducto, la línea eléctrica) tienen su nombre en `salida` de `ES`.
+- **Un año o una cantidad que cambia con los datos** en un texto fijo va en `"comun_patrones"` y no en los textos de la página, que se buscan por su huella exacta.
+- **Las pruebas**: el recorrido de `scripts/recorrido_tableros.mjs` toca también el mapa (guarda la instancia de MapLibre al crearse). `prueba_fallas.mjs` tiene cinco casos de Rutas en inglés.
+- El agente `editor-ingles` revisó unos 600 textos y marcó 26 puntos.
+
+**Elecciones por mesa (30 de diciembre de 2026, rama `claude/ingles-elecciones`)**: `sitio/en/mesas` entera en inglés, del país a cada mesa, con el mapa, la historia, la búsqueda, el exterior y las cárceles, los gobernadores y las notas de cada elección. Con el mismo mecanismo. El castellano no cambia: se compararon los textos, los nombres accesibles y los colores del mapa de 8.119 estados.
+
+- **Los datos no se copian**: la página en inglés pide los mismos 87 MB de `sitio/datos/mesas/`. Lo que cada archivo trae escrito se traduce al mostrarlo.
+- **`"datos"` con comodines y con tablas**: una herramienta de muchos archivos los nombra con `*` (`mesas/mapa/**/*.json`), y de un CSV se leen sus columnas. `_datos_en` los recorre todos: 485 notas, 302 fuentes y los países y consulados.
+- **Los nombres propios** (listas, fuerzas y secciones, 4.400) no van en `textos.json`: quedan en `scripts/en/mesas_nombres.txt`, y los que no son un nombre propio se traducen en `scripts/en/herramientas/mesas.js`. `prueba_mesas.py`, que 03 corre al final, frena si aparece uno que no está en ninguno de los dos.
+- **Las fechas** de cada elección van por `"datos_patrones"`.
+- **Las pruebas**: el recorrido elige cada elección en el país con los tres modos del mapa y cada una en cada jurisdicción. Va en 12 partes, cada una con la página cargada de nuevo, porque las tablas de todas no entran juntas en la memoria de una pestaña. Entero son unos 8.000 estados y una media hora, así que en cada PR `prueba_ingles_paginas.mjs` recorre dos de las doce partes (la 1 y la 7, con elecciones de todos los cargos y de todas las épocas). Entero, después de sumar una elección o de cambiar textos: `MESAS_ENTERA=1 node scripts/prueba_ingles_paginas.mjs mesas`. Lo que no puede faltar se controla siempre sin Chrome: `prueba_ingles.py` compara las cifras de cada nota y cada fuente con las de su inglés y busca castellano en todas. Los títulos, los organismos y las personas que el inglés cita en castellano están en `scripts/en/mesas_citas.txt`, leídos uno por uno. `prueba_fallas.mjs` tiene ocho casos en inglés.
+- El agente `editor-ingles` hizo tres lecturas y marcó 135 puntos: `docs/roadmap/ingles/revision_editor_31.md`.
+
+**Cómo se pasa una herramienta nueva** (no queda ninguna en castellano con este mecanismo):
+
+1. Antes de tocar nada, guardar lo que muestra la página castellana en todos sus estados, para comparar después. El recorrido queda en un archivo como `scripts/recorrido_encuestas.mjs`, que después usa la prueba.
+2. En su programa, juntar todos los textos en `const ES = {...}`, y debajo la línea de `H` de `scripts/salud.js`. Usar `TX.` donde había un texto, `dato()` donde se muestra uno de los datos y `RAIZ + "datos/..."` en cada pedido. El programa tiene que pedir sus textos antes de buscar su lugar en la página. Comparar: el castellano tiene que dar 0 diferencias.
+3. Escribir `scripts/en/herramientas/<programa>.js` con las mismas claves.
+4. Sumar la página a `"paginas"` de `textos.json`, con sus textos fijos (`python scripts/ingles.py --pagina <página>` los lista), `"programas"` (en el orden en que los pide la página) y `"datos"`: cada archivo con los caminos de lo que no se traduce: lo que no se ve, como `"zonas.*.4"`, y las citas de los trabajos (`"notas.*.citas.*"`), que se ven y quedan como en castellano, también con su "y" entre autores.
+5. Armar. El aviso lista los textos de los datos sin inglés, que van en `"datos"` o en `"datos_patrones"`.
+6. `python scripts/ingles.py --anotar`, que tiene que nombrar solo lo nuevo, las pruebas y la revisión del editor.
+
+**El Explorador de relaciones (30 de diciembre de 2026)**: `sitio/en/relaciones` entera en inglés: el diagrama, la tabla, los filtros, el buscador y el detalle de los 559 puntos.
+
+- **El programa**: `scripts/relaciones.js` tiene sus textos en `ES` y su inglés en `scripts/en/herramientas/relaciones.js`, como las otras herramientas. La página no usa `datina.js` ni `nucleo.js`: `armar()` la termina aparte (`_relaciones` en `ingles.py`).
+- **Los datos**: casi todo lo que se ve sale de `datos/relaciones.json`. Es el único archivo de datos con copia en inglés, `sitio/en/datos/relaciones.json`, que arma `scripts/ingles_relaciones.py` desde el castellano. Los puntos, las relaciones y las líneas de código son los mismos. `prueba_ingles.py` controla que no haya otro archivo en `sitio/en/datos/`.
+- **De dónde sale el inglés**: las preguntas, las fuentes y las notas de las fichas, de `"fichas"`. Los organismos, de `"organismos"`. Lo propio está en `"relaciones"` de `textos.json`: las 255 descripciones de archivos y los tres organismos que faltaban, con la huella de su castellano, y los "depende de", las unidades y las siglas, por su castellano exacto. El período y la cobertura se traducen por su forma.
+- **Archivo, organismo, unidad o "depende de" nuevo**: el armado frena y dice cuál falta y su huella. Si cambió el castellano de una descripción, o sobra una traducción, avisa inglés viejo. En la actualización automática no frena: si falta un texto, toda `sitio/en/` vuelve a como estaba, y el Explorador en inglés queda con los puntos de antes hasta traducirlo.
+- **Los enlaces**: "where it comes from", al pie de cada ficha, abre el Explorador en inglés en esa ficha, y las 220 fichas del Explorador llevan a su página en inglés.
+- **La barra** no tiene lupa: el botón del idioma y el del modo nocturno van antes de "Volver a Datina", en las dos ediciones.
+- **La prueba**: `scripts/recorrido_relaciones.mjs` recorre todos los estados de la página (más de 1.200) en cada idioma y `prueba_ingles_paginas.mjs relaciones` los compara: los mismos enlaces, las mismas cifras y nada en castellano. Suelto, sirve para comparar el castellano antes y después de un cambio.
+- **Vocabulario**: organismo es *organization*, archivo *file*, ficha *chart*, "alimenta" *feeds*, "depende de" *affiliation* (hay dominios públicos, países y universidades). El resto y lo que revisó el editor: `ingles/revision_editor_32.md`.
+
+**Los artículos, primera tanda: los 9 cruces (30 de diciembre de 2026, rama `claude/ingles-articulos`)**: `a-pobreza-desocupacion`, `a-alquiler-pobreza`, `a-viviendas-alquiler`, `a-atn-presupuesto`, `a-exportaciones-empleo`, `a-cloacas-mortalidad`, `a-cobertura-esperanza`, `a-internet-aprender` y `a-inversion-aprender`, enteros en inglés. Los de series van en las tandas que siguen. El castellano no cambia: los 26 artículos se compararon antes y después, con 180 estados.
+
+- **El código**: en `scripts/partes/articulos.js`, las cuentas y los umbrales quedan una sola vez y las oraciones comunes de los cruces pasan a `CR`, enteras y como funciones. Cada artículo entrega sus textos con `textosDe("art:<id>", a)` antes de calcular, y ahí los reemplaza el inglés.
+- **El inglés**: `scripts/en/partes/cruce.js` (las oraciones de `CR`), `indicadores.js` (los nombres y las unidades, los mismos de Cruces), `articulo.js` (lo común a todos los artículos) y un archivo por artículo, `a-<id>.js`, con la misma forma que su entrada de `ART`. Uno que falta, que sobra o una lista con otra cantidad frena el armado.
+- **El estado va artículo por artículo**: está en inglés el que está en `"paginas"` de `textos.json`. De ahí salen el botón del idioma y `hreflang`, el sitemap, `llms.txt`, la imagen al compartir, "In Spanish." y "ESP" en las tarjetas, los menús, "Anterior" y "Siguiente", y la lupa.
+- **Las huellas**: cada artículo tiene la suya (`articulo`) y los de cruces comparten la de las oraciones comunes (`cruce`). Un cambio en uno no marca los demás.
+- **La respuesta corta** ("In brief") usa las mismas palabras que su tarjeta en Artículos: `_LX`, `_LY` y `_UY` de `ingles_listas.py`. La prueba exige que sean iguales en cada estado.
+- **Si falla uno**: un armado común frena. En la actualización automática ese artículo sale en castellano (sin página en `en/`, con su tarjeta "In Spanish.") y el resto del inglés se publica igual. En la página, si no llega el archivo de sus textos, sale el aviso en inglés y nunca un artículo mitad en castellano.
+- **Las frases que hoy no salen** ("en ninguna", una relación en contra, un caso extremo, una o varias capitales con poca precisión) se prueban en Chrome: `ESCENARIOS`, en `scripts/recorrido_articulos.mjs`, cambia los datos para que cada una salga. `prueba_ingles_paginas.mjs` compara los dos idiomas párrafo por párrafo en cada estado.
+- **"Artículos con este dato"** sigue sin ir en las fichas en inglés: queda para cuando estén todos.
+- **Vocabulario** y lo que revisó el editor: `ingles/revision_editor_33.md`.
+
+**Los artículos, segunda tanda: siete de series (30 de diciembre de 2026, rama `claude/ingles-articulos-2`)**: `a-dolar-inversion`, `a-compras-dolares`, `a-turismo-dolar`, `a-nafta-dolares`, `a-exportaciones-dolar`, `a-salario-real` y `a-canasta-regiones` (con su calculadora), enteros en inglés. Quedan diez de series en castellano. El castellano no cambia: los 26 artículos se compararon antes y después.
+
+- **El código**: cada uno de los siete separa las cuentas (`cuentas()`, que da los números y las condiciones) de las oraciones (`oraciones(k)`), y los rótulos de cada gráfico van en `rot`. `textoSerie` los junta. El inglés reemplaza `oraciones` y `rot`, nunca las cuentas.
+- **Lo compartido** (`SER` en `articulos.js`): las oraciones sobre dos relaciones, los límites, los trimestres y los meses. Su inglés está en `scripts/en/partes/serie.js`, con las ayudas que usan los siete (dólares, "less than in", el sentido de un cambio, la respuesta corta). Tiene su propia huella, `serie`.
+- **El control de la forma** se hace en cada estado: si una sección en inglés tiene más o menos piezas que la castellana, el artículo avisa en vez de salir mal.
+- **Qué frases no salen nunca en la prueba**: `node scripts/recorrido_articulos.mjs --ramas sitio a-<id>` lo mide en Chrome. En los siete no queda ninguna (sí el error interno de una edad que no se entiende, en la calculadora).
+- **El tiempo en GitHub**: con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, la parte más larga de `ingles (k/5)` pasa de 27 minutos y medio a unos 31 (Deportes e Instituciones políticas son 19 de esos). Sigue en cinco partes. Con los diez que faltan pasaría de 32: esa tanda suma una sexta parte en `pruebas.yml`, que la baja a unos 21. El tope es 45.
+- **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_34.md`.
+
+**Los artículos, tercera tanda: los diez que faltaban (30 de diciembre de 2026, rama `claude/ingles-articulos-3`)**: `a-paises-ricos`, `a-empleo-mujeres`, `a-nombres-provincias`, `a-vaca-muerta`, `a-migracion-interna`, `a-ganador-provincias`, `a-aportantes`, `a-madres-adolescentes`, `a-peso-voto` y `a-coparticipacion`. Con ellos, los 26 artículos están en inglés y ninguna tarjeta dice "In Spanish.". El castellano no cambia.
+
+- **El código**: el mismo mecanismo de la segunda tanda. Lo que va antes o después de un gráfico y el bloque que lo reemplaza (`antes`, `despues` y `html`) pueden ser una función del artículo (`parteDe`), y una tabla propia lleva su título con `tablaTitulada`.
+- **"In Spanish." queda en el código**: la actualización automática lo usa cuando un artículo falla y sale en castellano. Se probó rompiendo `a-aportantes` a propósito: quedó en castellano, con "In Spanish." en su tarjeta y en "Keep exploring", y el resto del inglés salió igual.
+- **El tiempo en GitHub**: `ingles` pasa de cinco partes a seis en `pruebas.yml`. Con los tiempos de cada página en la última corrida y unos 40 segundos por artículo, dan 16, 21, 20, 16, 15 y 15 minutos (con cinco partes, la más larga pasaría de 31). El tope sigue en 45.
+- **"Artículos con este dato"** todavía no va en las fichas en inglés: con los 26 listos ya se puede hacer, y es un cambio aparte.
+- **Vocabulario**, lo que revisó el editor y los errores del castellano: `ingles/revision_editor_35.md`.
+- **Cuatro errores del castellano corregidos con el visto bueno del autor (30 de diciembre de 2026)**, en los dos idiomas: la oración de la inflación alta de `a-salario-real`, que se sacó, los nombres cortados de tres gráficos, el eje que repetía cifras y la síntesis de los cruces, que ahora dice "una mediana de". Están marcados en los registros 33 y 34.
+
+**Cómo se pasa un artículo nuevo**:
+
+1. Guardar lo que muestra el castellano: `node scripts/recorrido_articulos.mjs sitio ANTES.json`, con la salida fuera del repositorio.
+2. En un artículo de series (`ART_SERIE`), dejar cada texto en su entrada como texto o función, sin oraciones armadas de a pedazos en el código. Volver a correr el recorrido y comparar (`--comparar ANTES.json DESPUES.json`): 0 diferencias. Las claves que no se ven y no llevan inglés están en `ESTRUCTURA` de `scripts/en/partes/articulo.js`: puede haber que sumar alguna. El modelo es cualquiera de los siete de la segunda tanda: `cuentas()`, `oraciones(k)`, `graficos` y `rot`.
+3. Escribir `scripts/en/partes/a-<id>.js` con `EN.articulo("a-<id>", () => ({...}))` y las mismas claves.
+4. Sumarlo a `"paginas"` de `textos.json`: `titulo` (el mismo de `"articulos"`), `descripcion`, `resumen` (lo que lee) y `partes_en` (`"articulo"`, los comunes que use y el suyo). Un cruce lleva también `"indicadores"` y `"cruce"`, y uno de series, `"serie"`.
+5. Sumar a `ESCENARIOS` los cambios de datos que hagan salir cada frase condicional, y controlar con `--ramas` que no quede ninguna.
+6. `python scripts/ingles.py --anotar`, que tiene que nombrar solo lo nuevo, el armado, `node scripts/prueba_ingles_paginas.mjs a-<id> articulos inicio`, `python scripts/prueba_ingles.py` y la revisión del editor. El peso nuevo, con `node scripts/peso_paginas.mjs --guardar-nuevas`.
 
 ## Decisiones del autor (28 de noviembre de 2026)
 

@@ -1,0 +1,162 @@
+{
+ "_leeme": "El libro de la Constitución de Instituciones políticas (docs/roadmap/CONSTITUCION.md): lo que dice cada versión fuera de su texto. El texto completo va en <año>.json, y las imágenes, en tapa_, mini_ y documento_<año>.webp. 1957 no tiene documento: la página muestra el artículo 14 bis.",
+ "titulo": "¿Qué cambió en la Constitución desde 1853?",
+ "sub": "La tapa, el documento original y los cambios más importantes de cada versión, de 1853 a 1994",
+ "nota": "Documentos: Biblioteca del Congreso de la Nación. 1853 a 1898, manuscritos de las convenciones. 1949 y 1994, Boletín Oficial. Textos: Boletín Oficial (1949 y 1994), Ministerio de Justicia (reformas de 1860 a 1957), Casa Rosada y transcripciones de Wikisource. Tapas: cada una dice qué edición es. Fotos de 1853 (CC BY-SA 3.0) y 1860 (CC BY 2.5): Museo Casa Rosada, recortadas.",
+ "versiones": [
+  {
+   "anio": "1853",
+   "nombre": "Constitución de 1853",
+   "fecha": "1 de mayo de 1853, Santa Fe",
+   "resumen": "El primer texto. Buenos Aires quedó afuera.",
+   "cambios": [
+    [
+     "Artículo 1",
+     "Gobierno representativo, republicano y federal."
+    ],
+    [
+     "Artículo 3",
+     "La capital es la ciudad de Buenos Aires."
+    ],
+    [
+     "Artículo 15",
+     "Declara que no hay esclavos y que los que quedaban son libres."
+    ],
+    [
+     "Artículo 74",
+     "El presidente dura seis años, sin reelección seguida."
+    ]
+   ],
+   "tapa": "Edición de 1853. Corrientes, Imprenta del Estado. Museo Casa Rosada."
+  },
+  {
+   "anio": "1860",
+   "nombre": "Reforma de 1860",
+   "fecha": "23 de septiembre de 1860, Santa Fe",
+   "resumen": "22 cambios para que se sume Buenos Aires.",
+   "cambios": [
+    [
+     "Artículo 3",
+     "La capital la fija una ley, con el territorio que ceda una provincia."
+    ],
+    [
+     "Artículo 15",
+     "Queda libre quien pise el territorio de la República."
+    ],
+    [
+     "Artículo 30",
+     "Se puede reformar en cualquier momento, sin esperar diez años."
+    ],
+    [
+     "Artículo 32",
+     "El Congreso no puede restringir la libertad de imprenta."
+    ]
+   ],
+   "nota": "Los cambios se aprobaron el 23 y el texto completo se firmó el 25. Se promulgó el 1 de octubre.",
+   "tapa": "Edición de 1860. Buenos Aires, Imprenta Argentina de El Nacional. Museo Casa Rosada."
+  },
+  {
+   "anio": "1866",
+   "nombre": "Reforma de 1866",
+   "fecha": "12 de septiembre de 1866, Santa Fe",
+   "resumen": "Los impuestos a la exportación siguen siendo de la Nación.",
+   "cambios": [
+    [
+     "Artículo 4",
+     "Los impuestos a la exportación siguen siendo de la Nación. Iban a terminar en 1866."
+    ],
+    [
+     "Artículo 67, inciso 1",
+     "Saca el mismo plazo de las atribuciones del Congreso."
+    ]
+   ],
+   "tapa": "Publicación oficial de 1868, con la reforma de 1866 en la última página. Biblioteca de Derecho de Harvard."
+  },
+  {
+   "anio": "1898",
+   "nombre": "Reforma de 1898",
+   "fecha": "15 de marzo de 1898, Buenos Aires",
+   "resumen": "Más habitantes por diputado y ocho ministros.",
+   "cambios": [
+    [
+     "Artículo 37",
+     "Un diputado cada 33.000 habitantes, y el Congreso puede subir esa base después de cada censo."
+    ],
+    [
+     "Artículo 87",
+     "Los ministros pasan de cinco a ocho."
+    ]
+   ],
+   "tapa": "Edición oficial de la Convención de 1898. Biblioteca de la Corte Suprema."
+  },
+  {
+   "anio": "1949",
+   "nombre": "Reforma de 1949",
+   "fecha": "11 de marzo de 1949, Buenos Aires",
+   "resumen": "Derechos sociales, reelección y voto directo.",
+   "cambios": [
+    [
+     "Artículo 37",
+     "Derechos del trabajador, de la familia, de la ancianidad y de la educación y la cultura."
+    ],
+    [
+     "Artículo 38",
+     "La propiedad privada tiene una función social."
+    ],
+    [
+     "Artículo 78",
+     "El presidente puede ser reelegido, sin límite."
+    ],
+    [
+     "Artículo 82",
+     "El presidente se elige con el voto directo."
+    ]
+   ],
+   "nota": "Dejó de regir el 27 de abril de 1956, por una proclama del gobierno de facto. Volvió el texto anterior.",
+   "tapa": "Edición de 1949. Subsecretaría de Informaciones de la Presidencia."
+  },
+  {
+   "anio": "1957",
+   "nombre": "Reforma de 1957",
+   "fecha": "24 de octubre de 1957, Santa Fe",
+   "resumen": "El artículo 14 bis.",
+   "cambios": [
+    [
+     "Artículo 14 bis",
+     "Derechos del trabajador, de los gremios y de la seguridad social."
+    ],
+    [
+     "Artículo 67, inciso 11",
+     "El Congreso dicta también el código del trabajo y seguridad social."
+    ]
+   ],
+   "nota": "La convención se reunió durante un gobierno de facto y ratificó la vuelta al texto anterior a 1949.",
+   "tapa": "Edición con la reforma de 1957. Librería y Editorial Castellví, Santa Fe."
+  },
+  {
+   "anio": "1994",
+   "nombre": "Reforma de 1994",
+   "fecha": "22 de agosto de 1994, Santa Fe y Paraná",
+   "resumen": "El texto vigente.",
+   "cambios": [
+    [
+     "Artículos 36 a 43",
+     "Nuevos derechos: ambiente, consumidores, amparo e iniciativa popular."
+    ],
+    [
+     "Artículo 75, inciso 22",
+     "Tratados de derechos humanos con jerarquía constitucional."
+    ],
+    [
+     "Artículos 90 y 94",
+     "El presidente dura cuatro años, puede tener una reelección seguida y se elige en doble vuelta."
+    ],
+    [
+     "Artículo 129",
+     "Buenos Aires tiene un gobierno autónomo."
+    ]
+   ],
+   "tapa": "Edición con el texto sancionado el 22 de agosto de 1994."
+  }
+ ]
+}

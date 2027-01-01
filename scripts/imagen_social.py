@@ -23,6 +23,7 @@ BG, TINTA, GRIS, CELESTE, FUERTE, ROJO, ROJO_OSC = (_tono(n) for n in ("bg", "in
 GORRO = [(ROJO, "M7,29 C5.5,17 10,6.5 19.5,4.2 C26.5,2.6 33.5,5.2 36,10.6 C37.2,13.2 35,15.4 32.6,13.8 C31,12.6 29.2,11.6 27,12.2 C31.6,16 33.8,21.6 33.6,29 Z"),
          (ROJO_OSC, "M5.6,27.6 L35,27.6 Q35.8,31.6 35,33.4 Q20.3,35.6 5.6,33.4 Q4.8,31.6 5.6,27.6 Z")]
 _huellas, _usadas, _dir = None, set(), None
+LEMA = "Las 24 Argentinas en números"  # la edición en inglés pasa el suyo (scripts/ingles.py)
 
 
 def _letra(tam, peso, ancho=100):
@@ -80,7 +81,7 @@ def _renglones(texto, letra, ancho):
     return filas + [fila] if fila else filas
 
 
-def _dibujar(ruta, titulo, valor, leyenda, bandera):
+def _dibujar(ruta, titulo, valor, leyenda, bandera, texto_lema=LEMA):
     im = Image.new("RGB", (ANCHO, ALTO), BG)
     d = ImageDraw.Draw(im)
     # dos franjas celestes, como la bandera
@@ -90,7 +91,7 @@ def _dibujar(ruta, titulo, valor, leyenda, bandera):
     x = MARGEN + _gorro(im, MARGEN, 46, 52) + 12
     d.text((x, 40), "Datina", font=_letra(60, 800, 60), fill=FUERTE)
     lema = _letra(28, 400)
-    d.text((ANCHO - MARGEN - lema.getlength("Las 24 Argentinas en números"), 58), "Las 24 Argentinas en números", font=lema, fill=GRIS)
+    d.text((ANCHO - MARGEN - lema.getlength(texto_lema), 58), texto_lema, font=lema, fill=GRIS)
     # la pregunta: la letra más grande con la que entra
     arriba, x_tit = 148, MARGEN
     if bandera:
@@ -119,7 +120,7 @@ def _dibujar(ruta, titulo, valor, leyenda, bandera):
     im.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(ruta, optimize=True)
 
 
-def asegurar(carpeta, nombre, titulo, valor=None, leyenda=None, bandera=None):
+def asegurar(carpeta, nombre, titulo, valor=None, leyenda=None, bandera=None, lema=LEMA):
     """Deja sitio/og/<nombre>.png al día: la dibuja solo si cambió lo que lleva"""
     global _huellas, _dir
     if _huellas is None:
@@ -128,7 +129,8 @@ def asegurar(carpeta, nombre, titulo, valor=None, leyenda=None, bandera=None):
         a = _dir / "huellas.json"
         _huellas = json.loads(a.read_text(encoding="utf-8")) if a.exists() else {}
     h = hashlib.sha256()
-    for parte in (str(VERSION), DOMINIO, titulo, valor or "", leyenda or ""):
+    # el lema entra en la huella solo si no es el castellano: así las imágenes de antes no se vuelven a dibujar
+    for parte in (str(VERSION), DOMINIO, titulo, valor or "", leyenda or "") + ((lema,) if lema != LEMA else ()):
         h.update(parte.encode("utf-8") + b"\0")
     for f in [FUENTE] + ([pathlib.Path(bandera)] if bandera else []):
         h.update(f.read_bytes())
@@ -136,14 +138,17 @@ def asegurar(carpeta, nombre, titulo, valor=None, leyenda=None, bandera=None):
     ruta = _dir / f"{nombre}.png"
     _usadas.add(nombre)
     if _huellas.get(nombre) != huella or not ruta.exists():
-        _dibujar(ruta, titulo, valor, leyenda, bandera)
+        _dibujar(ruta, titulo, valor, leyenda, bandera, lema)
         _huellas[nombre] = huella
 
 
-def terminar():
-    """Saca las imágenes de páginas que ya no existen y guarda las huellas"""
+def terminar(conservar=""):
+    """Saca las imágenes de páginas que ya no existen y guarda las huellas. conservar: el comienzo del nombre de las que se quedan aunque nadie las
+    haya pedido (las del inglés, "en-", cuando su paso falla en la actualización automática y sitio/en/ vuelve a como estaba)"""
     if _huellas is None:
         return
+    if conservar:
+        _usadas.update(n for n in _huellas if n.startswith(conservar))
     for n in set(_huellas) - _usadas:
         (_dir / f"{n}.png").unlink(missing_ok=True)
         del _huellas[n]

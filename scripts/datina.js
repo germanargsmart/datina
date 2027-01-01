@@ -143,7 +143,7 @@ const refrescarTabla = id => {
 const vistaDe = f => f.querySelector(".panel-pestana[data-vieja]:not([hidden])")?.dataset.vieja || f.id;
 /* Mientras llegan los datos de un gráfico, el contenedor queda vacío y muestra la silueta de su forma (data-forma en la plantilla,
    dibujada por datina.css) con el alto que va a tener, así nada salta cuando llega. Los lectores de pantalla oyen "Cargando". */
-const esperando = el => { el.innerHTML = '<span class="solo-lector">Cargando los datos</span>'; el.setAttribute("aria-busy", "true"); };
+const esperando = el => { el.innerHTML = `<span class="solo-lector">${tr("Cargando los datos")}</span>`; el.setAttribute("aria-busy", "true"); };
 // un aviso para los lectores de pantalla, en la región #aviso de la plantilla (se vacía antes para que se anuncie aunque se repita)
 const avisar = t => { const a = document.getElementById("aviso"); if (!a) return; a.textContent = ""; setTimeout(() => { a.textContent = t; }, 60); };
 const sinDatos = (el, t) => { el.removeAttribute("aria-busy"); el.innerHTML = `<p class="nota">${t}</p>`; avisar(t); };
@@ -157,7 +157,7 @@ const conTablas = (g, nombres, dibujo) => a => {
     dibujo(a);
     // "Descargar imagen" se muestra solo si la ficha tiene un gráfico: ahora que está dibujado, se vuelve a mirar
     const f = el.closest(".ficha"), bi = f?.querySelector(".accion.imagen"); if (bi) bi.hidden = !fuenteImagen(f);
-  }).catch(() => sinDatos(el, "No se pudieron cargar los datos. Probá recargar la página."));
+  }).catch(() => sinDatos(el, tr("No se pudieron cargar los datos. Probá recargar la página.")));
 };
 // en inglés, 1,234.5 (docs/roadmap/INGLES.md, regla 4): todo lo que formatea con loc cambia solo
 const loc = d3.formatLocale(IDIOMA === "en" ? {decimal:".", thousands:",", grouping:[3], currency:["$",""]} : {decimal:",", thousands:".", grouping:[3], currency:["$",""]});
@@ -195,7 +195,57 @@ const conVeces = (v, pais) => { const t = vecesPais(v, pais); return t ? ` (${t}
 // con una provincia elegida y la tarjeta del mapa de la portada
 const puestoTxt = (orden, n, que = n < 24 ? "jurisdicciones con dato" : "jurisdicciones") => IDIOMA === "en" ? EN.f.puestoTxt(orden, n) : `${orden === 1 ? "La cifra más alta" : orden === n ? "La cifra más baja"
   : orden <= n / 2 ? `La ${orden}.ª cifra más alta` : `La ${n - orden + 1}.ª cifra más baja`} de las ${n} ${que}`;
-const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+// de noche, el celeste de una serie es más lleno que el de la interfaz: el celeste fuerte, que de día es oscuro, de noche es claro, y los dos juntos no se distinguían
+const css = k => k === "--celeste" && DE_NOCHE ? tono("#74ACDF", "junto") : getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+/* Modo nocturno (28 de diciembre de 2026, en preparación): nada pone todavía data-tema="noche" en <html>, así que tono() devuelve el mismo color y el
+   sitio se ve igual. Todo color escrito a mano en el código pasa por acá, una sola vez y donde está escrito, con su papel:
+     tono("#2C74B5")            una categoría, una serie o un paso de una escala. Las escalas van al revés: el valor más alto es el más claro
+     tono("#74ACDF", "junto")   lo mismo, en una leyenda donde también está el azul (#2C74B5), que de noche se le parece demasiado
+     tono("#fff", "fondo")      un separador, un círculo hueco o un lugar sin dato: de noche, el fondo de la tarjeta
+     tono(c, "fuerza")          una fuerza política: conserva su color, y solo se aclara si no llega a 3 a 1 sobre la tarjeta
+     tono(c, "rampa", t)        el mapa de una fuerza: de su color a 3 a 1 (t = 0) al más claro (t = 1)
+   La tinta escrita encima de un color no pasa por acá: sale de tintaSobre(). Cada color de la tabla llega a 3 a 1 sobre la tarjeta, salvo el
+   relleno de las concesiones de petróleo. Un color sin fila en la tabla se aclara solo. Se lee al dibujar o al cargar, como css(): al cambiar
+   de tema hay que volver a cargar la página. mesas.js y rutas.js, que se cargan antes, la buscan en window al dibujar */
+const NOCHE_TONOS = {
+  tarjeta: "#1A1D20",
+  serie: {
+    "#EEF5FC": "#366D9A", "#D2E4F5": "#427FB0", "#C9DDF1": "#427FB0", "#C6DCF1": "#427FB0", "#BBD6EF": "#427FB0", "#B9D3EC": "#427FB0",
+    "#A9CBEA": "#4E8EC2", "#7FB0DD": "#659ED0", "#7DAEDD": "#659ED0", "#74ACDF": "#74ACDF", "#4C8DCA": "#7AB0E0", "#3F86C6": "#7AB0E0",
+    "#2C74B5": "#8FC1EC", "#1F5E97": "#CBE4F9", "#0F3D66": "#F0F8FF", "#0B2F52": "#F0F8FF",
+    "#F6B40E": "#F6B40E", "#FAD375": "#B3831A", "#B27A00": "#B27A00", "#F0A35A": "#B9743C", "#85340A": "#C8683A",
+    "#C8102E": "#FF7B86", "#D9453B": "#E5574C", "#7A1F2B": "#B76A78", "#7A4FA0": "#A985CC", "#3E8E5A": "#3E8E5A", "#5E9E6E": "#5E9E6E",
+    "#2C7A5B": "#5CB58F", "#C0504D": "#EE857F", "#E3A92B": "#E3A92B",
+    "#18212B": "#E9EBEE", "#6F7A86": "#8D97A2", "#8C9AAB": "#8C9AAB", "#98A2AE": "#98A2AE", "#C3CAD2": "#7E8791", "#C9CFD6": "#7E8791", "#E4E9EF": "#676E76",
+    "#F4F1EA": "#676B70", "#EEF1F4": "#676B70", "#9CC4EA": "#6F95B8", "#DCE8F4": "#2A3036", "#9DB9D6": "#5A6B7B"
+  },
+  junto: {"#74ACDF": "#4F8DC4", "#A9CBEA": "#366D9A", "#C6DCF1": "#366D9A"},
+};
+const DE_NOCHE = document.documentElement.dataset.tema === "noche";
+// donde lo que no es la provincia elegida se ve al 45%, el celeste más lleno de las series se perdería en el fondo oscuro
+// y ahí lo atenuado se atenúa menos: con la opacidad de día, sus textos no llegaban a 4,5 a 1 sobre el fondo oscuro
+const ATENUADO = dia => DE_NOCHE ? .72 : dia;
+const CELESTE_TENUE = () => DE_NOCHE ? tono("#74ACDF") : css("--celeste");
+function tono(color, papel = "serie", t = 0) {
+  if (document.documentElement.dataset.tema !== "noche") return color;
+  if (papel === "fondo") return NOCHE_TONOS.tarjeta;
+  const c = color.toUpperCase(), fila = papel === "junto" && NOCHE_TONOS.junto[c] || (papel === "serie" || papel === "junto") && NOCHE_TONOS.serie[c];
+  if (fila) return fila;
+  const canales = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = v => v.map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+  const mezcla = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k)), base = canales(c), piso = lum(canales(NOCHE_TONOS.tarjeta)) + .05;
+  const contraste = v => (lum(v) + .05) / piso;
+  if (papel !== "rampa" && contraste(base) >= 3) return color;  // tal cual está escrito: hay código que lo compara
+  // el mismo color, más claro o más oscuro, hasta el contraste pedido
+  const hasta = meta => {
+    const claro = contraste(base) < meta, punta = claro ? [255, 255, 255] : [0, 0, 0];
+    let k = 0;
+    if (claro) while (contraste(mezcla(base, punta, k)) < meta) k += .01; else while (contraste(mezcla(base, punta, k + .01)) >= meta) k += .01;
+    return mezcla(base, punta, k);
+  };
+  const v = papel === "rampa" ? mezcla(hasta(3), contraste(base) < 7 ? hasta(7) : base, t) : hasta(3);
+  return "#" + v.map(x => x.toString(16).padStart(2, "0")).join("");
+}
 const tip = document.getElementById("tip");
 /* Cortes de línea: una palabra sola en la última línea ("cada / año") queda fea. Además de text-wrap en el CSS, que no todos
    los navegadores tienen, se unen con un espacio que no se corta las dos últimas palabras de cada texto y las palabras
@@ -209,7 +259,7 @@ function sinViuda(t) {
   while (i > 1 && p[i - 1].length <= 3 && grupo.length + p[i - 1].length < 16) { i--; grupo = p[i] + NBSP + grupo; }
   return [...p.slice(0, i), grupo].join(" ");
 }
-const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .sec-preg, .c-txt";
+const CON_TEXTO = "p, li, dd, dt, h1, h2, h3, h4, b, small, .c-txt";
 const atarTexto = el => {
   if (!el.matches?.(CON_TEXTO) || el.closest("svg")) return;
   const n = el.lastChild;
@@ -240,13 +290,13 @@ if (formCorreo) {
   const gracias = document.getElementById("correo-gracias"), t0 = Date.now();
   const q = new URLSearchParams(location.search);
   const ficha = /^f-[\w-]{1,100}$/.test(q.get("ficha") || "") ? q.get("ficha") : "", pregunta = ficha ? (q.get("p") || "").slice(0, 300) : "";
-  if (ficha) { aviso.textContent = `Avisás de un error en esta ficha: ${pregunta || ficha}`; aviso.hidden = false; }
+  if (ficha) { aviso.textContent = `${tr("Avisás de un error en esta ficha:")} ${pregunta || ficha}`; aviso.hidden = false; }
   const campo = n => String(new FormData(formCorreo).get(n) || "").trim();
   const armar = () => {
     const nom = campo("nombre").replace(/\s+/g, " ");
     // el correo va al pie del mensaje: es el que pone quien escribe, aunque mande el mensaje desde otra cuenta
-    return {asunto: ficha ? `Error en un dato: ${pregunta || ficha}` : `Contacto desde Datina${nom ? ": " + nom : ""}`,
-      cuerpo: [ficha ? `Ficha: ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
+    return {asunto: ficha ? `${tr("Error en un dato:")} ${pregunta || ficha}` : `${tr("Contacto desde Datina")}${nom ? ": " + nom : ""}`,
+      cuerpo: [ficha ? `${tr("Ficha:")} ${ficha}` : "", campo("mensaje"), "", nom, campo("correo")].filter((x, i) => x || i === 2).join("\n").trim()};
   };
   const aMano = () => {
     const {asunto, cuerpo} = armar();
@@ -254,12 +304,12 @@ if (formCorreo) {
     location.href = `mailto:${dir}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     respaldo.hidden = false;
   };
-  const ERRORES = {mensaje_corto: "El mensaje es muy corto: contanos un poco más.", mensaje_largo: "El mensaje es demasiado largo.",
-    correo: "Revisá el correo: no parece una dirección.", demasiado_rapido: "Esperá un instante y tocá Enviar de nuevo."};
+  const ERRORES = {mensaje_corto: tr("El mensaje es muy corto: contanos un poco más."), mensaje_largo: tr("El mensaje es demasiado largo."),
+    correo: tr("Revisá el correo: no parece una dirección."), demasiado_rapido: tr("Esperá un instante y tocá Enviar de nuevo.")};
   formCorreo.hidden = false;
   formCorreo.addEventListener("submit", async ev => {
     ev.preventDefault();
-    boton.disabled = true; estado.textContent = "Enviando…";
+    boton.disabled = true; estado.textContent = tr("Enviando…");
     try {
       const r = await fetch("/api/contacto", {method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({mensaje: campo("mensaje"), correo: campo("correo"), nombre: campo("nombre"), ficha, pregunta, web: campo("web"), t: t0})});
@@ -271,14 +321,14 @@ if (formCorreo) {
   });
   formCorreo.querySelector("[data-copiar]").addEventListener("click", async ev => {
     const {asunto, cuerpo} = armar(), b = ev.currentTarget;
-    try { await navigator.clipboard.writeText(`Para: ${dir}\nAsunto: ${asunto}\n\n${cuerpo}`); b.textContent = "Mensaje copiado"; }
-    catch { b.textContent = "No se pudo copiar"; }
+    try { await navigator.clipboard.writeText(`${tr("Para:")} ${dir}\n${tr("Asunto:")} ${asunto}\n\n${cuerpo}`); b.textContent = tr("Mensaje copiado"); }
+    catch { b.textContent = tr("No se pudo copiar"); }
   });
 } else {
   // «Avisar de un error» en el pie de cada ficha (4 de diciembre de 2026): lleva a Contacto con la ficha ya identificada
   document.querySelectorAll("article.ficha[id] .pie").forEach(pie => {
     const f = pie.closest("article.ficha"), tit = (f.querySelector("h2")?.textContent || "").trim().slice(0, 200), a = document.createElement("a");
-    a.className = "aviso-error"; a.href = `/contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
+    a.className = "aviso-error"; a.href = `/${IDIOMA === "en" ? "en/" : ""}contacto?ficha=${encodeURIComponent(f.id)}&p=${encodeURIComponent(tit)}`; a.textContent = tr("Avisar de un error");
     pie.appendChild(a);
   });
 }
@@ -329,7 +379,7 @@ const DG = R.dengue, VC = R.vacunas;
 const fDg = v => v >= 10 ? n0(v) : n1(v);
 // La "y" pasa a "e" delante de una palabra que empieza con el sonido de la i ("Misiones e Iguazú", "e INDEC"), salvo si la i forma
 // un diptongo ("agua y hielo"). yE(s) devuelve la conjunción con la palabra, sin mirar las etiquetas ni los signos del principio.
-const yE = s => (/^h?[ií](?![aeiouáéíóú])/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
+const yE = s => (/^(h?[ií](?![aeiouáéíóú])|ypf\b)/i.test(String(s).replace(/<[^>]*>/g, "").replace(/^[^\p{L}\d]+/u, "")) ? "e " : "y ") + s;
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " " + yE(xs[xs.length - 1]) : xs.join("");
 const grados = v => (v > 0 ? "+" : "") + n2(v) + " °C";
 const e = R.energia, nac = R.nacimientos, s = R.suicidio, em = R.empleo, mo = R.mortalidad, su = R.sube,
@@ -403,7 +453,12 @@ const dmEdades = () => {
 // columnas de maternidad adolescente por provincia: llevan el primer y el último año de la DEIS (pct_2012, pct_2024...)
 const ADO_INI = "pct_" + nac.anio_ini, ADO_ULT = "pct_" + nac.anio_ult;
 const PI = R.piramide, JU = R.jubilaciones, HB = R.haberes, PIN = R.pensiones_invalidez, AU = R.auh, DS = R.desempleo;
-const EM = R.empresas;
+const EM = R.empresas, EMR = R.empleadores;
+// en cuántas jurisdicciones bajó y subió la cantidad de empleadores, y dónde casi no cambió (con tres o menos, por su nombre)
+const emrDonde = () => {
+  const en = (verbo, xs) => xs.length ? [`${verbo} en ${xs.length === 24 ? "las 24 jurisdicciones" : xs.length > 3 ? `${xs.length} de las 24 jurisdicciones` : lista(xs)}`] : [];
+  return lista([...en("bajó", EMR.bajan), ...en("subió", EMR.suben), ...en("casi no cambió", EMR.iguales)]);
+};
 // Petróleo y gas, y construcción y vivienda (etapa 18): resúmenes, ayudas y los textos que cambian con la vista de cada ficha
 // (el de la vista inicial va en TX, así se ve antes de que se dibuje el gráfico)
 const PG = R.petroleo, CN = R.construccion, VV = CN.viv;
@@ -420,6 +475,10 @@ const SQ_RUB = [{k: "pp", lab: "Productos primarios", corto: "primarios"}, {k: "
 const SQ_USO = [{k: "bi", lab: "Bienes intermedios", corto: "intermedios"}, {k: "pa", lab: "Piezas y accesorios", corto: "piezas"}, {k: "bk", lab: "Bienes de capital", corto: "capital"},
   {k: "bc", lab: "Bienes de consumo", corto: "consumo"}, {k: "cl", lab: "Combustibles y lubricantes", corto: "combustibles"}, {k: "va", lab: "Autos de pasajeros", corto: "autos"}];
 // precio y consumo de carne, yerba y vino (3 de noviembre de 2026)
+// mate y café (29 de diciembre de 2026)
+const CY = R.cafe_yerba;
+// los países con algún año sin dato en el promedio de la comparación: [["Chile", ["2024"]]]
+const cyFaltan = () => T.yerba_paises.map(r => [r.pais, [CY.anio - 2, CY.anio - 1, CY.anio].map(String).filter(a => !String(r.anios).split(", ").includes(a))]).filter(x => x[1].length);
 const PCO = R.precio_consumo, PCO_N = {carne: ["de la carne vacuna", "el consumo por habitante"], yerba: ["de la yerba mate", "lo que despachan los molinos"], vino: ["del vino común", "lo que se vende en el país"]};
 // precios mayoristas frente a los precios al consumidor y el dólar (3 de noviembre de 2026)
 const EMY = R.economia.mayoristas;
@@ -479,6 +538,7 @@ const PAP = R.privadas_aprender;
 const ESP = R.escuelas_primarias, ESS = R.escuelas_secundarias;  // las escuelas primarias cada 1.000 chicos de 5 a 14 años (fase 3)
 // las sociedades nuevas del Registro Nacional de Sociedades (plan de mejora, sección 10, 31 de octubre de 2026)
 const SOC = R.sociedades;
+const GEM = R.grandes_empresas, LID = R.empresas_lideres;
 const pesosDeuda = v => `${milDeuda(v)} pesos`;
 // superávit o déficit, en palabras
 const sobra = v => v < 0 ? "déficit" : "superávit";
@@ -510,7 +570,7 @@ const tituloArea = s => String(s || "").trim().toLowerCase()
   .replace(/(^|[\s\-(.])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase())
   .replace(/ (De|Del|Y)(?= )/g, (m, w) => " " + w.toLowerCase()).replace(/ de (La|Las|Los) /g, (m, w) => ` de ${w.toLowerCase()} `).replace(/ Sa$/, " SA");
 // mapa de pozos no convencionales: un tono por grupo de años de inicio, del más viejo (claro) al más nuevo (oscuro)
-const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"];
+const COL_POZOS = ["#B9D3EC", "#7FB0DD", "#3F86C6", "#1F5E97", "#0B2F52"].map(c => tono(c));
 const masPct = v => (v > 0 ? "+" : "") + pct(v);
 const creceCae = (v, sube = "creció", baja = "cayó") => `${v < 0 ? baja : sube} ${pct(Math.abs(v))}`;
 const TRIM_N = ["primer", "segundo", "tercer", "cuarto"];
@@ -825,6 +885,16 @@ const LEAD = {
       (N.length ? `${N.length > 1 ? "Las" : "La"} de ${lista(N)} ${N.length > 1 ? "pasan" : "pasa"} de 25% y no ${N.length > 1 ? "son confiables" : "es confiable"}. ` : "") +
       `Dos ciudades con valores parecidos pueden no ser distintas.`;
   },
+  // los empleadores (SRT, 27 de diciembre de 2026): por habitante, el cambio de un año o la serie del país. La cifra destacada ya dice el total
+  empresas: v => v === "serie"
+    ? `En ${EMR.mes} había ${n0(EMR.total)} empleadores con personal en el país, contra ${n0(EMR.total_prev)} un año antes. La cantidad más alta de la serie, que empieza en ` +
+      `${EMR.ini}, fue de ${n0(EMR.max)}, en ${EMR.max_mes}. Los primeros años muestran también cómo se sumaban los empleadores a un sistema que recién empezaba.`
+    : v === "var_12m"
+    ? `Entre ${EMR.mes_prev} y ${EMR.mes}, la cantidad de empleadores del país ${signo(EMR.var)}: ${n0(Math.abs(EMR.dif))} ${EMR.dif < 0 ? "menos" : "más"}, contando a cada uno una sola vez. ` +
+      `La cantidad ${emrDonde()}. ` + (EMR.var_min[1] < 0 ? `La mayor caída fue la de ${EMR.var_min[0]}, de ${pct(Math.abs(EMR.var_min[1]))}. ` : "") +
+      (EMR.var_max[1] > 0 ? `El mayor aumento fue el de ${EMR.var_max[0]}, de ${pct(EMR.var_max[1])}. ` : "") + `Una baja no equivale a la misma cantidad de cierres.`
+    : `Cada 1.000 habitantes, ${EMR.top} tenía ${n1(EMR.top_v)} empleadores${conVeces(EMR.top_v, EMR.pais_1000)}. Le seguía ${EMR.top2}, con ${n1(EMR.top2_v)}. ` +
+      `${EMR.low} tenía ${n1(EMR.low_v)}${conVeces(EMR.low_v, EMR.pais_1000)}. En doce meses, la cantidad ${emrDonde()}.`,
   // por tamaño o por sector (plan de mejora, etapa 4): el país y la más alta y la más baja de cada medida
   "empresas-tamano": v => v === "sec"
     ? `En ${EM.anio}, el ${pct(EM.sec_servicios)} de las empresas privadas con empleados del país eran de servicios, el ${pct(EM.sec_comercio)} de comercio, ` +
@@ -1624,9 +1694,9 @@ const TX = {
     (PPY.debajo.length ? `${lista(PPY.debajo)} ${PPY.debajo.length > 1 ? "crecen" : "crece"} menos que el país, así que ${PPY.debajo.length > 1 ? "pierden" : "pierde"} peso en el total` +
       (PPY.debajo.includes("Buenos Aires") && PPY.pba_pct_fin < PPY.pba_pct_hoy ? `. La provincia de Buenos Aires pasa de tener el ${pct(PPY.pba_pct_hoy)} de los habitantes del país al ${pct(PPY.pba_pct_fin)}.` : ".") : ""),
   // la cifra destacada ya dice el total y el promedio del país: el texto va a las provincias
-  empresas: `Cada 1.000 habitantes, ${EM.top} tenía ${n1(EM.top_v)} empresas privadas con empleados${conVeces(EM.top_v, EM.pais_1000)} y ${EM.low}, ${n1(EM.low_v)}${conVeces(EM.low_v, EM.pais_1000)}.`,
+  empresas: LEAD["empresas"]("cada_1000"),
   // la cifra destacada ya dice cuántas abrieron y cerraron: el texto empieza por las tasas
-  dinamica: `En ${EM.ult}, la tasa de entrada, las empresas que abrieron sobre todas las activas en el año, fue de ${pct(EM.te)}, y la de salida, las que cerraron, de ${pct(EM.ts)}. Acá cada empresa cuenta una sola vez, en la provincia donde declara más personal. ` +
+  dinamica: `En ${EM.ult}, la tasa de entrada, las empresas que abrieron sobre todas las activas en el año, fue de ${pct(EM.te)}, y la de salida, las que cerraron, de ${pct(EM.ts)}. Cada empresa cuenta una sola vez, en la provincia donde declara más personal. ` +
     `El cambio neto fue ${EM.neta >= 0 ? "positivo" : "negativo"}, de ${n1(Math.abs(EM.neta))} puntos, y ${EM.positivas < 12 ? "solo " : ""}${EM.positivas === 1 ? "una jurisdicción tuvo" : EM.positivas + " jurisdicciones tuvieron"} más aperturas que cierres. ` +
     `La tasa de entrada más alta de la serie fue de ${pct(EM.te_max)}, en ${EM.te_max_anio}. Desde ${EM.ini}, cerraron más empresas de las que abrieron en ${EM.anios_negativos} años.`,
   rotacion: `Entre el ${trim(RO.desde)} y el ${trim(RO.hasta)}, el ${pct(RO.total_largo)} de las personas asalariadas llevaba más de cinco años en su empleo. ` +
@@ -1802,9 +1872,15 @@ const TX = {
   carne: `Entre enero y ${cu.carne_ytd_hasta}, cada habitante consumió carne vacuna a un ritmo de ${n1(cu.carne_ytd)} kilos por año${cu.carne_min_serie ? ", por debajo del promedio de cualquier año completo de la serie" : ""}. En ${cu.asado_hasta}, un kilo de asado costaba lo mismo que ${n1(cu.asado)} kilos de pollo en el Gran Buenos Aires. En ${cu.asado_ini_anio} equivalía a ${n1(cu.asado_ini)} kilos.`,
   // la cifra destacada ya dice las ventas del último año y cuánto cambiaron: el texto empieza por Mendoza
   vino: `El ${pct(cu.vino_mza)} del vino vendido en el país en ${cu.vino_anio} salió de bodegas de Mendoza.` + enLoQueVa(R.ytd.vino, cu.vino_anio, "las ventas", "subieron", "bajaron"),
-  // la cifra destacada ya dice los despachos del último año: el texto empieza por el año más alto
-  yerba: (cu.yerba_max_anio === cu.yerba_anio ? `${cu.yerba_anio} fue el año en que los molinos despacharon más yerba mate desde ${cu.yerba_ini}.`
-    : `El año en que los molinos despacharon más yerba mate desde ${cu.yerba_ini} fue ${cu.yerba_max_anio}, con ${n1(cu.yerba_max)} millones de kilos.`) + enLoQueVa(R.ytd.yerba, cu.yerba_anio, "los despachos", "subieron", "bajaron"),
+  // Mate y café (29 de diciembre de 2026). El orden que afirman estos textos lo controla cyb_resumen() en 02_procesar.py
+  yerba: `En ${CY.anio}, por cada kilo de café se consumieron ${n1(CY.razon)} kilos de yerba: ${n1(CY.yerba_hab)} kilos por persona contra ${n1(CY.cafe_hab)}. ` +
+    `El café por persona ${CY.cafe_p1 > CY.cafe_p0 ? "creció" : "no creció"} en veinte años: el promedio fue de ${n2(CY.cafe_p0)} kilos por año entre ${CY.p0_ini} y ${CY.p0_fin} y de ${n2(CY.cafe_p1)} entre ${CY.p1_ini} y ${CY.anio}.`,
+  "origen-cafe-yerba": `De cada 100 kilos de hoja de yerba cosechados en ${CY.hoja_anio}, ${CY.misiones} salieron de Misiones y ${CY.corrientes} de Corrientes. El café llega de afuera: de cada 100 kilos importados en ${CY.anio}, ` +
+    `${CY.cafe_pais[0][1]} vinieron de ${CY.cafe_pais[0][0]} y ${CY.cafe_pais[1][1]} de ${CY.cafe_pais[1][0]}.`,
+  "yerba-exportacion": `En ${CY.anio} se exportaron ${n1(CY.exp)} millones de kilos de yerba, ${CY.exp_max_anio === CY.anio ? `el máximo desde ${CY.ini}` : `menos que los ${n1(CY.exp_max)} millones de ${CY.exp_max_anio}`} ` +
+    `y ${pct(Math.abs(CY.exp_var))} ${CY.exp_var < 0 ? "menos" : "más"} que en ${CY.anio - 1}. De cada 100 kilos, ${CY.exp_top_pct} fueron a ${CY.exp_top}.`,
+  "yerba-paises": `Por persona, en Uruguay: ${n1(CY.uy_hab)} kilos por año contra ${n1(CY.ar_hab)} en la Argentina. En total es al revés: ${n0(CY.ar_tot)} millones de kilos en la Argentina ` +
+    `y ${n0(CY.uy_tot)} en Uruguay, porque la Argentina tiene unas ${CY.pob_veces} veces la población de Uruguay.`,
   // la cifra destacada ya dice la más alta: el texto sigue con la segunda y con dónde están las demás
   cumbres: `Le sigue ${nt.cu_2}, en ${nt.cu_2_prov}, con ${n0(nt.cu_2_v)} metros: ${n0(nt.cu_dif)} menos. ${nt.cu_prov_top_n} de las ${nt.cu_n} cumbres de la tabla del IGN están en ` +
     `${nt.cu_prov_top} y el resto, en otras ${nt.cu_provs - 1} provincias. Todas superan los ${n0(Math.floor(nt.cu_ult_v / 100) * 100)} metros: la más baja de la tabla, ${nt.cu_ult}, tiene ${n0(nt.cu_ult_v)}.`,
@@ -2035,10 +2111,11 @@ const ocultarTip = () => tip.classList.remove("on");
 // al salir de un elemento, el cuadro se oculta solo con el mouse (11 de octubre de 2026): con un toque, el navegador manda pointerleave
 // apenas se levanta el dedo y el cuadro desaparecía. Con el dedo se cierra tocando afuera del gráfico (el pointerdown de abajo)
 const ocultarSiMouse = ev => { if (ev.pointerType === "mouse") ocultarTip(); };
-// texto blanco o tinta sobre un color calculado (las celdas de las matrices): el que más contraste
+// texto blanco o tinta sobre un color calculado (las celdas de las matrices) o sobre un tramo de apiladasH: el que más contraste. De noche --ink pasa a
+// ser clara, y encima de un color claro sigue haciendo falta la oscura: negra, así cualquier color de fondo da 4,5 a 1 con una de las dos
 function tintaSobre(fondo) {
   const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-  const l = lum(d3.rgb(fondo)), tinta = css("--ink"), lt = lum(d3.rgb(tinta));
+  const l = lum(d3.rgb(fondo)), tinta = document.documentElement.dataset.tema === "noche" ? "#000" : css("--ink"), lt = lum(d3.rgb(tinta));
   return (1.05) / (l + .05) >= (l + .05) / (lt + .05) ? "#fff" : tinta;
 }
 document.addEventListener("pointerdown", ev => { if (!ev.target.closest?.(".grafico")) ocultarTip(); });
@@ -2088,7 +2165,8 @@ function marcasLog([a, b]) {
 const marcasAnio = (tv, iw) => { const k = Math.ceil(40 / (iw / Math.max(1, tv.length - 1))); return k > 1 ? tv.filter((_, i) => i % k === 0) : tv; };
 function lineas(el, cfg) {
   const angosto = el.clientWidth < 520;
-  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : 128, b:30, l:44});
+  // con cfg.entero (30 de diciembre de 2026, pedido del autor), el nombre corto de cada línea va solo en el celular: en la computadora va entero, con ese margen
+  const C = lienzo(el, cfg.h ? (angosto ? cfg.h - 20 : cfg.h) : (angosto ? 300 : 340), {t:14, r: angosto ? 92 : cfg.entero || 128, b:30, l:44});
   const {g, iw, ih} = C, data = cfg.data;
   const lec = d3.select(el).insert("p", "svg").attr("class", "lectura-serie").attr("aria-hidden", "true");
   const x = d3.scaleLinear().domain(d3.extent(data, d => d[cfg.x])).range([0, iw]);
@@ -2100,9 +2178,9 @@ function lineas(el, cfg) {
   g.append("g").attr("class","grilla").call(marcas5(d3.axisLeft(y)).tickSize(-iw).tickFormat("")).call(a => a.select(".domain").remove());
   g.append("g").attr("class","eje").call(marcas5(d3.axisLeft(y)).tickFormat(cfg.yf || n0).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
   // en las series mensuales, un año en cada marca (en el celular, uno cada dos), y si son muchos años, uno cada dos o cada cuatro (etapa 25:
-  // el EMAE desde 2004 amontonaba 23 años)
+  // el EMAE desde 2004 amontonaba 23 años). En el celular, además, los que entran a 31 píxeles cada uno (los empleadores desde 1996, 27 de diciembre de 2026)
   const anios = d3.range(Math.ceil(x.domain()[0]), Math.floor(x.domain()[1]) + 1);
-  const paso = angosto ? Math.max(2, Math.ceil(anios.length / 6)) : Math.max(1, Math.ceil(anios.length / 12));
+  const paso = angosto ? Math.max(2, Math.ceil(anios.length / Math.min(6, Math.floor(iw / 31)))) : Math.max(1, Math.ceil(anios.length / 12));
   g.append("g").attr("class","eje").attr("transform",`translate(0,${ih})`).call(cfg.mensual
     ? d3.axisBottom(x).tickValues(anios.filter(v => v % paso === 0)).tickFormat(d3.format("d")).tickSizeOuter(0)
     : d3.axisBottom(x).tickValues(marcasAnio(x.ticks(angosto ? 4 : 7), iw)).tickFormat(d3.format("d")).tickSizeOuter(0));
@@ -2141,7 +2219,7 @@ function lineas(el, cfg) {
   // el nombre va en el color de su línea, o en s.ct si ese color no llega a 4,5 a 1 sobre el blanco (como en areasApiladas)
   etiquetas.forEach(l => {
     const t = fin.append("text").attr("x", iw + 10).attr("y", l.y - 4).attr("class","etq-fuerte").style("fill", l.s.ct ? css(l.s.ct) : l.s.c);
-    t.append("tspan").text(l.s.corto || l.s.lab);
+    t.append("tspan").text(cfg.entero && !angosto ? l.s.lab : l.s.corto || l.s.lab);
     t.append("tspan").attr("x", iw + 10).attr("dy", 15).attr("class","etq-suave").text((cfg.vf || n0)(l.v));
   });
   if (cfg.anim) aparecer(fin, 800);
@@ -2156,7 +2234,7 @@ function lineas(el, cfg) {
   lec.html(ult ? leer(ult) : "");
   const regla = g.append("line").attr("y1",0).attr("y2",ih).attr("stroke",css("--faint")).attr("opacity",0);
   const marcas = g.append("g").attr("opacity", 0);
-  const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", "#fff").attr("stroke-width", 2);
+  const puntos = marcas.selectAll("circle").data(cfg.series).join("circle").attr("r", 4.5).attr("fill", s => s.c).attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2);
   const leerEn = ev => {
     const [mx] = d3.pointer(ev); const xv = x.invert(mx);
     const d = d3.least(data, r => Math.abs(r[cfg.x] - xv)); if (!d) return;
@@ -2215,7 +2293,7 @@ function areasApiladas(el, cfg) {
   const etq = ult.map(o => ({o, y: (y(o.y0) + y(o.y1)) / 2})).sort((a, b) => b.y - a.y);
   for (let i = 1; i < etq.length; i++) if (etq[i - 1].y - etq[i].y < 15) etq[i].y = etq[i - 1].y - 15;
   const fin = g.append("g");
-  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === "#A9CBEA" ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
+  etq.forEach(e => fin.append("text").attr("x", iw + 8).attr("y", e.y).attr("dy", ".35em").attr("class", "etq-fuerte").style("fill", e.o.s.ct ? css(e.o.s.ct) : e.o.s.c === tono("#A9CBEA") ? css("--celeste-fuerte") : e.o.s.c).text(angosto && e.o.s.corto ? e.o.s.corto : e.o.s.lab));
   if (cfg.anim) aparecer(fin, 150);
   const total = d => d3.sum(series, s => d[s.k] || 0);
   const leer = d => `<b>${cfg.xl ? cfg.xl(d) : d[cfg.x]}</b><span>Total ${vf(total(d))}${cfg.unidad ? " " + cfg.unidad : ""}</span>` +
@@ -2273,8 +2351,8 @@ function barrasH(el, cfg) {
   // cfg.color), la provincia elegida se distingue solo por la opacidad de las demás y su nombre en negrita, sin pisar el color
   const bueno = d => cfg.mejor === "baja" ? d[cfg.k] < 0 : d[cfg.k] > 0;
   const colorCambio = (d, t) => d[cfg.k] === 0 ? css("--faint") : css(bueno(d) ? (t ? "--bueno-texto" : "--bueno") : (t ? "--malo-texto" : "--malo"));
-  const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : css("--celeste");
-  const opac = d => hayMarca && !marca(d) ? .55 : 1;
+  const relleno = d => cfg.mejor ? colorCambio(d) : cfg.color ? cfg.color(d) : marca(d) ? css("--celeste-fuerte") : CELESTE_TENUE();
+  const opac = d => hayMarca && !marca(d) ? ATENUADO(.55) : 1;
   const barras = filas.append("rect").attr("x", d => x(Math.min(0, d[cfg.k]))).attr("height", y.bandwidth()).attr("rx", rBarra(y.bandwidth()))
     .attr("width", d => Math.abs(x(d[cfg.k]) - x(0))).attr("fill", relleno).attr("opacity", opac);
   // el nombre se vuelve a poner (y a cortar si no entra) también al cambiar de provincia, porque en negrita ocupa más
@@ -2380,7 +2458,7 @@ function pesas(el, cfg) {
   const mejoro = d => cfg.mejor === "baja" ? d[b] < d[a] : d[b] > d[a];
   const tono = (d, suave) => d[b] === d[a] ? css("--faint") : css(`--${mejoro(d) ? "bueno" : "malo"}${suave ? "-suave" : ""}`);
   // con cfg.sinProv (países, no provincias), nada sigue a la provincia elegida
-  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? .45 : 1;
+  const opac = d => !cfg.sinProv && prov && d.codigo_indec !== prov ? ATENUADO(.45) : 1;
   const relleno = d => cfg.mejor ? tono(d) : d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste");
   const f = g.selectAll("g.f").data(data).join("g").attr("transform", d => `translate(0,${y(d.codigo_indec) + y.bandwidth()/2})`)
     .attr("opacity", opac);
@@ -2436,7 +2514,7 @@ function franjas(el, cfg) {
   const x = d3.scaleBand().domain(data.map(d => d.anio)).range([0, iw]).padding(0);
   const ext = d3.max(data, d => Math.abs(d[cfg.k]));
   const color = d3.scaleLinear().domain([-ext, -ext / 2, 0, ext / 2, ext])
-    .range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"]).clamp(true);
+    .range(["#2C74B5", "#9CC4EA", "#F4F1EA", "#F0A35A", "#C8102E"].map(c => tono(c))).clamp(true);
   const r = g.selectAll("rect").data(data).join("rect").attr("x", d => x(d.anio)).attr("width", x.bandwidth() + .5)
     .attr("y", 0).attr("height", ih).attr("fill", d => color(d[cfg.k]));
   if (cfg.anim) r.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
@@ -2495,7 +2573,10 @@ function apiladasH(el, cfg) {
     const lado = Math.min(20, fila - 4);
     cfg.marca(d3.select(this).append("g").attr("class", "marca").attr("transform", `translate(${-12 - lado},${(y.bandwidth() - lado) / 2})`), d, lado);
   });
-  el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d)); }); };
+  // de noche, la tinta de cada tramo sale del color que se ve, ya atenuado: sobre un celeste a media luz, la negra no se lee
+  const tintaV = d => p => DE_NOCHE ? tintaSobre(d3.interpolateRgb(css("--bg"), p.k.c)(opac(d))) : p.k.texto || tintaSobre(p.k.c);
+  el.resaltar = () => { nombres.attr("class", clase); f.each(function(d) { pasar(d3.select(this).selectAll("rect.parte")).attr("opacity", opac(d));
+    if (DE_NOCHE) d3.select(this).selectAll("text.v").attr("fill", tintaV(d)); }); };
   f.each(function(d) {
     let acc = 0;
     const partes = cfg.claves.map(k => { const v = d[k.k] || 0, p = {k, x0: acc, v}; acc += v; return p; });
@@ -2507,7 +2588,7 @@ function apiladasH(el, cfg) {
     // formato de los valores (por defecto, sin decimales) y cfg.minValor, el ancho desde el que se escriben (los de seis cifras no entran en 34)
     const t = d3.select(this).selectAll("text.v").data(partes.filter(p => !cfg.sinValores && x(p.x0 + p.v) - x(p.x0) > (cfg.minValor || 34))).join("text").attr("class","v")
       .attr("x", p => x(p.x0) + 5).attr("y", y.bandwidth()/2).attr("dy",".35em").attr("font-size", 11.5).attr("font-family","var(--mono)")
-      .attr("fill", p => p.k.texto || "#fff").text(p => (cfg.valF || n0)(p.v));
+      .attr("fill", tintaV(d)).text(p => (cfg.valF || n0)(p.v));
     if (cfg.anim) { r.attr("width", 0).transition().duration(DUR_G).ease(EASE).attr("width", p => Math.max(0, x(p.x0 + p.v) - x(p.x0) - (p.v > 0 ? 1 : 0)));
       aparecer(t, 150); }
     // un texto al final de la barra (el total de años)
@@ -2611,7 +2692,7 @@ function mapaProv(el, cfg) {
    no elige la provincia: eso se hace solo en Tu provincia. */
 let TOPO_DEP = null;
 const cargarTopoDep = () => TOPO_DEP ? Promise.resolve(TOPO_DEP) : d3.json(RAIZ + "datos/departamentos.topo.json").then(t => (TOPO_DEP = t));
-const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"];
+const COLORES_DEP = ["#EEF5FC", "#BBD6EF", "#7FB0DD", "#3F86C6", "#1F5E97"].map(c => tono(c));
 function mapaDep(el, cfg) {
   if (!TOPO_DEP) {
     if (!el.querySelector("svg")) esperando(el);
@@ -2659,8 +2740,8 @@ function mapaDep(el, cfg) {
 let TOPO_CONC = null;
 const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
-// los textos del mapa de pozos: la página Petróleo y gas los pide con cfg.textos (TXP.petroleo.mapa, que en inglés cambia), el Laboratorio no
-const POZOS_TX = {
+// los textos del mapa de pozos, que usan la página Petróleo y gas y el Laboratorio: su inglés está en scripts/en/comun.js, uno solo para las dos
+const POZOS_TX = textosDe("pozos", {
   nombre: (n, cuenca) => `Mapa de los ${n0(n)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`,
   nomProv: n => n,
   fecha: p => `${MESES[+p.inicio.slice(5, 7) - 1]} de ${p.inicio.slice(0, 4)}`,
@@ -2668,9 +2749,9 @@ const POZOS_TX = {
     (p.act ? `En ${PG.map_mes}: ${n0(p.pet_bpd)} barriles de petróleo y ${n1(p.gas_miles_m3d)} mil m³ de gas por día` : `No produjo en ${PG.map_mes}`),
   tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>En ${PG.areas_anio}: ${kbdF(a.pet_kbd)} mil barriles de petróleo ` +
     `y ${n1(a.gas_mmm3d)} millones de m³ de gas por día` + (a.pct_pet_nc > 0 ? `<br>No convencional: ${pct(a.pct_pet_nc)} del petróleo` : "") : `<br>Sin producción en ${PG.areas_anio}`),
-};
+});
 function mapaPozos(el, cfg) {
-  const L = cfg.textos || POZOS_TX;
+  const L = POZOS_TX;
   if (!GEO || !TOPO_CONC) {
     if (!el.querySelector("svg")) esperando(el);
     Promise.all([cargarGeo(), cargarConc()]).then(() => mapaPozos(el, cfg)).catch(() => sinDatos(el, tr("No se pudo cargar el mapa.")));
@@ -2690,7 +2771,7 @@ function mapaPozos(el, cfg) {
   const areas = topojson.feature(TOPO_CONC, TOPO_CONC.objects.concesiones).features;
   const prodArea = Object.fromEntries(T.areas_produccion.map(a => [a.codigo, a]));
   svg.append("g").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", css("--superficie-2")).attr("stroke", css("--borde")).attr("stroke-width", .8);
-  svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", "#DCE8F4").attr("stroke", "#9DB9D6").attr("stroke-width", .5);
+  svg.append("g").selectAll("path").data(areas).join("path").attr("d", camino).attr("fill", tono("#DCE8F4")).attr("stroke", tono("#9DB9D6")).attr("stroke-width", .5);
   // en la cuenca, el nombre de cada provincia en el centro de la parte que se ve, debajo de los pozos
   if (cuenca) svg.append("g").selectAll("text").data(GEO.features.map(f => {
     const [[a, b], [c, d]] = camino.bounds(f), x0 = Math.max(a, 0), x1 = Math.min(c, w), y0 = Math.max(b, 0), y1 = Math.min(d, h);
@@ -2769,7 +2850,7 @@ const DIB = protegerDib({
 
 /* ---------- petróleo y gas, construcción y vivienda (etapa 18) ---------- */
 Object.assign(MED, {arArea: ""});
-const COL_TIPO = {conv: "#A9CBEA", tight: "#F6B40E", shale: "#1F5E97"};
+const COL_TIPO = {conv: tono("#A9CBEA"), tight: tono("#F6B40E"), shale: tono("#1F5E97")};
 const mesPer = p => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`;
 const tPer = p => +p.slice(0, 4) + (+p.slice(5, 7) - 1) / 12;
 const leyenda = (id, claves) => { $(id).innerHTML = claves.map(k => `<span><i style="background:${k.c}"></i>${k.lab}</span>`).join(""); };
@@ -2782,10 +2863,10 @@ const listaY = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " " + yE(ar
 // "Límites de estos datos" (pedido del autor del 26 de noviembre de 2026: "Qué no dice este dato" no se entendía y llevaba a confusión): un
 // desplegable cerrado, con el aspecto de "Cómo se calcula", dentro de "Fuentes y metodología" de los artículos y la Corte Suprema
 function detLimites(lista) {
-  return `<details class="nota-calculo nota-limites"><summary>Límites de estos datos</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
+  return `<details class="nota-calculo nota-limites"><summary>${tr("Límites de estos datos")}</summary><ul>${lista.map(l => `<li>${l}</li>`).join("")}</ul></details>`;
 }
-const ESP_COLOR = {"Peronismo": "#2C74B5", "UCR y aliados": "#D9453B", "PRO": "#F6B40E", "Cambiemos y Juntos por el Cambio": "#F08A24",
-  "La Libertad Avanza": "#4A2C6F", "Izquierda": "#7A1F2B", "Fuerzas provinciales": "#74ACDF", "Otras fuerzas": "#98A2AE"};
+const ESP_COLOR = {"Peronismo": tono("#2C74B5", "fuerza"), "UCR y aliados": tono("#D9453B", "fuerza"), "PRO": tono("#F6B40E", "fuerza"), "Cambiemos y Juntos por el Cambio": tono("#F08A24", "fuerza"),
+  "La Libertad Avanza": tono("#4A2C6F", "fuerza"), "Izquierda": tono("#7A1F2B", "fuerza"), "Fuerzas provinciales": tono("#74ACDF", "fuerza"), "Otras fuerzas": tono("#98A2AE", "fuerza")};
 const ESP_TXT = {"Peronismo": "el peronismo", "UCR y aliados": "la UCR y sus aliados", "PRO": "el PRO",
   "Cambiemos y Juntos por el Cambio": "Cambiemos y Juntos por el Cambio", "La Libertad Avanza": "La Libertad Avanza",
   "Izquierda": "la izquierda", "Fuerzas provinciales": "las fuerzas provinciales", "Otras fuerzas": "otras fuerzas"};
@@ -2841,11 +2922,22 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
 CU.tinte = d3.scaleLinear().domain([3000, 4500, 5500, 6400, 7000]).range(["#EADCB8", "#F1E7CF", "#F4EFE4", "#F6F9FC", "#FFFFFF"]).clamp(true);
 const RELIEVE = /*RELIEVE*/{};   // id de cada cumbre -> huella de su archivo (la escribe 03)
 
-const COL_CORTES = c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`].map((lab, i) => ({lab, c: COL_POZOS[i]}));
+// los textos de los gráficos de sus dos piezas que se dibujan acá (los pozos y los cruces): en inglés, scripts/en/partes/laboratorio.js
+const LAB_TX = textosDe("laboratorio", {
+  cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
+  nomProv: n => n,
+  nombre: m => m.nombre,
+  unidad: m => m.unidad,
+  enAnio: a => `En ${a}`,
+  grafico: (x, y, n, a0, a1) => `${y} y ${x.toLowerCase()} de ${n} jurisdicciones en ${a0} y en ${a1}`,
+  tip: (d, x, y, fx, fy, a0, a1) => `<b>${d.nom}</b><br>${x}: ${fx(d.x0)} en ${a0} y ${fx(d.x1)} en ${a1}<br>${y}: ${fy(d.y0)} en ${a0} y ${fy(d.y1)} en ${a1}`,
+  bajan: (bajaX, bajaY, n, x, ux, y, uy) => `La natalidad bajó en ${bajaX === n ? `las ${n}` : `${bajaX} de las ${n}`} jurisdicciones ` +
+    `y la mortalidad infantil, en ${bajaY === n ? (bajaX === n ? "todas" : `las ${n}`) : `${bajaY} de las ${n}`}. ${x}: ${ux}. ${y}: ${uy}.`,
+});
 TX["lab-pozos"] = $t("lab-pozos").textContent = `Cada punto es uno de los ${n0(PG.map_n)} pozos no convencionales que produjeron petróleo o gas desde ${PG.map_ini}, ` +
   `con el color del año en que empezó a producir y más claro si no produjo en ${PG.map_mes}. Debajo, las áreas de concesión.`;
 DIB["lab-pozos"] = conTablas("lab-pozos", ["pozos_no_convencionales", "areas_produccion"], a => {
-  leyenda("lab-pozos-ley", COL_CORTES(PG.map_cortes));
+  leyenda("lab-pozos-ley", LAB_TX.cortes(PG.map_cortes).map((lab, i) => ({lab, c: COL_POZOS[i]})));
   mapaPozos(G("lab-pozos"), {anim: a, vista: "cuenca"});
 });
 /* Las 24 año por año: cada jurisdicción es una línea que va de su natalidad y su mortalidad infantil del primer año con las dos series a las del
@@ -2863,22 +2955,21 @@ const cargarSeriesCru = () => SERIES_CRU ? Promise.resolve(SERIES_CRU) : d3.csv(
 });
 DIB["lab-cruces"] = a => {
   const el = G("lab-cruces"); if (!el) return;
-  if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, "No se pudieron cargar las series.")); return; }
+  if (!SERIES_CRU) { esperando(el); cargarSeriesCru().then(() => DIB["lab-cruces"](a)).catch(() => sinDatos(el, tr("No se pudieron cargar las series."))); return; }
   const v = (k, c, an) => SERIES_CRU[k]?.[c]?.[an] ?? null;
-  const data = PROV.map(([c, nom]) => ({c, nom, x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
+  const data = PROV.map(([c, nom]) => ({c, nom: LAB_TX.nomProv(nom), x0: v(LAB_X, c, LAB_A0), y0: v(LAB_Y, c, LAB_A0), x1: v(LAB_X, c, LAB_A1), y1: v(LAB_Y, c, LAB_A1)}))
     .filter(d => [d.x0, d.y0, d.x1, d.y1].every(x => x != null));
-  const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y];
-  $("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>En ${LAB_A0}</span><span><i class="lab-fin"></i>En ${LAB_A1}</span>`;
-  trayectorias(el, {anim: a, data, xLab: mx.nombre, yLab: my.nombre, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
+  const mx = CRU_META[LAB_X], my = CRU_META[LAB_Y], xLab = LAB_TX.nombre(mx), yLab = LAB_TX.nombre(my);
+  $("lab-cruces-ley").innerHTML = `<span><i class="lab-ini"></i>${LAB_TX.enAnio(LAB_A0)}</span><span><i class="lab-fin"></i>${LAB_TX.enAnio(LAB_A1)}</span>`;
+  trayectorias(el, {anim: a, data, xLab, yLab, fx: loc.format(`,.${mx.dec}f`), fy: loc.format(`,.${my.dec}f`), a0: LAB_A0, a1: LAB_A1});
   const bajaX = data.filter(d => d.x1 < d.x0).length, bajaY = data.filter(d => d.y1 < d.y0).length;
-  el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">La natalidad bajó en ${bajaX === data.length ? `las ${data.length}` : `${bajaX} de las ${data.length}`} jurisdicciones ` +
-    `y la mortalidad infantil, en ${bajaY === data.length ? (bajaX === data.length ? "todas" : `las ${data.length}`) : `${bajaY} de las ${data.length}`}. ${mx.nombre}: ${mx.unidad}. ${my.nombre}: ${my.unidad}.</p>`);
+  el.insertAdjacentHTML("beforeend", `<p class="contexto-grafico">${LAB_TX.bajan(bajaX, bajaY, data.length, xLab, LAB_TX.unidad(mx), yLab, LAB_TX.unidad(my))}</p>`);
 };
 function trayectorias(el, cfg) {
   const angosto = el.clientWidth < 520, data = cfg.data;
   const C = lienzo(el, angosto ? 300 : 320, {t: 30, r: 14, b: 42, l: 40});
   const {svg, g, iw, ih} = C;
-  svg.attr("aria-label", `${cfg.yLab} y ${cfg.xLab.toLowerCase()} de ${data.length} jurisdicciones en ${cfg.a0} y en ${cfg.a1}`);
+  svg.attr("aria-label", LAB_TX.grafico(cfg.xLab, cfg.yLab, data.length, cfg.a0, cfg.a1));
   const x = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.x0, d.x1]))).nice().range([6, iw]);
   // como en Cruces, la escala va de punta a punta de los datos: no es una suma, así que no hace falta que empiece en cero
   const y = d3.scaleLinear().domain(d3.extent(data.flatMap(d => [d.y0, d.y1]))).nice().range([ih, 0]);
@@ -2890,13 +2981,13 @@ function trayectorias(el, cfg) {
   g.append("text").attr("class", "etq-suave").attr("x", -34).attr("y", -16).text(cfg.yLab);
   // la provincia elegida, arriba y en el azul fuerte. Las demás, más claras
   const orden = [...data].sort((p, q) => (p.c === prov) - (q.c === prov));
-  const col = d => d.c === prov ? css("--celeste-fuerte") : css("--celeste"), op = d => !NOMBRES[prov] || d.c === prov ? 1 : .45;
+  const col = d => d.c === prov ? css("--celeste-fuerte") : CELESTE_TENUE(), op = d => !NOMBRES[prov] || d.c === prov ? 1 : ATENUADO(.45);
   const lin = g.selectAll("line.tray").data(orden).join("line").attr("class", "tray").attr("x1", d => x(d.x0)).attr("y1", d => y(d.y0))
     .attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1)).attr("stroke", col).attr("stroke-width", d => d.c === prov ? 2.4 : 1.4).attr("opacity", op);
   g.selectAll("circle.ini").data(orden).join("circle").attr("class", "ini").attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).attr("r", 2.6)
-    .attr("fill", "#fff").attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
+    .attr("fill", tono("#fff", "fondo")).attr("stroke", col).attr("stroke-width", 1.2).attr("opacity", op);
   const fin = g.selectAll("circle.fin").data(orden).join("circle").attr("class", "fin").attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1)).attr("r", 4.2)
-    .attr("fill", col).attr("stroke", "#fff").attr("opacity", op);
+    .attr("fill", col).attr("stroke", tono("#fff", "fondo")).attr("opacity", op);
   if (NOMBRES[prov]) {
     const d = data.find(d => d.c === prov);
     if (d) g.append("text").attr("class", "etq-fuerte").attr("x", x(d.x1) + (x(d.x1) > iw * .7 ? -8 : 8)).attr("y", y(d.y1) + 4)
@@ -2907,7 +2998,7 @@ function trayectorias(el, cfg) {
     lin.attr("x2", d => x(d.x0)).attr("y2", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("x2", d => x(d.x1)).attr("y2", d => y(d.y1));
     fin.attr("cx", d => x(d.x0)).attr("cy", d => y(d.y0)).transition().delay(escalon).duration(DUR_G).ease(EASE).attr("cx", d => x(d.x1)).attr("cy", d => y(d.y1));
   }
-  const tip = d => `<b>${d.nom}</b><br>${cfg.xLab}: ${cfg.fx(d.x0)} en ${cfg.a0} y ${cfg.fx(d.x1)} en ${cfg.a1}<br>${cfg.yLab}: ${cfg.fy(d.y0)} en ${cfg.a0} y ${cfg.fy(d.y1)} en ${cfg.a1}`;
+  const tip = d => LAB_TX.tip(d, cfg.xLab, cfg.yLab, cfg.fx, cfg.fy, cfg.a0, cfg.a1);
   const dl = d3.Delaunay.from(data, d => x(d.x1), d => y(d.y1));
   const ver = ev => {
     const [sx, sy] = d3.pointer(ev, g.node()), [ex, ey] = d3.pointer(ev, el), d = data[dl.find(sx, sy)];
@@ -2968,7 +3059,7 @@ function dispersion(el, cfg) {
   const orden = [...data].sort((p, q) => q[cfg.y] - p[cfg.y]);
   const etiq = new Set([...orden.slice(0, 3), ...orden.slice(-3)].map(d => d.codigo_indec).concat(prov ? [prov] : [], cfg.marcar || []));
   const pt = g.selectAll("circle").data(data).join("circle").attr("cx", d => x(d[cfg.x])).attr("cy", d => y(d[cfg.y])).attr("r", 5.5)
-    .attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", "#fff");
+    .attr("fill", d => d.codigo_indec === prov ? css("--celeste-fuerte") : css("--celeste")).attr("stroke", tono("#fff", "fondo"));
   // etiquetas sin superponerse: la provincia elegida primero, después las que nombra el texto (marcar) y por último las de los extremos.
   // Cada nombre se mide ya puesto y se saca si pisa a otro (hasta octubre de 2026 se comparaban solo los puntos, y dos nombres que crecían
   // uno hacia el otro, como el de un punto de la derecha y el de uno del medio, se pisaban)
@@ -2976,7 +3067,7 @@ function dispersion(el, cfg) {
   data.filter(d => etiq.has(d.codigo_indec)).sort((p, q) => prio(q) - prio(p)).forEach(d => {
     const px = x(d[cfg.x]), der = px > iw * .8;
     const t = g.append("text").attr("class", d.codigo_indec === prov ? "etq-fuerte lab" : "etq lab").attr("x", px + (der ? -8 : 8))
-      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(d.territorio);
+      .attr("text-anchor", der ? "end" : "start").attr("y", y(d[cfg.y]) + 4).text(angosto && d.corto ? d.corto : d.territorio);
     const c = t.node().getBBox();
     if (cajas.some(o => c.x < o.x + o.width + 6 && o.x < c.x + c.width + 6 && c.y < o.y + o.height && o.y < c.y + c.height)) t.remove();
     else cajas.push(c);
@@ -3251,11 +3342,71 @@ Object.entries(OCDE_VISTA).forEach(([id, [g, propio, ks]]) => {
    Dispersión con recta de regresión, matriz de correlaciones y regresión múltiple.
    Inspirado en los exploradores regionales de la OCDE, Eurostat, Gapminder y el Atlas de Desarrollo Humano de Brasil.
    Todas las cuentas se hacen en el navegador. */
+// los textos de Cruces, en un solo lugar: scripts/en/partes/cruces.js los reemplaza en inglés, con las mismas claves. Los valores llegan ya escritos (con
+// su formato), y la fuerza de una relación sale siempre de fuerza(). "meta" da el nombre, la unidad, el tema, el período y la fuente de un indicador
+const CRUCES_TX = textosDe("cruces", {
+  meta: m => m,
+  nom: t => t,
+  corto: t => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."})[t] || t,
+  // el nombre de un indicador al costado de la matriz y de la regresión, cortado a n letras (en inglés, con un nombre corto para los que cortados quedan iguales)
+  rotulo: (id, t, n) => t.slice(0, n),
+  region: r => r,
+  pMenor: "menor a 0,001",
+  sinCero: t => t.replace("-0,0", "0,0"),
+  sinSeries: "No se pudieron cargar los datos de cada año.",
+  serieDesde: a => ` (serie desde ${a})`,
+  sugerencia: (a, b) => `${a} ${yE(b.toLowerCase())}`,
+  volverASumar: n => `Volver a sumar ${n}`,
+  fueraDe: ns => `Fuera del cálculo: ${lista(ns)}.`,
+  ultimo: "Último dato",
+  pausar: "Pausar",
+  reproducir: "Reproducir",
+  evolucion: a => `Ver la evolución desde ${a}`,
+  hastaCuatro: "Con 24 casos se pueden sumar hasta cuatro variables explicativas.",
+  dispersion: (x, y) => `Diagrama de dispersión de ${x} ${yE(y)} por provincia`,
+  eje: m => `${m.nombre}: ${m.unidad}`,
+  punto: (n, x, vx, y, vy, fuera) => `${n}. ${x}: ${vx}. ${y}: ${vy}. ${fuera ? "Fuera del cálculo: al elegirla, vuelve a sumarse" : "Al elegirla, sale del cálculo"}`,
+  recta: arriba => `${arriba ? "Por encima" : "Por debajo"} de la recta`,
+  tamano: "Tamaño: población",
+  pocas: "Hacen falta al menos cinco jurisdicciones con dato para calcular la relación.",
+  cifras: ["Jurisdicciones", "r de Pearson", "R²", "ρ de Spearman", "Valor p"],
+  logaritmo: (x, y) => `Calculado sobre el logaritmo de ${x && y ? "ambos ejes" : x ? "el eje horizontal" : "el eje vertical"}`,
+  // la lectura: la relación entre los dos indicadores, si puede deberse al azar, si unos pocos casos pesan mucho y si los períodos son distintos
+  relacion: (n, r, rTx, nula, x, y) => `Con ${n} jurisdicciones, la relación es ${fuerza(r)} y ` + (nula ? "no muestra una tendencia clara"
+    : `${r > 0 ? "positiva" : "negativa"}: las jurisdicciones con valores más altos en «${x}» tienden a tener valores ${r > 0 ? "más altos" : "más bajos"} en «${y}»`) + ` (r = ${rTx}). `,
+  azar: (claro, pTx) => claro ? `Es poco probable que una relación así aparezca solo por azar (valor p ${pTx}). `
+    : `Con tan pocos casos, una relación de este tamaño puede aparecer por azar (valor p ${pTx}), así que no alcanza para afirmar que existe. `,
+  rangos: rhoTx => `La correlación por rangos de Spearman es ${rhoTx}: la diferencia sugiere que unos pocos casos extremos o una forma no lineal pesan en el resultado. `,
+  mueve: (n, r2, r2Tx, cambia) => `${n} es la jurisdicción que más mueve la recta: sin ella, r sería ${r2Tx}${cambia ? ` y la relación pasaría a ser ${fuerza(r2)}` : ""}. `,
+  periodos: (x, y) => `Los datos no son del mismo período: ${x.nombre} es de ${x.periodo} ${yE(y.nombre)}, de ${y.periodo}. `,
+  delAnio: a => ` El gráfico muestra el año ${a}: los valores son de ese año y pueden diferir del último dato, que en algunos indicadores es un promedio de varios años.`,
+  masArriba: "Más arriba de lo que marca la recta",
+  masAbajo: "Más abajo de lo que marca la recta",
+  jurisdiccion: "Jurisdicción",
+  regionCol: "Región",
+  fueraCelda: " (fuera del cálculo)",
+  sinDato: "s/d",
+  fuentes: (x, y) => [x, y].map(m => `${m.nombre}: ${m.unidad}, ${m.periodo}. Fuente: ${m.fuente}.`).join(" "),
+  matriz: "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par",
+  celda: (a, b, rTx) => `${a} ${yE(b)}: r ${rTx}`,
+  celdaTip: (a, b, rTx, n, pTx) => `<b>${a}</b> ${yE(`<b>${b}</b>`)}<br>r = ${rTx}, ${n} jurisdicciones<br>valor p ${pTx}<br>Tocá para ver la dispersión`,
+  matrizNota: (n, sig, total, porAzar) => `Cada celda es la correlación de Pearson entre dos indicadores en las ${n} jurisdicciones incluidas. Va de −1, en rojo (cuando uno sube, el otro baja), a 1, en azul (cuando suben juntos). ` +
+    `En negrita, los pares con valor p menor a 0,05: son ${sig} de ${total}. Con tantos pares, unos ${porAzar} pueden dar significativos solo por azar: conviene mirar cada uno en la dispersión antes de sacar conclusiones. Tocá una celda para ver su dispersión.`,
+  elegiUna: "Elegí al menos una variable explicativa.",
+  sinModelo: "No se puede estimar el modelo con estas variables: hay muy pocos casos o dos variables miden casi lo mismo.",
+  multiCols: ["Variable", "Coeficiente estandarizado", "Intervalo del 95%", "Valor p", "VIF"],
+  intervalo: (lo, hi) => `${lo} a ${hi}`,
+  modelo: (n, k, r2, y, r2a, pTx) => `Con ${n} jurisdicciones, ${k === 1 ? "el modelo con la variable elegida reproduce" : `el modelo con las ${k} variables elegidas reproduce`} el ${r2}% de las diferencias entre provincias en «${y}» (R² ajustado ${r2a}, valor p del modelo ${pTx}). `,
+  // sig: [nombre, si es positiva] de cada variable que se distingue del azar. k: cuántas hay en el modelo
+  claras: (sig, k) => sig.length ? `${k > 1 ? "Si las demás variables quedan fijas, l" : "L"}${sig.length > 1 ? "as relaciones con" : "a relación con"} ${lista(sig.map(([n, pos]) => `«${n}» (${pos ? "positiva" : "negativa"})`))} ${sig.length > 1 ? "siguen siendo claras: es poco probable que se deban" : k > 1 ? "sigue siendo clara: es poco probable que se deba" : "es clara: es poco probable que se deba"} al azar. `
+    : `${k > 1 ? "Una vez que se tienen en cuenta las demás, ninguna variable muestra por sí sola" : "La variable elegida no muestra"} una relación que se pueda distinguir del azar. `,
+  vif: "Algunas variables explicativas se superponen mucho entre sí (VIF mayor a 5): sus coeficientes por separado no son confiables. ",
+  muchas: "Con tan pocos casos, más de tres variables explicativas vuelven inestable la estimación. ",
+});
 const CX = (() => {
-  const META = Object.fromEntries(R.cruces.map(m => [m.id, m]));
-  const FILAS = T.cruces_provincias;
-  const COLOR_REGION = {CABA: "#18212B", Pampeana: "#2C74B5", NOA: "#B27A00", NEA: "#C8102E", Cuyo: "#7A4FA0", Patagonia: "#74ACDF"};
-  const CORTO_PROV = {"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego": "T. del Fuego", "Buenos Aires": "Bs. As."};
+  const L = CRUCES_TX, IND = R.cruces.map(L.meta), META = Object.fromEntries(IND.map(m => [m.id, m]));
+  const FILAS = T.cruces_provincias.map(f => ({...f, territorio: L.nom(f.territorio)}));
+  const COLOR_REGION = {CABA: tono("#18212B"), Pampeana: tono("#2C74B5"), NOA: tono("#B27A00"), NEA: tono("#C8102E"), Cuyo: tono("#7A4FA0"), Patagonia: tono("#74ACDF", "junto")};
   const st = {x: "madres_adolescentes", y: "aprender_mat", fuera: new Set(), tam: false, logx: false, logy: false,
               my: "mortalidad_infantil", mx: ["madres_adolescentes", "empleo_privado"]};
   // estado compartible en el enlace: ?cx=...&cy=...&cf=02,94
@@ -3352,8 +3503,7 @@ const CX = (() => {
   /* ---- utilidades ---- */
   const fm = id => loc.format(`,.${META[id].dec}f`);
   const fr = v => loc.format(",.2f")(v);
-  const fp = p => p < .001 ? "menor a 0,001" : loc.format(",.3f")(p);
-  const corto = t => CORTO_PROV[t] || t;
+  const fp = p => p < .001 ? L.pMenor : loc.format(",.3f")(p);
   // Evolución en el tiempo: las series por año se bajan aparte, solo cuando alguien las pide
   const SR = R.cruces_series || {};
   let SER = null, cargando = null, reloj = null;
@@ -3363,7 +3513,7 @@ const CX = (() => {
   const cargar = () => cargando || (cargando = d3.csv(RAIZ + "datos/cruces_series.csv", d3.autoType).then(filas => {
     SER = {};
     filas.forEach(r => { const c = String(r.codigo_indec).padStart(2, "0"); ((SER[r.id] ||= {})[c] ||= {})[r.anio] = r.valor; });
-  }, e => { cargando = null; avisar("No se pudieron cargar los datos de cada año."); throw e; }));
+  }, e => { cargando = null; avisar(L.sinSeries); throw e; }));
   const valor = (k, c, a) => SER?.[k]?.[c]?.[a] ?? null;
   const filas = () => st.anio == null || !SER || !conSerie() ? FILAS
     : FILAS.map(f => ({...f, [st.x]: valor(st.x, f.codigo_indec, st.anio), [st.y]: valor(st.y, f.codigo_indec, st.anio)}));
@@ -3374,17 +3524,17 @@ const CX = (() => {
   /* ---- controles ---- */
   if (!document.getElementById("f-cruces")) return {pearson, spearman, simple};
   const selX = document.getElementById("cx-x"), selY = document.getElementById("cx-y"), selMY = document.getElementById("cm-y");
-  const temas = [...new Set(R.cruces.map(m => m.tema))];
-  const opciones = temas.map(t => `<optgroup label="${t}">` + R.cruces.filter(m => m.tema === t)
-    .map(m => `<option value="${m.id}">${m.nombre}${R.cruces_series?.[m.id] ? ` (serie desde ${R.cruces_series[m.id][0]})` : ""}</option>`).join("") + `</optgroup>`).join("");
+  const temas = [...new Set(IND.map(m => m.tema))];
+  const opciones = temas.map(t => `<optgroup label="${t}">` + IND.filter(m => m.tema === t)
+    .map(m => `<option value="${m.id}">${m.nombre}${R.cruces_series?.[m.id] ? L.serieDesde(R.cruces_series[m.id][0]) : ""}</option>`).join("") + `</optgroup>`).join("");
   [selX, selY, selMY].forEach(s => s.innerHTML = opciones);
   const listaMX = document.getElementById("cm-x");
-  listaMX.innerHTML = R.cruces.map(m => `<label><input type="checkbox" value="${m.id}"> ${m.nombre}</label>`).join("");
+  listaMX.innerHTML = IND.map(m => `<label><input type="checkbox" value="${m.id}"> ${m.nombre}</label>`).join("");
   const SUG = [["empleo_privado", "homicidios"], ["madres_adolescentes", "aprender_mat"], ["madres_adolescentes", "mortalidad_infantil"], ["empleo_privado", "autos"],
                ["densidad", "robos"], ["protegida", "turistas_eti"], ["escolarizacion", "aprender_len"]]
     .filter(([a, b]) => META[a] && META[b]);
   document.getElementById("cx-sug").innerHTML = SUG.map(([a, b], i) =>
-    `<button type="button" class="enlace cx-chip" data-i="${i}">${META[a].nombre} ${yE(META[b].nombre.toLowerCase())}</button>`).join("");
+    `<button type="button" class="enlace cx-chip" data-i="${i}">${L.sugerencia(META[a].nombre, META[b].nombre)}</button>`).join("");
 
   const sincronizar = () => {
     selX.value = st.x; selY.value = st.y; selMY.value = st.my;
@@ -3398,8 +3548,8 @@ const CX = (() => {
     const fuera = FILAS.filter(f => st.fuera.has(f.codigo_indec)).sort((p, q) => p.territorio.localeCompare(q.territorio, "es"));
     document.getElementById("cx-fuera").hidden = !fuera.length;
     document.getElementById("cx-fuera-lista").innerHTML = fuera.map(f => `<li><span class="con-bandera">${bandera(f.codigo_indec)}<span>${f.territorio}</span></span>` +
-      `<button type="button" class="dx-quitar" data-c="${f.codigo_indec}" aria-label="Volver a sumar ${f.territorio}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>`).join("");
-    document.getElementById("cx-fuera-estado").textContent = fuera.length ? `Fuera del cálculo: ${lista(fuera.map(f => f.territorio))}.` : "";
+      `<button type="button" class="dx-quitar" data-c="${f.codigo_indec}" aria-label="${L.volverASumar(f.territorio)}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>`).join("");
+    document.getElementById("cx-fuera-estado").textContent = fuera.length ? L.fueraDe(fuera.map(f => f.territorio)) : "";
     listaMX.querySelectorAll("input").forEach(i => { i.checked = st.mx.includes(i.value); i.disabled = i.value === st.my; });
   };
   const barraTiempo = () => {
@@ -3409,9 +3559,9 @@ const CX = (() => {
     rango.min = as[0]; rango.max = as[as.length - 1];
     if (st.anio != null && (st.anio < as[0] || st.anio > as[as.length - 1])) st.anio = as[as.length - 1];
     rango.value = st.anio ?? as[as.length - 1];
-    document.getElementById("cx-anio-v").textContent = st.anio ?? "Último dato";
+    document.getElementById("cx-anio-v").textContent = st.anio ?? L.ultimo;
     document.getElementById("cx-ultimo").hidden = st.anio == null;
-    document.getElementById("cx-play").textContent = reloj ? "Pausar" : st.anio == null ? `Ver la evolución desde ${as[0]}` : "Reproducir";
+    document.getElementById("cx-play").textContent = reloj ? L.pausar : st.anio == null ? L.evolucion(as[0]) : L.reproducir;
   };
   const parar = () => { clearInterval(reloj); reloj = null; };
   const todo = (anim) => { sincronizar(); barraTiempo(); guardar(); DIB["cruces-disp"](anim); DIB["cruces-matriz"](false); DIB["cruces-multi"](false); };
@@ -3453,7 +3603,7 @@ const CX = (() => {
   selMY.addEventListener("change", () => { st.my = selMY.value; st.mx = st.mx.filter(k => k !== st.my); todo(false); DIB["cruces-multi"](true); });
   listaMX.addEventListener("change", ev => {
     const v = ev.target.value;
-    if (ev.target.checked) { if (st.mx.length >= 4) { ev.target.checked = false; document.getElementById("cm-aviso").textContent = "Con 24 casos se pueden sumar hasta cuatro variables explicativas."; return; } st.mx.push(v); }
+    if (ev.target.checked) { if (st.mx.length >= 4) { ev.target.checked = false; document.getElementById("cm-aviso").textContent = L.hastaCuatro; return; } st.mx.push(v); }
     else st.mx = st.mx.filter(k => k !== v);
     document.getElementById("cm-aviso").textContent = "";
     DIB["cruces-multi"](true);
@@ -3470,7 +3620,7 @@ const CX = (() => {
     const angosto = el.clientWidth < 560;
     const C = lienzo(el, angosto ? 400 : 500, {t: 34, r: angosto ? 14 : 24, b: 50, l: angosto ? 44 : 58});
     const {g, iw, ih, svg} = C;
-    svg.attr("role", "group").attr("aria-label", `Diagrama de dispersión de ${X.nombre} ${yE(Y.nombre)} por provincia`);
+    svg.attr("role", "group").attr("aria-label", L.dispersion(X.nombre, Y.nombre));
     const esc = (id, log, rango) => {
       const ext = d3.extent(todosAnios(id).filter(v => !log || v > 0));
       if (log) return d3.scaleLog().domain([ext[0] / 1.15, ext[1] * 1.15]).range(rango);
@@ -3485,8 +3635,8 @@ const CX = (() => {
     g.append("g").attr("class", "eje").call(d3.axisLeft(y).ticks(5, st.logy ? "~r" : undefined).tickFormat(fy).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
     g.append("g").attr("class", "eje").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(angosto ? 4 : 6).tickFormat(fx).tickSize(0).tickPadding(8)).call(a => a.select(".domain").remove());
     const ajustar = (t, max) => { const n = t.node(); let txt = n.textContent; while (n.getComputedTextLength() > max && txt.length > 8) { txt = txt.slice(0, -2); n.textContent = txt.trimEnd() + "…"; } };
-    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", iw).attr("y", ih + 42).attr("text-anchor", "end").text(`${X.nombre}: ${X.unidad}`), iw);
-    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", -(angosto ? 44 : 58) + 2).attr("y", -18).text(`${Y.nombre}: ${Y.unidad}`), iw + 40);
+    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", iw).attr("y", ih + 42).attr("text-anchor", "end").text(L.eje(X)), iw);
+    ajustar(g.append("text").attr("class", "cx-eje-tit").attr("x", -(angosto ? 44 : 58) + 2).attr("y", -18).text(L.eje(Y)), iw + 40);
     // recta y franja de confianza del 95%, en la escala que se ve (logarítmica si está elegida)
     const tX = tx(st.x, st.logx), tY = tx(st.y, st.logy), inv = v => st.logy ? 10 ** v : v;
     let m = null;
@@ -3508,11 +3658,11 @@ const CX = (() => {
     const orden = [...todos].sort((a, b) => st.tam ? b.poblacion - a.poblacion : 0);
     const pts = g.append("g").attr("class", "cx-pts").selectAll("g").data(orden, d => d.codigo_indec).join("g").attr("class", "cx-punto")
       .attr("tabindex", 0).attr("role", "button")
-      .attr("aria-label", d => `${d.territorio}. ${X.nombre}: ${fm(st.x)(d[st.x])}. ${Y.nombre}: ${fm(st.y)(d[st.y])}. ${st.fuera.has(d.codigo_indec) ? "Fuera del cálculo: al elegirla, vuelve a sumarse" : "Al elegirla, sale del cálculo"}`);
+      .attr("aria-label", d => L.punto(d.territorio, X.nombre, fm(st.x)(d[st.x]), Y.nombre, fm(st.y)(d[st.y]), st.fuera.has(d.codigo_indec)));
     const circ = pts.append("circle").attr("r", d => r(d.poblacion))
       .attr("fill", d => st.fuera.has(d.codigo_indec) ? "none" : COLOR_REGION[d.region])
       .attr("fill-opacity", st.tam ? .75 : .92)
-      .attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : "#fff")
+      .attr("stroke", d => st.fuera.has(d.codigo_indec) ? css("--faint") : d.codigo_indec === prov ? css("--ink") : tono("#fff", "fondo"))
       .attr("stroke-width", d => d.codigo_indec === prov ? 2.6 : 1.4).attr("stroke-dasharray", d => st.fuera.has(d.codigo_indec) ? "2 2" : null);
     const pos = d => [x(d[st.x]), y(d[st.y])];
     pts.attr("transform", d => { const p = previo[d.codigo_indec] || pos(d); return `translate(${p[0]},${p[1]})`; });
@@ -3534,7 +3684,7 @@ const CX = (() => {
     const peso = d => d.codigo_indec === prov ? 1e9 : m ? Math.abs(d[st.y] - (st.logy ? 10 ** (m.a + m.b * tX(d[st.x])) : m.a + m.b * tX(d[st.x]))) / (Math.abs(d[st.y]) + 1e-9) : 0;
     const puestas = [], et = [];
     [...todos].sort((a, b) => peso(b) - peso(a)).forEach(d => {
-      const [px, py] = pos(d), rr = r(d.poblacion) + 3, txt = corto(d.territorio), w = txt.length * 6.1 + 2, h = 12;
+      const [px, py] = pos(d), rr = r(d.poblacion) + 3, txt = L.corto(d.territorio), w = txt.length * 6.1 + 2, h = 12;
       const lugares = [[px + rr, py + 4, "start"], [px - rr, py + 4, "end"], [px, py - rr - 3, "middle"], [px, py + rr + 11, "middle"]];
       for (const [lx, ly, an] of lugares) {
         const x0 = an === "start" ? lx : an === "end" ? lx - w : lx - w / 2, b = [x0, ly - h + 2, x0 + w, ly + 2];
@@ -3546,7 +3696,7 @@ const CX = (() => {
     });
     const lab = g.append("g").selectAll("text").data(et).join("text").attr("class", l => "cx-lab" + (l.d.codigo_indec === prov ? " elegida" : "") + (st.fuera.has(l.d.codigo_indec) ? " fuera" : ""))
       .attr("x", l => l.x).attr("y", l => l.y).attr("text-anchor", l => l.an)
-      .text(l => corto(l.d.territorio));
+      .text(l => L.corto(l.d.territorio));
     if (anim && !REDUCIR) aparecer(lab, 500);
     // interacción
     const alternar = d => { st.fuera.has(d.codigo_indec) ? st.fuera.delete(d.codigo_indec) : st.fuera.add(d.codigo_indec); todo(true); };
@@ -3555,58 +3705,55 @@ const CX = (() => {
       .on("blur", ocultarTip)
       .on("pointerenter focus", (ev, d) => {
         const [px, py] = pos(d), i = datos.indexOf(d);
-        const res = m && i >= 0 ? `<br>${m.res[i] > 0 ? "Por encima" : "Por debajo"} de la recta` : "";
+        const res = m && i >= 0 ? `<br>${L.recta(m.res[i] > 0)}` : "";
         mostrarTip(el, `<b>${d.territorio}</b><br>${X.nombre}: ${fm(st.x)(d[st.x])}<br>${Y.nombre}: ${fm(st.y)(d[st.y])}${res}`, px + (angosto ? 44 : 58), py + 34);
       }).on("pointerleave", ocultarSiMouse);
     // leyenda de regiones
-    document.getElementById("cx-leyenda").innerHTML = Object.entries(COLOR_REGION).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("") +
-      (st.tam ? `<span class="nota-tam">Tamaño: población</span>` : "");
+    document.getElementById("cx-leyenda").innerHTML = Object.entries(COLOR_REGION).map(([k, c]) => `<span><i style="background:${c}"></i>${L.region(k)}</span>`).join("") +
+      (st.tam ? `<span class="nota-tam">${L.tamano}</span>` : "");
     estadisticas(m, datos, X, Y);
   }
 
   function estadisticas(m, datos, X, Y) {
     const caja = document.getElementById("cx-stats"), lect = document.getElementById("cx-lectura"), resid = document.getElementById("cx-residuos");
-    if (!m) { caja.innerHTML = ""; lect.textContent = "Hacen falta al menos cinco jurisdicciones con dato para calcular la relación."; resid.innerHTML = ""; return; }
+    if (!m) { caja.innerHTML = ""; lect.textContent = L.pocas; resid.innerHTML = ""; return; }
     const xs = datos.map(f => tx(st.x, st.logx)(f[st.x])), ys = datos.map(f => tx(st.y, st.logy)(f[st.y]));
     const rho = spearman(xs, ys), log = st.logx || st.logy;
-    caja.innerHTML = [["Jurisdicciones", m.n], ["r de Pearson", fr(m.r)], ["R²", fr(m.r2)], ["ρ de Spearman", fr(rho)], ["Valor p", fp(m.p)]]
-      .map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") + (log ? `<div class="aclara">Calculado sobre el logaritmo de ${st.logx && st.logy ? "ambos ejes" : st.logx ? "el eje horizontal" : "el eje vertical"}</div>` : "");
-    const sentido = `${m.r > 0 ? "positiva" : "negativa"}: las jurisdicciones con valores más altos en «${X.nombre}» tienden a tener valores ${m.r > 0 ? "más altos" : "más bajos"} en «${Y.nombre}»`;
-    let t = `Con ${m.n} jurisdicciones, la relación es ${fuerza(m.r)} y ${fuerza(m.r) === "casi nula" ? "no muestra una tendencia clara" : sentido} (r = ${fr(m.r)}). `;
-    t += m.p < .05 ? `Es poco probable que una relación así aparezca solo por azar (valor p ${fp(m.p)}). `
-      : `Con tan pocos casos, una relación de este tamaño puede aparecer por azar (valor p ${fp(m.p)}), así que no alcanza para afirmar que existe. `;
-    if (Math.abs(m.r - rho) > .2) t += `La correlación por rangos de Spearman es ${fr(rho)}: la diferencia sugiere que unos pocos casos extremos o una forma no lineal pesan en el resultado. `;
+    caja.innerHTML = [m.n, fr(m.r), fr(m.r2), fr(rho), fp(m.p)].map((v, i) => [L.cifras[i], v])
+      .map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") + (log ? `<div class="aclara">${L.logaritmo(st.logx, st.logy)}</div>` : "");
+    let t = L.relacion(m.n, m.r, fr(m.r), fuerza(m.r) === "casi nula", X.nombre, Y.nombre) + L.azar(m.p < .05, fp(m.p));
+    if (Math.abs(m.r - rho) > .2) t += L.rangos(fr(rho));
     const imax = m.cook.indexOf(Math.max(...m.cook));
     if (m.cook[imax] > 4 / m.n && m.n > 6) {
       const resto = datos.filter((_, i) => i !== imax), r2 = pearson(resto.map(f => tx(st.x, st.logx)(f[st.x])), resto.map(f => tx(st.y, st.logy)(f[st.y])));
-      t += `${datos[imax].territorio} es la jurisdicción que más mueve la recta: sin ella, r sería ${fr(r2)}${fuerza(r2) !== fuerza(m.r) ? ` y la relación pasaría a ser ${fuerza(r2)}` : ""}. `;
+      t += L.mueve(datos[imax].territorio, r2, fr(r2), fuerza(r2) !== fuerza(m.r));
     }
-    if (X.periodo !== Y.periodo) t += `Los datos no son del mismo período: ${X.nombre} es de ${X.periodo} ${yE(Y.nombre)}, de ${Y.periodo}. `;
+    if (X.periodo !== Y.periodo) t += L.periodos(X, Y);
     lect.textContent = t.trim();
-    if (st.anio != null && SER && conSerie()) t += ` El gráfico muestra el año ${st.anio}: los valores son de ese año y pueden diferir del último dato, que en algunos indicadores es un promedio de varios años.`;
+    if (st.anio != null && SER && conSerie()) t += L.delAnio(st.anio);
     lect.textContent = t.trim();
     const conRes = datos.map((f, i) => ({f, e: m.res[i]})).sort((a, b) => b.e - a.e);
     const item = o => `<li><b>${o.f.territorio}</b> ${fm(st.y)(o.f[st.y])}</li>`;
-    resid.innerHTML = `<div><h3>Más arriba de lo que marca la recta</h3><ol>${conRes.slice(0, 3).map(item).join("")}</ol></div>` +
-      `<div><h3>Más abajo de lo que marca la recta</h3><ol>${conRes.slice(-3).reverse().map(item).join("")}</ol></div>`;
+    resid.innerHTML = `<div><h3>${L.masArriba}</h3><ol>${conRes.slice(0, 3).map(item).join("")}</ol></div>` +
+      `<div><h3>${L.masAbajo}</h3><ol>${conRes.slice(-3).reverse().map(item).join("")}</ol></div>`;
     // tabla del par
-    document.getElementById("cx-tabla").innerHTML = `<thead><tr><th>Jurisdicción</th><th>Región</th><th class="n">${X.nombre}</th><th class="n">${Y.nombre}</th></tr></thead><tbody>` +
-      [...FILAS].sort((a, b) => a.territorio.localeCompare(b.territorio, "es")).map(f => `<tr${f.codigo_indec === prov ? ' class="elegida"' : ""}><td>${conBandera(f.codigo_indec, f.territorio + (st.fuera.has(f.codigo_indec) ? " (fuera del cálculo)" : ""))}</td><td>${f.region}</td>` +
-        `<td class="n">${f[st.x] == null ? "s/d" : fm(st.x)(f[st.x])}</td><td class="n">${f[st.y] == null ? "s/d" : fm(st.y)(f[st.y])}</td></tr>`).join("") + `</tbody>`;
-    document.getElementById("cx-fuentes").textContent = `${X.nombre}: ${X.unidad}, ${X.periodo}. Fuente: ${X.fuente}. ${Y.nombre}: ${Y.unidad}, ${Y.periodo}. Fuente: ${Y.fuente}.`;
+    document.getElementById("cx-tabla").innerHTML = `<thead><tr><th>${L.jurisdiccion}</th><th>${L.regionCol}</th><th class="n">${X.nombre}</th><th class="n">${Y.nombre}</th></tr></thead><tbody>` +
+      [...FILAS].sort((a, b) => a.territorio.localeCompare(b.territorio, "es")).map(f => `<tr${f.codigo_indec === prov ? ' class="elegida"' : ""}><td>${conBandera(f.codigo_indec, f.territorio + (st.fuera.has(f.codigo_indec) ? L.fueraCelda : ""))}</td><td>${L.region(f.region)}</td>` +
+        `<td class="n">${f[st.x] == null ? L.sinDato : fm(st.x)(f[st.x])}</td><td class="n">${f[st.y] == null ? L.sinDato : fm(st.y)(f[st.y])}</td></tr>`).join("") + `</tbody>`;
+    document.getElementById("cx-fuentes").textContent = L.fuentes(X, Y);
   }
 
   /* ---- matriz de correlaciones ---- */
   function matriz() {
     const el = G("cruces-matriz"); if (!el || !el.offsetParent) return;
-    const ids = R.cruces.map(m => m.id).filter(id => id !== "poblacion"), n = ids.length;
+    const ids = IND.map(m => m.id).filter(id => id !== "poblacion"), n = ids.length;
     const angosto = el.clientWidth < 620, izq = angosto ? 128 : 190, lado = Math.max(18, Math.min(36, (el.clientWidth - izq - 10) / n));
     el.innerHTML = "";
     const W = izq + lado * n + 10, H = lado * n + (angosto ? 120 : 170);
     // role group y no img: adentro hay celdas que se eligen
     const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("role", "group")
-      .attr("aria-label", "Matriz de correlaciones entre los indicadores provinciales. Usá las flechas para pasar de una celda a otra y Enter para ver la dispersión de ese par");
-    const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"]);
+      .attr("aria-label", L.matriz);
+    const color = d3.scaleLinear().domain([-1, 0, 1]).range(["#C8102E", "#F4F1EA", "#2C74B5"].map(c => tono(c)));
     const celdas = [];
     ids.forEach((a, i) => ids.forEach((b, j) => {
       if (j >= i) return;
@@ -3616,16 +3763,16 @@ const CX = (() => {
     }));
     const g = svg.append("g").attr("transform", `translate(${izq},4)`);
     const cel = g.selectAll("g").data(celdas).join("g").attr("transform", d => `translate(${d.j * lado},${d.i * lado})`).attr("class", "cx-celda").attr("tabindex", (d, k) => k === 0 ? 0 : -1).attr("role", "button")
-      .attr("aria-label", d => `${META[d.a].nombre} ${yE(META[d.b].nombre)}: r ${fr(d.r)}`);
+      .attr("aria-label", d => L.celda(META[d.a].nombre, META[d.b].nombre, fr(d.r)));
     cel.append("rect").attr("width", lado - 2).attr("height", lado - 2).attr("fill", d => color(d.r));
     if (lado >= 26) cel.append("text").attr("x", (lado - 2) / 2).attr("y", (lado - 2) / 2).attr("dy", ".35em").attr("text-anchor", "middle")
-      .attr("class", d => "cx-r" + (d.p < .05 ? " sig" : "")).attr("fill", d => tintaSobre(color(d.r))).text(d => loc.format(".1f")(d.r).replace("-0,0", "0,0"));
+      .attr("class", d => "cx-r" + (d.p < .05 ? " sig" : "")).attr("fill", d => tintaSobre(color(d.r))).text(d => L.sinCero(loc.format(".1f")(d.r)));
     g.selectAll("text.fila").data(ids).join("text").attr("class", "etq-suave cx-mlab").attr("x", -8).attr("y", (d, i) => i * lado + lado / 2).attr("dy", ".35em").attr("text-anchor", "end")
-      .text((d, i) => i === 0 ? "" : META[d].nombre.slice(0, angosto ? 18 : 30));
+      .text((d, i) => i === 0 ? "" : L.rotulo(d, META[d].nombre, angosto ? 18 : 30));
     // nombres de las columnas, debajo y en diagonal
     g.selectAll("text.col").data(ids.slice(0, -1)).join("text").attr("class", "etq-suave cx-mlab")
       .attr("transform", (d, j) => `translate(${j * lado + lado / 2},${n * lado + 4}) rotate(55)`).attr("dy", ".35em")
-      .text(d => META[d].nombre.slice(0, angosto ? 16 : 26));
+      .text(d => L.rotulo(d, META[d].nombre, angosto ? 16 : 26));
     const ir = d => { st.x = d.b; st.y = d.a; st.logx = st.logy = false; todo(false); document.getElementById("tab-cx-disp").click(); document.getElementById("f-cruces").scrollIntoView({behavior: REDUCIR ? "auto" : "smooth"}); };
     // con el teclado, la matriz es un solo lugar de Tab y las flechas van a la celda vecina (eran unas 1.500 paradas de Tab)
     const mover = (ev, d) => {
@@ -3641,11 +3788,10 @@ const CX = (() => {
     };
     cel.on("click", (ev, d) => ir(d)).on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ir(d); } else mover(ev, d); })
       .on("blur", ocultarTip)
-      .on("pointerenter focus", (ev, d) => mostrarTip(el, `<b>${META[d.a].nombre}</b> ${yE(`<b>${META[d.b].nombre}</b>`)}<br>r = ${fr(d.r)}, ${d.n} jurisdicciones<br>valor p ${fp(d.p)}<br>Tocá para ver la dispersión`, izq + d.j * lado + lado / 2, d.i * lado))
+      .on("pointerenter focus", (ev, d) => mostrarTip(el, L.celdaTip(META[d.a].nombre, META[d.b].nombre, fr(d.r), d.n, fp(d.p)), izq + d.j * lado + lado / 2, d.i * lado))
       .on("pointerleave", ocultarSiMouse);
     const sig = celdas.filter(c => c.p < .05).length;
-    document.getElementById("cm-matriz-nota").textContent = `Cada celda es la correlación de Pearson entre dos indicadores en las ${FILAS.length - st.fuera.size} jurisdicciones incluidas. Va de −1, en rojo (cuando uno sube, el otro baja), a 1, en azul (cuando suben juntos). ` +
-      `En negrita, los pares con valor p menor a 0,05: son ${n0(sig)} de ${n0(celdas.length)}. Con tantos pares, unos ${n0(Math.round(celdas.length * .05))} pueden dar significativos solo por azar: conviene mirar cada uno en la dispersión antes de sacar conclusiones. Tocá una celda para ver su dispersión.`;
+    document.getElementById("cm-matriz-nota").textContent = L.matrizNota(FILAS.length - st.fuera.size, n0(sig), n0(celdas.length), n0(Math.round(celdas.length * .05)));
   }
 
   /* ---- regresión múltiple ---- */
@@ -3653,10 +3799,10 @@ const CX = (() => {
     const el = G("cruces-multi"); if (!el || !el.offsetParent) return;
     const Y = META[st.my], xs = st.mx.filter(k => k !== st.my), out = document.getElementById("cm-lectura"), tab = document.getElementById("cm-tabla");
     el.innerHTML = "";
-    if (!xs.length) { out.textContent = "Elegí al menos una variable explicativa."; tab.innerHTML = ""; return; }
+    if (!xs.length) { out.textContent = L.elegiUna; tab.innerHTML = ""; return; }
     const d = validos([st.my, ...xs]);
     const res = d.length > xs.length + 3 ? multiple(d.map(f => f[st.my]), xs.map(k => d.map(f => f[k]))) : null;
-    if (!res) { out.textContent = "No se puede estimar el modelo con estas variables: hay muy pocos casos o dos variables miden casi lo mismo."; tab.innerHTML = ""; return; }
+    if (!res) { out.textContent = L.sinModelo; tab.innerHTML = ""; return; }
     const filas = xs.map((k, j) => ({k, ...res.coef[j]}));
     const angosto = el.clientWidth < 560;
     const C = lienzo(el, filas.length * 46 + 50, {t: 30, r: 20, b: 16, l: angosto ? 130 : 210});
@@ -3666,17 +3812,15 @@ const CX = (() => {
     g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", filas.length * 46).attr("stroke", css("--ink")).attr("stroke-dasharray", "3 3");
     const f = g.selectAll("g.f").data(filas).join("g").attr("transform", r => `translate(0,${yb(r.k) + yb.bandwidth() / 2})`);
     const tramo = f.append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 3);
-    const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : "#fff").attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
-    f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => META[r.k].nombre.slice(0, angosto ? 20 : 34));
+    const pto = f.append("circle").attr("cx", r => x(r.b)).attr("r", 6.5).attr("fill", r => r.p < .05 ? css("--azul") : tono("#fff", "fondo")).attr("stroke", r => r.p < .05 ? css("--azul") : css("--faint")).attr("stroke-width", 2);
+    f.append("text").attr("x", -10).attr("dy", ".35em").attr("text-anchor", "end").attr("class", "etq").text(r => L.rotulo(r.k, META[r.k].nombre, angosto ? 20 : 34));
     if (anim && !REDUCIR) { tramo.attr("x1", x(0)).attr("x2", x(0)).transition().duration(DUR_G).ease(EASE).attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)); pto.attr("cx", x(0)).transition().duration(DUR_G).ease(EASE).attr("cx", r => x(r.b)); }
-    tab.innerHTML = `<thead><tr><th>Variable</th><th class="n">Coeficiente estandarizado</th><th class="n">Intervalo del 95%</th><th class="n">Valor p</th><th class="n">VIF</th></tr></thead><tbody>` +
-      filas.map(r => `<tr><td>${META[r.k].nombre}</td><td class="n">${fr(r.b)}</td><td class="n">${fr(r.lo)} a ${fr(r.hi)}</td><td class="n">${fp(r.p)}</td><td class="n">${r.vif == null ? "s/d" : loc.format(",.1f")(r.vif)}</td></tr>`).join("") + `</tbody>`;
+    tab.innerHTML = `<thead><tr>${L.multiCols.map((c, i) => `<th${i ? ' class="n"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>` +
+      filas.map(r => `<tr><td>${META[r.k].nombre}</td><td class="n">${fr(r.b)}</td><td class="n">${L.intervalo(fr(r.lo), fr(r.hi))}</td><td class="n">${fp(r.p)}</td><td class="n">${r.vif == null ? L.sinDato : loc.format(",.1f")(r.vif)}</td></tr>`).join("") + `</tbody>`;
     const sig = filas.filter(r => r.p < .05);
-    let t = `Con ${res.n} jurisdicciones, ${xs.length === 1 ? "el modelo con la variable elegida reproduce" : `el modelo con las ${xs.length} variables elegidas reproduce`} el ${loc.format(",.0f")(res.r2 * 100)}% de las diferencias entre provincias en «${Y.nombre}» (R² ajustado ${fr(res.r2a)}, valor p del modelo ${fp(res.pF)}). `;
-    t += sig.length ? `${xs.length > 1 ? "Si las demás variables quedan fijas, l" : "L"}${sig.length > 1 ? "as relaciones con" : "a relación con"} ${lista(sig.map(r => `«${META[r.k].nombre}» (${r.b > 0 ? "positiva" : "negativa"})`))} ${sig.length > 1 ? "siguen siendo claras: es poco probable que se deban" : xs.length > 1 ? "sigue siendo clara: es poco probable que se deba" : "es clara: es poco probable que se deba"} al azar. `
-      : `${xs.length > 1 ? "Una vez que se tienen en cuenta las demás, ninguna variable muestra por sí sola" : "La variable elegida no muestra"} una relación que se pueda distinguir del azar. `;
-    if (filas.some(r => r.vif > 5)) t += `Algunas variables explicativas se superponen mucho entre sí (VIF mayor a 5): sus coeficientes por separado no son confiables. `;
-    if (xs.length > 3) t += `Con tan pocos casos, más de tres variables explicativas vuelven inestable la estimación. `;
+    let t = L.modelo(res.n, xs.length, loc.format(",.0f")(res.r2 * 100), Y.nombre, fr(res.r2a), fp(res.pF)) + L.claras(sig.map(r => [META[r.k].nombre, r.b > 0]), xs.length);
+    if (filas.some(r => r.vif > 5)) t += L.vif;
+    if (xs.length > 3) t += L.muchas;
     out.textContent = t.trim();
   }
 
@@ -3707,7 +3851,7 @@ document.querySelectorAll(".conmutador:not(.pestanas):not([data-propio])").forEa
    cambiar el ancho o las tarjetas (el perfil provincial cambia con la provincia). En el celular, si la grilla pasa a desplazarse de
    costado, no se toca. Desde el 5 de noviembre de 2026 las tarjetas del perfil provincial no pasan por acá: el autor pidió "que las cards
    queden todas del mismo tamaño", y repartirlas daba tres anchos en una misma página. Ver .perfil-tarjetas en datina.css */
-const EQUILIBRAR = "#herramientas-grid, .programas-grid, .pie-mapa";
+const EQUILIBRAR = ".programas-grid, .pie-mapa";
 (() => {
   // visto: el ancho y la cantidad de tarjetas con que se repartió cada grilla, para no repetir el trabajo si no cambiaron
   const visto = new WeakMap(), vigiladas = new WeakSet(), medidas = new ResizeObserver(es => es.forEach(e => equilibrar(e.target)));
@@ -3735,7 +3879,7 @@ const EQUILIBRAR = "#herramientas-grid, .programas-grid, .pie-mapa";
     equilibrar(g);
   });
   todas();
-  // las grillas que arma el código después (las herramientas de la portada, el perfil provincial) o a las que les cambian las tarjetas
+  // las grillas que arma el código después o a las que les cambian las tarjetas
   let pendiente = false;
   new MutationObserver(ms => {
     if (pendiente || !ms.some(m => m.target.closest?.(EQUILIBRAR) || [...m.addedNodes].some(n => n.matches?.(EQUILIBRAR) || n.querySelector?.(EQUILIBRAR)))) return;
@@ -3890,6 +4034,10 @@ const CLAVE = {
     Object.keys(CPA.atrasadas).length ? "por habitante, promedio de las jurisdicciones con datos" : "por habitante, promedio del país"],
   "f-sociedades": [n1(SOC.pais), `sociedades comerciales cada 100.000 habitantes se constituyeron en el país en ${SOC.anio}`,
     `sociedades nuevas cada 100.000 habitantes, ${SOC.anio}`],
+  "f-grandes-empresas": [n0(GEM.grupos[0][1]), `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, el grupo que está en más de ellas en la lista que Datina revisó en ${GEM.revisado}`,
+    `de las 24 jurisdicciones tienen un establecimiento donde produce ${GEM.grupos[0][0]}, ${GEM.revisado}`],
+  "f-empresas-lideres": [n0(LID.autos.primeras[0][1]), `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos inscriptos, ${LID.autos.desde} a ${LID.autos.hasta}`,
+    `de las 24 jurisdicciones tienen a ${LID.autos.primeras[0][0]} como la marca con más autos nuevos, ${LID.autos.desde} a ${LID.autos.hasta}`],
   "f-escuelas-secundarias": [n1(ESS.pais), `escuelas secundarias cada 1.000 chicos de 12 a 17 años había en todo el país en ${ESS.fecha}`,
     `escuelas secundarias cada 1.000 chicos de 12 a 17 años, ${ESS.fecha}`],
   "f-escuelas-primarias": [n1(ESP.pais), `escuelas primarias cada 1.000 chicos de 5 a 14 años había en todo el país en ${ESP.fecha}`,
@@ -4102,7 +4250,11 @@ const CLAVE = {
     `por año en ${cu.carne_anio}, contra ${n1(cu.carne_ini_v)} kg en ${cu.carne_ini}`],
   "f-vino": [n0(cu.vino_v), `millones de litros de vino vendidos en el país en ${cu.vino_anio}`,
     `millones de litros en ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "menos" : "más"} que en ${cu.vino_ini}`],
-  "f-yerba": [n1(cu.yerba_v), `millones de kilos de yerba mate despacharon los molinos en ${cu.yerba_anio}`, `millones de kilos en ${cu.yerba_anio}, en todo el país`],
+  "f-yerba": [n1(CY.razon), `kilos de yerba mate se consumieron por cada kilo de café en ${CY.anio}`, `kilos de yerba por cada kilo de café, en ${CY.anio}`],
+  "f-origen-cafe-yerba": [`${CY.misiones}%`, `de la hoja de yerba mate de ${CY.hoja_anio} se cosechó en Misiones`, `de la hoja de yerba de ${CY.hoja_anio} se cosechó en Misiones`],
+  "f-yerba-exportacion": [n1(CY.exp), `millones de kilos de yerba mate se exportaron en ${CY.anio}`, `millones de kilos exportados en ${CY.anio}`],
+  "f-yerba-paises": [`${n1(CY.uy_hab)} kg`, `de yerba mate por persona y por año se consumieron en Uruguay, promedio de ${CY.p1_ini} a ${CY.anio}. En la Argentina, ${n1(CY.ar_hab)} kg`,
+    `por persona y por año en Uruguay, contra ${n1(CY.ar_hab)} kg en la Argentina`],
   // la Antártida (noviembre de 2026)
   "f-ant-mapa": [n0(ANT.n), `instalaciones de ${ANT.paises} países hay en la Antártida, según la lista de ${ANT.comnap_fecha}`, `instalaciones de ${ANT.paises} países`],
   "f-ant-bases": [n0(ANT.arg), `bases tiene la Argentina en la Antártida: ${ANT.arg_anual} funcionan todo el año y ${ANT.arg_verano}, solo en verano`, `bases argentinas: ${ANT.arg_anual} funcionan todo el año`],
@@ -4167,8 +4319,8 @@ const CLAVE = {
   "f-extranjeros": [n1(nv.xt_pais), `personas nacidas en otro país con DNI argentino cada 100 habitantes, ${nv.xt_corte}`, "cada 100 habitantes, en todo el país"],
   "f-fiscal": [pct(R.fiscal.mediana), `fue la mediana de la parte de sus ingresos que las provincias y CABA recaudaron por su cuenta en ${R.fiscal.anio}` +
     (Object.keys(R.fiscal.atrasadas).length ? `, sin ${lista(Object.keys(R.fiscal.atrasadas))}` : "") + `: la mitad quedó por debajo y la otra mitad, por encima`],
-  "f-empresas": [n0(EM.total_pais), `empresas privadas con personal en relación de dependencia había en el país en ${EM.anio}, cada una contada una sola vez (${n1(EM.pais_1000)} cada 1.000 habitantes)`,
-    `en todo el país, ${n1(EM.pais_1000)} cada 1.000 habitantes`],
+  "f-empresas": [n0(EMR.total), `empleadores, entre empresas y entidades con personal, había en el país en ${EMR.mes}, cada uno contado una sola vez (${n1(EMR.pais_1000)} cada 1.000 habitantes)`,
+    `en todo el país, ${n1(EMR.pais_1000)} cada 1.000 habitantes`],
   "f-dinamica-empresas": [n0(EM.ap), `empresas con empleados abrieron en ${EM.ult} y ${n0(EM.ci)} cerraron`, `abrieron en ${EM.ult} y ${n0(EM.ci)} cerraron`],
   "f-rotacion": [pct(RO.total), `de las personas asalariadas de los 31 aglomerados urbanos llevaba un año o menos en su empleo, entre el ${trim(RO.desde)} y el ${trim(RO.hasta)}`,
     "de los asalariados de 31 aglomerados urbanos llevaba un año o menos en su empleo"],
@@ -4208,7 +4360,7 @@ const EXTRA = {
   "x-vaca-muerta": ["f-hidro-provincias", pct(PG.vm_pct), `del petróleo del país salió de la formación Vaca Muerta entre ${PG.v_desde} y ${PG.v_hasta}`],
   "x-construccion-ytd": ["f-isac", pct(Math.abs(CN.isac_ytd.var)), `${CN.isac_ytd.var < 0 ? "cayó" : "creció"} la actividad de la construcción entre enero y ${MESES[CN.isac_ytd.mes - 1]} de ${CN.isac_ytd.anio}, frente a los mismos meses del año anterior`],
   "x-viviendas-construccion": ["f-vivienda", n0(CN.viv_abs.en_construccion), `viviendas estaban en construcción el día del Censo 2022, ${n1(VV.construccion_cada_1000)} cada 1.000`],
-  "x-emp-top": ["f-empresas", n1(EM.top_v), `empresas privadas con empleados cada 1.000 habitantes tenía ${EM.top} en ${EM.anio}, la jurisdicción con más. ${EM.low} tenía ${n1(EM.low_v)}`],
+  "x-emp-top": ["f-empresas", n1(EMR.top_v), `empleadores con personal cada 1.000 habitantes tenía ${EMR.top} en ${EMR.mes}, la jurisdicción con más. ${EMR.low} tenía ${n1(EMR.low_v)}`],
   "x-emp-saldo": ["f-dinamica-empresas", `${EM.positivas} de 24`, `jurisdicciones abrieron más empresas de las que cerraron en ${EM.ult}. En el país abrieron ${n1(EM.te)} y cerraron ${n1(EM.ts)} de cada 100`],
   "x-emp-negativos": ["f-dinamica-empresas", n0(EM.anios_negativos), `años con más cierres que aperturas de empresas desde ${EM.ini}, entre ellos ${lista(EM.ultimos_negativos.map(String))}`],
   // Curiosidades se quedó con cuatro fichas (etapa 6: glaciares y clima pasaron a Naturaleza y ambiente): la quinta tarjeta
@@ -4271,7 +4423,7 @@ const EN_CIFRAS = {
     "f-pozos", "f-regalias", "f-empleo-hidro"],
   turismo: ["f-receptivo", "x-turistas-doce", "f-hoteles", "f-eti", "x-hoteles-nr"],
   naturaleza: ["f-protegida", "f-parques", "f-visitas", "f-pesca", "f-especies", "x-parque-top", "f-pesca-rio", "f-soja", "f-clima", "f-glaciares", "f-ant-bases", "f-ant-tratado"],
-  curiosidades: ["f-nombres", "x-nombres-prov", "f-carne", "f-vino", "f-yerba"],
+  curiosidades: ["f-nombres", "x-nombres-prov", "f-carne", "f-vino", "f-yerba", "f-origen-cafe-yerba", "f-yerba-exportacion", "f-yerba-paises"],
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
 // nombre de una provincia con su bandera (tablas, listas, buscador, migas)
@@ -4560,7 +4712,7 @@ async function imagenFicha(f) {
   const H = pad + tit.length * 30 + (sub.length ? sub.length * 21 + 6 : 0) + altoClave + 10 + lead.length * 21 + 18 + altoLey + h + 22 + pieL.length * 17 + pad;
   const cv = document.createElement("canvas"); cv.width = W * E; cv.height = H * E;
   const ctx = cv.getContext("2d"); ctx.scale(E, E); ctx.textBaseline = "top";
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = tono("#fff", "fondo"); ctx.fillRect(0, 0, W, H);
   let yy = pad;
   ctx.fillStyle = css("--azul"); ctx.font = fT; tit.forEach(l => { ctx.fillText(l, pad, yy); yy += 30; });
   if (sub.length) { yy += 6; ctx.fillStyle = css("--tinta-bajada"); ctx.font = fS; sub.forEach(l => { ctx.fillText(l, pad, yy); yy += 21; }); }
@@ -4582,7 +4734,7 @@ async function imagenFicha(f) {
   }, "image/png");
 }
 // "De dónde sale": abre el Explorador de relaciones en la ficha (qué archivo la alimenta y qué organismo lo publica). No va en las
-// herramientas ni en las fichas que el explorador deja afuera (las de suicidios), que le pasa el constructor desde scripts/relaciones.py
+// herramientas ni en las fichas que el explorador deja afuera (las de suicidios y la de muertes violentas), que le pasa el constructor desde scripts/relaciones.py
 const SIN_RELACIONES = new Set(/*SIN_RELACIONES*/[]);
 // "En el catálogo" (11 de octubre de 2026, pedido del autor): lleva a la tabla del pie en catalogo.html, abierta con su vista previa. Solo
 // en las fichas cuya tabla está en el catálogo, que le pasa el constructor desde scripts/catalogo.py (las de suicidio no están)
@@ -4612,7 +4764,7 @@ document.querySelectorAll("article.ficha").forEach(f => {
   // hasta seis botones en dos o tres filas en el celular)
   const desc = `aria-describedby="${tituloFicha.id || (tituloFicha.id = f.id + "-tit")}"`;
   const enlaces = [PARA_ENTENDER ? `<a class="enlace como-calcula" href="#para-entender" ${desc}>${tr("Cómo se calcula")}</a>` : "",
-    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${RAIZ}relaciones?n=${f.id}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
+    !f.classList.contains("explorador") && !SIN_RELACIONES.has(f.id) ? `<a class="enlace origen" href="${enlaceIdioma(`relaciones?n=${f.id}`)}" ${desc}>${PARA_ENTENDER ? tr("de dónde sale") : tr("De dónde sale")}</a>` : ""]
     .filter(Boolean);
   if (enlaces.length) pie.querySelector(":scope > span")?.insertAdjacentHTML("beforeend", ` <span class="pie-enlaces">${enlaces.join(tr(" y "))}</span>`);
   acc.innerHTML = (conTabla ? `<button type="button" class="boton chico accion ver-tabla" aria-expanded="false"><span class="lbl">${tr("Ver tabla")}</span></button>` : "") +
@@ -5349,6 +5501,10 @@ const nombreSec = id => SEC[id]?.t || "";
 parte("articulos");  // los artículos, en sus páginas: scripts/partes/articulos.js
 /* la página Artículos (etapa 5 del plan de mejora): los filtros por tema. El constructor escribe las tarjetas, los dos bloques y los botones
    (ocultos sin JavaScript), y el armado, la respuesta de cada artículo (arriba) */
+// (en inglés, scripts/en/partes/articulos.js)
+const ARTICULOS_TX = textosDe("articulos", {
+  cuenta: (n, tema) => `${n} ${n === 1 ? "artículo" : "artículos"}${tema ? ` de ${tema}` : ""}.`,
+});
 const artFiltros = document.querySelector("#art-grid .art-filtros");
 if (artFiltros) {
   const lista = document.getElementById("art-grid"), cuenta = lista.querySelector(".art-cuenta");
@@ -5359,7 +5515,7 @@ if (artFiltros) {
     lista.querySelectorAll(".art-card").forEach(c => { c.hidden = !!b.dataset.grupo && c.dataset.grupo !== b.dataset.grupo; });
     lista.querySelectorAll(".art-bloque").forEach(s => { s.hidden = !s.querySelector(".art-card:not([hidden])"); });
     const n = lista.querySelectorAll(".art-card:not([hidden])").length;
-    cuenta.textContent = `${n} ${n === 1 ? "artículo" : "artículos"}${b.dataset.grupo ? ` de ${b.textContent}` : ""}.`;
+    cuenta.textContent = ARTICULOS_TX.cuenta(n, b.dataset.grupo ? b.textContent : "");
   });
 }
 /* "Artículos con este dato" (Fase 2, paso 4): lo escribe el armado al final del pie de cada ficha que usa un artículo (desde el 25 de noviembre
@@ -5379,23 +5535,7 @@ const FECHA_DD = {
 };
 // en inglés, las mismas frases ("FECHA_DD" en scripts/en/comun.js)
 if (IDIOMA === "en") enIngles("FECHA_DD", FECHA_DD);
-// las tarjetas de la portada (27 de noviembre de 2026, pedido del autor: "como las cards de Rutas comerciales o Migración interna", maqueta F aprobada ese
-// día): al lado de la cifra, el emoji del dato en un círculo o, si el dato es una parte de un todo, en un anillo que muestra esa parte (como "Por vía de
-// transporte" en Rutas). Un solo emoji por tarjeta, el del dato (el autor pidió uno solo). Va en ::before (data-e): no es texto, no suma una familia de
-// letra al bloque y no lo leen los lectores de pantalla. La página de datos destacados no lo lleva
-const EMOJI_DEST = {"f-nacimientos": "👶", "f-salarios": "💵", "f-homicidios": "🛡️", "f-petroleo": "🛢️", "f-esperanza": "⏳", "f-inflacion": "🛒",
-  "f-sin-condena": "⚖️", "f-ant-bases": "🐧", "f-pobreza": "🏠", "f-desocupacion": "💼", "f-jueces-federales": "👩‍⚖️", "f-combustibles": "⛽"};
-const ANILLO_DEST = {"f-pobreza": () => R.pobreza.pob, "f-desocupacion": () => DSO.pais, "f-sin-condena": () => SG.sn_sin,
-  "f-jueces-federales": () => R.justicia.federal.pct_sin_titular};
-const icoDest = id => {
-  const e = EMOJI_DEST[id]; if (!e) return "";
-  let p = null; try { p = ANILLO_DEST[id]?.(); } catch (_) { p = null; }
-  if (p == null || !isFinite(p) || p < 0 || p > 100) return `<span class="c-ico" aria-hidden="true" data-e="${e}"></span>`;
-  const vuelta = 2 * Math.PI * 19;
-  return `<span class="c-ico anillo" aria-hidden="true" data-e="${e}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle class="v" cx="24" cy="24" r="19" ` +
-    `stroke-dasharray="${(vuelta * p / 100).toFixed(2)} ${vuelta.toFixed(2)}" transform="rotate(-90 24 24)"/></svg></span>`;
-};
-document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEach(a => {
+document.querySelectorAll(".pb-dato[data-clave], .dd-dato[data-clave]").forEach(a => {
   const id = a.dataset.clave, c = CLAVE[id];
   if (IDIOMA === "en" && c) EN.cubierto("CLAVE", [id]);
   // algunas cifras faltan si su fuente no llegó: en la lista, el dato no queda con la pregunta sola
@@ -5403,19 +5543,21 @@ document.querySelectorAll(".destacado[data-clave], .dd-dato[data-clave]").forEac
   // la cifra en su línea y la unidad con lo que mide y su año en la de abajo: "2.151.327 pesos" corrido con su texto se leía mal. "N.º 21" y el menos tipográfico son cifra
   const [, num, resto] = String(c[0]).match(/^((?:N\.º |US\$)?[+\u2212-]?[\d.,]+%?(?: mil millones| millones| million| billion| thousand| mil)?)\s*(.*)$/) || [, c[0], ""];
   const fecha = a.classList.contains("dd-dato") && FECHA_DD[id];
-  a.querySelector(".c-num").innerHTML = a.classList.contains("destacado") ? icoDest(id) + `<span class="c-cifra">${num}</span>` : num;
-  a.querySelector(".c-txt").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
+  a.querySelector(".c-num, .pb-dato__cifra").innerHTML = num;
+  a.querySelector(".c-txt, .pb-dato__ctx").innerHTML = (resto ? resto + " " : "") + c[1] + (fecha ? `. ${fecha()}` : "");
 });
-// D7 (plan de mejora, 28 de octubre de 2026, aprobado por el autor): la cifra es la del país, y debajo, de la provincia más baja a la más
-// alta, como en el gráfico de la ficha (en el petróleo, cuánto sale de la primera). Con una provincia elegida, también la suya. Los
-// homicidios por provincia van, como en su ficha, en el promedio de tres años: en las provincias chicas un año solo salta mucho
-// El último es el título de sus filas en la portada (27 de noviembre de 2026), con la unidad: las filas llevan solo el número
-// [la tabla, la columna, el formato]. La unidad, el comienzo de la frase y el título de las filas están en TXP.destacados.rango (más abajo)
+// El pie de cada dato destacado de la portada (opción B, diseño del autor, 28 de diciembre de 2026): un gráfico chico, del mismo alto en las doce, según
+// lo que hay para comparar. Tendencia: dos momentos de una serie. Rango: la provincia más baja, la más alta y el valor del país. Barras: dos categorías.
+// Partes: dos partes que suman el total. Todo sale del resumen y de las tablas de las fichas. Con una provincia elegida, los de rango y el del petróleo
+// suman la suya. Si falta una tabla o un dato, queda la frase que dice lo mismo
+// Rango: [la tabla, la columna, el formato, el valor del país]. Los homicidios no van por provincia (decisión del autor del 28 de diciembre de 2026): la
+// ficha los da en el promedio de tres años, y el país de ese promedio (4,0) no era la cifra de arriba, que es de un año (3,6). Van desde el comienzo de la
+// serie. La pobreza va en rango, pero entre aglomerados y desde el resumen (PIE_DEST). La unidad, el comienzo de la frase y el título están en
+// TXP.destacados.rango (más abajo)
 const RANGO_DEST = {
-  "f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v)],
-  "f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6)],
-  "f-homicidios": [() => T.homicidios_provincias, "tasa_3", n1],
-  "f-combustibles": [() => T.combustibles_provincias, "nafta", n0],
+  "f-esperanza": [() => T.esperanza_vida_provincias, "total", v => n1(v), () => nv.ev_pais],
+  "f-salarios": [() => T.salarios_provincias, "salario", v => n2(v / 1e6), () => SA.pais],
+  "f-combustibles": [() => T.combustibles_provincias, "nafta", n0, () => CB.nafta],
 };
 // los que no cambian por provincia (6 de noviembre de 2026): el dato que mejor acompaña a la cifra. En las personas presas, el año inicial y no las provincias:
 // la más baja es Neuquén, con 0,0%, y en una sola línea se lee como un error. En la desocupación (10 de noviembre de 2026), el último trimestre contra el
@@ -5425,30 +5567,37 @@ const APOYO_DEST = {
   "f-jueces-federales": () => `En ${R.justicia.federal.fecha_ant} era ${pct(R.justicia.federal.pct_sin_titular_ant)}.`,
   "f-nacimientos": () => `Son ${pct(Math.abs(nac.caida))} ${nac.caida < 0 ? "menos" : "más"} que en ${nac.anio_pico}, cuando hubo ${n0(nac.pico)}.`,
   "f-inflacion": () => `El rubro que más subió fue ${inicialMin(EIP.div_max[0])}: ${pct(EIP.div_max[1])}.`,
+  "f-homicidios": () => `En ${SG.anio_ini} eran ${n1(SG.hom_ini)}.`,
   "f-pobreza": () => `Un año antes, ${pct(R.pobreza.pob_prev)}. El máximo fue ${pct(R.pobreza.max)}, en el ${R.pobreza.max_sem}.`,
   "f-sin-condena": () => `En ${SG.sn_ini} era ${pct(SG.sn_sin_ini)}.`,
   "f-ant-bases": () => `Según COMNAP, en ${ANT.comnap_fecha}${ANT.anual_top === "Argentina" ? ", ningún otro país tenía tantas abiertas todo el año" : ""}.`,
 };
 enIngles("APOYO_DEST", APOYO_DEST);
-// En la portada (27 de noviembre de 2026, maqueta F aprobada por el autor ese día), en lugar de la frase, filas como "Principales destinos" de Rutas: la
-// bandera o el emoji, el nombre, el valor y una barra desde cero, con un título que dice qué se compara y en qué unidad. Lo mismo que decía la frase, desde
-// el resumen. Con una provincia elegida, también la suya, resaltada. Si falta una tabla o un dato, o el dato no tiene filas (la inflación), queda la frase
-const destSem = t => String(t).replace(/^primer semestre de /, "1.er sem. ").replace(/^segundo semestre de /, "2.º sem. ");
 const destTrim = t => String(t).replace(/^(primer|segundo|tercer|cuarto) trimestre de /, (m, o) => ({primer: "1.er", segundo: "2.º", tercer: "3.er", cuarto: "4.º"})[o] + " trim. ");
 const destMes = t => String(t).replace(/^([a-zé]+) de (\d{4})$/, (m, mes, a) => `${mes.slice(0, 3)}. ${a}`);
-// los textos de los datos destacados de la portada (paso 5 del inglés, 28 de noviembre de 2026): los títulos y los nombres de las filas, la unidad y
-// el título de las que comparan provincias, las frases que quedan si no hay filas y los rótulos del carrusel. La portada en inglés los reemplaza
-// (scripts/en/partes/inicio.js) sin tocar los datos, que siguen en RANGO_DEST y FILAS_DEST
+// los textos de los datos destacados de la portada (paso 5 del inglés, 28 de noviembre de 2026): los títulos y los nombres de cada pie, la unidad y
+// el título de los que comparan provincias, las frases que quedan si no hay gráfico y los rótulos del carrusel. La portada en inglés los reemplaza
+// (scripts/en/partes/inicio.js) sin tocar los datos, que siguen en RANGO_DEST y PIE_DEST
 const TXD = textosDe("destacados", {
-  // RANGO_DEST: [la unidad del valor, el comienzo de la frase, el título de las filas]
+  // RANGO_DEST: [la unidad del valor, el comienzo de la frase, el título del pie]
   rango: {"f-esperanza": [" años", "Por provincia", () => "Por provincia, en años"],
     "f-salarios": [" millones de pesos", "Por provincia", () => "Por provincia, millones de pesos"],
-    "f-homicidios": ["", `Por provincia, en promedio de ${SG.hom3_desde} a ${SG.anio}`, () => `Promedio de ${SG.hom3_desde} a ${SG.anio}`],
     "f-combustibles": [" pesos", "Por provincia", () => "Por provincia, pesos por litro"]},
-  nom: s => s,
-  nacimientos: "Nacimientos registrados", pobreza: "Personas bajo la línea de pobreza", desocupacion: "Desocupación en un trimestre",
+  // el contexto que no entra en los tres renglones de la portada (el de CLAVE sigue entero en su ficha y en Datos destacados). El texto lo eligió el autor
+  // el 28 de diciembre de 2026: cortado, no se llegaba a leer que la cifra es un promedio, y el pie da la de un solo trimestre
+  ctx: {"f-desocupacion": () => `de quienes trabajan o buscan trabajo, promedio de los cuatro trimestres hasta el ${DSO.ultimo}`},
+  // los nombres que no entran en una línea del pie
+  nom: s => ({"Santiago del Estero": "Sgo. del Estero", "Tierra del Fuego, Antártida e Islas del Atlántico Sur": "Tierra del Fuego"})[s] || s,
+  rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Vivienda, agua, luz y gas"})[s] || s,
+  // el valor del país en los pies de rango: en la nafta la cifra es una mediana de surtidores, no un promedio
+  medio: id => id === "f-combustibles" ? "Mediana" : "País",
+  inflacion: "Suba en doce meses, por rubro", general: "Nivel general",
+  nacimientos: "Nacimientos registrados", homicidios: "Víctimas cada 100.000 habitantes",
+  pobreza: "Por aglomerado urbano", total: "Total", desocupacion: "Desocupación en un trimestre",
   jueces: "Cargos sin juez titular", sinCondena: "Personas presas sin condena", bases: "Cuándo funcionan", todoElAnio: "Todo el año", verano: "Solo en verano",
-  resto: "Resto del país", sem: destSem, trim: destTrim, fecha: mayus, maximo: s => `${s}, el máximo`,
+  resto: "Resto del país", trim: destTrim, fecha: mayus, mesCorto: s => mayus(destMes(s)),
+  // lo que se resalta en el contexto: un dato bueno o un máximo (CLAVE["f-petroleo"])
+  record: /el valor más alto de la serie/,
   petroleoTit: (desde, hasta) => `De ${destMes(desde)} a ${destMes(hasta)}`,
   // las frases, si las filas no se pueden armar
   petroleo: fp => `El ${pct(PG.top_pct)} salió de ${PG.top} entre ${PG.v_desde} y ${PG.v_hasta}.` + (!NOMBRES[prov] || fp?.territorio === PG.top ? "" :
@@ -5459,48 +5608,78 @@ const TXD = textosDe("destacados", {
   rotulo: (i, n, total) => n === 1 ? `Dato ${i + 1} de ${total}` : `Datos ${i + 1} a ${Math.min(i + n, total)} de ${total}`,
   cuenta: (i, total) => `${i + 1} de ${total}`,
 });
-const FILAS_DEST = {
-  "f-nacimientos": () => ({tit: TXD.nacimientos, filas: [{n: String(nac.anio_pico), v: nac.pico, x: n0(nac.pico)}, {n: String(nac.anio_ult), v: nac.n_ult, x: n0(nac.n_ult)}]}),
-  "f-pobreza": () => ({tit: TXD.pobreza, filas: [{n: TXD.maximo(TXD.sem(R.pobreza.max_sem)), v: R.pobreza.max, x: pct(R.pobreza.max)},
-    {n: TXD.sem(R.pobreza.sem_prev), v: R.pobreza.pob_prev, x: pct(R.pobreza.pob_prev)}]}),
-  "f-desocupacion": () => ({tit: TXD.desocupacion, filas: [
-    ...(DSO.pais_anio_antes != null ? [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)}] : []),
+// la fecha del dato, arriba a la derecha: el año o el mes. El semestre y el trimestre los dice el contexto, que no entran en ese lugar
+const FECHA_DEST = {
+  "f-nacimientos": () => nac.anio_ult, "f-salarios": () => TXD.mesCorto(SA.mes), "f-homicidios": () => SG.anio, "f-petroleo": () => TXD.mesCorto(PG.mes),
+  "f-esperanza": () => nv.ev_anio, "f-inflacion": () => TXD.mesCorto(EIP.mes), "f-sin-condena": () => SG.sn_anio, "f-ant-bases": () => TXD.mesCorto(ANT.comnap_fecha),
+  "f-pobreza": () => R.pobreza.sem.match(/\d{4}$/)[0], "f-desocupacion": () => DSO.ultimo.match(/\d{4}$/)[0],
+  "f-jueces-federales": () => TXD.mesCorto(R.justicia.federal.fecha), "f-combustibles": () => TXD.mesCorto(CB.mes),
+};
+// lo que lleva cada pie. t: tendencia, [desde, hasta], cada uno con su nombre, su valor y cómo se escribe. b: barras. p: partes, en porcentaje del total
+const PIE_DEST = {
+  // la variación, solo en los nacimientos: en las demás la serie ya es un porcentaje, y un porcentaje de otro se lee mal
+  "f-nacimientos": () => ({t: TXD.nacimientos, var: (nac.caida < 0 ? "−" : "+") + pct(Math.abs(nac.caida)),
+    filas: [{n: nac.anio_pico, v: nac.pico, x: n0(nac.pico)}, {n: nac.anio_ult, v: nac.n_ult, x: n0(nac.n_ult)}]}),
+  // desde el primer año de la serie y no desde el más alto, que agrandaría la baja
+  "f-homicidios": () => ({t: TXD.homicidios, filas: [{n: SG.anio_ini, v: SG.hom_ini, x: n1(SG.hom_ini)}, {n: SG.anio, v: SG.hom_tasa, x: n1(SG.hom_tasa)}]}),
+  // entre los aglomerados, del mismo semestre que la cifra. El del medio es el total de los 31 aglomerados, no el del país
+  "f-pobreza": () => PZA.semestre === R.pobreza.sem ? {r: TXD.pobreza, filas: [{n: TXD.nom(PZA.ag_min[0]), v: PZA.ag_min[1], x: pct(PZA.ag_min[1])},
+    {n: TXD.total, v: R.pobreza.pob, x: pct(R.pobreza.pob)}, {n: TXD.nom(PZA.ag_max[0]), v: PZA.ag_max[1], x: pct(PZA.ag_max[1])}]} : null,
+  "f-desocupacion": () => ({t: TXD.desocupacion, filas: [{n: TXD.trim(DSO.ultimo.replace(/\d{4}$/, a => a - 1)), v: DSO.pais_anio_antes, x: pct(DSO.pais_anio_antes)},
     {n: TXD.trim(DSO.ultimo), v: DSO.pais_ultimo, x: pct(DSO.pais_ultimo)}]}),
-  "f-jueces-federales": () => ({tit: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
+  "f-jueces-federales": () => ({t: TXD.jueces, filas: [{n: TXD.fecha(R.justicia.federal.fecha_ant), v: R.justicia.federal.pct_sin_titular_ant, x: pct(R.justicia.federal.pct_sin_titular_ant)},
     {n: TXD.fecha(R.justicia.federal.fecha), v: R.justicia.federal.pct_sin_titular, x: pct(R.justicia.federal.pct_sin_titular)}]}),
-  "f-sin-condena": () => ({tit: TXD.sinCondena, filas: [{n: String(SG.sn_ini), v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: String(SG.sn_anio), v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
-  "f-ant-bases": () => ({tit: TXD.bases, filas: [{e: "❄️", n: TXD.todoElAnio, v: ANT.arg_anual, x: n0(ANT.arg_anual)}, {e: "☀️", n: TXD.verano, v: ANT.arg_verano, x: n0(ANT.arg_verano)}]}),
+  "f-sin-condena": () => ({t: TXD.sinCondena, filas: [{n: SG.sn_ini, v: SG.sn_sin_ini, x: pct(SG.sn_sin_ini)}, {n: SG.sn_anio, v: SG.sn_sin, x: pct(SG.sn_sin)}]}),
+  "f-inflacion": () => ({b: TXD.inflacion, filas: [{n: TXD.general, v: EIP.interanual, x: pct(EIP.interanual)}, {n: TXD.rubro(EIP.div_max[0]), v: EIP.div_max[1], x: pct(EIP.div_max[1])}]}),
+  // las que abren todo el año y las que abren solo en verano son todas las del país: si no suman la cifra, no hay partes que mostrar
+  "f-ant-bases": () => ANT.arg_anual + ANT.arg_verano === ANT.arg ? {p: TXD.bases, filas: [{n: TXD.todoElAnio, v: 100 * ANT.arg_anual / ANT.arg, x: n0(ANT.arg_anual)},
+    {n: TXD.verano, v: 100 * ANT.arg_verano / ANT.arg, x: n0(ANT.arg_verano)}]} : null,
   "f-petroleo": () => {
     const fp = NOMBRES[prov] && prov !== COD_PROV[PG.top] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
-    return {tit: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{c: COD_PROV[PG.top], n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)},
-      ...(fp && fp.pct_pet_pais > 0 ? [{c: prov, n: TXD.nom(NOMBRES[prov]), v: fp.pct_pet_pais, x: pct(fp.pct_pet_pais), elegida: true}] : []),
-      {c: "00", n: TXD.resto, v: 100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0),
-        x: pct(100 - PG.top_pct - (fp && fp.pct_pet_pais > 0 ? fp.pct_pet_pais : 0))}]};
+    return {p: TXD.petroleoTit(PG.v_desde, PG.v_hasta), filas: [{n: TXD.nom(PG.top), v: PG.top_pct, x: pct(PG.top_pct)}, {n: TXD.resto, v: 100 - PG.top_pct, x: pct(100 - PG.top_pct)}],
+      prov: fp && fp.pct_pet_pais > 0 ? {n: TXD.nom(NOMBRES[prov]), x: pct(fp.pct_pet_pais)} : null};
   },
 };
-// las que comparan provincias: la más baja, la más alta y, si hay una elegida, la suya en su lugar
-const filasRango = id => {
-  const [tabla, k, f] = RANGO_DEST[id], tit = TXD.rango[id][2], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
-  const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
-  return {tit: tit(), filas: [lo, ...(fp && fp !== lo && fp !== hi ? [fp] : []), hi].map(x => ({c: x.codigo_indec, n: TXD.nom(x.territorio), v: x[k], x: f(x[k]), elegida: x === fp}))};
+const filasDe = ([tabla, k]) => tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+const pieRango = id => {
+  const r = RANGO_DEST[id], [, k, f, pais] = r, filas = filasDe(r), lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
+  const fila = x => ({n: TXD.nom(x.territorio), v: x[k], x: f(x[k])});
+  return {r: TXD.rango[id][2](), filas: [fila(lo), {n: TXD.medio(id), v: pais(), x: f(pais())}, fila(hi)], prov: fp && fp !== lo && fp !== hi ? fila(fp) : null};
 };
-const filasHTML = o => {
-  const max = Math.max(...o.filas.map(f => f.v));
-  return `<span class="c-filas-tit">${o.tit}</span>` + o.filas.map(f => {
-    const ico = f.c ? bandera(f.c, "c-fila-ico") : f.e ? `<span class="c-fila-ico c-fila-e" aria-hidden="true" data-e="${f.e}"></span>` : "";
-    return `<span class="c-fila${ico ? "" : " sin-ico"}${f.elegida ? " elegida" : ""}">${ico}<span class="c-fila-n">${f.n}</span><span class="c-fila-x">${f.x}</span>` +
-      `<span class="c-fila-b"><i style="width:${(100 * Math.max(0, f.v) / max).toFixed(1)}%"></i></span></span>`;
-  }).join("");
+const pieHTML = o => {
+  const [a, b, c] = o.filas, punta = f => `<span>${f.n} <b>${f.x}</b></span>`, dicho = o.filas.map(f => `${f.n}, ${f.x}`).join(". ");
+  const tit = `<span class="pb-pie__tit"><span>${o.t || o.r || o.b || o.p}</span>${o.var ? `<b>${o.var}</b>` : ""}</span>`;
+  const suya = o.prov ? `<span class="pb-pie__prov"><span>${o.prov.n} <b>${o.prov.x}</b></span></span>` : "";
+  if (o.t) {
+    const y = v => (39 - 34 * v / Math.max(a.v, b.v)).toFixed(1);
+    return tit + `<svg viewBox="0 0 230 40" preserveAspectRatio="none" role="img" aria-label="${o.t}. ${dicho}"><path class="pb-tend__eje" d="M0 39.5H230"/>` +
+      `<path class="pb-tend__linea" d="M5 ${y(a.v)}L225 ${y(b.v)}"/><path class="pb-tend__ini" d="M5 ${y(a.v)}h0"/><path class="pb-tend__fin" d="M225 ${y(b.v)}h0"/></svg>` +
+      `<span class="pb-pie__ext">${punta(a)}${punta(b)}</span>`;
+  }
+  if (o.r) {
+    const p = v => (100 * (v - a.v) / (c.v - a.v)).toFixed(1) + "%";
+    return tit + `<span class="pb-rango" style="--p:${p(b.v)}${o.prov ? `;--e:${p(o.prov.v)}` : ""}" role="img" aria-label="${dicho}"><span class="pb-rango__prom">${b.n} <b>${b.x}</b></span>` +
+      `<span class="pb-rango__eje"></span><i class="pb-rango__min"></i><i class="pb-rango__med"></i><i class="pb-rango__max"></i>${o.prov ? '<i class="pb-rango__prov"></i>' : ""}</span>` +
+      `<span class="pb-pie__ext">${punta(a)}${punta(c)}</span>` + suya;
+  }
+  if (o.b) {
+    const max = Math.max(a.v, b.v);
+    return tit + o.filas.map(f => `<span class="pb-barra${f.v === max ? " pb-barra--mayor" : ""}" style="--v:${(100 * f.v / max).toFixed(1)}%"><span class="pb-barra__txt"><span>${f.n}</span><b>${f.x}</b></span>` +
+      `<span class="pb-barra__pista"><span class="pb-barra__valor"></span></span></span>`).join("");
+  }
+  return tit + `<span class="pb-partes" role="img" aria-label="${dicho}"><i style="--v:${a.v.toFixed(1)}%"></i><i></i></span><span class="pb-pie__ext">${punta(a)}${punta(b)}</span>` + suya;
 };
-function pintarRangos() {
-  document.querySelectorAll(".destacado[data-clave] .c-rango").forEach(el => {
-    const id = el.closest(".destacado").dataset.clave, r = RANGO_DEST[id];
+// un pie se dibuja solo con todos sus números: las tendencias y las barras parten de cero (ningún valor negativo) y en el rango el país queda entre las puntas
+const pieBien = o => o && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0 &&
+  (o.r ? o.filas[0].v < o.filas[2].v && o.filas[1].v >= o.filas[0].v && o.filas[1].v <= o.filas[2].v : Math.min(...o.filas.map(f => f.v)) >= 0);
+function pintarPies() {
+  document.querySelectorAll(".pb-dato[data-clave] .pb-pie").forEach(el => {
+    const id = el.closest(".pb-dato").dataset.clave, r = RANGO_DEST[id];
     let o = null;
-    try { o = FILAS_DEST[id] ? FILAS_DEST[id]() : r ? filasRango(id) : null; } catch (_) { o = null; }
-    if (o && o.filas.length > 1 && o.filas.every(f => f.v != null && isFinite(f.v)) && Math.max(...o.filas.map(f => f.v)) > 0) {
-      el.innerHTML = filasHTML(o); el.classList.add("con-filas"); return;
-    }
-    el.classList.remove("con-filas");
+    try { o = PIE_DEST[id] ? PIE_DEST[id]() : r ? pieRango(id) : null; } catch (_) { o = null; }
+    const bien = pieBien(o), tipo = !bien ? "" : o.t ? "tendencia" : o.r ? "rango" : o.b ? "barras" : "partes";
+    el.className = "pb-pie" + (tipo && ` pb-pie--${tipo}`);
+    if (bien) { el.innerHTML = pieHTML(o); return; }
     if (APOYO_DEST[id]) { if (IDIOMA === "en") EN.cubierto("APOYO_DEST", [id]); el.textContent = APOYO_DEST[id](); return; }
     if (id === "f-petroleo") {
       const fp = NOMBRES[prov] && T.hidrocarburos_provincias.find(x => x.codigo_indec === prov);
@@ -5508,23 +5687,31 @@ function pintarRangos() {
       return;
     }
     if (!r) return;
-    const [tabla, k, f] = r, [u, ini] = TXD.rango[id], filas = tabla().filter(x => x.codigo_indec !== "00" && x[k] != null).sort((a, b) => a[k] - b[k]);
+    const [, k, f] = r, [u, ini] = TXD.rango[id], filas = filasDe(r);
     const lo = filas[0], hi = filas[filas.length - 1], fp = filas.find(x => x.codigo_indec === prov);
     el.textContent = TXD.rango_frase(ini, u, f, k, lo, hi, fp);
   });
 }
-if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarProv.push(pintarRangos); }
-// El carrusel de los datos destacados (pedido del autor, 6 de noviembre de 2026; retoma los botones de "Datos rápidos", sacado en la etapa 39). Doce datos,
-// de a cuatro en la computadora (10 de noviembre de 2026), de a tres en la tableta y de a uno en el celular: cuántos entran lo dice datina.css, y acá se
+if (document.querySelector(".pb-dato .pb-pie")) {
+  document.querySelectorAll(".pb-dato[data-clave]").forEach(a => {
+    a.querySelector(".pb-dato__fecha").textContent = FECHA_DEST[a.dataset.clave]();
+    const ctx = a.querySelector(".pb-dato__ctx"), corto = TXD.ctx[a.dataset.clave];
+    if (corto) ctx.textContent = corto();
+    ctx.innerHTML = ctx.innerHTML.replace(TXD.record, '<span class="pb-ok">$&</span>');
+  });
+  pintarPies(); alCambiarProv.push(pintarPies);
+}
+// El carrusel de los datos destacados (pedido del autor, 6 de noviembre de 2026; retoma los botones de "Datos rápidos", sacado en la etapa 39). Doce datos
+// en tres páginas de cuatro, y en el celular de a uno (28 de diciembre de 2026, portada opción B): cuántos entran lo dice portada-b.css, y acá se
 // cuentan. Se pasa a mano y nunca solo. Los datos están en una fila que se desliza, también con el dedo. Solo los datos a la vista reciben el foco y los
 // leen los lectores de pantalla. El movimiento dura 280 ms, y no hay movimiento con movimiento reducido
 (() => {
   const caja = document.getElementById("dest-carrusel"); if (!caja) return;
-  const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".destacado")], puntos = document.getElementById("dest-puntos");
+  const pista = document.getElementById("destacados"), datos = [...pista.querySelectorAll(".pb-dato")], puntos = document.getElementById("dest-puntos");
   const estado = document.getElementById("dest-estado"), cuenta = document.getElementById("dest-cuenta");
   let actual = 0, moviendo = false, reubicando = 0;
-  // los datos que entran a la vista: el ancho de la fila sobre lo que hay de un dato al siguiente (en el celular el siguiente asoma, y da uno)
-  const porVez = () => { const paso = datos[1].offsetLeft - datos[0].offsetLeft; return paso > 0 ? Math.max(1, Math.round(pista.clientWidth / paso)) : 1; };
+  // los datos que entran a la vista: los que empiezan antes de que termine la fila (en el celular el segundo asoma, y da uno)
+  const porVez = () => Math.max(1, datos.filter(d => d.offsetLeft - datos[0].offsetLeft < pista.clientWidth * .8).length);
   const tandas = () => Math.ceil(datos.length / porVez());
   const posicion = i => Math.min(datos[i].offsetLeft - datos[0].offsetLeft, pista.scrollWidth - pista.clientWidth);
   const rotulo = i => TXD.rotulo(i, porVez(), datos.length);
@@ -5533,9 +5720,9 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
     [...puntos.children].forEach((b, t) => b.setAttribute("aria-current", String(t === Math.floor(i / n))));
     datos.forEach((d, k) => { const ve = k >= i && k < i + n; d.tabIndex = ve ? 0 : -1; if (ve) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true"); });
     // si el foco estaba en un dato que dejó de verse, pasa al primero de los nuevos
-    if (document.activeElement?.closest?.(".destacado")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
-    cuenta.textContent = TXD.cuenta(i, datos.length);
-    if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".c-preg").textContent).join(" ")}`;
+    if (document.activeElement?.closest?.(".pb-dato")?.getAttribute("aria-hidden")) datos[i].focus({preventScroll: true});
+    cuenta.textContent = TXD.cuenta(Math.floor(i / n), tandas());
+    if (avisar) estado.textContent = `${rotulo(i)}: ${datos.slice(i, i + n).map(d => d.querySelector(".pb-dato__preg").textContent).join(" ")}`;
   };
   const ir = n => {
     const i = n < 0 ? (tandas() - 1) * porVez() : n >= datos.length ? 0 : n, x = posicion(i), x0 = pista.scrollLeft;
@@ -5551,7 +5738,7 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
   };
   // los redondeles, uno por tanda: cambian si cambia cuántos datos se ven por vez
   const armarPuntos = () => {
-    puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
+    puntos.innerHTML = Array.from({length: tandas()}, (_, t) => `<button type="button" class="pb-punto dest-punto" aria-label="${rotulo(t * porVez())}"></button>`).join("");
     [...puntos.children].forEach((b, t) => b.addEventListener("click", () => ir(t * porVez())));
   };
   caja.querySelector(".dest-ant").addEventListener("click", () => ir(actual - porVez()));
@@ -5560,9 +5747,10 @@ if (document.querySelector(".destacado .c-rango")) { pintarRangos(); alCambiarPr
   // deslizando con el dedo: los datos a la vista mandan
   pista.addEventListener("scroll", () => {
     if (moviendo || reubicando) return;
-    const n = porVez(), paso = datos[1].offsetLeft - datos[0].offsetLeft;
-    const i = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 2 ? (tandas() - 1) * n : Math.round(pista.scrollLeft / paso / n) * n;
-    if (i !== actual && datos[i]) marcar(i, true);
+    // la tanda que empieza más cerca de donde quedó la fila
+    const n = porVez(), lejos = t => Math.abs(posicion(t * n) - pista.scrollLeft);
+    const i = n * Array.from({length: tandas()}, (_, t) => t).reduce((a, b) => lejos(b) < lejos(a) ? b : a);
+    if (i !== actual) marcar(i, true);
   }, {passive: true});
   // si cambia el ancho, sigue en los mismos datos, y el movimiento que eso provoca no cuenta como deslizar. Solo el ancho: el alto cambia con la barra de
   // direcciones del celular y no tiene que mover nada
@@ -5588,8 +5776,8 @@ const NFICHAS = SITIO.fichas.filter(f => !f[5]).length;
 const nosCifras = document.getElementById("nos-cifras");
 if (nosCifras) {
   const temas = SITIO.secciones.filter(s => !s[4] && s[0] !== "articulos" && s[0] !== "datos-destacados").length;
-  nosCifras.innerHTML = [[NFICHAS, "fichas con su tabla"], [24, "jurisdicciones"],
-    [temas, "secciones temáticas"], [SITIO.articulos.length, "artículos"]].map(([n, t]) => `<div class="nos-cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+  nosCifras.innerHTML = [[NFICHAS, tr("fichas con su tabla")], [24, tr("jurisdicciones")],
+    [temas, tr("secciones temáticas")], [SITIO.articulos.length, tr("artículos")]].map(([n, t]) => `<div class="nos-cifra"><b>${n}</b><span>${t}</span></div>`).join("");
 }
 
 /* F8 (plan de mejora, 1 de noviembre de 2026): actualizar un monto por la inflación del país o de una región. El índice de cada región se arma
@@ -5663,32 +5851,38 @@ function calcInflacionPersonal(el) {
 }
 
 /* Usar los datos (F2): un ejemplo de cita con el año y el día de hoy y la dirección de este sitio */
+// los textos que arma el código en esta página (en inglés, scripts/en/partes/usar-datos.js, con las mismas claves)
+const USAR_TX = textosDe("usar-datos", {
+  cita: (hoy, sitio) => `Datina (${hoy.getFullYear()}). ¿Dónde se gana más en un empleo privado registrado? Con datos del Observatorio de Empleo y ` +
+    `Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano. ${sitio}/trabajo#f-salarios. Consultado el ${hoy.getDate()} de ` +
+    `${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`,
+  // a, m y d: el año, el mes (de 1 a 12) y el día de un informe. otroAnio: si no es de este año
+  fecha: (a, m, d, otroAnio) => `${["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][new Date(a, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}${otroAnio ? ` de ${a}` : ""}`,
+  informe: t => t,
+  pregunta: (id, t) => t,
+  vacio: hasta => `La lista de Datina llega hasta el ${fechaLarga(hasta)}. Las fechas siguientes están en el calendario de difusión del INDEC.`,
+  verTodas: n => `Ver las ${n} fechas`,
+});
 const citaEj = document.getElementById("cita-ejemplo");
-if (citaEj) {
-  const hoy = new Date();
-  citaEj.textContent = `Datina (${hoy.getFullYear()}). ¿Dónde se gana más en un empleo privado registrado? Con datos del Observatorio de Empleo y ` +
-    `Dinámica Empresarial (OEDE), Secretaría de Trabajo, Ministerio de Capital Humano. ${location.origin}/trabajo#f-salarios. Consultado el ${hoy.getDate()} de ` +
-    `${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`;
-}
+if (citaEj) citaEj.textContent = USAR_TX.cita(new Date(), location.origin);
 
 /* Calendario de próximos datos (F5 del plan de mejora): los informes del INDEC que alimentan fichas, desde hoy, cada uno con la pregunta de su
    ficha. La lista sale de la última actualización: si ya pasaron todas sus fechas, dice hasta cuándo llega. Se ven las diez primeras y "Ver las
    N fechas" muestra el resto */
 const calDatos = document.getElementById("cal-datos");
 if (calDatos) {
-  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], hoy = new Date();
+  const hoy = new Date();
   const hoyS = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
   const titulo = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[2]])), prox = (T.calendario_indec || []).filter(c => c.fecha >= hoyS);
   calDatos.innerHTML = prox.length ? prox.map(c => {
     const [a, m, d] = c.fecha.split("-").map(Number), p = paginaDe(c.ficha);
-    return `<li><span class="cal-fecha">${DIAS[new Date(a, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}${a !== hoy.getFullYear() ? ` de ${a}` : ""}</span>` +
-      `<span class="cal-inf">${esc(c.informe)}</span>` + (p && titulo[c.ficha] ? `<a href="${urlPagina(p, "#" + c.ficha)}">${esc(titulo[c.ficha])}</a>` : "") + "</li>";
-  }).join("") : `<li class="cal-vacio">La lista de Datina llega hasta el ${fechaLarga(R.calendario_indec ? R.calendario_indec.hasta : hoyS)}. ` +
-    "Las fechas siguientes están en el calendario de difusión del INDEC.</li>";
+    return `<li><span class="cal-fecha">${USAR_TX.fecha(a, m, d, a !== hoy.getFullYear())}</span>` +
+      `<span class="cal-inf">${esc(USAR_TX.informe(c.informe))}</span>` + (p && titulo[c.ficha] ? `<a href="${urlPagina(p, "#" + c.ficha)}">${esc(USAR_TX.pregunta(c.ficha, titulo[c.ficha]))}</a>` : "") + "</li>";
+  }).join("") : `<li class="cal-vacio">${USAR_TX.vacio(R.calendario_indec ? R.calendario_indec.hasta : hoyS)}</li>`;
   if (prox.length > 10) {
     const resto = [...calDatos.children].slice(10), vm = document.createElement("button");
     resto.forEach(li => li.hidden = true);
-    vm.type = "button"; vm.className = "enlace ver-mas"; vm.textContent = `Ver las ${prox.length} fechas`;
+    vm.type = "button"; vm.className = "enlace ver-mas"; vm.textContent = USAR_TX.verTodas(prox.length);
     vm.addEventListener("click", () => { resto.forEach(li => li.hidden = false); vm.hidden = true; resto[0].querySelector("a")?.focus(); });
     calDatos.after(vm);
   }
@@ -5697,34 +5891,44 @@ if (calDatos) {
 /* F6 (plan de mejora): datos breves en Artículos. Cada uno es una ficha de otra página resumida: su pregunta, su descripción, su cifra destacada
    (CLAVE), un gráfico chico dibujado con el mismo ayudante y la misma tabla que la ficha, y su texto (TX). Se dibujan al llegar a la pantalla.
    Temas distintos, sin suicidio, muertes violentas ni Instituciones políticas */
+// los textos de los datos breves (en inglés, scripts/en/partes/articulos.js). ficha: la pregunta y la descripción de cada ficha, del índice del sitio
+const BREVES_TX = textosDe("breves", {
+  ficha: f => [f[2], f[7]],
+  argentina: "Argentina", ocde: "OCDE", turistas: "Turistas", autos: "Autos", motos: "Motos", carne: "Carne vacuna",
+  otroPais: "Nacidos en otro país", otroPaisCorto: "Otro país", limitrofes: "Nacidos en países limítrofes", limitrofesCorto: "Limítrofes",
+  total: "Total", residentes: "Residentes", noResidentes: "No residentes",
+  millones: v => n2(v / 1e6) + " M", millonesEje: M, miles: v => n0(v / 1e3) + " mil",
+  ver: "Ver la ficha completa", falla: "No se pudo dibujar el gráfico.",
+});
 const brevesLista = document.getElementById("breves-lista");
 if (brevesLista) {
   const BREVES = [
     {id: "f-nacimientos", t: "nacimientos", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.nacimientos, x: "anio", y0: 40, ref: 100, refLab: `${T.nacimientos[0].anio} = 100`,
-      yf: v => v, vf: n0, series: [{k: "idx_argentina", lab: "Argentina", c: NAR, w: 3}, {k: "idx_ocde", lab: "OCDE", c: css("--ocde"), w: 2.6}]})},
-    {id: "f-receptivo", t: "receptivo", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.turistas_no_residentes_anual, x: "anio", y0: 0, vf: v => n2(v / 1e6) + " M", yf: M,
-      series: [{k: "turistas", lab: "Turistas", c: NAR, w: 3}]})},
-    {id: "f-patentes", t: "patentes", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.patentamientos_anual, x: "anio", y0: 0, vf: v => n0(v / 1e3) + " mil",
-      yf: v => n0(v / 1e3) + " mil", series: [{k: "autos", lab: "Autos", c: NAR, w: 3}, {k: "motos", lab: "Motos", c: FRI, w: 2.4}]})},
+      yf: v => v, vf: n0, series: [{k: "idx_argentina", lab: BREVES_TX.argentina, c: NAR, w: 3}, {k: "idx_ocde", lab: BREVES_TX.ocde, c: css("--ocde"), w: 2.6}]})},
+    {id: "f-receptivo", t: "receptivo", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.turistas_no_residentes_anual, x: "anio", y0: 0, vf: BREVES_TX.millones,
+      yf: BREVES_TX.millonesEje, series: [{k: "turistas", lab: BREVES_TX.turistas, c: NAR, w: 3}]})},
+    {id: "f-patentes", t: "patentes", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.patentamientos_anual, x: "anio", y0: 0, vf: BREVES_TX.miles,
+      yf: BREVES_TX.miles, series: [{k: "autos", lab: BREVES_TX.autos, c: NAR, w: 3}, {k: "motos", lab: BREVES_TX.motos, c: FRI, w: 2.4}]})},
     {id: "f-carne", t: "carne", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.carne_vacuna, x: "anio", y0: 0, vf: v => n1(v) + " kg", yf: v => v + " kg",
-      series: [{k: "kg_por_habitante", lab: "Carne vacuna", c: NAR, w: 3}]})},
+      series: [{k: "kg_por_habitante", lab: BREVES_TX.carne, c: NAR, w: 3}]})},
     {id: "f-migracion-historia", t: "migracion-historia", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.migracion_censos, x: "anio", y0: 0, vf: pct,
-      yf: v => n0(v) + "%", series: [{k: "nacidos_otro_pais_pct", lab: "Nacidos en otro país", corto: "Otro país", c: NAR},
-        {k: "limitrofes_pct", lab: "Nacidos en países limítrofes", corto: "Limítrofes", c: FRI}]})},
-    {id: "f-visitas", t: "visitas", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.visitas_parques_nacionales, x: "anio", y0: 0, vf: v => n2(v / 1e6) + " M", yf: M,
-      series: [{k: "total", lab: "Total", c: css("--ink"), w: 2.6}, {k: "residentes", lab: "Residentes", c: NAR, w: 2.4}, {k: "no_residentes", lab: "No residentes", c: FRI, w: 2.4}]})},
+      yf: v => n0(v) + "%", series: [{k: "nacidos_otro_pais_pct", lab: BREVES_TX.otroPais, corto: BREVES_TX.otroPaisCorto, c: NAR},
+        {k: "limitrofes_pct", lab: BREVES_TX.limitrofes, corto: BREVES_TX.limitrofesCorto, c: FRI}]})},
+    {id: "f-visitas", t: "visitas", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.visitas_parques_nacionales, x: "anio", y0: 0, vf: BREVES_TX.millones,
+      yf: BREVES_TX.millonesEje, series: [{k: "total", lab: BREVES_TX.total, c: css("--ink"), w: 2.6}, {k: "residentes", lab: BREVES_TX.residentes, c: NAR, w: 2.4},
+        {k: "no_residentes", lab: BREVES_TX.noResidentes, c: FRI, w: 2.4}]})},
   ];
   const FI = Object.fromEntries(SITIO.fichas.map(f => [f[0], f]));
   const vale = b => FI[b.id] && paginaDe(b.id) && typeof TX[b.t] === "string";
   const lista = BREVES.filter(vale);
   brevesLista.innerHTML = lista.map(b => {
-    const f = FI[b.id], c = CLAVE[b.id], dir = urlPagina(paginaDe(b.id), "#" + b.id);
-    return `<div class="breve"><h3><a href="${dir}">${esc(f[2])}</a></h3>` + (f[7] ? `<p class="breve-sub">${esc(f[7])}</p>` : "") +
+    const [pregunta, sub] = BREVES_TX.ficha(FI[b.id]), c = CLAVE[b.id], dir = urlPagina(paginaDe(b.id), "#" + b.id);
+    return `<div class="breve"><h3><a href="${dir}">${esc(pregunta)}</a></h3>` + (sub ? `<p class="breve-sub">${esc(sub)}</p>` : "") +
       (c ? `<p class="clave"><span class="num">${c[0]}</span><span class="txt">${c[2] || c[1]}</span></p>` : "") +
       `<div class="breve-graf" data-b="${b.id}" aria-busy="true"></div><p class="breve-texto">${TX[b.t]}</p>` +
-      `<a class="enlace" href="${dir}">Ver la ficha completa</a></div>`;
+      `<a class="enlace" href="${dir}">${BREVES_TX.ver}</a></div>`;
   }).join("");
-  const dibujarBreve = el => { const b = lista.find(x => x.id === el.dataset.b); try { b.dib(el, !REDUCIR); } catch (e) { sinDatos(el, "No se pudo dibujar el gráfico."); } };
+  const dibujarBreve = el => { const b = lista.find(x => x.id === el.dataset.b); try { b.dib(el, !REDUCIR); } catch (e) { sinDatos(el, BREVES_TX.falla); } };
   const grafs = [...brevesLista.querySelectorAll(".breve-graf")];
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { obs.unobserve(e.target); dibujarBreve(e.target); } }), {rootMargin: "200px"});
@@ -5734,35 +5938,47 @@ if (brevesLista) {
 
 /* F16 (plan de mejora): "¿Cuánto creés que es?", en Curiosidades. Cada dato sale de las mismas cifras del resumen que usa la cifra destacada
    de su ficha. La barra arranca en el medio de su rango (los rangos no son datos: solo los límites de la barra). Sin suicidio ni muertes violentas */
+// los textos del juego (en inglés, scripts/en/partes/curiosidades.js)
+const JUEGO_TX = textosDe("juego", {
+  puntos: x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`,
+  anios: x => `${n1(x)} años`,
+  kilos: x => `${n1(x)} kg`,
+  glaciares: x => `${n0(x)} glaciares`,
+  preguntas: {"f-censo": "¿Qué parte de los hogares tiene desagüe a red cloacal?", "f-esperanza": "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?",
+    "f-carne": "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", "f-desocupacion": "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?",
+    "f-glaciares": "¿Cuántos glaciares hay inventariados en la Argentina?"},
+  datos: {"f-censo": v => `${pct(v)} de los hogares, en el Censo 2022`, "f-esperanza": v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`,
+    "f-carne": v => `${n1(v)} kg por habitante en ${cu.carne_anio}`, "f-desocupacion": v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`,
+    "f-glaciares": v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+  ver: "Ver el dato",
+  respuesta: (dato, tuya, dif) => `El dato: <b>${dato}</b>. Tu respuesta: ${tuya}, ${dif}`,
+  justo: "justo en el dato.",
+  dif: (d, mas) => `${d} ${mas ? "más" : "menos"}.`,
+  ficha: "Ver la ficha",
+});
 const juegoLista = document.getElementById("juego-lista");
 if (juegoLista) {
-  const puntos = x => `${n1(x)} ${Math.abs(x) === 1 ? "punto" : "puntos"}`;
+  const L = JUEGO_TX;
   const JUEGO = [
-    {id: "f-censo", q: "¿Qué parte de los hogares tiene desagüe a red cloacal?", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: puntos,
-      dato: v => `${pct(v)} de los hogares, en el Censo 2022`},
-    {id: "f-esperanza", q: "¿Cuántos años se espera que viva, en promedio, una persona que nace en la Argentina?", v: nv.ev_pais, min: 60, max: 90, paso: 0.5,
-      f: x => `${n1(x)} años`, d: x => `${n1(x)} años`, dato: v => `${n1(v)} años, con las tablas de mortalidad de ${nv.ev_anio}`},
-    {id: "f-carne", q: "¿Cuántos kilos de carne vacuna se comen por habitante en un año?", v: cu.carne_v, min: 0, max: 120, paso: 1,
-      f: x => `${n1(x)} kg`, d: x => `${n1(x)} kg`, dato: v => `${n1(v)} kg por habitante en ${cu.carne_anio}`},
-    {id: "f-desocupacion", q: "¿Qué parte de quienes trabajan o buscan trabajo está desocupada?", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: puntos,
-      dato: v => `${pct(v)}, en promedio, en ${DSO.trimestres}, en los 31 aglomerados urbanos`},
-    {id: "f-glaciares", q: "¿Cuántos glaciares hay inventariados en la Argentina?", v: cu.gl_total, min: 0, max: 30000, paso: 500,
-      f: n0, d: x => `${n0(x)} glaciares`, dato: v => `${n0(v)} glaciares, en ${cu.gl_n} provincias`},
+    {id: "f-censo", v: nv.censo.cloaca, min: 0, max: 100, paso: 1, f: pct, d: L.puntos},
+    {id: "f-esperanza", v: nv.ev_pais, min: 60, max: 90, paso: 0.5, f: L.anios, d: L.anios},
+    {id: "f-carne", v: cu.carne_v, min: 0, max: 120, paso: 1, f: L.kilos, d: L.kilos},
+    {id: "f-desocupacion", v: DSO.pais, min: 0, max: 30, paso: 0.5, f: pct, d: L.puntos},
+    {id: "f-glaciares", v: cu.gl_total, min: 0, max: 30000, paso: 500, f: n0, d: L.glaciares},
   ].filter(j => j.v != null && paginaDe(j.id));
   juegoLista.innerHTML = JUEGO.map((j, i) => {
     const ini = j.min + Math.round((j.max - j.min) / 2 / j.paso) * j.paso;
-    return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${j.q}</label>` +
+    return `<div class="juego-item"><label class="juego-q" for="jg-${i}">${i + 1}. ${L.preguntas[j.id]}</label>` +
       `<div class="juego-barra"><input type="range" id="jg-${i}" min="${j.min}" max="${j.max}" step="${j.paso}" value="${ini}">` +
       `<output for="jg-${i}" class="juego-tu">${j.f(ini)}</output></div>` +
-      `<button type="button" class="boton chico juego-ver" data-i="${i}">Ver el dato</button><p class="juego-res" aria-live="polite"></p></div>`;
+      `<button type="button" class="boton chico juego-ver" data-i="${i}">${L.ver}</button><p class="juego-res" aria-live="polite"></p></div>`;
   }).join("");
   juegoLista.querySelectorAll(".juego-item").forEach((it, i) => {
     const j = JUEGO[i], barra = it.querySelector("input"), tu = it.querySelector("output"), res = it.querySelector(".juego-res");
     const responder = () => {
       const g = +barra.value, dif = Math.abs(g - j.v);
-      res.innerHTML = `El dato: <b>${j.dato(j.v)}</b>. Tu respuesta: ${j.f(g)}, ` +
-        (dif < j.paso / 2 ? "justo en el dato." : `${j.d(dif)} ${g > j.v ? "más" : "menos"}.`) +
-        ` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">Ver la ficha</a>`;
+      res.innerHTML = L.respuesta(L.datos[j.id](j.v), j.f(g), dif < j.paso / 2 ? L.justo : L.dif(j.d(dif), g > j.v)) +
+        ` <a href="${urlPagina(paginaDe(j.id), "#" + j.id)}">${L.ficha}</a>`;
     };
     barra.addEventListener("input", () => { tu.textContent = j.f(+barra.value); if (res.textContent) responder(); });
     it.querySelector(".juego-ver").addEventListener("click", responder);
@@ -5773,34 +5989,46 @@ if (juegoLista) {
    función de functions/ que lee el RSS de Google Trends), como una línea de tiempo de la más reciente a la más vieja. Se vuelven a pedir cada
    diez minutos mientras la página está a la vista. Lo que llega de Google se escribe escapado (esc). En la computadora, con el servidor de
    prueba, la función no existe: no se pide y el bloque lo dice */
+// sus textos (en inglés, scripts/en/partes/curiosidades.js). La hora y el día son los de la Argentina en los dos idiomas. Los títulos de las
+// búsquedas y de las noticias llegan de Google en castellano y quedan así: "lengua" lo marca en la página en inglés
+const TEND_TX = textosDe("tendencias", {
+  hora: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false}),
+  dia: () => new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"}),
+  lengua: "",
+  trafico: n => `Más de ${n0(n)} búsquedas`,
+  ninguna: "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos.",
+  estado: (n, titulo, trafico) => `${n} búsquedas en aumento. La de más tráfico: ${titulo}${trafico ? `, ${trafico.toLowerCase()}` : ""}. `,
+  respaldo: hora => `Google no respondió recién: son las búsquedas que se leyeron a las ${hora}.`,
+  actualizado: hora => `Actualizado a las ${hora}.`,
+  error: "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos.",
+  local: "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.",
+});
 const tendLinea = document.getElementById("tend-linea");
 if (tendLinea) {
+  const L = TEND_TX, lengua = L.lengua ? ` lang="${L.lengua}"` : "";
   const tendEstado = document.getElementById("tend-estado");
   const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const hora = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false});
-  const dia = new Intl.DateTimeFormat("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});
+  const hora = L.hora(), dia = L.dia();
   const hoy = () => dia.format(new Date());
   // "200+" pasa a "más de 200 búsquedas", con el punto de miles de Datina
-  const trafico = i => i.trafico_n ? `Más de ${n0(i.trafico_n)} búsquedas` : "";
+  const trafico = i => i.trafico_n ? L.trafico(i.trafico_n) : "";
   const pintar = j => {
     const it = j.items || [];
-    if (!it.length) { tendEstado.textContent = "Google no publicó búsquedas en este momento. Probá de nuevo en unos minutos."; tendLinea.innerHTML = ""; return; }
+    if (!it.length) { tendEstado.textContent = L.ninguna; tendLinea.innerHTML = ""; return; }
     const max = it.reduce((a, b) => b.trafico_n > a.trafico_n ? b : a);
-    tendEstado.textContent = `${it.length} búsquedas en aumento. La de más tráfico: ${it.length > 1 ? max.titulo : it[0].titulo}` +
-      `${max.trafico_n ? `, ${trafico(max).toLowerCase()}` : ""}. ` + (j.respaldo
-        ? `Google no respondió recién: son las búsquedas que se leyeron a las ${hora.format(new Date(j.leido))}.`
-        : `Actualizado a las ${hora.format(new Date(j.leido || Date.now()))}.`);
+    tendEstado.textContent = L.estado(it.length, it.length > 1 ? max.titulo : it[0].titulo, trafico(max)) +
+      (j.respaldo ? L.respaldo(hora.format(new Date(j.leido))) : L.actualizado(hora.format(new Date(j.leido || Date.now()))));
     tendLinea.innerHTML = it.map(i => {
       const f = new Date(i.fecha), otroDia = dia.format(f) !== hoy();
       return `<li class="tend-item${i === max ? " fuerte" : ""}"><time class="tend-hora" datetime="${esc(i.fecha)}">${hora.format(f)}${otroDia ? `<br>${esc(dia.format(f))}` : ""}</time>` +
-        `<div class="tend-cuerpo"><p class="tend-q">${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
-        (i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">` +
+        `<div class="tend-cuerpo"><p class="tend-q"${lengua}>${esc(i.titulo)}</p>` + (i.trafico_n ? `<p class="tend-trafico">${trafico(i)}</p>` : "") +
+        (i.noticias?.length ? `<ul class="tend-noticias">${i.noticias.slice(0, 2).map(n => `<li><a href="${esc(n.url)}"${lengua} target="_blank" rel="noopener noreferrer">` +
           `${esc(n.titulo)}</a> <span>${esc(n.fuente)}</span></li>`).join("")}</ul>` : "") + `</div></li>`;
     }).join("");
   };
   const pedir = () => fetch("/api/tendencias").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(pintar)
-    .catch(() => { if (!tendLinea.children.length) tendEstado.textContent = "No se pudieron cargar las búsquedas de Google. Probá de nuevo en unos minutos."; });
-  if (local) tendEstado.textContent = "Las búsquedas en tiempo real se ven en el sitio publicado, datina.com.ar: en esta computadora no hay conexión con Google Trends.";
+    .catch(() => { if (!tendLinea.children.length) tendEstado.textContent = L.error; });
+  if (local) tendEstado.textContent = L.local;
   else {
     pedir();
     setInterval(() => { if (document.visibilityState === "visible") pedir(); }, 600000);
@@ -5818,7 +6046,7 @@ document.querySelectorAll("a.idioma-btn").forEach(a => {
   ["pointerdown", "focus", "click"].forEach(ev => a.addEventListener(ev, poner));
 });
 /* Enlaces a fichas que viven en otra página (perfil provincial, preguntas, cruces): llevan a esa página */
-document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (u) a.href = u; });
+document.querySelectorAll('a[href^="#"]').forEach(a => { const u = destinoDe(a.getAttribute("href")); if (!u) return; a.href = u; if (RAIZ && u.startsWith(RAIZ)) a.hreflang = "es"; });
 document.addEventListener("click", ev => {
   const a = ev.target.closest?.('a[href^="#"]');
   const u = a && destinoDe(a.getAttribute("href"));
@@ -5949,7 +6177,7 @@ const SERIE_CIFRA = {
   "f-empleo": () => provM("Asalariados privados registrados cada 100 habitantes", T.empleo_provincias, "cada_100", R.empleo.cada_100_pais, n1),
   "f-exportaciones": () => provM("Dólares exportados por habitante", T.exportaciones_provincias, "usd_por_habitante", nv.ex_pc_pais, n0),
   "f-fiscal": () => provM("Recursos propios, en % de los ingresos de cada provincia", T.fiscal_provincias, "autonomia", null, pct),
-  "f-empresas": () => provM("Empresas privadas con empleados cada 1.000 habitantes", T.empresas_provincias, "cada_1000_hab", EM.pais_1000, n1),
+  "f-empresas": () => provM("Empleadores con personal cada 1.000 habitantes", T.empleadores_provincias, "cada_1000_hab", EMR.pais_1000, n1),
   "x-emp-top": () => SERIE_CIFRA["f-empresas"](),
   "f-dinamica-empresas": () => serieM("Cambio neto de empresas por año: tasa de entrada menos tasa de salida", T.empresas_serie_pais.map(r => [r.anio, r.tasa_neta]), sg),
   "x-emp-saldo": () => SERIE_CIFRA["f-dinamica-empresas"](),
@@ -6015,7 +6243,8 @@ const SERIE_CIFRA = {
   "f-pesca": () => serieM("Pescados y mariscos desembarcados por año, en toneladas", T.desembarques_especies.map(r => [r.anio, r.Total]), n0),
   "f-carne": () => serieM("Carne vacuna por habitante, en kilos por año", T.carne_vacuna.map(r => [r.anio, r.kg_por_habitante]), n1),
   "f-vino": () => serieM("Vino vendido en el país, en millones de litros por año", T.vino_mercado_interno.map(r => [r.anio, r.millones_litros]), n0),
-  "f-yerba": () => serieM("Yerba mate que despacharon los molinos, en millones de kilos por año", T.yerba_molino.map(r => [r.anio, r.millones_kg]), n1),
+  "f-yerba": () => serieM("Yerba mate por persona, en kilos por año", T.cafe_yerba.map(r => [r.anio, r.yerba_kg_por_habitante]), n1),
+  "f-yerba-exportacion": () => serieM("Yerba mate exportada, en millones de kilos por año", T.yerba_exportacion.map(r => [r.anio, r.millones_kg]), n1),
   "f-clima": () => serieM("Desvío de la temperatura media anual respecto del promedio de 1991 a 2020, en °C", T.clima_desvio.map(r => [r.anio, r.desvio_temperatura]), grados, 10, cu.cl_max_anio),
 };
 // en inglés, el título de cada minigráfico por id: uno que se muestra sin inglés frena
@@ -6203,6 +6432,7 @@ if (PAGINA !== "inicio") {
     IDX.push({t: "Laboratorio", g: "Historias", u: "laboratorio", x: "piezas visuales gráficos", sec: 1});
     IDX.push({t: "¿Qué gobierno designó a cada juez de la Corte Suprema?", g: "Historias", u: "corte-suprema",
       x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial laboratorio", sec: 1});
+    IDX.push({t: tr("¿Qué cambió en la Constitución desde 1853?"), g: "Temas", sm: nombreSec("politica"), u: "politica#g-constitucion", x: tr("constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis")});
     SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Laboratorio", u: "laboratorio#" + id, x: "laboratorio pieza visual"}));
     IDX.push({t: "Consultor de pobreza", g: "Temas", u: "pobreza/", x: "pobreza indigencia aglomerado partido comuna consultas sql parquet descargar", sec: 1});
     IDX.push({t: "Explorador de relaciones", g: "Datina", u: "relaciones", x: "de dónde sale cada número origen fuentes organismos archivos", sec: 1});
@@ -6271,9 +6501,11 @@ if (PAGINA !== "inicio") {
     "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-riesgo-pais": ["riesgo pais", "embi", "bonos"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],
-    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
-    "f-empresas": ["empresas"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
+    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba", "mate", "cafe", "cafe o yerba"], "f-origen-cafe-yerba": ["de donde viene el cafe", "de donde viene la yerba"], "f-yerba-exportacion": ["exportacion de yerba"], "f-yerba-paises": ["yerba uruguay", "mate uruguay"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
+    "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
     "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
+    "f-grandes-empresas": ["grandes empresas", "principales empresas", "empresas más grandes", "fábricas", "plantas", "industrias", "Arcor", "Techint", "YPF"],
+    "f-empresas-lideres": ["empresas líderes", "quién lidera", "petroleras", "estaciones de servicio", "sucursales bancarias", "bancos", "marcas de autos", "marca de auto más vendida", "Toyota", "Banco Nación"],
     "f-sociedades": ["sociedades", "empresas nuevas", "crear empresas", "nuevas sociedades", "emprendimientos"],
     "f-medicos": ["medicos", "medicos por habitante", "cantidad de medicos", "medico"],
     "f-hospitales": ["hospitales", "hospital", "hospitales publicos", "terapia intensiva", "hospitales por habitante"],
@@ -6348,7 +6580,7 @@ if (PAGINA !== "inicio") {
     hall = hall.sort((a, b) => b.p - a.p).slice(0, 8).map(r => r.d);
     // con las consultas con IA prendidas (SITIO.ia, docs/ia/CONSULTAS.md): lo escrito puede ir a esa página, donde queda escrito sin
     // enviarse. Con resultados, solo si parece una pregunta (tres palabras o más)
-    const aIA = g => ({t: IDIOMA === "en" ? `Ask the data: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
+    const aIA = g => ({t: IDIOMA === "en" ? `Ask the data, in Spanish: “${texto}”` : `Preguntarles a los datos: «${texto}»`, g, u: "consulta-ia?q=" + encodeURIComponent(texto.slice(0, 400))});
     if (SITIO.ia && hall.length && pal.length >= 3) hall.push(aIA(tr("Consultas con IA")));
     const rr = respuesta(texto, hall);
     if (rr) hall.unshift(rr);
@@ -6611,6 +6843,8 @@ if (location.hash.includes("?")) {
 }
 
 parte("inicio");  // el mapa de la portada: scripts/partes/inicio.js
+parte("efemerides");  // el zócalo de efemérides de la portada: scripts/partes/efemerides.js
+parte("constitucion");  // el libro de la Constitución, en Instituciones políticas: scripts/partes/constitucion.js
 // la historia de la provincia elegida en Tu provincia (11 de octubre de 2026): los 24 bloques los escribe el constructor, ocultos
 const mostrarHistoria = () => document.querySelectorAll("#prov-historia .ph, .prov-linea").forEach(a => { a.hidden = a.dataset.c !== prov; });
 if (document.getElementById("prov-historia")) { mostrarHistoria(); alCambiarProv.push(mostrarHistoria); }

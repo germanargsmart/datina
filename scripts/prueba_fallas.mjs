@@ -1,6 +1,6 @@
 // Prueba de fallas a propósito (plan de estabilización, P2-17, P2-18 y P2-19, 24 de octubre de 2026). Abre páginas del sitio armado en
 // Chrome sin ventana, corta archivos a propósito o sirve datina.js (o una de sus partes, sitio/partes/) con un error a propósito, y controla que:
-// - sin D3, el Explorador de relaciones muestre su aviso;
+// - sin D3, el Explorador de relaciones muestre su aviso (en inglés, también sin sus datos y sin sus textos);
 // - un gráfico que falla deje su aviso, los demás se dibujen y el error quede en la consola (así la prueba de páginas no deja publicar);
 // - un artículo que falla no corte la portada ni los otros artículos, y su página lo diga;
 // - "Ver tabla" vuelva a pedir la tabla después de una falla, y la comparación con la OCDE y el mapa de departamentos avisen si su archivo
@@ -35,7 +35,7 @@ await p.tamano(1440, 900);
 // qué hacer con cada pedido: fallar (los que contienen un texto de FALLAR) o cambiar datina.js (CAMBIOS: [texto, reemplazo] o, para una parte
 // de datina.js, desde el 25 de noviembre de 2026, [texto, reemplazo, "partes/articulos.js"] o la de otra página)
 let FALLAR = [], CAMBIOS = [], CORTAR = [];
-await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}]});
+await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}, {urlPattern: "*/portada-b.js*"}]});
 p.on("Fetch.requestPaused", ev => {
   const u = ev.request.url;
   if (FALLAR.some(f => u.includes(f))) return p.send("Fetch.failRequest", {requestId: ev.requestId, errorReason: "Failed"});
@@ -67,6 +67,14 @@ r = JSON.parse(r); caso("Explorador sin D3: aviso a la vista", r.vis && /No se p
 FALLAR = [];
 await p.ir(BASE + "relaciones.html", 1500);
 r = await p.eval(`document.getElementById("rx-error").hidden`); caso("Explorador con D3: sin aviso", r === true);
+// El Explorador en inglés (30 de diciembre de 2026): sin sus datos, sin sus textos y sin D3, el aviso en inglés, y nada en castellano a la vista
+for (const [que, f, dice] of [["sin sus datos", "/en/datos/relaciones.json", /data could not be loaded/], ["sin sus textos en inglés", "/en/partes/relaciones.js", /program that draws the explorer could not be loaded/], ["sin D3", "/lib/d3", /program that draws the explorer could not be loaded/]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/relaciones.html", 1500);
+  r = JSON.parse(await p.eval(`(() => { const e = document.getElementById("rx-error"); return JSON.stringify({vis: !e.hidden, t: e.textContent, todo: document.querySelector("main").innerText}); })()`));
+  caso(`Explorador en inglés ${que}: aviso en inglés`, r.vis && dice.test(r.t) && !/[¿¡]|\b(datos|tabla|según|relaciones|cargar|archivo|organismo)\b/i.test(r.todo), r.t);
+}
+FALLAR = [];
 
 // 2. P2-17: un gráfico que falla (hogares, en energia.html)
 // desde el 25 de noviembre de 2026 (fase 5, los textos y los gráficos de cada sección) el dibujo está en la parte de Energía
@@ -80,14 +88,21 @@ caso("Gráfico que falla: su aviso", /No se pudo dibujar este gráfico/.test(sin
 caso("Gráfico que falla: los demás se dibujan", r.otros === r.total - 1, `${r.otros} de ${r.total - 1}`);
 caso("Gráfico que falla: la consola lo anota (la prueba de páginas lo ve)", p.errores.some(e => /no se pudo dibujar el gráfico hogares/.test(e)), p.errores.length + " errores");
 
+// 2 bis. sin portada-b.js (28 de diciembre de 2026), los cinco temas de la portada se ven abiertos, con sus 15 enlaces y sin pestañas que no andan
+FALLAR = ["/portada-b.js"];
+await p.ir(BASE + "index.html", 1500);
+r = JSON.parse(await p.eval(`JSON.stringify({enlaces: [...document.querySelectorAll(".pb-temas a.pb-item")].filter(a => a.offsetParent).length, riel: !!document.querySelector(".pb-temas__riel").offsetParent})`));
+caso("Portada sin sus pestañas: los cinco temas abiertos", r.enlaces === 15 && !r.riel, JSON.stringify(r));
+FALLAR = [];
+
 // 3. P2-17: un artículo que falla (a-alquiler-pobreza). Desde el 25 de noviembre de 2026 (plan técnico, fase 5) su código está en
 // sitio/partes/articulos.js, que piden solo las páginas de los artículos: la portada ya no hace sus cuentas (sus tarjetas vienen escritas en
 // el HTML desde el armado) y la consola lo anota en la página del artículo, que es donde corre
 await p.ir(BASE + "index.html", 1500);
-const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .art-card")].map(a => a.getAttribute("href")).join(" ")`);
-CAMBIOS = [["try { a.c = partesArt(a)", 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
+const tarjetasAntes = await p.eval(`[...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" ")`);
+CAMBIOS = [['try { conTextos("nota", "cruce", "art:" + a.id); textosDe("art:" + a.id, a); a.titulo = NOTA.titulo(a); a.c = partesArt(a)', 'try { a.c = a.id === "a-alquiler-pobreza" ? null.x : partesArt(a)', "partes/articulos.js"]];
 await p.ir(BASE + "index.html", 1500);
-r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .art-card")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".destacado .c-num")].filter(e => e.textContent.trim()).length})`));
+r = JSON.parse(await p.eval(`JSON.stringify({tarjetas: [...document.querySelectorAll("#art-grid-home .pb-historia")].map(a => a.getAttribute("href")).join(" "), destacados: [...document.querySelectorAll(".pb-dato .pb-dato__cifra")].filter(e => e.textContent.trim()).length})`));
 caso("Artículo que falla: la portada sigue (las mismas tarjetas de artículos y los datos destacados)", r.tarjetas.split(" ").length === tarjetasAntes.split(" ").length && r.destacados === 12, "antes " + tarjetasAntes + " | ahora " + r.tarjetas);
 await p.ir(BASE + "a-alquiler-pobreza.html", 1500);
 caso("Artículo que falla: la consola lo anota", p.errores.some(e => /no se pudo armar el artículo a-alquiler-pobreza/.test(e)) && !p.errores.some(e => /^excepción/.test(e)), p.errores.join(" | ").slice(0, 200));
@@ -96,7 +111,29 @@ caso("Artículo que falla: su página lo dice", /No se pudo armar este artículo
 await p.ir(BASE + "a-pobreza-desocupacion.html", 1500); await p.recorrer();
 r = JSON.parse(await p.eval(`JSON.stringify({bajada: !!document.querySelector("#a-pobreza-desocupacion .nota-frase mark"), svg: !!document.querySelector("#a-pobreza-desocupacion .grafico svg")})`));
 caso("Artículo que falla: otro artículo se arma entero", r.bajada && r.svg, JSON.stringify(r));
+// lo mismo en inglés (30 de diciembre de 2026): el aviso en inglés, y nunca un artículo mitad en castellano si no llega el archivo de sus textos
+const AVISO_ART = "This article could not be loaded. Try reloading the page.";
+const articuloEn = async id => { await p.ir(BASE + "en/" + id, 1500); return sinNbsp(await p.eval(`document.getElementById("${id}").textContent`)).trim(); };
+r = await articuloEn("a-alquiler-pobreza");
+caso("Artículo en inglés que falla: su página lo dice en inglés", r === AVISO_ART && p.errores.some(e => /no se pudo armar el artículo a-alquiler-pobreza/.test(e)), r.slice(0, 80));
 CAMBIOS = [];
+for (const [que, f] of [["los suyos", "/en/partes/a-alquiler-pobreza.js"], ["los comunes de los cruces", "/en/partes/cruce.js"], ["los nombres de los datos", "/en/partes/indicadores.js"], ["los comunes de los artículos", "/en/partes/articulo.js"]]) {
+  FALLAR = [f];
+  r = await articuloEn("a-alquiler-pobreza");
+  caso(`Artículo en inglés sin sus textos (${que}): aviso en inglés`, r === AVISO_ART, r.slice(0, 80));
+}
+// la tabla de una serie que no llega: el gráfico lo dice en inglés y el resto del artículo queda
+FALLAR = ["/datos/cruces_series.csv"];
+await p.ir(BASE + "en/a-exportaciones-empleo", 1500); await p.recorrer(); await espera(800);
+r = JSON.parse(await p.eval(`JSON.stringify({series: [...document.querySelectorAll('.grafico[data-g*="-s"]')].map(g => g.textContent), otros: [...document.querySelectorAll('.grafico[data-g^="art-"]:not([data-g*="-s"])')].every(g => g.querySelector("svg")), frase: document.querySelector(".nota-frase").textContent.length})`));
+caso("Artículo en inglés sin la tabla de sus series: aviso en inglés y el resto queda", r.series.length > 0 && r.series.every(t => sinNbsp(t).includes("The data could not be loaded. Try reloading the page.")) && r.otros && r.frase > 80, JSON.stringify(r).slice(0, 200));
+// los de series (segunda tanda): los suyos y lo que comparten. Sus gráficos no bajan una tabla aparte: salen de datos/fichas.js
+for (const [que, f] of [["los suyos", "/en/partes/a-canasta-regiones.js"], ["los comunes de los de series", "/en/partes/serie.js"]]) {
+  FALLAR = [f];
+  r = await articuloEn("a-canasta-regiones");
+  caso(`Artículo de series en inglés sin sus textos (${que}): aviso en inglés`, r === AVISO_ART, r.slice(0, 80));
+}
+FALLAR = [];
 
 // 4. P2-18: "Ver tabla" vuelve a intentar después de una falla
 // En una página con capítulos se ve uno por vez (28 de octubre de 2026): se busca también en los otros, tocando cada uno. Las fichas del
@@ -195,6 +232,26 @@ await p.ir(BASE + "mesas.html", 1800);
 r = await p.eval(MS); caso("Mapa sin D3: las tablas quedan", /Milei - Villarruel/.test(r), r.slice(0, 80));
 caso("Mapa sin D3: no se ve", await p.eval(`document.getElementById("ms-mapa").hidden`));
 FALLAR = [];
+// Elecciones por mesa en inglés (30 de diciembre de 2026): cada aviso, en inglés, lo demás queda, y sin sus textos en inglés, el aviso y nada a medio armar en castellano
+const castellano = t => /[¿¡]|(?<!\p{L})(datos|tabla|según|mapa|elección|resultados|provincia|bajar|cargar|votos|jurisdicción)(?!\p{L})/iu.test(t), VISTO = `document.getElementById("ms").innerText`;
+for (const [que, f, dir, dice] of [["sin su índice", "mesas/indice.json", "", /The list of elections could not be loaded/], ["sin la tabla de la elección", "2023-segunda-presidente/pais.csv", "", /The table for this election could not be downloaded/],
+  ["sin la historia", "circuitos/06.csv", "?p=06&s=61", /^(?=[^]*This section's history could not be downloaded)[^]*La Matanza/], ["sin los polígonos del mapa", "mesas/geo/", "", /^(?=[^]*The map could not be drawn)[^]*Milei - Villarruel/],
+  ["sin el padrón del exterior", "mesas/exterior/", "", /^(?=[^]*The voter roll for Argentines abroad could not be downloaded)[^]*Milei - Villarruel/]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/mesas.html" + dir, 1800); await p.recorrer();
+  r = sinNbsp(await p.eval(VISTO)); caso(`Mesas en inglés ${que}: aviso en inglés`, dice.test(r) && !castellano(r), r.slice(0, 300));
+}
+CORTAR = ["2023-general-presidente/14.csv"]; FALLAR = [];
+await p.ir(BASE + "en/mesas.html?e=2023-general-presidente&p=14", 1500);
+r = sinNbsp(await p.eval(MS)); caso("Mesas en inglés con una tabla cortada: aviso, no números de menos", /could not be downloaded/.test(r) && !castellano(r), r.slice(0, 200));
+CORTAR = [];
+await p.eval(`document.getElementById("ms-reintentar").click()`); await espera(1200);
+r = await p.eval(`document.getElementById("ms-titulo")?.textContent`); caso("Mesas en inglés: al volver a intentar, la provincia", r === "Córdoba", r);
+FALLAR = ["/en/partes/mesas.js"];
+await p.ir(BASE + "en/mesas.html", 1500);
+r = JSON.parse(await p.eval(`JSON.stringify({aviso: document.getElementById("ms-falla").hidden ? "" : document.getElementById("ms-falla").innerText, resto: ${VISTO}})`));
+caso("Mesas en inglés sin sus textos en inglés: aviso en inglés", /^The tool could not be loaded/.test(r.aviso) && !castellano(r.resto), JSON.stringify(r).slice(0, 300));
+FALLAR = [];
 // Rutas comerciales (23 de noviembre de 2026, rediseño del 24 de noviembre): sin sus datos lo dice, y sin el mapa del mundo o sin MapLibre quedan las
 // tarjetas y la frase, con el aviso de que el mapa no se puede dibujar
 const RT = `JSON.stringify({dest: document.querySelectorAll("#rt-destinos button").length, falla: !document.getElementById("rt-falla").hidden,
@@ -218,6 +275,22 @@ r = JSON.parse(await p.eval(COS)); caso("Rutas sin la cosecha: la tarjeta lo dic
 FALLAR = ["departamentos.topo.json"];
 await p.ir(BASE + "rutas.html", 1500);
 r = JSON.parse(await p.eval(COS)); caso("Rutas sin el mapa de departamentos: la lista de la cosecha queda", r.deps === 10 && !r.ver && /se cosecharon/.test(r.frase), JSON.stringify(r));
+FALLAR = [];
+// Rutas comerciales en inglés (29 de diciembre de 2026): lo mismo, en inglés, y sin sus textos en inglés, el aviso y nada a medio armar en castellano
+const RT_EN = `document.getElementById("rt-falla").textContent + " | " + document.getElementById("rt").innerText`;
+const enIngles = t => t.startsWith("The data could not be loaded.") && !/[¿¡]|(?<!\p{L})(datos|tabla|según|mapa|rutas|destino|cosecha|exportaciones)(?!\p{L})/iu.test(t);
+for (const [que, f, ok] of [["sin sus datos: aviso en inglés", "datos/rutas.json", r => r.falla && !r.dest && !r.ocupado],
+  ["sin sus textos en inglés: aviso en inglés", "/en/partes/rutas.js", r => r.falla && !r.dest && !r.ocupado],
+  ["sin el mapa del mundo: las tarjetas quedan y avisa que no hay mapa", "countries-50m", r => r.dest === 10 && r.sinMapa && !r.falla],
+  ["sin MapLibre: las tarjetas quedan y avisa que no hay mapa", "lib/maplibre-gl", r => r.dest === 10 && r.sinMapa && !r.falla]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/rutas.html", 1500);
+  r = JSON.parse(await p.eval(RT)); const t = await p.eval(RT_EN);
+  caso(`Rutas en inglés ${que}`, ok(r) && enIngles(t), JSON.stringify(r) + " " + t.slice(0, 300));
+}
+FALLAR = ["rutas_cosecha.json"];
+await p.ir(BASE + "en/rutas.html", 1500);
+r = JSON.parse(await p.eval(COS.replace("Cereales", "Cereals"))); caso("Rutas en inglés sin la cosecha: la tarjeta lo dice y lo demás queda", /^The harvest by department could not be loaded/.test(r.frase) && !r.deps && r.dest > 0, JSON.stringify(r));
 FALLAR = [];
 // Migración interna (25 de noviembre de 2026): sin sus datos lo dice, y sin los mapas o sin D3 quedan las cifras, las listas y las tablas
 const MU = `JSON.stringify({lado: document.querySelectorAll("#mu-lado-lista button").length, filas: document.querySelectorAll("#mu-tabla tbody tr").length,
@@ -265,12 +338,76 @@ for (const [que, f, ok] of [["sin sus datos: aviso", "datos/mapa_creencias.json"
 }
 FALLAR = [];
 
+// Las dos en inglés (29 de diciembre de 2026): sin sus datos, sin lo común o sin sus textos en inglés, el mismo aviso, en inglés, y nada a medio armar en
+// castellano. Sin el mapa y sin D3, lo mismo que en castellano
+for (const [pid, r0, V, d] of [["salud-democratica", "sd", SD, "salud_democratica"], ["mapa-de-creencias", "mc", MC, "mapa_creencias"]]) {
+  const aviso = r => r.falla && !r.kpis && r.ocupado === "false";
+  for (const [que, f, ok] of [["sin sus datos: aviso en inglés", `datos/${d}.json`, aviso], ["sin encuestas.js: aviso en inglés", "/encuestas.js", aviso],
+    ["sin sus textos en inglés: aviso en inglés", `/en/partes/${pid}.js`, aviso], ["sin el mapa: las zonas quedan en la lista", "departamentos.topo.json", r => r.kpis === 4 && r.zonas === 4 && !r.mapa && !r.falla],
+    ["sin D3: las tarjetas y la tabla quedan", "lib/d3", r => r.kpis === 4 && r.filas > 20 && !r.falla]]) {
+    FALLAR = [f];
+    await p.ir(BASE + `en/${pid}.html`, 1500);
+    r = JSON.parse(await p.eval(V));
+    const t = await p.eval(`document.getElementById("${r0}-falla").textContent + " | " + document.getElementById("${r0}").innerText`);
+    caso(`${pid} en inglés ${que}`, ok(r) && t.startsWith("The data could not be loaded.") && !/[¿¡]|\b(datos|encuesta|tabla|período|según)\b/i.test(t), JSON.stringify(r) + " " + t.slice(0, 300));
+  }
+}
+FALLAR = [];
+
+// Migración interna en inglés (29 de diciembre de 2026): el mismo aviso, en inglés, y lo que queda sin el mapa, también en inglés
+for (const [que, f, ok] of [["sin sus datos: aviso en inglés", "datos/mudanzas.json", null], ["sin sus textos en inglés: aviso en inglés", "/en/partes/migracion-interna.js", null],
+  ["sin el mapa de los departamentos: las listas y las tablas quedan", "departamentos.topo.json", r => r.lado === 24 && r.filas === 24 && r.sinMapa && !r.falla],
+  ["sin D3: las listas y las tablas quedan", "lib/d3", r => r.lado === 24 && r.filas === 24 && r.sinMapa && !r.falla]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/migracion-interna.html", 1500);
+  r = JSON.parse(await p.eval(MU));
+  const t = await p.eval(`document.getElementById("mu-falla").textContent + " | " + document.getElementById("mu").innerText`);
+  caso(`Migración interna en inglés ${que}`, (ok || (r => r.falla && !r.lado && r.ocupado === "false"))(r) && t.startsWith("The data could not be loaded.") && !/[¿¡]|\b(datos|tabla|provincias|según|mudanzas)\b/i.test(t), JSON.stringify(r) + " " + t.slice(0, 300));
+}
+FALLAR = [];
+
 // Historia de los gobiernos (23 de diciembre de 2026): sin sus datos lo dice y quedan las fuentes y las descargas
 FALLAR = ["datos/gobiernos.json"];
 await p.ir(BASE + "gobiernos.html", 1500);
-r = JSON.parse(await p.eval(`JSON.stringify({falla: !document.getElementById("gb-falla").hidden, filas: document.querySelectorAll("#gb-vista [data-gob]").length, ocupado: document.getElementById("gb").getAttribute("aria-busy"),
-  bajar: document.querySelectorAll('#gb a[download]').length, flechas: document.querySelector("#gb .gb-epoca-m").getClientRects().length})`));
+const GB = `JSON.stringify({falla: !document.getElementById("gb-falla").hidden, filas: document.querySelectorAll("#gb-vista [data-gob]").length, ocupado: document.getElementById("gb").getAttribute("aria-busy"),
+  bajar: document.querySelectorAll('#gb a[download]').length, flechas: document.querySelector("#gb .gb-epoca-m").getClientRects().length})`;
+r = JSON.parse(await p.eval(GB));
 caso("Historia de los gobiernos sin sus datos: aviso, fuentes y descargas", r.falla && !r.filas && r.ocupado === "false" && r.bajar === 3 && !r.flechas, JSON.stringify(r));
+FALLAR = [];
+
+// Los gobiernos en inglés (29 de diciembre de 2026): el mismo aviso, en inglés, sin los datos y sin los textos de la herramienta
+for (const [que, f] of [["sin sus datos", "datos/gobiernos.json"], ["sin sus textos en inglés", "/en/partes/gobiernos.js"]]) {
+  FALLAR = [f];
+  await p.ir(BASE + "en/gobiernos.html", 1500);
+  r = JSON.parse(await p.eval(GB));
+  const t = await p.eval(`document.getElementById("gb-falla").textContent + " | " + document.getElementById("gb").innerText`);
+  caso(`Los gobiernos en inglés ${que}: aviso en inglés, fuentes y descargas`, r.falla && !r.filas && r.ocupado === "false" && r.bajar === 3 && !r.flechas && t.startsWith("The governments could not be loaded.")
+    && !/[¿¡]|\b(gobiernos|datos|tabla|según|ministerios)\b/i.test(t), JSON.stringify(r) + " " + t.slice(0, 300));
+}
+FALLAR = [];
+
+// El zócalo de efemérides y el libro de la Constitución (31 de diciembre de 2026), en castellano y en inglés: sin sus datos el zócalo no se ve y la portada
+// sigue. Sin un texto, el libro lo dice y sigue con los originales. Sin su código, se lee la lista de las versiones, que está en el HTML
+for (const en of ["", "en/"]) {
+  FALLAR = ["datos/efemerides/"];
+  await p.ir(BASE + en, 1500);
+  r = JSON.parse(await p.eval(`JSON.stringify({z: document.getElementById("efemerides").offsetHeight, dd: document.querySelectorAll("#destacados article, #destacados li").length, t: document.querySelector("h1").textContent})`));
+  caso(`${en || "La portada "}sin las efemérides: no se ven`, r.z === 0 && !!r.t, JSON.stringify(r));
+  const CO = `JSON.stringify({libro: !!document.querySelector("#constitucion .cons-libro")?.offsetHeight, lista: document.querySelector("#constitucion .cons-lista").offsetHeight > 0, versiones: document.querySelectorAll("#constitucion .cons-ver h3").length,
+    aviso: document.querySelector("#constitucion .cons-aviso:not([hidden])")?.textContent || "", tit: document.querySelector("#constitucion .cons-tit").textContent})`;
+  FALLAR = ["datos/constitucion/"];
+  await p.ir(BASE + "contacto.html", 200); await p.ir(BASE + en + "politica.html#g-constitucion", 1500);
+  const antes = JSON.parse(await p.eval(CO)).tit;
+  await p.eval(`document.querySelector('#constitucion .cons-an [data-y="1994"]').click()`); await espera(900);
+  await p.eval(`document.querySelector('#constitucion .cons-na [data-n="sig"]').click()`); await espera(900);
+  await p.eval(`document.querySelector('#constitucion .fija [data-l="1994"]').click()`); await espera(700);
+  r = JSON.parse(await p.eval(CO));
+  caso(`${en}La Constitución sin el texto completo: aviso y el libro sigue`, r.libro && r.tit === antes && (en ? /could not be loaded/ : /No se pudo cargar el texto/).test(r.aviso), JSON.stringify(r));
+  FALLAR = ["partes/constitucion.js"];
+  await p.ir(BASE + "contacto.html", 200); await p.ir(BASE + en + "politica.html#g-constitucion", 1500);
+  r = JSON.parse(await p.eval(CO));
+  caso(`${en}La Constitución sin su código: la lista de las siete versiones`, !r.libro && r.lista && r.versiones === 7, JSON.stringify(r));
+}
 FALLAR = [];
 
 // 8. Escuelas y hospitales de cada provincia (9 de noviembre de 2026): sin la tabla de la provincia o con la tabla cortada a la mitad, la sección

@@ -182,7 +182,7 @@ def revisar(url_sitio=None):
                 problemas.append(f"llms.txt: enlaza {u}, fuera de la dirección definitiva")
                 continue
             r = u.removeprefix(url_sitio + "/")
-            if not ((SITIO / r).is_file() or (SITIO / f"{r}.html").exists() or (r == "" and (SITIO / "index.html").exists())):
+            if not ((SITIO / r).is_file() or (SITIO / f"{r}.html").exists() or (r in ("", "en/") and (SITIO / r / "index.html").exists())):
                 problemas.append(f"llms.txt: enlaza {u}, que no existe")
         if (SITIO / "sitemap.xml").exists():
             for u in re.findall(r"<loc>(.*?)</loc>", (SITIO / "sitemap.xml").read_text(encoding="utf-8")):
@@ -229,7 +229,8 @@ def revisar_ingles(textos_es):
     """Las páginas en inglés (sitio/en/, docs/roadmap/INGLES.md, desde el 28 de noviembre de 2026), aparte de las castellanas: su idioma, su
     título y su descripción propios, y los enlaces internos resueltos desde su carpeta. Con "ingles" apagado en datos/manual/sitio.json:
     noindex, sin etiquetas para compartir ni canonical ni JSON-LD, y nada del sitio que las nombre (el sitemap, llms.txt ni un enlace de una
-    página castellana)."""
+    página castellana). Prendido (28 de diciembre de 2026): se indexan, con su canonical, sus etiquetas para compartir en inglés, su imagen, los
+    hreflang iguales en las dos versiones, el sitemap y llms.txt, y el botón en las páginas castellanas que tienen gemela y en ninguna otra."""
     problemas = []
     carpeta = SITIO / "en"
     if not carpeta.exists():
@@ -253,7 +254,8 @@ def revisar_ingles(textos_es):
             if re.search(r'property="og:|name="twitter:|rel="canonical"|application/ld\+json', h):
                 problemas.append(f"{nombre}: con etiquetas para compartir, canonical o JSON-LD con el inglés sin publicar")
         # el botón del idioma: uno, junto a la lupa, a su gemela castellana
-        gemela = "../" + ("" if p.name == "index.html" else p.stem)
+        # (el de la 404, a la portada castellana: la página que se buscaba no existe en ningún idioma)
+        gemela = "../" + ("" if p.name in ("index.html", "404.html") else p.stem)
         if re.findall(r'<a class="idioma-btn" href="([^"]*)"', h) != [gemela]:
             problemas.append(f"{nombre}: sin el botón del idioma a {gemela}, o con más de uno")
         ids = set(re.findall(r'\bid="([^"]+)"', h))
@@ -273,7 +275,9 @@ def revisar_ingles(textos_es):
                 destino = destino.with_name(destino.name + ".html")
             if not destino.exists():
                 problemas.append(f"{nombre}: {attr} a {u}, que no existe (desde sitio/en/)")
-    if not publicado:
+    if publicado:
+        problemas += _ingles_publicado(textos_es)
+    else:
         for f in ("sitemap.xml", "llms.txt"):
             if (SITIO / f).exists() and re.search(r"/en/", (SITIO / f).read_text(encoding="utf-8")):
                 problemas.append(f"{f}: nombra páginas en inglés con el inglés sin publicar")
@@ -282,6 +286,67 @@ def revisar_ingles(textos_es):
                 problemas.append(f"{nombre}: tiene el botón del idioma con el inglés sin publicar")
             if re.search(r'\bhref="(?:\./|/)?en/', h):
                 problemas.append(f"{nombre}: enlaza una página en inglés con el inglés sin publicar")
+    return problemas
+
+
+def _ingles_publicado(textos_es):
+    problemas = []
+    url = json.loads((RAIZ / "datos" / "manual" / "sitio.json").read_text(encoding="utf-8")).get("url", "").rstrip("/")
+    alternas = lambda h: dict(re.findall(r'<link rel="alternate" hreflang="(\w+)" href="([^"]*)">', h))
+    meta = lambda h, q: (re.search(rf'<meta {q} content="([^"]*)"', h) or [None, ""])[1]
+    mapa = (SITIO / "sitemap.xml").read_text(encoding="utf-8") if (SITIO / "sitemap.xml").exists() else ""
+    guia = (SITIO / "llms.txt").read_text(encoding="utf-8") if (SITIO / "llms.txt").exists() else ""
+    gemelas, titulos = set(), Counter()
+    for p in sorted((SITIO / "en").glob("*.html")):
+        nombre, h = f"en/{p.name}", p.read_text(encoding="utf-8")
+        if p.name == "404.html":
+            # la de las direcciones que no existen debajo de /en/ (29 de diciembre de 2026), como la castellana: no se indexa, no se comparte y no la
+            # nombran el sitemap ni llms.txt. Se ve en cualquier dirección, así que sus enlaces parten de /en/
+            if not re.search(r'<head>\s*<base href="/en/">', h) or 'name="robots" content="noindex' not in h:
+                problemas.append(f'{nombre}: sin <base href="/en/"> al comienzo o sin noindex')
+            if re.search(r'property="og:|name="twitter:|rel="canonical"|rel="alternate" hreflang|application/ld\+json', h):
+                problemas.append(f"{nombre}: con etiquetas para compartir, canonical, hreflang o JSON-LD")
+            if "/en/404" in mapa or "/en/404" in guia:
+                problemas.append(f"{nombre}: la nombran el sitemap o llms.txt")
+            continue
+        gemelas.add(p.name)
+        pid = "inicio" if p.name == "index.html" else p.stem
+        resto = "" if pid == "inicio" else pid
+        es, en = f"{url}/{resto}", f"{url}/en/{resto}"
+        titulos[re.search(r"<title>(.*?)</title>", h, re.S)[1]] += 1
+        if 'name="robots"' in h:
+            problemas.append(f"{nombre}: con una etiqueta robots con el inglés publicado")
+        if re.findall(r'<link rel="canonical" href="([^"]*)">', h) != [en] or meta(h, 'property="og:url"') != en:
+            problemas.append(f"{nombre}: su canonical o su og:url no son {en}")
+        for q in ('property="og:title"', 'property="og:description"', 'name="twitter:title"', 'name="twitter:description"'):
+            v = meta(h, q)
+            if h.count(f"<meta {q}") != 1 or not v or v in {meta(x, q) for x in textos_es.values()}:
+                problemas.append(f"{nombre}: {q} falta, se repite o está en castellano")
+        if meta(h, 'property="og:locale"') != "en_US":
+            problemas.append(f"{nombre}: og:locale no es en_US")
+        if meta(h, 'property="og:image"') != f"{url}/og/en-{pid}.png" or meta(h, 'name="twitter:image"') != f"{url}/og/en-{pid}.png":
+            problemas.append(f"{nombre}: no lleva su imagen al compartir (og/en-{pid}.png)")
+        img = SITIO / "og" / f"en-{pid}.png"
+        if not img.exists() or (int.from_bytes(img.read_bytes()[16:20], "big"), int.from_bytes(img.read_bytes()[20:24], "big")) != (1200, 630):
+            problemas.append(f"{nombre}: la imagen {img.name} no existe o no mide 1200 x 630")
+        castellana = textos_es.get(p.name, "")
+        if alternas(h) != {"es": es, "en": en} or alternas(castellana) != {"es": es, "en": en}:
+            problemas.append(f"{nombre}: los hreflang no son los mismos en las dos versiones")
+        if f"<loc>{en}</loc>" not in mapa:
+            problemas.append(f"sitemap.xml: falta {en}")
+        if f"]({en})" not in guia:
+            problemas.append(f"llms.txt: falta {en}")
+        for a in re.findall(r"<a\b[^>]*>", h):
+            u = re.search(r'href="\.\./([\w-]+)(?=["#?])', a)
+            if u and (SITIO / f"{u[1]}.html").exists() and 'hreflang="es"' not in a:
+                problemas.append(f"{nombre}: el enlace a {u[1]}, que sigue en castellano, no lo dice")
+    for t, n in titulos.items():
+        if n > 1:
+            problemas.append(f"en/: el título «{t}» se repite en {n} páginas")
+    for nombre, h in textos_es.items():
+        esperado = [f"en/{'' if nombre == 'index.html' else nombre.removesuffix('.html')}"] if nombre in gemelas else []
+        if re.findall(r'<a class="idioma-btn" href="([^"]*)"', h) != esperado:
+            problemas.append(f"{nombre}: el botón del idioma no es el que corresponde ({esperado or 'ninguno'}) con el inglés publicado")
     return problemas
 
 

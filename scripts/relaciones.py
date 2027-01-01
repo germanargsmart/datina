@@ -19,6 +19,9 @@ CATALOGO = RAIZ / "datos" / "manual" / "relaciones.json"
 TIPOS_ARISTA = {"publica": ("fuente", "conjunto"), "alimenta": ("conjunto", "indicador"), "calcula": ("indicador", "indicador")}
 # Las fichas de suicidio no entran (reglas para temas sensibles de CLAUDE.md), ni las herramientas (no son un indicador)
 EXCLUIDAS = {"f-suicidio", "f-suicidio-prov", "f-edad"}
+# La de muertes violentas cuenta también los suicidios y tampoco se muestra en el Explorador (30 de diciembre de 2026, aprobado por el autor). Sus
+# relaciones siguen en el catálogo: de ahí saca el Catálogo de datos los organismos y las fechas de su tabla, que sí ofrece
+SIN_MOSTRAR = EXCLUIDAS | {"f-muertes"}
 huella = lambda t: hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 e = lambda t: html.escape(str(t), quote=True)
 texto = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
@@ -282,13 +285,21 @@ def describir_tabla(filas):
         prov = {c for c in cods if re.fullmatch(r"\d\d", c) and c != "00"}
         cob = ("Las 24 jurisdicciones" if len(prov) >= 24 else f"{len(prov)} jurisdicciones" if prov else "Total del país") + (
             " y el total del país" if prov and "00" in cods else "")
-    per = None
-    col = next((c for c in cols if c.lower() in COLS_PERIODO), None)
-    if col:
-        vals = sorted({f[col] for f in filas if f.get(col)})
-        if vals:
-            per = vals[0] if len(vals) == 1 else f"{vals[0]} a {vals[-1]}"
-    return per, cob
+    ext = extremos(filas)
+    return ext and (ext[0] if ext[0] == ext[1] else f"{ext[0]} a {ext[1]}"), cob
+
+
+def extremos(filas, orden=None):
+    """El primer período de una tabla y el último, como están escritos en ella. En castellano se ordenan como texto: los meses del año dan "1 a 9"."""
+    col = next((c for c in filas[0] if c.lower() in COLS_PERIODO), None) if filas else None
+    vals = sorted({f[col] for f in filas if f.get(col)}, key=orden) if col else []
+    return (vals[0], vals[-1]) if vals else None
+
+
+def extremos_fichas(listas, sitio=RAIZ / "sitio"):
+    """Los de cada ficha, por sus tablas: los de la primera que tiene período, como en publicar(). Para el inglés (scripts/ingles_relaciones.py), que
+    escribe el período a su manera y ordena los meses del año como números."""
+    return {tuple(csvs): next((e for c in csvs if (e := extremos(tabla_csv(sitio / c), lambda v: v.zfill(2)))), None) for csvs in listas}
 
 
 def publicar(cat, plantilla, secciones, ubic):
@@ -296,7 +307,7 @@ def publicar(cat, plantilla, secciones, ubic):
     lineas = LINEAS
     js = JS()
     fichas = fichas_de(plantilla)
-    alcance = list(cat.get("alcance") or fichas)
+    alcance = [i for i in cat.get("alcance") or fichas if i not in SIN_MOSTRAR]
     tit_sec = {s[0]: s[1] for s in secciones}
     largo = {}
     with open(RAIZ / "datos" / "ordenado" / "tabla_larga.csv", encoding="utf-8") as f:

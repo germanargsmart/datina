@@ -17,6 +17,18 @@ EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors"
 // una causa de la lista del capítulo "De qué se muere" de Salud dentro de una frase (dmMin en datina.js): en minúscula salvo las siglas y los
 // nombres propios, y sin el detalle de las causas externas ("external causes")
 EN.dmMin = l => { const e = EN.val(l).replace(/: .+$/, ""); return /^(COPD|COVID|HIV|Chagas|Alzheimer|Parkinson)/.test(e) ? e : e[0].toLowerCase() + e.slice(1); };
+// el mapa de los pozos (mapaPozos y POZOS_TX en datina.js), que está en Petróleo y gas y en el Laboratorio
+const TIPO_POZO = {"Petróleo": "oil", Gas: "gas", Otro: "other"};
+EN.anotar("TXP:pozos", () => EN.textos("pozos", {
+  nombre: (n, cuenca) => `Map of the ${n0(n)} unconventional wells ${cuenca ? "in the Neuquén Basin" : "in Argentina"} over the concession areas`,
+  nomProv: nom,
+  fecha: p => `${mes(+p.inicio.slice(5, 7))} ${p.inicio.slice(0, 4)}`,
+  tipPozo: (p, fecha) => `<b>${p.sigla}</b><br>${p.empresa}<br>${tituloArea(p.area)} area<br>` +
+    `${[p.recurso, (TIPO_POZO[p.tipo] ?? EN.val(p.tipo).toLowerCase()) + " well"].filter(Boolean).join(", ")}<br>Started producing in ${fecha}<br>` +
+    (p.act ? `In ${per(PG.map_mes)}: ${n0(p.pet_bpd)} barrels of oil and ${n1(p.gas_miles_m3d)} thousand m³ of gas a day` : `No production in ${per(PG.map_mes)}`),
+  tipArea: (f, a) => `<b>${tituloArea(f.properties.nombre)}</b>` + (a ? `<br>${a.empresa}<br>In ${PG.areas_anio}: ${kbdF(a.pet_kbd)} thousand barrels of oil ` +
+    `and ${n1(a.gas_mmm3d)} million m³ of gas a day` + (a.pct_pet_nc > 0 ? `<br>Unconventional: ${pct(a.pct_pet_nc)} of the oil` : "") : `<br>No production in ${PG.areas_anio}`),
+}));
 // la cifra destacada (CLAVE en datina.js): [cifra, texto completo, leyenda corta]
 EN.anotar("CLAVE", () => {
   const em = R.empleo, SA = R.salarios, INF = R.informalidad, DSO = R.desocupacion, DS = R.desempleo, nv = R.nuevos, RO = R.rotacion;
@@ -179,16 +191,20 @@ EN.anotar("CLAVE", () => {
     })(),
     // Empresas (etapa 2)
     ...(() => {
-      const EM = R.empresas, SOC = R.sociedades;
+      const EM = R.empresas, EMR = R.empleadores, SOC = R.sociedades, GEM = R.grandes_empresas, LA = R.empresas_lideres.autos;
       return {
-        "f-empresas": [n0(EM.total_pais), `private companies with employees nationwide in ${EM.anio}, each counted only once ` +
-          `(${n1(EM.pais_1000)} per 1,000 residents)`, `nationwide, ${n1(EM.pais_1000)} per 1,000 residents`],
+        "f-empresas": [n0(EMR.total), `employers nationwide in ${per(EMR.mes)} (${n1(EMR.pais_1000)} per 1,000 residents), ` +
+          `counting each company or other entity with staff only once`, `nationwide, ${n1(EMR.pais_1000)} per 1,000 residents`],
         "f-empresas-tamano": [pct(EM.tam_micro), `of private manufacturing, trade and services companies nationwide were microenterprises in ` +
           `${EM.anio}`, `of manufacturing, trade and services companies nationwide were microenterprises in ${EM.anio}`],
         "f-dinamica-empresas": [n0(EM.ap), `companies with employees opened in ${EM.ult}, and ${n0(EM.ci)} closed`, `opened in ${EM.ult}, and ` +
           `${n0(EM.ci)} closed`],
         "f-sociedades": [n1(SOC.pais), `business corporations per 100,000 residents were formed nationwide in ${SOC.anio}`,
           `new business corporations per 100,000 residents, ${SOC.anio}`],
+        "f-grandes-empresas": [n0(GEM.grupos[0][1]), `of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, the group found in the most jurisdictions on the list Datina reviewed in ${per(GEM.revisado)}`,
+          `of the 24 jurisdictions have a production site run by ${GEM.grupos[0][0]}, ${per(GEM.revisado)}`],
+        "f-empresas-lideres": [n0(LA.primeras[0][1]), `of the 24 jurisdictions have ${LA.primeras[0][0]} as the brand with the most new car registrations, ${per(LA.desde)} through ${per(LA.hasta)}`,
+          `of the 24 jurisdictions have ${LA.primeras[0][0]} as the top brand for new cars, ${per(LA.desde)} through ${per(LA.hasta)}`],
       };
     })(),
     // Cuentas públicas (etapa 2)
@@ -255,7 +271,7 @@ EN.anotar("CLAVE", () => {
         "f-reservas-bcra": [`US$${n1(SX.reservas.valor / 1000)} billion`, `in gross reserves held by the Central Bank on ${fR}`, `on ${fR}`],
       };
     })(),
-    // Deportes (12 de diciembre de 2026): la página sigue en castellano, pero sus cifras destacadas salen en Datos destacados en inglés
+    // Deportes (12 de diciembre de 2026): sus cifras destacadas, que leen también la portada y Datos destacados
     "f-olimpicos-medallas": [n0(R.deportes.olim_medallas), `Summer Olympic medals won by Argentina from ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`,
       `Olympic medals, ${R.deportes.olim_ini} through ${R.deportes.olim_ult}`],
     "f-olimpicos-deportes": [n0(R.deportes.olim_dep_1_n), `Olympic medals won by Argentina in ${DEPORTE_EN(R.deportes.olim_dep_1)}, more than in any other sport, from ` +
@@ -517,6 +533,19 @@ EN.anotar("CLAVE", () => {
       "of federal judgeships, without a permanent judge"],
     "f-combustibles": [`${n0(R.combustibles.nafta)} pesos`, `a liter was the median price of regular gasoline at the pump in ${per(R.combustibles.mes)}`,
       `a liter of regular gasoline, national median in ${per(R.combustibles.mes)}`],
+    // Curiosidades (29 de diciembre de 2026)
+    ...(() => { const cu = R.curiosidades; return {
+      "f-nombres": [cu.nena, `and ${cu.varon} were the most popular baby names in ${cu.nom_anio}`, `for girls and ${cu.varon} for boys, nationwide`],
+      "f-carne": [`${n1(cu.carne_v)} kg`, `of beef per resident in ${cu.carne_anio}. In ${cu.carne_ini}, it was ${n1(cu.carne_ini_v)} kg`,
+        `a year in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
+      "f-vino": [n0(cu.vino_v), `million liters of wine were sold in Argentina in ${cu.vino_anio}`,
+        `million liters in ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}`],
+      "f-yerba": [n1(CY.razon), `kilograms of yerba mate, the leaves brewed to make a drink called mate, were consumed for every kilogram of coffee in ${CY.anio}`, `kilograms of yerba mate for every kilogram of coffee, in ${CY.anio}`],
+      "f-origen-cafe-yerba": [`${CY.misiones}%`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`],
+      "f-yerba-exportacion": [n1(CY.exp), `million kilograms of yerba mate were exported in ${CY.anio}`, `million kilograms exported in ${CY.anio}`],
+      "f-yerba-paises": [`${n1(CY.uy_hab)} kg`, `of yerba mate per person per year were consumed in Uruguay, the average for ${CY.p1_ini} through ${CY.anio}. In Argentina, ${n1(CY.ar_hab)} kg`,
+        `per person per year in Uruguay, compared with ${n1(CY.ar_hab)} kg in Argentina`],
+    }; })(),
   };
 });
 // los indicadores por provincia de esta página (INDP en datina.js), por "id|medida": "En cifras" con una provincia elegida
@@ -624,8 +653,8 @@ EN.anotar("EXTRA", () => {
     "x-ocupados-construccion": ["f-empleo-construccion", pct(R.construccion.viv.pct_ocupados_construccion), `of employed people worked in ` +
       `construction in the 2022 census, registered or not`],
     // Empresas (etapa 2)
-    "x-emp-top": ["f-empresas", n1(R.empresas.top_v), `private companies with employees per 1,000 residents in ${nom(R.empresas.top)} in ` +
-      `${R.empresas.anio}, the most of any jurisdiction. ${nom(R.empresas.low)} had ${n1(R.empresas.low_v)}`],
+    "x-emp-top": ["f-empresas", n1(R.empleadores.top_v), `employers per 1,000 residents in ${nom(R.empleadores.top)} in ` +
+      `${per(R.empleadores.mes)}, the most of any jurisdiction. ${nom(R.empleadores.low)} had ${n1(R.empleadores.low_v)}`],
     "x-emp-saldo": ["f-dinamica-empresas", `${R.empresas.positivas} of 24`, `jurisdictions had more companies open than close in ` +
       `${R.empresas.ult}. Nationwide, ${n1(R.empresas.te)} opened and ${n1(R.empresas.ts)} closed for every 100 active companies`],
     "x-emp-negativos": ["f-dinamica-empresas", n0(R.empresas.anios_negativos), `${R.empresas.anios_negativos === 1 ? "year" : "years"} with more ` +
@@ -683,6 +712,9 @@ EN.anotar("EXTRA", () => {
     // Naturaleza (etapa 4): el parque nacional más visitado
     "x-parque-top": ["f-visitas", n0(R.visitas_parque.top_v), `visits went to ${R.visitas_parque.top.replace(/\((.+)\)$/, (m, p) => `(${EN.lista(p.split(" y ").map(nom))})`)}, ` +
       `the most visited national park in ${R.visitas_parque.ult}`],
+    // Curiosidades
+    "x-nombres-prov": ["f-nombres", `${R.curiosidades.varon_prov_n} of 24`, `jurisdictions where ${R.curiosidades.varon_prov} was the most popular boys' name in ` +
+      `${R.curiosidades.nom_anio}`],
   };
 });
 // Datos destacados (etapa 5): la fecha de las cifras cuyo texto no la dice (FECHA_DD en datina.js)
@@ -731,8 +763,8 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-vivienda": "Households that rent, %, 2022 census",
   "x-viviendas-construccion": "Homes under construction per 1,000 homes, 2022 census",
   // Empresas (etapa 2)
-  "f-empresas": "Private companies with employees per 1,000 residents",
-  "x-emp-top": "Private companies with employees per 1,000 residents",
+  "f-empresas": "Employers per 1,000 residents",
+  "x-emp-top": "Employers per 1,000 residents",
   "f-dinamica-empresas": "Net change in companies per year (entry rate minus exit rate)",
   "x-emp-saldo": "Net change in companies per year (entry rate minus exit rate)",
   "x-emp-negativos": "Net change in companies per year (entry rate minus exit rate)",
@@ -816,5 +848,10 @@ EN.anotar("SERIE_CIFRA", () => ({
   "f-visitas": "Visits to national parks per year, millions",
   "f-pesca": "Fish and shellfish landed per year, metric tons",
   "f-clima": "Difference between the mean annual temperature and the 1991–2020 average, °C",
+  // Curiosidades
+  "f-carne": "Beef per resident, kilograms a year",
+  "f-vino": "Wine sold in Argentina, million liters a year",
+  "f-yerba": "Yerba mate per person, kilograms a year",
+  "f-yerba-exportacion": "Yerba mate exports, million kilograms a year",
 }));
 })();

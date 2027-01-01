@@ -24,7 +24,7 @@ Preparado el 11 de noviembre de 2026, antes de cambiar ninguna cifra. El plan (`
 | Trabajo | f-empleo (también Cruces, el perfil y la imagen al compartir) | junio de 2026 | 2025 | Sí | Sí, a 2026 |
 | Trabajo | f-desempleo, cada 1.000 habitantes | mayo de 2026 | 2025 | Sí | Sí, a 2026 |
 | Trabajo | f-exportaciones | 2025 | 2025 | Sí | No |
-| Sector privado | f-empresas | 2024 | 2025 | Sí | Sí, a 2024 |
+| Sector privado | f-empresas | septiembre de 2026 (SRT, desde el 27 de diciembre de 2026) | 2026 | Sí | Sí, mensual |
 | Sector privado | f-sociedades | 2025 | 2025 | Sí | No |
 | Pobreza y hogares | f-pensiones-invalidez | mayo de 2026 | 2025 | Sí | Sí, a 2026 |
 | Pobreza y hogares | f-auh, cada 100 menores | mayo de 2026 | 2025 | Sí | Sí, a 2026 |

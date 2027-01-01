@@ -1,0 +1,4408 @@
+# Los nombres propios de Elecciones por mesa que la página en inglés deja en castellano, revisados uno por uno. Los controla y los escribe
+# scripts/prueba_mesas.py (--anotar-nombres). Los que no son un nombre propio ("Otros partidos") van en scripts/en/herramientas/mesas.js
+
+[Lista]
++ Valores
+1 País Somos San Juan
+1 Proyecto Santafesino
+17 de Octubre
+1País
+1País Frente Renovador Neuquén +A
+25 de Mayo
+A. R. I.
+A.R.I.
+ADN - Acción por una Democracia Nueva
+AL. Polo Social Intransigente
+ARI (Afirmación para una República Igualitaria)
+ARI - Partido Socialista
+Aap
+Aavupf
+Aca
+Acba
+Accion Chubutense
+Accion por la Republica (ACyS)
+Acción Chaqueña
+Acción Chaqueña - UCD
+Acción Chubutense
+Acción Chubutense (P.A.CH.)
+Acción Chubutense (P.A.Ch.)
+Acción Chubutense (PACH)
+Acción Ciudadana
+Acción Correntina
+Acción Cívica - Conservador Popular
+Acción Cívica Provincial
+Acción Federal
+Acción Formoseña - Fuerza Formoseña Integradora
+Acción Institucional
+Acción Nativa
+Acción Popular
+Acción Popular Argentina
+Acción Popular Sanluiseña
+Acción Popular para la Liberación
+Acción Progresista
+Acción Provinciana
+Acción Renovadora
+Acción Solidaria Independiente Bonaerense
+Acción Transformadora
+Acción Vecinal y Provincial
+Acción para el Cambio
+Acción para una República de Iguales
+Acción por la República
+Acción por la República - Movimiento Patagónico Popular
+Acción por la República - PAIS
+Ach19
+Acor
+Acr
+Activar
+Acuerdo Civico y Social (ACyS)
+Acuerdo Civico y Social ARI - Ps. (ACyS)
+Acuerdo Cívico y Social
+Acuerdo Popular
+Acuerdo Republicano Federal
+Adolfo Rodríguez Saá
+Aef
+Afcen
+Afcopa
+Affi
+Afir. P/Rep. Igualitaria (A.R.I.)
+Afirm. P/Rep. Igualit. (A. R. I.)
+Afirm. P/Una Republica Igualitaria (ARI) (ACyS)
+Afirm.P/ Rep.Ig. (A.R.I.)
+Afirmacion para Una Rep Igualitaria
+Afirmacion para una República Igualitaria
+Afirmación Para Una República Igualitaria
+Afirmación p/una República Igualitaria- Rio N
+Afirmación para una República Igualitaria
+Afirmación para una República Igualitaria (ARI)
+Afirmación por una República Igualitaria
+Afpoma
+Afut
+Afvf
+Agrario
+Agrario Misionero
+Agrario y Social
+Agrupación Defensiva
+Ahora
+Ahora 503
+Ahora Patria
+Ains19
+Air
+Al Fte. Mov. Pop.
+Al Fte. Mov. Pop./ Mov.Nac.Y Popular
+Al. 2001 Trabajo, Justicia y Educación
+Al. A.R.I.
+Al. A.R.I.- Todos por San Luis
+Al. Acción Fed. P/ Bs.As.
+Al. Acuerdo Civico - Fte. Unidad Popular (ACyS)
+Al. Acuerdo Civico y Social (ACyS)
+Al. Af. P/Una Rep. Ig. (A. R. I.)
+Al. Af.P/Una Rep.Igual.(ARI)
+Al. Afirm. P/Una Rep. Igualitaria (ARI)
+Al. Alternativa República de Iguales
+Al. Circulo de Integr. Rep.
+Al. Coalición Cívica
+Al. Concertacion de Izquierda Popular
+Al. Concertacion para el Desarrollo (ACyS)
+Al. Concertación Popular
+Al. Concertación UNA - UCR - MID - PPR - Rio
+Al. Concertación para el Desarrollo - Rio Neg
+Al. Corriente Chubutense
+Al. Dialogo por la Ciudad
+Al. Encuentro Popular Amplio (Epa)
+Al. Encuentro Popular Riojano
+Al. Frente Civico y Social
+Al. Frente Compromiso Social
+Al. Frente Es Posible
+Al. Frente Es Posible (PF)
+Al. Frente Nuevo
+Al. Frente Primero Jujuy (PF)
+Al. Frente Renovador Popular en BsAs
+Al. Frente Unión por Buenos Aires
+Al. Frente de la Gente
+Al. Frente para el Cambio
+Al. Frente para el Cambio (PF)
+Al. Frente para la Victoria - Rio Negro
+Al. Frente por un Nuevo País
+Al. Fte. ARI - Encuentro Neuquino
+Al. Fte. Acuerdo Civico y Social (ACyS)
+Al. Fte. Amplio (FPV)
+Al. Fte. Amplio Trab. y la Prod.
+Al. Fte. Amplio hacia la Unidad Latinoa.-Rio
+Al. Fte. Cambia Buenos Aires
+Al. Fte. Catamarca Federal
+Al. Fte. Chaco Merece Mas (FPV)
+Al. Fte. Civico
+Al. Fte. Civico (ACyS)
+Al. Fte. Civico y Social (ACyS)
+Al. Fte. Cívico por Santiago
+Al. Fte. Just. Compr. P/ Mendoza
+Al. Fte. Just. P/Vict. (Frejuvi)
+Al. Fte. Justicial. por la Dignidad y el PROg (FPV)
+Al. Fte. Justicialista Entrerriano (FPV)
+Al. Fte. Mov. Popular y Social
+Al. Fte. Mov. Vida y Compromiso
+Al. Fte. Mov. de Accion Popular (PF)
+Al. Fte. PRO Federal (PRO)
+Al. Fte. PROgresista Civico y Social (ACyS)
+Al. Fte. Pampeano Civico y Social (FrePam) (ACyS)
+Al. Fte. Pampeano Cívico y Social - FREPAM
+Al. Fte. Pop. Bonaerense
+Al. Fte. Popular
+Al. Fte. Popular Disidente
+Al. Fte. Provincia Unida
+Al. Fte. Proyecto Corrientes
+Al. Fte. Renovador de la Concordia
+Al. Fte. Renovador de la Concordia (FRC)
+Al. Fte. Social y Pop. Humanista y Comunista
+Al. Fte. Una Nación Avanzada (UNA)
+Al. Fte. Unidad para el Cambio (PF)
+Al. Fte. Unidos por Catamarca
+Al. Fte. Union PRO (PRO)
+Al. Fte. Union PRO - Federal (PRO)
+Al. Fte. Union PRO Dignidad (PRO)
+Al. Fte. Union por San Juan (PRO)
+Al. Fte. Unión Popular
+Al. Fte. de Izq. y los Trab., Anticapit. y So
+Al. Fte. de Todos
+Al. Fte. de Todos (ACyS)
+Al. Fte. de la Esperanza
+Al. Fte. del Pueblo Riojano
+Al. Fte. para la Victoria
+Al. Fte. para la Victoria (FPV)
+Al. Fte. por el Cambio
+Al. Fte. por la Lealtad
+Al. Fte.Compr. P/ el Cambio
+Al. Fte.P/la Vict., P/la Equid. y la Just.Soc (FPV)
+Al. Fuerza Porteña
+Al. Fuerza Sanluiseña
+Al. Izq. Unida - Socialista
+Al. Izquierda Unida
+Al. Mara
+Al. Mov. Fed. P/Rec. el Crec.
+Al. Nvo.Esp. Entrerriano
+Al. PROpuesta para el Cambio (PRO)
+Al. PROyecto PROgresista (ACyS)
+Al. PROyecto Sur Chaco
+Al. Pacto de Unidad Fe y Esperanza
+Al. Polo Solidario Humanista (FPV)
+Al. Propuesta Republicana y/o PRO
+Al. Salta Somos Todos (PRO)
+Al. Santa Fe Federal (PF)
+Al. Todos por Neuquen
+Al. Trans. Conf. Fte. Cív. para la Concert. P
+Al. UNA San Juan
+Al. Une - Fte. Grande (UdN)
+Al. Unidos por Salta
+Al. Unión P/ Recrear Bs As
+Al. Unión por Cordoba
+Al. con Concienc. Volunt. Solid. (con Co-Vos)
+Al.Alternativa Progresista
+Al.Concert.P/Desarrollo
+Al.Encuentro P/Los Rionegrinos
+Al.Fte Civico Popular
+Al.Fte por la Integracion (FPV)
+Al.Fte.Izq.Trabaj. Antic. y Soc. PTS-Mas-Is
+Al.Fte.Soc.E.Rios T/Fut.
+Al.Mov.Fed.P/ Recrear Crecim.
+Al.Santacruceña Trabajo, Justicia y Educación
+Alberto Rodríguez Saá
+Alende - Viale
+Alfonsín - González Fraga (Alianza Unión para el Desarrollo Social)
+Alfonsín - Martínez
+Alfredo Bravo
+Alianza
+Alianza (Jujuy)
+Alianza (Salta)
+Alianza (San Juan)
+Alianza 2001 para el Trabajo, la Justicia y la Educación
+Alianza Acción Chaqueña
+Alianza Acción Federalista por Buenos Aires
+Alianza Acción Independiente
+Alianza Acción por la República
+Alianza Acción por la República - Federal
+Alianza Acción por la República - Nueva Dirigencia
+Alianza Acción por la República - Política Abierta para la Integridad Social
+Alianza Acuerdo Cívico - Frente Unidad Popular
+Alianza Acuerdo Cívico y Social
+Alianza Acuerdo Cívico y Social Afirmación para una República Igualitaria - Socialista
+Alianza Acuerdo Soc. por la Inclusión
+Alianza Acuerdo Social para la Inclusión
+Alianza Afirmación para una República Igualitaria
+Alianza Afirmación para una República Igualitaria - Encuentro Neuquino
+Alianza Afirmación para una República Igualitaria - Socialista
+Alianza Afirmación para una República Igualitaria – Socialista
+Alianza Agrupacion Vecinal - Unión Popular Fueguina
+Alianza Alternativa Popular
+Alianza Alternativa Progresista
+Alianza Alternativa Salteña
+Alianza Alternativa para una República de Iguales
+Alianza Alternativa para una República de Iguales Popular Nuevo Milenio
+Alianza Arriba Chubut
+Alianza Autonomía Porteña
+Alianza Bloquista
+Alianza Bonaerense para el Crecimiento
+Alianza Buenos Aires para Todos
+Alianza CREER
+Alianza Cabildo Abierto
+Alianza Cambiemos
+Alianza Cambiemos Buenos Aires
+Alianza Cambiemos Chubut
+Alianza Cambiemos Río Negro
+Alianza Cambiemos Tierra del Fuego
+Alianza Centrista por la Ciudad
+Alianza Chaqueña
+Alianza Chaqueña (Soc.-Dem. Progres.)
+Alianza Chubut al Frente
+Alianza Circulo de Integración Republicana
+Alianza Ciudadanos
+Alianza Civil
+Alianza Coalición Afirmación para una República Igualitaria - Socialista
+Alianza Coalición Cívica
+Alianza Coalición Cívica - Afirmación para una República Igualitaria ARI
+Alianza Coalición Cívica Salta
+Alianza Coalición Cívica por la Resistencia
+Alianza Compromiso Federal
+Alianza Compromiso con San Juan
+Alianza Concert. P/Una Sociedad Justa - UNA
+Alianza Concertación Frente para la Victoria
+Alianza Concertación Justicialista para el Cambio
+Alianza Concertación Nuevo Espacio Entrerriano
+Alianza Concertación Popular
+Alianza Concertación UNA
+Alianza Concertación de Izquierda Popular
+Alianza Concertación para el Desarrollo
+Alianza Concertación para una Nación Avanzada
+Alianza Concertación para una Sociedad Justa
+Alianza Concertación por una Sociedad Justa
+Alianza Confederación Federal
+Alianza Confederación Federalista Independiente - Federal
+Alianza Confederación Frente Cívico para la Concertación Plural
+Alianza Confederación Frente País Solidario
+Alianza Confederación Laborista
+Alianza Confederación Vecinal
+Alianza Convergencia Transformadora
+Alianza Convergencia por Santa Cruz
+Alianza Convocatoria
+Alianza Convocatoria Abierta para las Bases
+Alianza Convocatoria Política y Social
+Alianza Convocatoria Popular
+Alianza Convocatoria para el Reencuentro
+Alianza Corriente Chubutense
+Alianza Cristiana - Socialista
+Alianza Cristiana Socialista
+Alianza Cruzada Frente Grande
+Alianza Cruzada Santiagueña
+Alianza Círculo de Integración Republicana
+Alianza Cívica
+Alianza Córdoba Te Quiero
+Alianza Defendamos Mendoza - Provincias Unidas
+Alianza Demócrata Federal
+Alianza Demócrata Independiente
+Alianza Demócrata Progresista
+Alianza Demócrata Socialista
+Alianza Diálogo por Buenos Aires
+Alianza Diálogo por la Ciudad
+Alianza El Frente
+Alianza El Movimiento de las Provincias Unida
+Alianza El Movimiento de las Provincias Unidas
+Alianza Electoral Transitoria Izquierda Unida
+Alianza Encuentro
+Alianza Encuentro ARI-PS
+Alianza Encuentro Amplio
+Alianza Encuentro Amplio - Autogestión Liberadora Buenos Aires
+Alianza Encuentro Popular Amplio
+Alianza Encuentro Popular Amplio (EPA)
+Alianza Encuentro Popular Progresista
+Alianza Encuentro Popular Riojano
+Alianza Encuentro Popular para la Victoria - Alianza Frente para la Victoria
+Alianza Encuentro para el Cambio
+Alianza Encuentro por Corrientes
+Alianza Encuentro por Corrientes - Acuerdo Cívico y Social
+Alianza Encuentro por la Ciudad
+Alianza Encuentro por la República
+Alianza Encuentro por los Rionegrinos
+Alianza F.R.A.L.Frente Amplio hacia la Unidad
+Alianza F.R.A.L.Frente Amplio para la Unidad
+Alianza FPV Tierra del Fuego
+Alianza FREJUPO
+Alianza FREJUSO
+Alianza FREPASO
+Alianza FUT - PO
+Alianza Federal
+Alianza Federal para el Trabajo, la Justicia y la Educación
+Alianza Federal por el Trabajo, la Justicia y la Educación
+Alianza Federalista Chaqueña
+Alianza FrePaNu
+Alianza Frente - Afirmación por una República Igualitaria
+Alianza Frente A.R.I. - Intransigente
+Alianza Frente ARI - Encuentro Neuquino
+Alianza Frente Acuerdo Cívico y Social
+Alianza Frente Afirmación para una República Igualitaria
+Alianza Frente Afirmación para una República Igualitaria - Intransigente
+Alianza Frente Alternativa Neuquina
+Alianza Frente Alternativa Pampeana
+Alianza Frente Alternativa para una República de Iguales
+Alianza Frente Amplio
+Alianza Frente Amplio Formoseño
+Alianza Frente Amplio Hacia La Unidad Latinoamericana
+Alianza Frente Amplio Progresista
+Alianza Frente Amplio del Norte
+Alianza Frente Amplio del Trabajo y la Producción
+Alianza Frente Anticorrupción
+Alianza Frente Cambia Buenos Aires
+Alianza Frente Cambiemos
+Alianza Frente Cambiemos para Crecer
+Alianza Frente Catamarca Federal
+Alianza Frente Centrista
+Alianza Frente Chaco Merece Más
+Alianza Frente Civico y Social
+Alianza Frente Coalición Cívica
+Alianza Frente Compromiso Federal
+Alianza Frente Compromiso Social
+Alianza Frente Compromiso para el Cambio
+Alianza Frente Convocatoria Política y Social
+Alianza Frente Correntino
+Alianza Frente Correntinos por el Cambio
+Alianza Frente Cívico
+Alianza Frente Cívico Federal - UDESO Mendoza
+Alianza Frente Cívico Federal - Unión Cívica Radical - Consenso Federal
+Alianza Frente Cívico Jujeño
+Alianza Frente Cívico Popular
+Alianza Frente Cívico Radical Intransigente
+Alianza Frente Cívico Riojano
+Alianza Frente Cívico para la Victoria
+Alianza Frente Cívico para una República de Iguales
+Alianza Frente Cívico por Santiago
+Alianza Frente Cívico y Social
+Alianza Frente Cívico y Social - Frente País Solidario
+Alianza Frente Cívico y Social Correntino
+Alianza Frente Cívico y Social para Tierra del Fuego
+Alianza Frente Córdoba Nueva
+Alianza Frente Demócrata - Unión PRO
+Alianza Frente Encuentro Sur
+Alianza Frente Entrerriano para la Producción y el Trabajo
+Alianza Frente Es Posible
+Alianza Frente Esperanza Nueva Catamarca
+Alianza Frente F.I.S.C.A.L.
+Alianza Frente Federal
+Alianza Frente Federal Cívico y Social
+Alianza Frente Federal Santacruceño
+Alianza Frente Fundacional Justicialista
+Alianza Frente Fundacional para el Cambio
+Alianza Frente Fundacional por el Cambio
+Alianza Frente Grande
+Alianza Frente Grande del Sur
+Alianza Frente Humanista Verde
+Alianza Frente Independiente
+Alianza Frente Izquierda Fueguina Revolucionaria
+Alianza Frente Jujeño
+Alianza Frente Juntos por San Luis
+Alianza Frente Justicia, Unión y Libertad
+Alianza Frente Justicialista
+Alianza Frente Justicialista Bonaerense
+Alianza Frente Justicialista Chaco Merece Más
+Alianza Frente Justicialista Compromiso por Mendoza
+Alianza Frente Justicialista Compromiso por Mendoza - De la Victoria
+Alianza Frente Justicialista Entrerriano
+Alianza Frente Justicialista Es Posible
+Alianza Frente Justicialista FREJUVI Unid.Jus
+Alianza Frente Justicialista Federal
+Alianza Frente Justicialista Popular
+Alianza Frente Justicialista Popular Santacruceño
+Alianza Frente Justicialista Producción y Estabilidad
+Alianza Frente Justicialista Provincial
+Alianza Frente Justicialista Riojano
+Alianza Frente Justicialista Todos por el Cambio
+Alianza Frente Justicialista Unión por San Luis
+Alianza Frente Justicialista de Liberación
+Alianza Frente Justicialista de Unidad Popular
+Alianza Frente Justicialista de Unidad y Solidaridad
+Alianza Frente Justicialista de la Dignidad y el Progreso
+Alianza Frente Justicialista de la Esperanza
+Alianza Frente Justicialista de la Unidad
+Alianza Frente Justicialista del Pueblo
+Alianza Frente Justicialista para el Cambio
+Alianza Frente Justicialista para la Victoria
+Alianza Frente Justicialista para la Victoria (FREJUVI)
+Alianza Frente Justicialista para la Victoria - Unidad Justicialista
+Alianza Frente Justicialista por Santa Fe
+Alianza Frente Juventud e Integración
+Alianza Frente Movimiento Acción Popular
+Alianza Frente Movimiento Popular
+Alianza Frente Movimiento Popular y Social
+Alianza Frente Movimiento Vida y Compromiso
+Alianza Frente Movimiento de Acción Popular
+Alianza Frente Multisectorial
+Alianza Frente Nuevo
+Alianza Frente Nuevo - Frente Grande
+Alianza Frente Opositor P/ la Unidad
+Alianza Frente Opositor para la Unidad
+Alianza Frente PAIS
+Alianza Frente PRO - Federal
+Alianza Frente PTS-MAS Izquierda Socialista
+Alianza Frente Pampeano
+Alianza Frente Pampeano Cívico y Social
+Alianza Frente Pampeano Cívico y Social (FREPAM)
+Alianza Frente Partido Nuevo
+Alianza Frente Partido de los Trabajadores Socialistas - Movimiento al Socialismo - Izquierda Socialista
+Alianza Frente Patriótico Chubutense
+Alianza Frente País
+Alianza Frente País Solidario
+Alianza Frente Polo Social
+Alianza Frente Político Riojano
+Alianza Frente Político y Social
+Alianza Frente Popular
+Alianza Frente Popular Auténtico
+Alianza Frente Popular Bonaerense
+Alianza Frente Popular Correntino
+Alianza Frente Popular Disidente
+Alianza Frente Popular Riojano
+Alianza Frente Popular Unión PRO
+Alianza Frente Porteño
+Alianza Frente Primero Corrientes - Conservador Popular - Demócrata Progresista
+Alianza Frente Primero Jujuy
+Alianza Frente Producción y Trabajo
+Alianza Frente Progresista
+Alianza Frente Progresista Cívico y Social
+Alianza Frente Progresista Popular
+Alianza Frente Progresista, Cívico y Social
+Alianza Frente Provincia Unida
+Alianza Frente Proyecto Corrientes
+Alianza Frente Proyecto Corrientes (Frente Proyecto Corrientes - Demócrata Progresista - Conservador Popular)
+Alianza Frente Pueblo Unido
+Alianza Frente Pueblo Unido - Socialismo Auténtico
+Alianza Frente Radical, Democrático, Cívico y Social
+Alianza Frente Renovador
+Alianza Frente Renovador Federal de la Esperanza
+Alianza Frente Renovador Popular
+Alianza Frente Renovador Popular en Buenos Aires
+Alianza Frente Renovador de la Concordia
+Alianza Frente Salteño
+Alianza Frente Soberania Popular
+Alianza Frente Soberanía Popular
+Alianza Frente Social Entre Ríos Tiene Futuro
+Alianza Frente Social y Político
+Alianza Frente Social y Popular - Humanista y Comunista
+Alianza Frente Social y Productivo
+Alianza Frente Solidario
+Alianza Frente Solidario Riojano
+Alianza Frente Tercera Posicion
+Alianza Frente Trabajo y Solidaridad
+Alianza Frente U.N.A. Catamarca Avanzada
+Alianza Frente Unidad Provincial
+Alianza Frente Unidad Trabajadora - Obrero
+Alianza Frente Unidad para el Cambio
+Alianza Frente Unidos
+Alianza Frente Unidos por Catamarca
+Alianza Frente Unidos por Corrientes
+Alianza Frente Unión Chubut Somos Todos
+Alianza Frente Unión PRO
+Alianza Frente Unión PRO - Dignidad
+Alianza Frente Unión PRO - Federal
+Alianza Frente Unión Popular
+Alianza Frente Unión para Cambio
+Alianza Frente Unión por Buenos Aires
+Alianza Frente Unión por Buenos Aires - Alianza de Centro
+Alianza Frente Unión por Jujuy
+Alianza Frente Unión por Jujuy - Concertación Plural
+Alianza Frente Unión por Jujuy Concertación P
+Alianza Frente Unión por Jujuy-Concertación Plural
+Alianza Frente Unión por San Juan
+Alianza Frente Unión por Santiago
+Alianza Frente Unión por Tucumán
+Alianza Frente Unión por el Cambio
+Alianza Frente Vanguardia Federal - Demócrata Cristiano
+Alianza Frente de Fe
+Alianza Frente de Integración Federal
+Alianza Frente de Integración Social para un Cambio en Libertad
+Alianza Frente de Integración y Defensa de Santa Cruz
+Alianza Frente de Izquierda
+Alianza Frente de Izquierda Fueguina Revolucionaria
+Alianza Frente de Izquierda Socialista Revolucionario
+Alianza Frente de Izquierda y de Trabajadores - Unidad
+Alianza Frente de Izquierda y de los Trabajadores
+Alianza Frente de Izquierda y los Trabajadores, Anticapitalista y Socialista
+Alianza Frente de Justicia Social
+Alianza Frente de Liberación
+Alianza Frente de Participación Mendocino
+Alianza Frente de Recuperación Popular
+Alianza Frente de Recuperación Ética
+Alianza Frente de Todos
+Alianza Frente de Todos - Liberal - De Todos - Popular - Acción por la República - Autonomista
+Alianza Frente de Unidad Catamarqueña
+Alianza Frente de Unidad Popular
+Alianza Frente de Unidad Provincial
+Alianza Frente de Unidad de los Que Luchan
+Alianza Frente de Unidad y Progreso
+Alianza Frente de Vanguardia Federal - Demócrata Cristiano
+Alianza Frente de Voluntad Popular
+Alianza Frente de la Corriente Renovadora
+Alianza Frente de la Esperanza
+Alianza Frente de la Gente
+Alianza Frente de la Gente - Frente País Solidario
+Alianza Frente de la Unidad
+Alianza Frente de la Unidad - Alianza Pacto Federal - Demócrata Progresista
+Alianza Frente de la Victoria
+Alianza Frente de la Victoria - Justicialista
+Alianza Frente de la Victoria Justicialista
+Alianza Frente de la Victoria Sanluiseña
+Alianza Frente de los Trabajadores Socialistas - Movimiento al Socialismo
+Alianza Frente de los Trabajadores Socialistas - Movimiento al Socialismo - Izquierda Socialista
+Alianza Frente de todos
+Alianza Frente del Norte - Alternativa para una República de Iguales
+Alianza Frente del País
+Alianza Frente del País Solidario
+Alianza Frente del Polo Social
+Alianza Frente del Pueblo
+Alianza Frente del Pueblo Riojano
+Alianza Frente para Todos
+Alianza Frente para el Cambio
+Alianza Frente para el Cambio - Unión por Río Negro
+Alianza Frente para el Futuro
+Alianza Frente para el Trabajo, la Justicia y la Educación
+Alianza Frente para la Coincidencia Patriótica
+Alianza Frente para la Nueva Mayoria
+Alianza Frente para la Nueva Mayoría
+Alianza Frente para la Unidad
+Alianza Frente para la Victoria
+Alianza Frente para la Victoria - Afirmacion por una República Igualitaria - Movimiento de Integración y Desarrollo - Acción Desarrollista
+Alianza Frente para la Victoria - Afirmación para una República Igualitaria - Movimiento de Integración y Desarrollo - Acción Desarrollista
+Alianza Frente para la Victoria - Federal - Polo Social
+Alianza Frente para la Victoria - Renovador de Salta
+Alianza Frente para la Victoria Riojana
+Alianza Frente para la Victoria Sanluiseña
+Alianza Frente para la Victoria Santacruceña
+Alianza Frente para la Victoria por la Equidad y la Justicia Social
+Alianza Frente para la Victoria por la Equidad y la Justicia Social - De la Victoria - Frente Grande
+Alianza Frente para una Nación Avanzada
+Alianza Frente por Trabajo y Producción
+Alianza Frente por el Cambio
+Alianza Frente por el Progreso Social
+Alianza Frente por la Dignidad
+Alianza Frente por la Integración
+Alianza Frente por la Justicia Social
+Alianza Frente por la Justicia y el Progreso Social
+Alianza Frente por la Justicia y la Solidaridad
+Alianza Frente por la Lealtad
+Alianza Frente por la Paz y la Justicia
+Alianza Frente por un Nuevo País
+Alianza Frente una Catamarca Avanzada
+Alianza Frente-ARI
+Alianza Frepaso
+Alianza Fuerza Formoseña Integradora
+Alianza Fuerza Liberal
+Alianza Fuerza Patria
+Alianza Fuerza Porteña
+Alianza Fuerza Republicana Federal
+Alianza Fuerza Sanluiseña
+Alianza Fuerza de Unidad Popular
+Alianza Grande
+Alianza Gustavo Gobernador
+Alianza Honestidad Trabajo y Eficiencia
+Alianza Honestidad, Trabajo y Eficiencia
+Alianza Izquierda Unida
+Alianza Izquierda Unida - Socialista
+Alianza Izquierda Unida para el Socialismo
+Alianza Izquierda Unida-Partido Socialista
+Alianza Juntos por Córdoba
+Alianza Juntos por el Cambio
+Alianza Justicialista
+Alianza Justicialista - Alianza Acción por la República
+Alianza La Libertad Avanza
+Alianza Lema Riojano por el Trabajo y la Producción
+Alianza Libertadora Nacionalista (est.)
+Alianza MARA
+Alianza MAS - PTS
+Alianza MAS-PTS
+Alianza Mara
+Alianza Movimiento Afirmación Popular
+Alianza Movimiento Federal para Recrear El Crecimiento
+Alianza Movimiento Federal para Recrear el Crecimiento
+Alianza Movimiento Popular
+Alianza Movimiento Socialista de los Trabajadores - Movimiento Independiente de Jubilados y Desocupados
+Alianza Movimiento Unidad Popular
+Alianza Movimiento Unión Popular por la Producción y el Trabajo
+Alianza Movimiento Vecinal Riogalleguense por Santa Cruz
+Alianza Movimiento al Socialismo - De los Trabajadores Socialistas
+Alianza Movimiento de Afirmación Popular
+Alianza Movimiento de Izquierda Abierta
+Alianza Movimiento de Renovación Cívica Intransigente
+Alianza Movimiento de Unidad Popular
+Alianza Movimiento por la Justicia Social
+Alianza Más Vocación Sanluiseña
+Alianza Nuestra Rioja
+Alianza Nueva
+Alianza Nueva Opción
+Alianza Nueva Propuesta - Compromiso para el Cambio - Nuevo
+Alianza Nuevo Encuentro
+Alianza Nuevo Espacio Entrerriano
+Alianza Nuevos Aires
+Alianza Obrero - MAS
+Alianza Obrero - Movimiento al Socialismo
+Alianza Opositora
+Alianza PAL - PDP - UCeDé
+Alianza PRO - Propuesta Republicana
+Alianza PRO - RECREAR
+Alianza PRO - Recrear
+Alianza PRO Propuesta Republicana
+Alianza PTS - MAS
+Alianza Pacto
+Alianza Pacto Autonomista Liberal
+Alianza Pacto Autonomista Liberal - Demócrata Progresista
+Alianza Pacto Autonomista Liberal - Demócrata Progresista - Unión del Centro Democrático
+Alianza Pacto Autonomista-Liberal
+Alianza Pacto de Unidad, Fe y Esperanza
+Alianza Partido Justicialista
+Alianza Patria y Pueblo
+Alianza Patriótica
+Alianza Polo Social
+Alianza Polo Social Intransigente
+Alianza Polo Solidario Humanista
+Alianza Política Abierta para la Integridad Social
+Alianza Popular
+Alianza Popular Federalista
+Alianza Popular Federalista (est.)
+Alianza Popular Revolucionaria
+Alianza Popular Revolucionaria (est.)
+Alianza Popular de Centro
+Alianza Potencia
+Alianza Primero La Gente - Unión Vecinal de Córdoba
+Alianza Primero la Gente - Un. Vecinal de Cor
+Alianza Progresistas
+Alianza Propuesta Alternativa Republicana - Alternativa Correntina - Recrear para el Crecimiento
+Alianza Propuesta Neuquina Hacia El Frente Grande Nacional y Popular
+Alianza Propuesta Republicana
+Alianza Propuesta para el Cambio
+Alianza Provincial
+Alianza Provincial Liberal
+Alianza Provincias Unidas
+Alianza Proyecto Progresista
+Alianza Proyecto Sur
+Alianza Proyecto Sur Chaco
+Alianza Pueblo Unido
+Alianza Recrear - Córdoba en Acción
+Alianza Republicana Federal
+Alianza Republicana Federal (est.)
+Alianza Salta Somos Todos
+Alianza Salteña
+Alianza Santa Fe Federal
+Alianza Santacruceña
+Alianza Santacruceña para el Trabajo, la Justicia y la Educación
+Alianza Santafesina
+Alianza Soberanía Popular
+Alianza Social Cristiana
+Alianza Social Cristiana del 3 Milenio
+Alianza Socialista, Demócrata Progresista y Juventud Liberal
+Alianza Sociedad Justa
+Alianza Solidaria
+Alianza Solidaridad y Esperanza
+Alianza Sur
+Alianza Sur - Del Trabajo y del Pueblo
+Alianza Sur - Partido del Trabajo y del Pueblo
+Alianza Todos por Entre Ríos
+Alianza Todos por Neuquén
+Alianza Trabajo, Justicia y Educación
+Alianza Trabajo, Justicia y Educación - FREPASO
+Alianza Tucumana para el Cambio
+Alianza UCR - Alianza del Pueblo
+Alianza UCR - MID
+Alianza UCR - Por la Patagonia
+Alianza UCeDe - Demócrata
+Alianza UCeDé-PDP-UC-UCD
+Alianza Unidad Bloquista
+Alianza Unidad Popular
+Alianza Unidad Popular Correntina
+Alianza Unidad Social
+Alianza Unidad Socialista
+Alianza Unidad Socialista - Democracia Cristiana
+Alianza Unidad Socialista - Demócrata Popular
+Alianza Unidad Socialista-Democracia Popular
+Alianza Unidad de la Izquierda Revolucionaria
+Alianza Unidad de los Neuquinos para el Cambio
+Alianza Unidad de los Trabajadores y la Izquierda
+Alianza Unidad para el Cambio
+Alianza Unidos O Dominados
+Alianza Unidos por Salta
+Alianza Unidos por San Juan
+Alianza Unidos por una Nueva Alternativa
+Alianza Unidos por una Nueva Alternativa (UNA)
+Alianza Unión Cívica Radical
+Alianza Unión Cívica Radical - Alianza del Pueblo
+Alianza Unión Cívica Radical - Alianza por la Patagonia
+Alianza Unión Cívica Radical - MOP
+Alianza Unión Cívica Radical - Movimiento de Integración y Desarrollo
+Alianza Unión Cívica Radical - Por la Patagonia
+Alianza Unión Cívica Radical del Pueblo
+Alianza Unión Cívica Radical por la Patagonia
+Alianza Unión Federal
+Alianza Unión PRO
+Alianza Unión Popular
+Alianza Unión Provincial
+Alianza Unión Republicana
+Alianza Unión de Centro Democrático - Demócrata
+Alianza Unión de Fuerzas Sociales
+Alianza Unión de los Neuquinos - Frente Grande
+Alianza Unión de los Trabajadores y la Izquierda
+Alianza Unión para Recrear Buenos Aires
+Alianza Unión para el Desarrollo Social
+Alianza Unión para el Nuevo Chaco
+Alianza Unión por Cordoba
+Alianza Unión por Córdoba
+Alianza Unión por Córdoba - Compromiso Federal
+Alianza Unión por Entre Ríos
+Alianza Unión por Jujuy
+Alianza Unión por Todos - Movimiento de Integración y Desarrollo
+Alianza Vamos
+Alianza Viva Entre Ríos
+Alianza con Conciencia Voluntad Solidaria
+Alianza de Centro
+Alianza de Centro - UCD
+Alianza de Izquierda
+Alianza de la Justicia Social
+Alianza de la Juventud Socialista
+Alianza del Obrero - Movimiento al Socialismo
+Alianza para Todos
+Alianza para el Cambio
+Alianza para el Desarrollo
+Alianza para el Trabajo, la Justicia y la Educación
+Alianza para el Trabajo, la Justicia y la Educación - Frente Cívico y Social
+Alianza para la Lucha
+Alianza por La Pampa
+Alianza por Mendoza
+Alianza por San Juan
+Alianza por San Juan para el Trabajo, la Justicia y la Educación
+Alianza por el Frente Amplio
+Alianza por el Trabajo, Educación y Justicia
+Alianza por el Trabajo, Justicia y Educación
+Alianza por el Trabajo, la Educación, la Justicia y la Dignidad
+Alianza por el Trabajo, la Justicia y la Educación
+Alianza por la Libertad Independiente Chubutense (PLICH)
+Alianza por la Pampa
+Alianza una Nación Avanzada - Acción Nativa
+Alianza una Nación Avanzada San Juan
+Alsogaray - Natale
+Alsogaray - Oria
+Alsur
+Altamira - Castillo (Alianza Frente de Izquierda y de los Trabajadores)
+Altamira - Flores
+Altamira - Molle
+Altamira - Rieznik
+Altamira - Salas
+Alternativa Correntina
+Alternativa Cívica
+Alternativa Popular
+Alternativa Popular Riojana
+Alternativa Salteña
+Alternativa Social
+Alternativa de Cambio
+Amach
+Ammann - Deleonardi
+Ammann - Méndez
+Amvscz19
+An
+Angeloz - Casella
+Angeloz - Guzmán
+Apais
+Apertura Popular de Neuquén
+Apro
+Arcagni - Zenof
+Arriba Neuquén
+Asambl. del Pueb. P/ el Soc. y la Libertad
+Asambleas Populares
+Asambleas del Pueblo por el Socialismo y la Libertad
+Asocra
+Asol
+Atyiz
+Aut
+Autentico
+Autodeterm. y Libertad
+Autodeterminación y Libertad
+Autonomista
+Autonomista Nacional
+Auténtico
+Auténtico Formoseño
+Auténtico Fueguino
+Auténtico de los Cristianos de la Provincia de Buenos Aires
+Autónomo
+Avancemos Hacia 1País Mejor
+Avanza Libertad
+Avanzar y Cambiemos por San Luis
+Az. Frente para la Victoria
+Az. Una Nación Avanzada
+Aza. Confederación Vecinal
+Aza. Encuentro Amplio - ALBA
+Aza. Frente Justicialista
+Aza. Frente para la Victoria
+Aza. Unión Republicana (Unid.Rep-U.Cris.Dem.-
+Aza.Encuentro para el Cambio(U.C.R.-P.Sociali
+Azul, Lealtad, Restauración
+Binner - Morandini (Alianza Frente Amplio Progresista)
+Bju
+Blanco
+Blanco de Jubilados
+Blanco de Río Negro
+Blanco de Santa Fé
+Blanco de la Cap.Fed.
+Blanco de la Capital Federal
+Blanco de los Jubilados
+Blanco de los Trabajadores
+Blok Obrero
+Bloquista
+Bordón - Álvarez
+Bravo - Giustiniani
+Bregman - Del Caño (Frente de Izquierda y de Trabajadores - Unidad)
+Breide Obeid - Vasena
+Breide Obeid - Vergara
+Bullrich - Petri (Juntos por el Cambio)
+Bussi - Álvarez
+Bustelo - Hernández
+C
+CFI - Partido Federal
+CREO
+Cambia Jujuy
+Cambia La Pampa
+Cambia Mendoza
+Cambia Neuquén
+Cambia Río Negro
+Cambia San Luis
+Cambia Santa Cruz
+Cambiemos
+Cambiemos - Fuerza Cívica Riojana
+Cambiemos Buenos Aires
+Cambiemos Chubut
+Cambiemos La Pampa
+Cambiemos País
+Cambiemos Río Negro
+Cambiemos Salta
+Cambiemos San Juan
+Cambiemos Tierra del Fuego
+Cambiemos para Crecer
+Cambiemos para el Bicentenario
+Cambio C/Justicia Social
+Cambio Córdoba
+Cambio Democrático de Tucumán
+Cambio Democrático en Tucumán
+Cambio Jujeño
+Cambio Popular
+Cambio con Justicia Social
+Cambio y Justicia
+Cambiá Corrientes
+Camino Popular
+Camino a la Lealtad
+Carbosistas
+Carlos Menem
+Carlos Zaffore
+Carrió - Giustiniani
+Carrió - Gutiérrez
+Carrió - Gutiérreza
+Carrió - Pérez (Coalición Cívica - Afirmación para una República Igualitaria ARI)
+Castells - Pelozo
+Catamarqueño
+Cavallo - Caro Figueroa
+Celeste y Blanco de los Trabajadores
+Cerro - Ponsati
+Chaco Cambia + Juntos por el Cambio
+Chaco Somos Todos
+Christiansen - Monte
+Christiansen - Montes
+Chubut Somos Todos
+Ciudad Futura
+Ciudadanos Independientes
+Ciudadanos Unidos
+Ciudadanos a Gobernar
+Coalicion Independiente Federal
+Coalición ARI - Partido Socialista
+Coalición ARI - Socialista
+Coalición Acción Nacional - Unión Cívica de los Trabajadores
+Coalición Autonomista
+Coalición Cívica
+Coalición Cívica - A.R.I
+Coalición Cívica - ARI
+Coalición Cívica - Afirmacion para una República Igualitaria (ARI)
+Coalición Cívica - Afirmación para una República Igualitaria
+Coalición Cívica - Afirmación para una República Igualitaria (A.R.I.)
+Coalición Cívica - Afirmación para una República Igualitaria (ARI)
+Coalición Cívica - Afirmación para una República Igualitaria (CC-ARI)
+Coalición Cívica - Afirmación para una República Igualitaria ARI
+Coalición Cívica ARI
+Coalición Cívica ARI - Partido Socialista
+Coalición Cívica ARI Neuquén
+Coalición Cívica Salta
+Coalición Cívica-Afirmación para una República Igualitaria
+Coalición Frente para la Victoria
+Coalición Independiente Federal - Encuentro Federal por la Unidad
+Coalición Liberal y Autonomista
+Colorado
+Comité Independiente
+Compromiso Correntino
+Compromiso Cívico Neuquino
+Compromiso Federal
+Compromiso K
+Compromiso Popular
+Compromiso Popular (FPV)
+Compromiso Renovacion Pcial.
+Compromiso de Renovación Provincial
+Compromiso para el Cambio
+Compromiso por Mendoza
+Comunal
+Comunidad Organizada
+Comunista
+Comunista (FPV)
+Comunista - Izquierda Unida
+Comunista - Unidad Pueb.
+Comunista de la Provincia de Buenos Aires
+Comunistas
+Concentracion Popular
+Concentración
+Concentración Catamarqueña
+Concentración Cívica
+Concentración Cívica (Bates)
+Concentración Cívica Argentina
+Concentración Democrática
+Concentración Demócrata
+Concentración Mendocina
+Concentración Nacional
+Concentración Obrera
+Concentración Obrera (est.)
+Concentración Popular
+Concentración Provincial
+Concert. Fte. para la Victoria (FPV)
+Concertacion Plural
+Concertación Entrerriana
+Concertación Forja
+Concertación Justicialista
+Concertación Justicialista (sublema 1)
+Concertación Justicialista (sublema 2)
+Concertación Justicialista (sublema 3)
+Concertación Justicialista / Frente Unidos por Catamarca
+Concertación Justicialista / Todos por Entre Ríos
+Concertación Justicialista / Unión para el Nuevo Chaco
+Concertación Justicialista Nacional y Todo por Entre Ríos
+Concertación Justicialista para el Cambio
+Concertación Neuquina para la Victoria
+Concertación Nuevo Espacio Entrerriano
+Concertación Para una Nación Avanzada
+Concertación Plural
+Concertación Popular
+Concertación Salteña UCR - MID
+Concertación Vecinal Es Posible
+Concordancia
+Confederación Coalición Cívica
+Confederación FREPASO
+Confederación Federalista
+Confederación Federalista Independiente
+Confederación Federalista Independiente - Federal
+Confederación Formoseña Frente de Todos
+Confederación Frente País Solidario
+Confederación Nacional de Centro
+Confederación Para Que Se Vayan Todos
+Confederación Política y Social
+Confederación Solidaridad
+Confederación Vecinalista Entre Ríos
+Conjunción Peronista
+Consenso Federal
+Consenso Ischigualasto
+Consenso Porteño
+Consenso Porteño - Idear
+Conservador
+Conservador Autonomista
+Conservador Democrático
+Conservador Obrero Provincial
+Conservador Popular
+Conservador Principista
+Conservador del Chaco
+Conservadores
+Converg. P/ Santa Cruz
+Convergencia
+Convergencia Soc.
+Convergencia Socialista
+Convergencia Transformadora
+Convergencia del Sur
+Convergencia por Santa Cruz
+Convocatoria
+Convocatoria Abierta Bases
+Convocatoria Independiente
+Convocatoria Popular
+Convocatoria de Integración Ciudadana
+Cordoba en Acción
+Corriente Patria Libre
+Corriente Renovadora
+Corriente de Expresión Renovada
+Corriente de Pensamiento Bonaerense
+Corrientes Nos Une
+Corrientes Patria Libre
+Corzo Gómez - Houssay
+Cpl
+Cpys
+Crecer con Todos
+Creo en Córdoba de Todos
+Cristina Fernández de Kirchner
+Cruzada Acción Nacional
+Cruzada Peronista
+Cruzada Renovadora
+Csol
+Cumplir
+Cyj
+Círculo de Integración Republicana
+Cívico Independiente
+Córdoba Cambia
+Córdoba Podemos
+DEL TRABAJ. P/EL SOC. (P.del T.S.)
+Dcug
+De Centro
+De Centro - Unión del Centro Democrático
+De La Victoria
+De Participacion Popular
+De Participación Popular
+De Renovación Federal
+De Todos (ACyS)
+De Todos por los Derechos Sociales
+De Trabajadores por el Socialismo
+De la Acción Ciudadana
+De la Autonomía y Soberanía
+De la Autonomía y de la Soberanía
+De la Ciudad
+De la Corriente
+De la Corriente Renovadora
+De la Cultura La Educación y el Trabajo
+De la Esperanza
+De la Generac. Interm.
+De la Generación Intermedia
+De la Gente
+De la Independencia
+De la Justicia Social
+De la Lealtad Sanluiseña
+De la Liberación
+De la Revol.Democ.
+De la Revolución Democrática
+De la Revolución Libertadora
+De la Rúa - Álvarez
+De la Victoria
+De la Victoria (FPV)
+De las Asambleas del Pueblo
+De los Jubilados
+De los Trab. Soc.
+De los Trab. Socialistas
+De los Trabaj. Social.
+De los Trabaj. Socialistas (Pts)
+De los Trabaj.Socialistas
+De los Trabajadores
+De los Trabajadores Popular y Recuperación Social
+De los Trabajadores Socialista
+De los Trabajadores Socialistas
+De los Trabajadores Socialistas (PTS)
+De los Trabajadores por el Socialismo
+Defendamos Córdoba
+Defendamos Santa Fe
+Defendamos Tierra del Fuego
+Defensa Prov. (Bandera Blanca)
+Defensa Provincial
+Defensa Provincial - Bandera Blanca
+Defensa Provincial Bandera Blanca
+Defensa Provincial Riojana
+Defensa del Trabajo
+Defensores del Trabajo
+Del Campo Popular
+Del Caño - Bregman (Alianza Frente de Izquierda y de los Trabajadores)
+Del Caño - Del Plá (Frente de Izquierda y de Trabajadores - Unidad)
+Del Frente
+Del Obrero
+Del Progreso Social
+Del Pueblo
+Del Socialismo Auténtico
+Del Trabajador por el Socialismo
+Del Trabajo y del Progreso
+Del Trabajo y del Pueblo
+Del Triunfo Social
+Dem. Cristiano
+Democracia Popular - Frente Social
+Democrata
+Democrata Cristiano
+Democrata Cristiano (FPV)
+Democrata Cristiano (PF)
+Democrata PROgresista (ACyS)
+Demócrata
+Demócrata (Córdoba)
+Demócrata - Recrear para el Crecimiento
+Demócrata Autonomista Conservador Popular
+Demócrata Conservador
+Demócrata Conservador Popular
+Demócrata Conservador de Catamarca
+Demócrata Cristiano
+Demócrata Cristiano - Unir a la Gente
+Demócrata Cristiano / Unir a la Gente
+Demócrata Cristiano Catamarqueño
+Demócrata Formoseño
+Demócrata Independiente
+Demócrata Liberal
+Demócrata Liberal - Movimiento Popular Provincial
+Demócrata Nacional
+Demócrata Popular
+Demócrata Progresista
+Demócrata Ucedé
+Demócrata Unido
+Demócrata de Catamarca
+Demócrata de Entre Ríos
+Demócrata de Jujuy
+Demócrata de Mendoza
+Demócrata de Río Negro
+Demócratas
+Desarrollo
+Desarrollo Ciudadano
+Desarrollo y Justicia
+Desarrollo y Libertad
+Desde el Pie
+Despierta Chubut
+Despierta Santiago
+Dignidad Ciudadana
+Diputados Nacionales - Intransigente
+Dl
+Dpbb
+Dpbb19
+Dpop
+Duhalde - Das Neves (Alianza Frente Popular)
+Duhalde - Ortega
+ECO + Vamos Corrientes
+ECo + Vamos Corrientes
+Ecologista
+Educativo
+El Blanco Frente Independiente del Norte
+El Blanco Fte. Indep. del Norte
+El Frente y la Participación Neuquina
+El Fte. y la Particip. Neuquina
+El Movimiento
+El Movimiento de la Provincias Unidas
+El Movimiento de la Provincias Unidas - Rio N
+El Movimiento de las Provincias Unidas
+Elegí Mendoza
+Elisa Carrió
+Enc. Corrientes - Acuerdo Civico y Social (ACyS)
+Enc. Pop. P/ Victoria - Fte P/ la Victoria (FPV)
+Encuentro Amplio Entreriano
+Encuentro Amplio Entrerriano
+Encuentro Ciudadano
+Encuentro Ciudadano Sur
+Encuentro Federal por la Unidad
+Encuentro Pop. Progresista
+Encuentro Popular
+Encuentro Popular Amplio
+Encuentro Popular Riojano
+Encuentro Santacruceño
+Encuentro Vecinal Córdoba
+Encuentro de la Victoria - Voces Libertarias
+Encuentro por Cordoba
+Encuentro por Corrientes
+Encuentro por Corrientes - ECO
+Encuentro por Corrientes - ECO + Cambiemos
+Encuentro por Corrientes - ECO + Juntos por el Cambio
+Encuentro por Corrientes - ECO+Vamos Corrientes
+Encuentro por Córdoba
+Energía Ciudadana Organizada - ECO
+Energía Ciudadana y Organizada - ECO
+Enrique Venturino
+Entre Todos
+Ep
+Es Posible
+Espacio Abierto
+Espacio Democrático para la Victoria
+Espacio Democrático por la Victoria
+Espacio Grande
+Espacio Total
+Esperanza Porteña
+Espert - Rosales (Unite por la Libertad y la Dignidad)
+Estevéz Boero - Rossi
+Estévez Boero - Bravo
+Evolución
+Evolución Liberal
+Evolución para la Democracia Social
+F. por la Just., Solid. y Trab.
+F.I.S.C.A.L.
+F.U.P. Fuerza de Unidad Popular
+FIT-Unidad
+FREJULI (Cámpora)
+FREJULI (Perón)
+FREPASO
+FUCAM Frente de Unión para el Cambio
+Fafue
+Fcopa
+Fcopanc
+Fe
+Federación del Socialismo de Misiones
+Federal
+Federal (PF)
+Federal - Confederación Federalista Independiente
+Federal Fueguino
+Federal Fueguino (PF)
+Federales Defendamos La Rioja
+Federalista Pampeano
+Felicidad
+Fernando Solanas
+Fernández - Fernández de Kirchner (Frente de Todos)
+Fernández de Kirchner - Boudou (Alianza Frente para la Victoria)
+Fernández de Kirchner - Cobos
+Fes
+Fhv
+Fintdef
+Flores - Guagnini
+Fmod
+Fopos19
+Fortaleza
+Fpgs
+Fpop
+Fpr
+Fpusa
+Frajul
+Fre
+Fre.Ju.Pe.
+Frecopa
+Frejuli
+Frejupo
+Frejuvi
+Frente Acción Fueguina
+Frente Acción Provinciana
+Frente Acuerdo Cívico y Social
+Frente Acuerdo para el Bicentenario
+Frente Alternativa Pampeana
+Frente Amplio
+Frente Amplio (Salta)
+Frente Amplio Catamarqueño
+Frente Amplio Formoseño
+Frente Amplio Formoseño Cambiemos
+Frente Amplio Formoseño Juntos por el Cambio
+Frente Amplio Hacia La Unidad Latinoamericana
+Frente Amplio Hacia la Unidad Latinoamericana
+Frente Amplio Jujeño
+Frente Amplio Mendocino de Liberación
+Frente Amplio Progresista
+Frente Amplio Progresista-Coalición Cívica-ARI
+Frente Amplio de Liberación
+Frente Amplio del Norte
+Frente Amplio hacia la Unidad Latinoamericana
+Frente Amplio por Tucumán
+Frente Amplio por la Soberanía
+Frente Anticorrupción
+Frente Avancemos
+Frente Cambia Buenos Aires
+Frente Cambia Jujuy
+Frente Cambia Mendoza
+Frente Cambiemos
+Frente Cambiemos La Pampa
+Frente Cambiemos para Crecer
+Frente Chaco Merece Más
+Frente Chaqueño
+Frente Chubut para Todos
+Frente Ciudadano para la Victoria
+Frente Ciudadano y Social
+Frente Ciudadanos
+Frente Coalición Cívica
+Frente Concertación Plural
+Frente Convergencia por Santa Cruz
+Frente Convocatoria Política y Social
+Frente Correntino
+Frente Correntinos por el Cambio
+Frente Corriente Renovadora
+Frente Corrientes Podemos Más
+Frente Corrientes de Todos
+Frente Crecer
+Frente Cruzada Santiagueña
+Frente Cruzada y Lealtad
+Frente Cívico
+Frente Cívico - Frente para la Victoria
+Frente Cívico Federal Mendoza
+Frente Cívico Jujeño
+Frente Cívico Radical Intransigente
+Frente Cívico para República de Iguales
+Frente Cívico para el Cambio
+Frente Cívico para la Victoria
+Frente Cívico para la Victoria(Alianza Nacion
+Frente Cívico por Santiago
+Frente Cívico y Social
+Frente Cívico y Social - Cambiemos
+Frente Cívico y Social Correntino
+Frente Cívico y Social de Catamarca
+Frente Córdoba Ciudadana
+Frente De Todos
+Frente Defendemos La Pampa
+Frente Emancipador
+Frente Entrerriano Federal
+Frente Entrerriano para la Producción y el Trabajo
+Frente Entrerriano para la Victoria
+Frente Esperanza Nueva Catamarca
+Frente Federal
+Frente Federal (PF)
+Frente Federal Santacruceño
+Frente Federal de Acción Solidaria
+Frente Federal de Córdoba
+Frente Fuerza Patria
+Frente Fuerza Patria Peronista
+Frente Fundacional
+Frente Fundacional Justicialista
+Frente Fundacional de Tucumán
+Frente Futuro
+Frente Grande
+Frente Grande - Alianza Frente Córdoba Nueva
+Frente Grande - Encuentro por el Proyecto Nacional y Popular
+Frente Humanista - Verde
+Frente Independiente
+Frente Integrador
+Frente Izquierda de los Trabajadores
+Frente Jujeño
+Frente Jujeño Cambiemos
+Frente Jujuy Crece
+Frente Jujuy Tiene Futuro
+Frente Juntos por Jujuy
+Frente Juntos por San Luis
+Frente Juntos por el Cambio
+Frente Justicia Social (Fre.Ju.So.)
+Frente Justicia Unión y Libertad
+Frente Justicialista
+Frente Justicialista Bonaerense
+Frente Justicialista Chubutense
+Frente Justicialista Creer Entre Ríos
+Frente Justicialista Desarrollo y Esperanza (FREJUSDE)
+Frente Justicialista Entrerriano
+Frente Justicialista Federal
+Frente Justicialista Popular
+Frente Justicialista Popular Santacruceño
+Frente Justicialista Provincial
+Frente Justicialista Renovador
+Frente Justicialista Renovador de la Victoria - FREJUREVI
+Frente Justicialista Renovador para la Victoria
+Frente Justicialista Riojano
+Frente Justicialista Somos Entre Ríos
+Frente Justicialista de Liberación
+Frente Justicialista de Participación
+Frente Justicialista de Unidad Popular
+Frente Justicialista de Unidad y Solidaridad
+Frente Justicialista de la Esperanza
+Frente Justicialista de la Renovación
+Frente Justicialista de la Unidad
+Frente Justicialista de la Unidad (FREJUN)
+Frente Justicialista p/ La Victoria
+Frente Justicialista para el Cambio
+Frente Justicialista para la Democracia y la Participación
+Frente Justicialista para la Producción y la Estabilidad
+Frente Justicialista para la Victoria
+Frente Justicialista para la Victoria (FREJUVI)
+Frente Justicialista por Santa Fe
+Frente Justicialista por Tucumán
+Frente Justicialista por la Dignidad
+Frente La Fuerza de Todos
+Frente La Libertad Avanza
+Frente La Rioja Puede
+Frente Liberal
+Frente Liberal Demócrata Desarrollista
+Frente Libertario Demócrata
+Frente Movimiento Unión Popular 17 de Octubre
+Frente Multisectorial
+Frente NOS
+Frente Neuquino
+Frente Nos
+Frente Nuevo Pacto Federal
+Frente Obrero Revolucionario (est.)
+Frente Olmedo Gobernador
+Frente Opositor
+Frente PTS-MAS-Izquierda Socialista
+Frente Pampeano
+Frente Pampeano Cívico y Social
+Frente Pampeano Cívico y Social - Frepam
+Frente Pampeano para la Victoria
+Frente Partido Justicialista
+Frente Partido Nuevo
+Frente Patriota Federal
+Frente Patriótico
+Frente Patriótico Correntino
+Frente Patriótico Laborista
+Frente Patriótico-Entre Todos
+Frente País Solidario
+Frente Plural
+Frente Polo Social
+Frente Político Riojano
+Frente Político y Social
+Frente Político y Social Elegí
+Frente Popular
+Frente Popular Agrario y Social
+Frente Popular Bonaerense
+Frente Popular Correntino
+Frente Popular Federalista
+Frente Popular Nacional
+Frente Popular Pampeano
+Frente Popular Riojano
+Frente Popular Salteño
+Frente Popular para la Liberación
+Frente Porteño
+Frente Primero Jujuy
+Frente Primero Jujuy Avanza
+Frente Progresista Cívico y Social
+Frente Progresista Pampeano
+Frente Progresista Popular
+Frente Progresista Sur
+Frente Progresista por Buenos Aires
+Frente Progresista por la Igualdad y la República
+Frente Progresista y Popular
+Frente Progresista, Cívico y Social
+Frente Progreso Laborista
+Frente Propuesta Federal
+Frente Proyecto Corrientes
+Frente Pueblo
+Frente Pueblo Unido
+Frente Pueblo Unido - Socialista Auténtico
+Frente Radical, Democ., Cívico y Social
+Frente Recuperación Ética
+Frente Reformador para el Cambio
+Frente Renovador
+Frente Renovador - 1País
+Frente Renovador - Demócrata Cristiano - Intransigente
+Frente Renovador - Demócrata Cristiano - Partido Intransigente
+Frente Renovador 1País
+Frente Renovador Auténtico
+Frente Renovador Justicialista
+Frente Renovador Lealtad Popular
+Frente Renovador de la Concordia
+Frente Renovador de la Concordia - Innovación Federal
+Frente Renovador de la Esperanza
+Frente Renovador y Progresista
+Frente Renovador, Justicia, Democracia, Participación
+Frente Riojano de Organización Popular
+Frente Romero + Olmedo
+Frente SI + Prs
+Frente Salta Avanza con Vos
+Frente Salta va con Felicidad
+Frente San Juan Primero
+Frente Santa Fe para Todos
+Frente Social Cristiano
+Frente Social Entre Ríos tiene Futuro
+Frente Social por la Dignidad
+Frente Social y Político
+Frente Social y Popular
+Frente Social y Productivo
+Frente Solidaridad de Salta
+Frente Solidario
+Frente Tercera Posicion (F3P) Unidad Catamarqueña
+Frente Tercera Posición
+Frente Tierra de Unión
+Frente Todos
+Frente Trabajo y Solidaridad
+Frente Tucumán Primero
+Frente UCR - UNEN - PS
+Frente UNE - Partido Socialista
+Frente Unidad Catamarqueña
+Frente Unidad Ciudadana
+Frente Unidad Justicialista San Luis
+Frente Unidad Popular
+Frente Unidad Popular y Humanista
+Frente Unidad Provincial
+Frente Unidad Trabajadora
+Frente Unidad Trabajadora (FUT)
+Frente Unidad Trabajadora - Partido Obrero
+Frente Unidad de los Trabajadores
+Frente Unidad de los que Luchan
+Frente Unidad para el Cambio
+Frente Unidad y Progreso
+Frente Unidad y Renovación
+Frente Unidos
+Frente Unidos Hacemos Futuro
+Frente Unidos Podemos
+Frente Unidos UNA
+Frente Unidos por Corrientes
+Frente Unir Mi Jujuy
+Frente Unión Autonomista
+Frente Unión PRO
+Frente Unión Popular
+Frente Unión Riojana
+Frente Vamos Juntos
+Frente Vamos con Vos
+Frente Vecinalista del Tercer Sector
+Frente Verde
+Frente con Todos
+Frente con Vos
+Frente de Acción Fueguina
+Frente de Acción Fueguino
+Frente de Acción Provinciana
+Frente de Agrup. Políticas Autoconvocadas
+Frente de Agrupaciones Políticas Autoconvocad
+Frente de Agrupaciones Políticas Autoconvocadas
+Frente de Fe
+Frente de Integración Federal
+Frente de Integración y Defensa de Santa Cruz
+Frente de Izquierda MST - Partido Obrero
+Frente de Izquierda Popular
+Frente de Izquierda Popular (est.)
+Frente de Izquierda y Trabajadores Unidad
+Frente de Izquierda y de Trabajadores
+Frente de Izquierda y de Trabajadores - Unidad
+Frente de Izquierda y de Trabajadores Unidad
+Frente de Izquierda y de Trabajadores-Unidad
+Frente de Izquierda y de los Trabajadores
+Frente de Izquierda y de los Trabajadores - Partido Obrero + Izquierda por una Opción Socialista
+Frente de Izquierda y de los Trabajadores - Unidad
+Frente de Izquierda y los Trabajadores
+Frente de Izquierda y los Trabajadores (FIT)
+Frente de Liberación
+Frente de Participación Mendocino
+Frente de Participación Popular
+Frente de Recuperación Popular
+Frente de Todos
+Frente de Todos (ACyS)
+Frente de Todos - Todos San Juan
+Frente de Todos por Tucumán
+Frente de Unidad Ciudadana
+Frente de Unidad Justicialista
+Frente de Unidad Popular
+Frente de Unidad Popular y Federal de Tucumán
+Frente de Unidad Provincial
+Frente de Unidad Trabajadora
+Frente de Unidad Trabajadora (FUT)
+Frente de Unidad del Pueblo Pluricultural
+Frente de Voluntad Popular
+Frente de la Corriente Renovadora
+Frente de la Democracia y de la Participación
+Frente de la Democracia y la Participación
+Frente de la Esperanza
+Frente de la Gente
+Frente de la Gente - FREPASO
+Frente de la Resistencia
+Frente de la Resistencia Izquierda Unida
+Frente de la Unidad
+Frente de la Victoria
+Frente de la Victoria Justicialista
+Frente de los Ciudadanos
+Frente de los Jubilados
+Frente de los Trabajadores Desocupados y Jubilados
+Frente del Norte A.R.I.
+Frente del País
+Frente del País Solidario
+Frente del Pueblo
+Frente del Pueblo Riojano
+Frente del Pueblo Unido
+Frente para el Cambio
+Frente para la Comunidad Organizada
+Frente para la Democracia Avanzada
+Frente para la Democracia y la Justicia Social
+Frente para la Liberación
+Frente para la Unidad
+Frente para la Unidad de la Izquierda Popular
+Frente para la Victoria
+Frente para la Victoria - ARI - MID - Acción Desarrollista
+Frente para la Victoria Distrito Río Negro
+Frente para la Victoria Santacruceña
+Frente para la Victoria y la Justicia Social
+Frente por Jujuy y su Gente
+Frente por el Futuro
+Frente por el Progreso Social
+Frente por la Coincidencia Patriótica
+Frente por la Dignidad 29 de Octubre
+Frente por la Educación y el Trabajo
+Frente por la Justicia Social
+Frente por la Justicia y el Progreso Social
+Frente por la Justicia y la Solidaridad
+Frente Único
+Frente Único Melo–Gallo
+Frente Único del Pueblo
+Frepaso
+Frepl
+Fres
+Frigerio - Salonia
+Fsolsal19
+Fte. Acuerdo Civico y Social (ACyS)
+Fte. Cambiemos para Crecer (ACyS)
+Fte. Civico Federal UCR - Confe (ACyS)
+Fte. Civico Riojano (ACyS)
+Fte. Civico por Santiago (FPV)
+Fte. Civico y Social (ACyS)
+Fte. Correntinos por el Cambio (FPV)
+Fte. Cívico Social Correntino
+Fte. Democrata - PRO (PRO)
+Fte. Es Posible (PF)
+Fte. Federal Civico y Social (ACyS)
+Fte. Fundacional P/ el Cambio
+Fte. Grande
+Fte. Grande (FPV)
+Fte. Jujeño
+Fte. Juntos por San Luis
+Fte. Justicialista Es Posible (PF)
+Fte. Justicialista del Pueblo (FPV)
+Fte. Justicialista para el Cambio
+Fte. Justicialista para la Victoria (FPV)
+Fte. Popular
+Fte. Primero Jujuy (PF)
+Fte. Renovador
+Fte. Soc. y Productivo
+Fte. Union por Jujuy (FPV)
+Fte. Union por Santiago (PRO)
+Fte. Unión P/ Tucuman
+Fte. de Pueblo Unido
+Fte. de Unidad Trabaj. (F.U.T.)
+Fte. de Unidad Trabajadora
+Fte. de los Jubilados
+Fte. para el Cambio (PF)
+Fte. para la Victoria
+Fte. para la Victoria (FPV)
+Fte. para la Victoria-P. Renovador de Salta
+Fte.Justicialista Todos por el Cambio
+Fte.Trab.Jub.P/U.De Bs.As.
+Ftp
+Fts
+Fuerza Cívica Riojana
+Fuerza Entre Ríos
+Fuerza Formoseña Integradora
+Fuerza Independiente de Centro
+Fuerza Justicialista Mendoza
+Fuerza Libertaria
+Fuerza Modernista
+Fuerza Patria
+Fuerza Popular
+Fuerza Republicana
+Fuerza Republicana (Tucumán)
+Fuerza Republicana - Federal
+Fuerza Republicana Federal
+Fuerza San Juan
+Fuerza San Luis
+Fuerza Santacruceña
+Fuerza Transformadora (PF)
+Fuerza de Unidad Popular
+Fuerza de Unión
+Fut
+Futpo
+GEM
+GEN
+Generacion Intermedia
+Generación Intermedia
+Generación para un Encuentro Nacional
+Generación para un Encuentro Nacional (GEN)
+Gi
+Guillermo Sullings
+Gustavo Breide Obeid
+Gómez Centurión - Hotton (Frente Nos)
+Hacemos
+Hacemos Renacer Catamarca
+Hacemos Tucumán
+Hacemos Unidos por Córdoba
+Hacemos por Córdoba
+Hacemos por Nuestro País
+Hacemos por Santiago
+Hacer por Tierra del Fuego
+Hagamos Futuro
+Herrera - Cúneo
+Humanista
+Humanista - Ecologista
+Humanista Ecologista
+Humanista, Derechos Humanos y Ecologia
+Humanista, Derechos Humanos y Ecología
+Idear
+Ideas de la Libertad
+Igualdad y Participación
+Iguales
+Ind
+Indep.Por el Cambio
+Independiente Nacional
+Independiente de Chubut
+Independiente del Chubut
+Independientes por el Cambio
+Iniciativa Verde por Buenos Aires
+Iniciativa por la Unión
+Instrumento Electoral por la Unidad Popular
+Integración Ciudadana
+Integración y Desarrollo
+Integrar
+Intransigente
+Intransigente (FPV)
+Intransigente - Actuar Intransig.
+Izquierda Socialista
+Izquierda Unida
+Izquierda Unida - Partido Comunista
+Izquierda Unida para el Socialismo
+Izquierda Unida por el Socialismo
+Izquierda al Frente por el Socialismo
+Izquierda del Trabajador por el Socialismo
+Izquierda por una Opción Socialista
+Jorge Altamira
+Jorge Sobisch
+José Carlos Arcagni
+José Montes
+Js
+Juan Ricardo Mussa
+Jub
+Jubilados en Accion
+Jubilados en Acción
+Jubilados y Jóvenes
+Juntos
+Juntos Avancemos
+Juntos Defendemos Río Negro
+Juntos Podemos Más
+Juntos Somos Río Negro
+Juntos por Córdoba
+Juntos por Entre Ríos
+Juntos por Formosa Libre
+Juntos por La Rioja
+Juntos por Mendoza
+Juntos por San Juan
+Juntos por el Cambio
+Juntos por el Cambio +
+Juntos por el Cambio - Juntos por Entre Ríos
+Juntos por el Cambio Chubut
+Juntos por el Cambio Jxc
+Juntos por el Cambio La Pampa
+Juntos por el Cambio Tdf
+Juntos por el Cambio Tierra del Fuego
+Juntos por la Gente
+Juntos por la Libertad y la República
+Juntos por la Rioja
+Justicia Democracia y Patria
+Justicia Social
+Justicialista
+Justicialista (FPV)
+Justicialista (PF)
+Justicialista - Frente para la Victoria
+Justicialista - Movimiento Patriótico - Demócrata Cristiano - Primero La Gente - Política Abierta para la Integridad Social - Fuerza Transformadora - Nuevo País - Movimiento de Acción Vecinal - Recrear para el Crecimiento
+Justicialista - Provincial Rionegrino
+Justicialista - Unión del Centro Democrático - Partido Intransigente
+Justicialista / UCD
+Justicialista Bs.As.
+Justicialista Pampeano
+Juventud Renovadora Argentina (est.)
+Kirchner - Scioli
+L. Prop.
+La Coalicion (ACyS)
+La Coalición
+La Fuerza de Santa Fe
+La Fuerza del Trabajo Chubutense
+La Izquierda en la Ciudad
+La Libertad Avanza
+La Línea
+La Neuquinidad
+La Unión Mendocina
+La Voz del Pueblo
+Laborista
+Laborista (PF)
+Laborista Federal Agrario
+Laborista Federal Popular
+Laborista Nacional
+Laborista de Salta
+Laborista de Tucuman
+Laborista de Tucumán
+Laborista de la Independencia
+Laboristas Ferroviarios
+Labsal
+Labtuc
+Las Fuerzas del Centro
+Lavagna - Morales
+Lavagna - Urtubey (Consenso Federal)
+Lealtad Popular
+Lealtad y Dignidad
+Lealtad y Dignidad Pcia. de BS AS
+Lealtad y Dignidad Provincia de Buenos Aires
+Lealtad y Justicia Social
+Lema Frente del Pueblo
+Lema Rioj. P/ Trab. y Prod.
+Lema Riojano para el Trabajo y la Producción
+Leopoldo Moreau
+Lib. y Democ. Responsable
+Liber.Ar
+Liberación Popular
+Liberal
+Liberal (ACyS)
+Liberal y Autonomista
+Liberales
+Libertad y Democracia Responsable
+Libertad, Trabajo y Progreso
+Libertad, Valores y Cambio
+Libertarios en Acción
+Libre en Movimiento
+Libres del Sur
+Liga Agraria
+Liga Soc. Revoluc.
+Liga Socialista Revolucionaria
+Liga del Sur
+Limpiar Corrientes
+Lj
+Luder - Bittel
+Luis Ammann
+Línea Popular
+López Murphy - Bullrich
+López Murphy - Gómez Diez
+López de Zavalía - Benejam
+M.A.S.
+M.I.D.
+MID
+MID - Cruzada Renovadora
+MODIN
+MORERA
+MOV. P/ SOC. Y EL TRABAJO (MS y T)
+MST - Nueva Izquierda
+MST Nueva Izquierda
+MST-MIJD-Nueva Izquierda en Unidad
+Macri - Michetti (Alianza Cambiemos)
+Macri - Michetti (Cambiemos)
+Macri - Pichetto (Juntos por el Cambio)
+Manrique - Rawson
+Manuel Herrera
+Mario Mazzitelli
+Martines Raymonda - Balestra
+Martínez Raymonda - Balestra
+Mas Vocacion Sanluiseña
+Massa - Rossi (Unión por la Patria)
+Massa - Sáenz (Alianza Unidos por una Nueva Alternativa (UNA))
+Massaccesi - Hernández
+Mayb
+Mazzitelli - Camps
+Mazzitelli - Fonseca
+Mdp
+Memoria y Movilizacion Social
+Memoria y Participación
+Mendoza Merece Mas
+Mendoza Merece Más
+Menem - Duhalde
+Menem - Romero
+Menem - Ruckauf
+Mfp
+Mia
+Mid
+Milei - Villarruel (La Libertad Avanza)
+Mlp19
+Mn
+Modepa
+Modin
+Montes - Heberling
+Montes - Hernández
+Moreau - Losada
+Morello Gobernador - Movimiento Proyecto Sur - PS
+Mov. Acción Popular
+Mov. Fed. de los Jubilados
+Mov. Federalista Pampeano
+Mov. Independ. Renov.
+Mov. Integracion Fed.
+Mov. Integracion y Desarrollo
+Mov. Libres del Sur
+Mov. Libres del Sur (FPV)
+Mov. P/ Unidad de los Neuquinos
+Mov. P/ la Dignidad y la Independencia (Modin
+Mov. Patriotico de Liberacion
+Mov. Pop. Neuquino
+Mov. Pop. de la Reconquista
+Mov. Popular Cordobes
+Mov. Popular Fueguino
+Mov. Popular Neuquino (MPN)
+Mov. Popular Unido
+Mov. Popular para la Reconquista
+Mov. Santiago Viable
+Mov. Soc. de los Trabajadores
+Mov. Social de los Trabajadores
+Mov. Socialista de los Trabajadores (MST)
+Mov. Vecin. Prov.(Mo.Ve.Pro.)
+Mov. Vida y Compromiso
+Mov. de Accion Popular (Map)
+Mov. de Accion Vecinal (PF)
+Mov. de Acción Popular
+Mov. de Acción Vecinal
+Mov. de Integracion y Desarrollo (Mid)
+Mov. de Integracion y Desarrollo (Mid) (ACyS)
+Mov. de Integración y Desarrollo
+Mov. de Jubil.Y Juvent.
+Mov. de Renovación Cívica
+Mov. de Unidad Popular
+Mov. de las PROv. Unidas
+Mov. de las PROv. Unidas (ACyS)
+Mov. p/Soc. Trab.
+Mov. por Todos
+Mov. por la Dignidad y la Independencia
+Mov. por la Dignidad y la Independencia C.F.
+Mov. por la Just. Social
+Mov.Indep.de Jubilados y Desocupados
+Mov.P/Recuper.De la Rep.
+Mov.Vecinal Riogalleg. (Mo.Ve.R.)
+Movilización
+Movimiento Acción Popular
+Movimiento Acción Vecinal
+Movimiento Avanzada Socialista
+Movimiento Azul y Blanco
+Movimiento Comunitario Pluricultural
+Movimiento Cristiano Independiente
+Movimiento Cívico Bandera Popular
+Movimiento Cívico y Social
+Movimiento Democrático Antiimperialista
+Movimiento Democrático Independiente
+Movimiento Democrático Independiente (MODEIN)
+Movimiento Democrático Popular Antiimperialista
+Movimiento Democrático de Participación
+Movimiento Demócrata Cristiano del Chaco
+Movimiento Federal 17 de Octubre
+Movimiento Federal Democrático
+Movimiento Federal Santacruceño
+Movimiento Federal Social de Córdoba
+Movimiento Federal de Centro
+Movimiento Federal de los Jubilados
+Movimiento Federalista Pampeano
+Movimiento Flores-Luján
+Movimiento Futura República
+Movimiento Futura República- MO.FUR.
+Movimiento Generacional
+Movimiento Independiente Justicia y Dignidad
+Movimiento Independiente Renovador
+Movimiento Independiente de Jubilados y Desoc
+Movimiento Independiente de Jubilados y Desocupados
+Movimiento Independiente de Jubilados y Desocupados (M.I.J.D.)
+Movimiento Independiente, Justicia y Dignidad
+Movimiento Integración Latinoamericana de Expresion Social
+Movimiento Izquierda Justicia y Dignidad
+Movimiento Izquierda Juventud Dignidad
+Movimiento Libres del Sur
+Movimiento Línea Popular
+Movimiento Nacional Popular
+Movimiento Nacionalista
+Movimiento Norte Grande
+Movimiento Patagónico Popular
+Movimiento Patriotico (PF)
+Movimiento Patriótico
+Movimiento Patriótico de Liberación
+Movimiento Patriótico de Liberación - Frente de Izquierda Popular
+Movimiento Patriótico de Liberación - Izquierda Popular
+Movimiento Plural
+Movimiento Polo Social Chubut
+Movimiento Polo Social La Tercera Posicion de la Gente
+Movimiento Político Social y Cultural Proyecto Sur
+Movimiento Político, Social y Cultural Proyecto Sur
+Movimiento Popular
+Movimiento Popular Argentino
+Movimiento Popular Bonaerense
+Movimiento Popular Catamarqueño
+Movimiento Popular Chubutense
+Movimiento Popular Cordobés
+Movimiento Popular Fueguino
+Movimiento Popular Jujeño
+Movimiento Popular Mendocino
+Movimiento Popular Neuquino
+Movimiento Popular Provincial
+Movimiento Popular Riojano
+Movimiento Popular Salteño
+Movimiento Popular Santacruceño
+Movimiento Popular Tucumano
+Movimiento Popular Unido
+Movimiento Popular de Neuquén
+Movimiento Popular de la Reconquista
+Movimiento Popular para la Reconquista
+Movimiento Provincial Recuperación Radical
+Movimiento Radical Popular
+Movimiento Reformador Independiente
+Movimiento Regional Salteño
+Movimiento Regional del Pueblo
+Movimiento Regionalista de Santa Cruz
+Movimiento Renovador Federalista
+Movimiento Santiago Viable
+Movimiento Social Enterriano
+Movimiento Social Entrerriano
+Movimiento Social para una Mejor Vida
+Movimiento Socialista de los Trabajadores
+Movimiento Socialista de los Trabajadores (MST)
+Movimiento Socialista de los Trabajadores - Movimiento Proyecto Sur
+Movimiento Solidaridad
+Movimiento Solidario Popular
+Movimiento Unidad Renovadora
+Movimiento Unidad Santacruceña
+Movimiento Unidad y Progreso
+Movimiento Unión Popular
+Movimiento Unión Popular 17 de Octubre
+Movimiento Vecinal Riogalleguense
+Movimiento Vecinalista Provincial
+Movimiento Vecinalista Riogalleguense por Santa Cruz
+Movimiento Vida y Compromiso
+Movimiento Vida y Compromiso (MOVICOM)
+Movimiento al Socialismo
+Movimiento al Socialismo - Más
+Movimiento de Acción Cívica
+Movimiento de Acción Popular
+Movimiento de Acción Vecinal
+Movimiento de Afirmación Popular
+Movimiento de Bases
+Movimiento de Bases Independientes
+Movimiento de Integración Ciudadana
+Movimiento de Integración Federal
+Movimiento de Integración y Desarrollo
+Movimiento de Integración y Desarrollo (MID)
+Movimiento de Integración y Desarrollo - Cruzada Renovadora
+Movimiento de Integración y Desarrollo - MID
+Movimiento de Izquierda
+Movimiento de Izquierda Abierto
+Movimiento de Jubilados y Juventud
+Movimiento de Participación Ciudadana
+Movimiento de Renovación Cívica
+Movimiento de Renovación Cívica - Intransigente
+Movimiento de Solidaridad
+Movimiento de Unidad Chaqueña
+Movimiento de Unidad Popular
+Movimiento de Unidad Popular (MUP)
+Movimiento de Unidad Renovador
+Movimiento de Unidad Social
+Movimiento de Unidad Vecinalista
+Movimiento de Unidad Vecinalista (MUV)
+Movimiento de la Justicia Social
+Movimiento de la Unidad de la Izquierda (Partido Comunista)
+Movimiento del Frente Nacional
+Movimiento del Trabajo
+Movimiento por Autonomía Política Jujeña
+Movimiento por Todos
+Movimiento por el Socialismo y el Trabajo
+Movimiento por la Autonomía Política Jujeña
+Movimiento por la Dignidad y la Independencia
+Movimiento por la Dignidad y la Independencia (MODIN)
+Movimiento por la Dignidad y la Independencia - Comunal
+Movimiento por la Justicia Social
+Movimiento por la Patria y la Familia
+Movimiento por la Recuperación de la República
+Movimiento por la Unidad de los Neuquinos
+Movimineto Popular Jujeño
+Mpb
+Mpop
+Mpp
+Mptpo
+Msoct
+Msol
+Msolid
+Mst
+Muiu
+Muscz
+Musoc19
+Mussa - Herrera
+Mussa - Nespral
+Mussa - Suárez
+Muv
+Más para Entre Ríos
+Más por Neuquén
+Méndez - Ambrosio
+Méndez - Pomp
+Méndez - Pompei
+Nacional Const.- Unir
+Nacionalista Constitucional
+Nacionalista Constitucional - UNIR
+Nacionalista Constitucional - Unir
+Nacionalista Constitucional - Unir (ACyS)
+Nalib
+Nc
+Nepar
+Nos Une el Cambio
+Nuestro Compromiso
+Nueva Alianza
+Nueva Alternativa Liberal
+Nueva Alternativa Social y Económica
+Nueva Dirigencia
+Nueva Esperanza Social
+Nueva Fuerza
+Nueva Fuerza (est.)
+Nueva GENeracion
+Nueva Generación
+Nueva Izquierda
+Nueva Izquierda - Movimiento Socialista de los Trabajadores
+Nueva Opción
+Nueva Santa Cruz
+Nueva Union Ciudadana
+Nueva Unión Ciudadana
+Nuevas Ideas
+Nuevo
+Nuevo Encuentro
+Nuevo Encuentro (NE)
+Nuevo Encuentro - Partido Socialista
+Nuevo Espacio Entrerriano
+Nuevo Frente
+Nuevo Movimiento
+Nuevo Octubre
+Nuevo Pais
+Nuevo Pais (PF)
+Nuevo Partido
+Nuevo País
+Nuevo de Acción Solidaria
+Nva.Esperanza Social
+Nvo. Part. Acc. Solid. (N.U.P.A.S.)
+Néstor Kirchner
+Néstor Pitrola
+Obrero
+Obrero hacia el Frente
+Olmedo Gobernador
+Opcion Federal
+Opción Federal
+Orden y Justicia
+Oyj
+P. Acción Solidaria Indep. Bonaerense
+P. Auténtico Fueguino (PAF)
+P. I.
+P. P/La Concertación Ciudadana
+P. Propuestas p/el Cambio de MZA
+P. de Todos por los Derechos Sociales
+P.A.I.S
+P.E.R.U.C.A. - Frente Encuentro Renovación y Unidad
+P.Justicialista-Fte.Just. p/la Victoria-FRE.J
+P.para la Acc.Solid.Indep.Bonaerense
+P/ Accion Solidaria Indep. Bonaerense
+PAIS
+PMR Radical
+PRO
+PRO - Propuesta Republicana
+PRO PROpuesta Republicana (ACyS)
+PRO PROpuesta Republicana (PRO)
+PRO Propuesta Republicana
+PRO-Propuesta Republicana
+PROyecto Sur (SUR)
+PTS
+PTS - Mas - Izquierda Socialista
+Pacto Autonomista
+Pacto Autonomista - Liberal
+Pacto Autonomista Liberal
+Pacto Autonomista Liberal - Demócrata Progresista
+Pacto Autonomista Liberal - Demócrata Progresista - Movimiento Liberación Popular
+Pacto Autonomista Liberal - Demócrata Progresista - Movimiento de Liberación Popular
+Pacto Autonomista Liberal - Federal - Demócrata Progresista
+Pacto Autonomista Liberal - PDP - Movimiento Liberación Popular
+Pacto Federal Autonomista
+Pais
+Para la Acción Solidaria Independiente Bonaerense
+Para la Concertación Ciudadana
+Para la Democracia Social
+Part Ref Esp Todos
+Participación Popular
+Partido Acción Chubutense
+Partido Acción Ciudadana
+Partido Acción Progresista
+Partido Acción Provinciana
+Partido Afirmación para una República Igualitaria (ARI)
+Partido Agrario
+Partido Agrario y Social
+Partido Alianza Federal
+Partido Autonomista
+Partido Autonomista Nacional
+Partido Autonomista de Santiago del Estero
+Partido Auténtico
+Partido Auténtico Formoseño
+Partido Autónomo
+Partido Azul y Blanco
+Partido Blanco
+Partido Blanco de Río Negro
+Partido Blanco de la Capital Federal
+Partido Blanco de los Jubilados
+Partido Blanco de los Trabajadores
+Partido Bloquista
+Partido Buenos Aires para Todos
+Partido Cambio Popular Tucumano
+Partido Celeste y Blanco de los Trabajadores
+Partido Ciudadanos a Gobernar
+Partido Coalición Cívica
+Partido Colorado
+Partido Comunista
+Partido Comunista (est.)
+Partido Comunista · A. de los Reyes Surbando
+Partido Comunista · Alberto Crosjean
+Partido Comunista · Alberto N. Palomo
+Partido Comunista · Alberto de Aguayo
+Partido Comunista · Alejandro Bianciotti
+Partido Comunista · Alfredo Enríquez
+Partido Comunista · Armando Coria
+Partido Comunista · Bernardino Salinas
+Partido Comunista · Blás Eduardo Ortiz Suárez
+Partido Comunista · Cirila Monzón
+Partido Comunista · Daniel Pantoja
+Partido Comunista · Domingo Luengo
+Partido Comunista · Eduardo Sarraybarousse
+Partido Comunista · Elena Ocampo
+Partido Comunista · Eugenio Castro
+Partido Comunista · Fernando Juan Massa
+Partido Comunista · Fernando Nadra
+Partido Comunista · Francisco Luicich
+Partido Comunista · Francisco Pérez
+Partido Comunista · Francisco Rafael Díaz
+Partido Comunista · Félix Ortiz
+Partido Comunista · Hortensia Castro
+Partido Comunista · Jorge Gabay
+Partido Comunista · José E. Izaguirre
+Partido Comunista · Juan Ingallinella
+Partido Comunista · Juan Núñez
+Partido Comunista · Juana Rapoport
+Partido Comunista · Julio Ávila
+Partido Comunista · Lidia Cejas
+Partido Comunista · Lorenzo A. Dalmasso
+Partido Comunista · Luis F. Sánchez
+Partido Comunista · Luis Héctor Sosa
+Partido Comunista · Lázaro Barrionuevo
+Partido Comunista · Manuel Heredia
+Partido Comunista · Martha A. de Serrano
+Partido Comunista · María Mercedes Carrizo
+Partido Comunista · Mauricio de Jesús Ávila
+Partido Comunista · Miguel Contreras
+Partido Comunista · Nicolás Giardina
+Partido Comunista · Norberto de Oro
+Partido Comunista · Pablo Grad
+Partido Comunista · Raúl F. Barr
+Partido Comunista · Roberto López Alfaro
+Partido Comunista · Rodolfo A. Luna
+Partido Comunista · Roger Scarinchi
+Partido Comunista · Rubens Iscaro
+Partido Comunista · Salomé Victoria Rearte
+Partido Comunista · Sixto Ortiz
+Partido Comunista · Venancio Álvarez
+Partido Comunista · Vidal Ance
+Partido Comunista · Vidal Tomasello
+Partido Comunista · Zoilo Barrientos
+Partido Comunista · Ángel Lodi
+Partido Concentración Popular
+Partido Concertación Popular
+Partido Consenso Porteño
+Partido Conservador
+Partido Conservador Autonomista
+Partido Conservador Obrero Provincial
+Partido Conservador Popular
+Partido Conservador Principista
+Partido Conservador del Chaco
+Partido Constitucional
+Partido Convergencia Socialista
+Partido Convocatoria
+Partido Cívico Independiente
+Partido Defensa Provincial Bandera Blanca
+Partido Demócrata
+Partido Demócrata (Mendoza y Córdoba)
+Partido Demócrata (Mendoza y La Rioja)
+Partido Demócrata Autonomista (Junta Renovadora Nacional)
+Partido Demócrata Autonomista Conservador Popular
+Partido Demócrata Conservador
+Partido Demócrata Conservador Popular
+Partido Demócrata Cristiano
+Partido Demócrata Cristiano (Mo.De.Par.)
+Partido Demócrata Federal
+Partido Demócrata Formoseño
+Partido Demócrata Liberal
+Partido Demócrata Liberal - Movimiento Popular Provincial
+Partido Demócrata Nacional
+Partido Demócrata Nacional Autonomista
+Partido Demócrata Popular
+Partido Demócrata Progresista
+Partido Demócrata Progresista (est.)
+Partido Demócrata Progresista - Unión del Pueblo Argentino
+Partido Demócrata Progresista · Armando Borgna
+Partido Demócrata Progresista · Atilio M. Almada
+Partido Demócrata Progresista · Eduardo Camaño
+Partido Demócrata Progresista · Enzo Adero Marchetti
+Partido Demócrata Progresista · Juan A. Ortiz
+Partido Demócrata Progresista · Luis Arturo Oviedo
+Partido Demócrata Progresista · Martín Delacroix
+Partido Demócrata Progresista · Melchor A. Sellarés
+Partido Demócrata Progresista · Salvador Leiva
+Partido Demócrata Progresista · Salvador de Marco
+Partido Demócrata Socialista
+Partido Demócrata Unido
+Partido Demócrata de Buenos Aires
+Partido Demócrata de Catamarca
+Partido Demócrata de Córdoba
+Partido Demócrata de Entre Ríos
+Partido Demócrata de Jujuy
+Partido Demócrata de Mendoza
+Partido Demócrata de Río Negro
+Partido Demócrata · Agustín Petrucelli
+Partido Demócrata · Alberto R. Costantini
+Partido Demócrata · Aldo J. Cima
+Partido Demócrata · Alfonso Gagliardi
+Partido Demócrata · Alfredo Estévez Liceda
+Partido Demócrata · Alfredo Sinclair
+Partido Demócrata · Andrés Sixto
+Partido Demócrata · Antonio Tetamanti
+Partido Demócrata · Aníbal A. Acosta
+Partido Demócrata · Benjamín Palacio
+Partido Demócrata · Carlos J. Leale
+Partido Demócrata · Carlos Julio Torres
+Partido Demócrata · Carlos Luis Correa Arce
+Partido Demócrata · Carlos Terán Mariño
+Partido Demócrata · Ceferino Corral
+Partido Demócrata · Clodomiro E. Carranza
+Partido Demócrata · David Trucchi
+Partido Demócrata · Delio de Paola
+Partido Demócrata · Dámaso Domingo Salmoral
+Partido Demócrata · Ernesto Maxit
+Partido Demócrata · Fernando A. Pérez del Cerro
+Partido Demócrata · Francisco J. Harguindegui
+Partido Demócrata · Franciso Sosa Barber
+Partido Demócrata · Horacio de la Mota
+Partido Demócrata · Hugo César de Cucco
+Partido Demócrata · Hugo R. Lima
+Partido Demócrata · Isaac Vivanco Gómez
+Partido Demócrata · Ismael Erriest
+Partido Demócrata · J. Domingo Almirón
+Partido Demócrata · Joaquín V. González
+Partido Demócrata · José Jaroslavaky
+Partido Demócrata · José Martínez Urquiza
+Partido Demócrata · José María Caputi Ferreyra
+Partido Demócrata · José María Imaz
+Partido Demócrata · José María Maggi
+Partido Demócrata · José María Peña
+Partido Demócrata · José Norberto Lossino
+Partido Demócrata · Juan Carlos Urruti
+Partido Demócrata · Juan Carlos de Kemmeter
+Partido Demócrata · Juan Labayen
+Partido Demócrata · Juan Manuel Primo
+Partido Demócrata · Juan R. Espil
+Partido Demócrata · Luis A. Bacchini
+Partido Demócrata · Luis F. Autard
+Partido Demócrata · Luis Fernando Acuña
+Partido Demócrata · Luis Laje Weskamp
+Partido Demócrata · Luis María Edo
+Partido Demócrata · Manuel A. Moreyra
+Partido Demócrata · Manuel Mujica Lainez
+Partido Demócrata · Marcos A. Rodríguez
+Partido Demócrata · Mario Calefell Iriarte
+Partido Demócrata · Mario Vernengo Lima
+Partido Demócrata · Miguel Martínez
+Partido Demócrata · Néstor Leoncio Páez
+Partido Demócrata · Omar Lima Quintana
+Partido Demócrata · Oscar Guevara
+Partido Demócrata · Pablo Cogorno
+Partido Demócrata · Pedro Fagalde
+Partido Demócrata · Rafael M. Escuti
+Partido Demócrata · René Jaime Bustamante
+Partido Demócrata · Roberto Sahores
+Partido Demócrata · Rodolfo Espil
+Partido Demócrata · Rodolfo Sosa
+Partido Demócrata · Roque C. Comotti
+Partido Demócrata · Rómulo E. Repetto
+Partido Demócrata · Samuel Allperin
+Partido Demócrata · Santiago C. Lima
+Partido Demócrata · Saturnino Bilbao
+Partido Demócrata · Saúl A. M. Nicolucci
+Partido Demócrata · Teodosio Pizarro
+Partido Demócrata · Víctor J. Roberts Alcorta
+Partido Demócrata · Ángel Rodolfo Maza Nieva
+Partido Desarrollo y Justicia
+Partido Desde el Pie
+Partido Dignidad Ciudadana
+Partido Dignidad Popular
+Partido Dignidad Popular - Coalición Cívica ARI
+Partido El Movimiento
+Partido Es Posible
+Partido FE
+Partido Fe
+Partido Federal
+Partido Federal - Confederación Federalista Independiente
+Partido Feminista
+Partido Frente Grande
+Partido Frente de los Trabajadores...
+Partido GEN
+Partido Humanista
+Partido Humanista - Ecologista
+Partido Humanista Ecologista
+Partido Independiente de Chubut
+Partido Independiente del Chubut
+Partido Independiente del Chubut (PICH)
+Partido Intransigente
+Partido Izquierda Socialista
+Partido Izquierda Unida
+Partido Justicialista
+Partido Laborista
+Partido Laborista (est.)
+Partido Laborista 17 de Octubre (est.)
+Partido Laborista Federal Agrario
+Partido Laborista Federal Popular
+Partido Laborista Independiente (est.)
+Partido Laborista Nacional
+Partido Laborista Tucumano
+Partido Laborista de Salta
+Partido Laborista de Tucumán
+Partido Lealtad Popular
+Partido Liberal
+Partido Liberal (pactista)
+Partido Liberal (rupturista)
+Partido Liberal Disidente
+Partido Liberal de Corrientes
+Partido Liberal de Tradición
+Partido Libertario
+Partido Libre en Movimiento
+Partido Movilización
+Partido Movimiento Fundacional
+Partido Movimiento Independiente de Jubilados y Desocupados
+Partido Movimiento Socialista de los Trabajadores
+Partido Movimiento Socialista de los Trabajadores - MST
+Partido Movimiento Viable
+Partido Movimiento al Socialismo - MAS
+Partido Movimiento de Participación Ciudadana
+Partido Movimiento de Unidad Popular
+Partido Movimiento por la Dignidad y la Independencia - MODIN
+Partido Nac. constitucional (UNIR)
+Partido Nacional Laborista
+Partido Nacional Obrero
+Partido Nacionalista (est.)
+Partido Nacionalista Constitucional
+Partido Nueva Fuerza
+Partido Nuevo
+Partido Nuevo Buenos Aires
+Partido Nuevo PANU
+Partido Obrero
+Partido Obrero - PO
+Partido Obrero - Rio Negro
+Partido Obrero Trotskista
+Partido Obrero de la Revolución (est.)
+Partido Oficial
+Partido Patria Grande
+Partido Peronista
+Partido Peronista Femenino · Ana Carmen Macri
+Partido Peronista Femenino · Angélica Esperanza Dacunda
+Partido Peronista Femenino · Carmen Salaber
+Partido Peronista Femenino · Celfa Argumedo
+Partido Peronista Femenino · Celina Rodríguez
+Partido Peronista Femenino · Delia Parodi
+Partido Peronista Femenino · Dominga Ortiz
+Partido Peronista Femenino · Dora Gaeta
+Partido Peronista Femenino · Elena Aída Fernicola
+Partido Peronista Femenino · Esther Fadul
+Partido Peronista Femenino · Francisca Ana Flores
+Partido Peronista Femenino · Generosa Aguilar
+Partido Peronista Femenino · Isabel Torterola
+Partido Peronista Femenino · Josefa Biondi
+Partido Peronista Femenino · Josefa Brigada
+Partido Peronista Femenino · Juana Espejo
+Partido Peronista Femenino · Judith Élida Acuña
+Partido Peronista Femenino · Mafalda Piovano
+Partido Peronista Femenino · Magdalena Álvarez
+Partido Peronista Femenino · María Caviglia
+Partido Peronista Femenino · María Elena Casuccio
+Partido Peronista Femenino · María Urbelina Tejada
+Partido Peronista Femenino · Otilia Villa Maciel
+Partido Peronista Femenino · Paulina Escardó
+Partido Peronista Femenino · Seferina Rodríguez
+Partido Peronista Femenino · Zulema Noemí Pracánico
+Partido Peronista · 1952-1955
+Partido Peronista · Abel Montes
+Partido Peronista · Adolfo Lanfossi
+Partido Peronista · Adolfo Pallanza
+Partido Peronista · Agapito Montaña
+Partido Peronista · Agustín Regino Siboldi
+Partido Peronista · Aimar Armando Balbi
+Partido Peronista · Alberto Rocamora
+Partido Peronista · Alberto Rodríguez Gallardo
+Partido Peronista · Alejandro Joaquín da Rocha
+Partido Peronista · Alfredo Fontana
+Partido Peronista · Almerindo Dionisio di Bernardo
+Partido Peronista · Amando Vergara
+Partido Peronista · Antenor Polo
+Partido Peronista · Antonio Francisco González
+Partido Peronista · Antonio Hermida
+Partido Peronista · Antonio J. C. Deimundo
+Partido Peronista · Antonio Juan Benítez
+Partido Peronista · Armando Bernardino González Barale
+Partido Peronista · Arturo Roberto del Río
+Partido Peronista · Beato Miguel Tejada
+Partido Peronista · Bernardo Gago
+Partido Peronista · Bernardo Roberto Alfredo Messina
+Partido Peronista · Carlos Inocencio Goitía
+Partido Peronista · Carlos Joaquín Domingo
+Partido Peronista · Dante Nicolás Loguercio
+Partido Peronista · Darwin Martínez
+Partido Peronista · Dorindo Carballido
+Partido Peronista · Edmundo Parino
+Partido Peronista · Eduardo Colom
+Partido Peronista · Eduardo Ernesto Scadone
+Partido Peronista · Eduardo Isaac Rumbo
+Partido Peronista · Eduardo Julio Forteza
+Partido Peronista · Edvino Alfredo Paz
+Partido Peronista · Eloy Camus
+Partido Peronista · Enrique Emilio Osella Muñoz
+Partido Peronista · Enrique V. Labanca
+Partido Peronista · Ernesto Carreras
+Partido Peronista · Expédito Férnandez
+Partido Peronista · Ezequiel Sabotinsky
+Partido Peronista · Ezio Armando Carena
+Partido Peronista · Fernando Abel Clement
+Partido Peronista · Francisco Cobelli
+Partido Peronista · Francisco Isidro Carrizo
+Partido Peronista · Gerardo López
+Partido Peronista · Guillermo Manuel Camparo
+Partido Peronista · Guillermo de Prisco
+Partido Peronista · Hernán Sixto Fernández
+Partido Peronista · Hilario Fernando Salvo
+Partido Peronista · Hugo del Valle Chalup
+Partido Peronista · Humberto Idománico
+Partido Peronista · Humberto P. Moreschi
+Partido Peronista · Héctor Agustín Sainz
+Partido Peronista · Héctor Asor Blasi
+Partido Peronista · Héctor Castagnino
+Partido Peronista · Héctor José Cámpora
+Partido Peronista · Héctor Lorenzo Lannes
+Partido Peronista · Isaac Donaldo Moya
+Partido Peronista · Joaquín Díaz de Vivar
+Partido Peronista · Jorge Nicolás Gianola
+Partido Peronista · Jorge S. Pellerano
+Partido Peronista · José Alonso
+Partido Peronista · José Astorgano
+Partido Peronista · José Bartolo Posada
+Partido Peronista · José Celestino Quevedo
+Partido Peronista · José Colomé Pérez
+Partido Peronista · José Eduardo Picerno
+Partido Peronista · José Gobello
+Partido Peronista · José Manuel Ulloa
+Partido Peronista · José María Argaña
+Partido Peronista · José María Ramallo López
+Partido Peronista · José María Villafañe
+Partido Peronista · José Presta
+Partido Peronista · José Vicente Tesorieri
+Partido Peronista · José Ángel Maestro
+Partido Peronista · Juan Albarellos
+Partido Peronista · Juan Carlos García
+Partido Peronista · Juan Francisco Brizuela
+Partido Peronista · Juan Ramón Degreef
+Partido Peronista · Luis Armando Roche
+Partido Peronista · Luis Atala
+Partido Peronista · Luis Cantore
+Partido Peronista · Luis Pericás
+Partido Peronista · Luis Rinaldi
+Partido Peronista · Luis di Jorge
+Partido Peronista · Manuel Félix Rodríguez
+Partido Peronista · Manuel Macabatte
+Partido Peronista · Manuel Vicente Gómez
+Partido Peronista · Miguel Musacchio
+Partido Peronista · Modesto Spachessi
+Partido Peronista · Noé López
+Partido Peronista · Néctar Antonio Barrera
+Partido Peronista · Octavio Agustín Ríos
+Partido Peronista · Oreste A. Zerega
+Partido Peronista · Orlando Castro
+Partido Peronista · Orlando Ludovico Parolín
+Partido Peronista · Oscar Albrieu
+Partido Peronista · Oscar Bidegain
+Partido Peronista · Pablo Jesús Arias
+Partido Peronista · Pablo López
+Partido Peronista · Pascual N. H. Preste
+Partido Peronista · Patrocinio Merlo
+Partido Peronista · Pedro A. Ordóñez Pardal
+Partido Peronista · Pedro Andrés José Gomis
+Partido Peronista · Pedro Antonio Luna
+Partido Peronista · Pedro Julio San Martín
+Partido Peronista · Pedro Ramón Otero
+Partido Peronista · Pedro Villareal
+Partido Peronista · Plácido Guillermo López
+Partido Peronista · Ramón Mariño
+Partido Peronista · Raúl C. Bustos Fierro
+Partido Peronista · Roberto Domínguez
+Partido Peronista · Rodolfo Gramajo
+Partido Peronista · Rómulo E. Orlandi
+Partido Peronista · Santiago Dussaut
+Partido Peronista · Santos González
+Partido Peronista · Silverio Moreno
+Partido Peronista · Teodomiro de la Luz Agüero
+Partido Peronista · Tito Vicente Pérez Otero
+Partido Peronista · Valerio Segundo Rouggier
+Partido Peronista · Ventura González
+Partido Peronista · Victorio Miguel Tommasi
+Partido Peronista · Ángel Enrique Peralta
+Partido Peronista · Ángel José Miel Asquia
+Partido Polo Social - Movimiento de Bases
+Partido Popular
+Partido Popular Cristiano
+Partido Popular Democrático
+Partido Popular Distrito Neuquen
+Partido Popular Nuevo Tiempo
+Partido Popular de la Reconquista
+Partido Popular de la Reconstrucción
+Partido Populista
+Partido Primero Catamarca
+Partido Primero la Gente
+Partido Principista
+Partido Progreso Social
+Partido Provincial
+Partido Provincial Rionegrino
+Partido Provincial del Chubut
+Partido Provincialista
+Partido Proyecto Popular
+Partido Radical
+Partido Radical Rojo
+Partido Radical Unido
+Partido Radical Unificado
+Partido Reconstrucción Argentina
+Partido Reconstrucción Republicana
+Partido Renacer
+Partido Renovación Cívica y Social
+Partido Renovador
+Partido Renovador Pcia. de BS AS
+Partido Renovador Tres Banderas
+Partido Renovador de Salta
+Partido Renovador de la Provincia
+Partido Renovador de la Provincia de Buenos Aires
+Partido Republicano
+Partido Revolucionario Cristiano
+Partido Ruralista
+Partido Ruralista Confederado
+Partido SER
+Partido Social Agrario
+Partido Social Agrario (est.)
+Partido Social Patagónico
+Partido Social Republicano
+Partido Socialista
+Partido Socialista (Revolución Nacional)
+Partido Socialista - Rio Negro
+Partido Socialista Argentino
+Partido Socialista Argentino (Casa del Pueblo)
+Partido Socialista Auténtico
+Partido Socialista Democrático
+Partido Socialista Democrático (est.)
+Partido Socialista Independiente
+Partido Socialista Obrero
+Partido Socialista Obrero para la Liberación
+Partido Socialista Popular
+Partido Socialista de Misiones
+Partido Socialista de la Participación
+Partido Socialista de los Trabajadores
+Partido Socialista de los Trabajadores (est.)
+Partido Socialista del Chaco
+Partido Socialista del Chaco y de Formosa
+Partido Socialista · Adolfo Rubinstein
+Partido Socialista · Adán Nicolás Marún
+Partido Socialista · Alberto B. Eppstein
+Partido Socialista · Alberto C. Gabriel
+Partido Socialista · Alberto Gabetta
+Partido Socialista · Alberto Orlandini
+Partido Socialista · Alfredo Fidanza
+Partido Socialista · Alicia Moreau de Justo
+Partido Socialista · Amleto Magris
+Partido Socialista · Amor Benjamín Casas
+Partido Socialista · Andrés Justo
+Partido Socialista · Andrés López Acotto
+Partido Socialista · Argentino César
+Partido Socialista · Armando S. Porta
+Partido Socialista · Artemio Arán
+Partido Socialista · Arturo M. Arroyo
+Partido Socialista · Augusto Ittig
+Partido Socialista · C. F. Armando Criado
+Partido Socialista · Carlos Moroni
+Partido Socialista · Daniel Roldán
+Partido Socialista · Dardo Cúneo
+Partido Socialista · David Tieffenberg
+Partido Socialista · Edmundo René Sad
+Partido Socialista · Eduardo Ojeda Siro
+Partido Socialista · Elbio Luis Piccone
+Partido Socialista · Eldo A. Ré
+Partido Socialista · Enni Odilón Díaz
+Partido Socialista · Enrique Corona Martínez
+Partido Socialista · Enrique Dickmann
+Partido Socialista · Esteban F. Rondanina
+Partido Socialista · Fermín M. Simón
+Partido Socialista · Francisco Botetto
+Partido Socialista · Francisco Núñez
+Partido Socialista · Francisco Pérez Leirós
+Partido Socialista · Haroldo H. Costa
+Partido Socialista · Héctor Iñigo Carrera
+Partido Socialista · Isaac Alberto Hassan
+Partido Socialista · Jacinto Oddone
+Partido Socialista · Jacinto de la Vega
+Partido Socialista · José Alfredo Jacob
+Partido Socialista · José Dadvid Bralioswky
+Partido Socialista · José E. Pfleger
+Partido Socialista · José Luis Pena
+Partido Socialista · Juan Antonio Solari
+Partido Socialista · Juan Julio Martínez
+Partido Socialista · Juan O. Nux
+Partido Socialista · Juan Rosa Arroyo
+Partido Socialista · Julio B. Berra
+Partido Socialista · Julio González Iramain
+Partido Socialista · Julio V. González
+Partido Socialista · Justo José Miranda
+Partido Socialista · Leonilda Barrancos
+Partido Socialista · Luis David Bonaparte
+Partido Socialista · Luis Pan
+Partido Socialista · Manuel V. Besasso
+Partido Socialista · Mario René López Dabat
+Partido Socialista · Marta Viñole
+Partido Socialista · María Luisa Berrondo
+Partido Socialista · Miguel E. Perafán
+Partido Socialista · Pedro E. José Rossi
+Partido Socialista · Ramón A. Muñiz
+Partido Socialista · Ricardo A. Cabrera
+Partido Socialista · Ricardo Vizcaya
+Partido Socialista · Rinaldo E. Lucchini
+Partido Socialista · Temistocles Coggioli
+Partido Socialista · Waldino Maradona
+Partido Socialista · Walter Hylton Scott
+Partido Socialista · Walter V. Constanza
+Partido Socialista · Ángel S. Di Gregorio
+Partido Socialistas Unidos por el Chaco
+Partido Solidaridad
+Partido Todos
+Partido Trabajo y del Pueblo
+Partido Tres Banderas
+Partido Tres Banderas - Partido Demócrata Cristiano
+Partido Unidad Federalista
+Partido Unidad Federalista (PAUFE)
+Partido Unitario
+Partido Unión Ciudadana
+Partido Unión Provincial
+Partido Unión Vecinal Provincial
+Partido Unión por el Futuro
+Partido Unión y Libertad
+Partido Vecinal
+Partido Vecinos Unidos
+Partido Verde
+Partido Verde Ecologista
+Partido Verde Ecologista Pacifista
+Partido Voluntad Objetiva para Servir
+Partido de Acción Chubutense
+Partido de Centro
+Partido de Integración y Militancia
+Partido de Participación Popular
+Partido de Renovación Federal
+Partido de Todos
+Partido de Trabajadores por el Socialismo
+Partido de la Autonomía y Soberanía
+Partido de la Autonomía y la Soberanía
+Partido de la Ciudad en Acción
+Partido de la Coalición
+Partido de la Concertación FORJA
+Partido de la Esperanza Porteña
+Partido de la Generación Intermedia
+Partido de la Independencia
+Partido de la Justicia Social
+Partido de la Liberación
+Partido de la Victoria
+Partido de las Asambleas del Pueblo
+Partido de los Comunistas de la Provincia
+Partido de los Jubilados
+Partido de los Trabajadores
+Partido de los Trabajadores Socialistas
+Partido de los Trabajadores Socialistas - PTS
+Partido de los Trabajadores por el Socialismo
+Partido del Campo Popular
+Partido del Obrero
+Partido del Progreso Social
+Partido del Pueblo
+Partido del Trabajo y del Pueblo
+Partido del Trabajo y el Progreso
+Partido por la Dignidad del Pueblo
+Partido por un Pueblo Unido
+Partido por un Santiago Obrero
+Patria y Pueblo
+Patricia Walsh
+Paz - González Chávez
+Pb
+Pcba
+Pciu
+Pciud
+Pcup
+Pdo. Convocatoria de Integ. Ciudadana
+Peduc
+Peronista
+Phheco
+Pitrola - Arroyos
+Podemos
+Poder Autónomo
+Politica Abierta P/ la Integr. Soc. (Pais)
+Politica Abierta P/ la Integr. Soc. (Pais) (PF)
+Politico Lealtad y Dignidad (PF)
+Polo Social
+Polo Social La Tercera Posición de la Gente
+Polo Social para la Victoria
+Política Abierta Para la Integridad Social
+Política Abierta para la Integración Social
+Política Abierta para la Integridad Social
+Política Abierta para la Integridad Social - El Movimiento de las Provincias Unidas - Movimiento de Acción Vecinal - Movimiento de Unidad Vecinalista - Movimiento Popular Cordobés - Nuevo País
+Política Obrera
+Política para la Clase Obrera
+Popular
+Popular (ACyS)
+Popular Nuevo Milenio
+Popular Obrero
+Popular Participativo
+Popular de la Reconstruccion
+Popular de la Reconstrucción
+Popular de la Restauracion
+Popular de la Restauración
+Populista
+Por San Juan
+Por Santa Cruz
+Por la Integridad (ACyS)
+Por la Justicia Social
+Por la Vida y los Valores
+Por la Vida y los Valores, por un Nuevo Octubre
+Por un Nuevo Jujuy
+Por un Santiago Obrero
+Primero Catamarca
+Primero La Gente
+Primero Los Salteños
+Primero Río Negro
+Primero Santa Fe
+Primero la GENte (PF)
+Primero la Gente
+Principios y Convicción
+Progreso Social
+Propuesta Federal para el Cambio
+Propuesta Frente Pampeano Cívico y Social
+Propuesta Frepam
+Propuesta Neuquina hacia el Frente Grande Nacional y Popular
+Propuesta Republicana
+Propuesta Republicana (PRO)
+Propuesta Republicana PRO
+Propuesta Salteña
+Propuesta para el Cambio de Mendoza
+Protectora Fuerza Política
+Prov. Rionegrino
+Provincial
+Provincial Izquierda Unida
+Provincial Rionegrino
+Provincial Unión y Libertad
+Provincial de Chubut
+Provincial del Chubut
+Provincialista
+Provincias Unidas
+Proyección Vecinal de Chubut
+Proyecto Agrario y Social
+Proyecto Alternativo
+Proyecto Popular
+Proyecto Sur
+Proyecto Tucumán
+Prtb
+Psa
+Ptp
+Pts
+Pueblo Nuevo
+Pueblo Unido
+Quarracino - Rearte
+Radical Disidente
+Radical Rojo
+Radical Situacionista
+Radical Unificado
+Radical disidente
+Radicales
+Radicales Azules
+Radicales Rojos
+Ramos - Colombo
+Raúl Castells
+Recerar para el Crecimiento
+Reconquista
+Reconstr.Republicana
+Reconstrucción Nacional
+Reconstrucción Republicana
+Recrear
+Recrear para el Crecimiento
+Recrear para el Crecimiento (ACyS)
+Recrear para el Crecimiento (PF)
+Red por Buenos Aires
+Ren
+Renovac. Democratica
+Renovación Democrática
+Renovación Popular
+Renovador
+Renovador Federal
+Renovador Tres Banderas
+Renovador de Buenos Aires
+Renovador de Salta
+Renovador de la Concordia Neo
+Renovador de la Provincia
+Renovador de la Provincia de Buenos Aires
+Renovar
+Republicano Fundacional
+Republicanos Unidos
+República y Democracia
+Reyna - Moccia
+Ricardo López Murphy
+Ricardo Terán
+Rico - Fernández Pezzano
+Ripoll - Bidonde
+Roberto Lavagna
+Rodríguez Saá - Maya
+Rodríguez Saá - Negre de Alonso (Alianza Compromiso Federal)
+Rodríguez Saá - Posse
+Rodríguez Saá - Vernet (Alianza Compromiso Federal)
+Ruralista
+SI - Salta Independiente
+Salta Somos Todos
+Salta para Todos - Caliva Gobernadora
+Salud Pública
+San Juan por Todos
+San Luis Unido
+Santa Cruz Somos Todos
+Santafesino Cien por Ciento
+Santiago Viable
+Santucho - Antognazzi
+Schiaretti - Randazzo (Hacemos por Nuestro País)
+Scioli - Zannini (Alianza Frente para la Victoria)
+Scioli - Zannini (Frente para la Victoria)
+Sdem
+Ser Fueguino
+Servicio y Comunidad
+Soberanía Popular
+Sobisch - Asís
+Soc. Autent /Del Soc. Aut.
+Social Agrario
+Social Demócrata
+Social Independiente
+Social Patagónico
+Social Republicano
+Socialismo Argentino
+Socialismo Argentino Federación Chaqueña
+Socialismo Argentino de Vanguardia
+Socialismo Auténtico
+Socialismo Democrático
+Socialismo Frente de los Trabajadores
+Socialista
+Socialista (ACyS)
+Socialista Argentino
+Socialista Argentino (Casa del Pueblo)
+Socialista Argentino de Vanguardia
+Socialista Argentino de los Trabajadores
+Socialista Aut. del Chubut
+Socialista Autentico
+Socialista Autentico del Chubut
+Socialista Auténtico
+Socialista Auténtico del Chubut
+Socialista Democratico
+Socialista Democrático
+Socialista Independiente
+Socialista Obrero
+Socialista Obrero para la Liberación
+Socialista Popular
+Socialista Popular - Socialista Democrático
+Socialista de Formosa
+Socialista de la Participación
+Sociedad Justa
+Solanas - Cadelli
+Solanas - Imizcoz
+Solid
+Solid. y Org. para la Liberación
+Solidaridad
+Solidaridad Jujeña
+Solidaridad de Salta
+Solidaridad y Esperanza
+Solidaridad y Organización para la Liberación
+Solidju
+Solidsa
+Somos Corrientes
+Somos Energía para Renovar Santa Cruz -SER-
+Somos Fueguinos
+Somos Futuro
+Somos Mendoza
+Somos Provincias Unidas - Catamarca
+Somos UPS
+Sr
+Stolbizer - Olaviaga (Alianza Progresistas)
+Sulling - Ambrosio
+Surptp
+Sáenz Gobernador
+Tb
+Tercer Milenio
+Tercera Posición
+Tercera Época
+Terep00
+Terán - Bonacci
+Todos - Movimiento Político para la Defensa de los Derechos Civiles y Sociales
+Todos Unidos
+Trabajadores por el Socialismo
+Trabajo y Progreso
+Tradición y Coherencia
+Transformación Libertaria
+Tres Banderas
+Tres Banderas - Demócrata Cristiano
+Triunfo Base Nativa
+Tumini - Reyna
+U.C.R.
+U.Ce.Dé.
+UCR
+UCR (Balbín)
+UCR (Tucumán)
+UCR - Alianza para la Patagonia
+UCR - Alianza por Tucumán
+UCR - Confederación Federalista Independiente
+UCR - Convergencia
+UCR - Convergencia - Movimiento Popular Jujeño
+UCR - Frente Cívico
+UCR - Fresol
+UCR - Movilización - Movimiento Popular Catamarqueño
+UCR - Movimiento Popular Catamarqueño
+UCR - Movimiento Popular Catamarqueño - La Voz del Pueblo
+UCR Alem
+UCR Antipersonalista
+UCR Blanca
+UCR Bloquista
+UCR Caballero
+UCR Corvalanista
+UCR Disidente (J. y P.)
+UCR Doctor Carranza
+UCR Figueroísta
+UCR Intransigente
+UCR Lencinista
+UCR Opositora
+UCR Principista
+UCR Roja
+UCR Roja (San Luis)
+UCR Situacionista
+UCR Unificada
+UCR por la Patagonia
+UCeDe - Demócrata Progresista
+UCeDe - Demócrata de Capital - Federalista de Centro
+UCeDe - Movimiento Popular Provincial - Demócrata Liberal
+UCeDe - PDP - Unión Conservadora - Unión Católica
+UCeDe - Partido de Centro
+UCeDe - Social Republicano
+UDELPA - Demócratas
+UDESO-UCR-FT Unidos por San Luis
+UNA San Juan
+UNEN
+Uir
+Un Nuevo País (1P)
+Un. de los Trab. y la Izquier.
+Una Nación Avanzada
+Una Nueva Opción
+Una Rioja
+Unidad Bonaerense
+Unidad Catamarqueña
+Unidad Ciudadana
+Unidad Ciudadana Frente Neuquino
+Unidad Ciudadana para la Victoria
+Unidad Federalista
+Unidad Federalista (PAUFE)
+Unidad Fueguina
+Unidad Nacional
+Unidad PV
+Unidad Popular Correntina
+Unidad Porteña
+Unidad Socialista
+Unidad Socialista - Demócrata Popular por el Frente Social
+Unidad de la Izquierda y la Resistencia
+Unidad de los Neuquinos para el Cambio
+Unidad de los Trabajadores y la Izquierda
+Unidad para el Cambio
+Unidad por Jujuy (UxJ)
+Unidos
+Unidos para Cambiar Santa Fe
+Unidos para el Futuro
+Unidos por Catamarca
+Unidos por Río Negro
+Unidos por Salta
+Unidos por San Juan
+Unidos por San Luis
+Unidos por Santa Cruz
+Unidos por Tucumán
+Unidos por la Libertad y el Trabajo
+Unidos por una Nueva Alternativa
+Unificacion Populista
+Unificación Populista
+Union Civica Radical (ACyS)
+Union Civica Radical (UCR) (ACyS)
+Union PRO (PRO)
+Union de Centro Democratico (Ucedé)
+Union de Centro Democratico (Ucedé) (FPV)
+Unir
+Unite por la Libertad y la Dignidad
+Unite! con Fe por la Cultura, Educación y Trabajo
+Unión Calchaquí
+Unión Comunal
+Unión Conservadora
+Unión Conservadora de la Provincia de Buenos Aires
+Unión Cívica
+Unión Cívica Cruzada Renovadora
+Unión Cívica Formoseña
+Unión Cívica Intransigente
+Unión Cívica Movimiento Radical Nacional y Popular
+Unión Cívica Nacionalista
+Unión Cívica Popular Misionera
+Unión Cívica Principista
+Unión Cívica Radical
+Unión Cívica Radical (Comité Nacional)
+Unión Cívica Radical (Concordancia)
+Unión Cívica Radical (Cuñado)
+Unión Cívica Radical (Junta Renovadora Nacional)
+Unión Cívica Radical (Junta Renovadora)
+Unión Cívica Radical (Molinari)
+Unión Cívica Radical (S.E.)
+Unión Cívica Radical (Santa Fe)
+Unión Cívica Radical (Santiago del Estero)
+Unión Cívica Radical (Yrigoyenista)
+Unión Cívica Radical - Alianza por Tucumán
+Unión Cívica Radical - Confederación Federalista Independiente
+Unión Cívica Radical - Convergencia
+Unión Cívica Radical - Convergencia Democrática
+Unión Cívica Radical - Federal
+Unión Cívica Radical - Fresol
+Unión Cívica Radical - Intransigente - Frente de Integración para el Cambio en Libertad
+Unión Cívica Radical - Movimiento Popular Catamarqueño
+Unión Cívica Radical - Movimiento Popular Catamarqueño - Voz del Pueblo
+Unión Cívica Radical - Política Abierta para la Integración Social - Nuevo País - Movimiento Popular Cordobés
+Unión Cívica Radical Antipersonalista
+Unión Cívica Radical Auténtica
+Unión Cívica Radical Azul
+Unión Cívica Radical Bloquista
+Unión Cívica Radical Bloquista (Convención Provincial)
+Unión Cívica Radical Bloquista (Tradicional)
+Unión Cívica Radical Bloquista Convención Provincial
+Unión Cívica Radical Bloquista Tradicional
+Unión Cívica Radical Capital
+Unión Cívica Radical Concurrencista
+Unión Cívica Radical Cruzada Renovadora
+Unión Cívica Radical Disidente
+Unión Cívica Radical Elizaldista
+Unión Cívica Radical Federalista
+Unión Cívica Radical Frente Popular
+Unión Cívica Radical Frente Único
+Unión Cívica Radical Intransigente
+Unión Cívica Radical Intransigente - Lista Verde
+Unión Cívica Radical Intransigente Popular
+Unión Cívica Radical Intransigente Roja y Blanca
+Unión Cívica Radical Intransigente Rojo y Blanco
+Unión Cívica Radical Intransigente y Renovadora
+Unión Cívica Radical Irigoyenista
+Unión Cívica Radical Junta Renovadora
+Unión Cívica Radical Leales
+Unión Cívica Radical Lencinista
+Unión Cívica Radical Nordista
+Unión Cívica Radical Oficialista
+Unión Cívica Radical Opositora
+Unión Cívica Radical Principista
+Unión Cívica Radical Provincial
+Unión Cívica Radical Renovadora
+Unión Cívica Radical Roja
+Unión Cívica Radical Salta
+Unión Cívica Radical Santa Fe
+Unión Cívica Radical Sudista
+Unión Cívica Radical Tradicional
+Unión Cívica Radical Tradicionalista
+Unión Cívica Radical Unificada
+Unión Cívica Radical Unionista
+Unión Cívica Radical Unionista · Eduardo J. Retondo
+Unión Cívica Radical Unionista · Francisco R. Santucho
+Unión Cívica Radical Unionista · Jorge J. Pinto
+Unión Cívica Radical Unionista · Leticia P. Salinas
+Unión Cívica Radical Unionista · Segundo D. Pereyra
+Unión Cívica Radical Yrigoyenista
+Unión Cívica Radical de La Rioja
+Unión Cívica Radical de Santa Fe
+Unión Cívica Radical de Santiago del Estero
+Unión Cívica Radical del Pueblo
+Unión Cívica Radical del Pueblo (Lista Verde)
+Unión Cívica Radical · Abelardo Costa
+Unión Cívica Radical · Abelardo Elías Rahal
+Unión Cívica Radical · Abelardo G. Karl
+Unión Cívica Radical · Adolfo E. Farry
+Unión Cívica Radical · Alfonso M. Cerdeiro
+Unión Cívica Radical · Alfredo Domingo Calcagno
+Unión Cívica Radical · Alfredo Gerardo Ferrer Zanchi
+Unión Cívica Radical · Alfredo H. Escalada
+Unión Cívica Radical · Alfredo Laffaye
+Unión Cívica Radical · Alfredo Rivas
+Unión Cívica Radical · Alfredo V. C. Najurieta
+Unión Cívica Radical · Ambrosio Renis
+Unión Cívica Radical · Amílcar Ángel Mercader
+Unión Cívica Radical · Aquiles Salvarezza
+Unión Cívica Radical · Armando M. Verdaguer
+Unión Cívica Radical · Armando Turano
+Unión Cívica Radical · Arnaldo Raimondi
+Unión Cívica Radical · Arturo Matihov
+Unión Cívica Radical · Ataúlfo Pérez Aznar
+Unión Cívica Radical · Augusto G. Bayol
+Unión Cívica Radical · Aurelio Aleotti
+Unión Cívica Radical · Bartolomé Pérez
+Unión Cívica Radical · Bernardo Schweizer
+Unión Cívica Radical · Carlos Alberto Saravía
+Unión Cívica Radical · Carlos Edgar Vidal
+Unión Cívica Radical · Carlos Humberto Perette
+Unión Cívica Radical · Carlos Sylvestre Begnis
+Unión Cívica Radical · Cirilo Julio Valenzuela
+Unión Cívica Radical · David J. Pagano
+Unión Cívica Radical · Diego Isidro Rica
+Unión Cívica Radical · Diego Parra Pérez
+Unión Cívica Radical · Donato Latella Frías
+Unión Cívica Radical · Eduardo J. Boccoli
+Unión Cívica Radical · Eduardo Lucio Vallejo
+Unión Cívica Radical · Elbio Rossi Montero
+Unión Cívica Radical · Emilio Ravignani
+Unión Cívica Radical · Emir Mercader
+Unión Cívica Radical · Enrique Bulit Goñi
+Unión Cívica Radical · Enrique Vanasco
+Unión Cívica Radical · Ernesto Crespo
+Unión Cívica Radical · Ernesto Frugoni Zabala
+Unión Cívica Radical · Ernesto Torcuato Dalla Lasta
+Unión Cívica Radical · Esteban Prat
+Unión Cívica Radical · Francisco M. Pinto Rosas
+Unión Cívica Radical · Francisco Monteagudo
+Unión Cívica Radical · Francisco Rabanal
+Unión Cívica Radical · Gabriel A. Oddone
+Unión Cívica Radical · Gerónimo Grisolia
+Unión Cívica Radical · Guillermo Orduña
+Unión Cívica Radical · Heriberto Sigfrido Castello
+Unión Cívica Radical · Horacio Honorio Pueyrredón
+Unión Cívica Radical · Hugo R. Catella
+Unión Cívica Radical · Héctor F. Musitani
+Unión Cívica Radical · Ignacio Arrieta
+Unión Cívica Radical · Ismael F. Viñas
+Unión Cívica Radical · Italo A. Viglierchio
+Unión Cívica Radical · José Domingo Medina
+Unión Cívica Radical · José M. Fernández
+Unión Cívica Radical · José Misael Ataide
+Unión Cívica Radical · José Pérez Marín
+Unión Cívica Radical · José Quinteros Luques
+Unión Cívica Radical · José T. Amigo
+Unión Cívica Radical · Juan A. Mas
+Unión Cívica Radical · Juan C. Zanoni
+Unión Cívica Radical · Juan Carlos de la Vega
+Unión Cívica Radical · Juan F. Maradona
+Unión Cívica Radical · Juan José Piaggio
+Unión Cívica Radical · Juan María Blanc
+Unión Cívica Radical · Juan María Sanz Navamuel
+Unión Cívica Radical · Juan N. Pachano
+Unión Cívica Radical · Juan Naim
+Unión Cívica Radical · Julio Ayala
+Unión Cívica Radical · Julio Campo
+Unión Cívica Radical · Julio César Abregú
+Unión Cívica Radical · Julio César Oviedo
+Unión Cívica Radical · Julio César Oyhanarte
+Unión Cívica Radical · Julio Dura Ameghino
+Unión Cívica Radical · Julio P. Longhi
+Unión Cívica Radical · Justo Epifanio
+Unión Cívica Radical · Justo F. Álvarez Nadal
+Unión Cívica Radical · Leonardo León Araujo
+Unión Cívica Radical · Lucio E. Racedo
+Unión Cívica Radical · Luis C. Caggiano
+Unión Cívica Radical · Luis Conte
+Unión Cívica Radical · Luis Emilio Vera
+Unión Cívica Radical · Luis Félix Rivero
+Unión Cívica Radical · Luis M. Gallo
+Unión Cívica Radical · Luis María Alejandro Guillet
+Unión Cívica Radical · Luis María Jaureguiberry
+Unión Cívica Radical · Manuel Belnicoff
+Unión Cívica Radical · Manuel Serra
+Unión Cívica Radical · Mariano Wainfeld
+Unión Cívica Radical · Mario Bernasconi
+Unión Cívica Radical · Mario Giordano Echegoyen
+Unión Cívica Radical · Mario J. Molinaris
+Unión Cívica Radical · Mario Zinny
+Unión Cívica Radical · Mauricio Yadarola
+Unión Cívica Radical · Miguel A. Ghiglione
+Unión Cívica Radical · Miguel A. Irigaray
+Unión Cívica Radical · Miguel A. Marzinelli
+Unión Cívica Radical · Miguel L. Caviglia
+Unión Cívica Radical · Miguel Ángel Zavala Ortiz
+Unión Cívica Radical · Moisés Lebensohn
+Unión Cívica Radical · Oscar Alende
+Unión Cívica Radical · Oscar D. Santucho
+Unión Cívica Radical · Oscar López Serrot
+Unión Cívica Radical · Pablo Calabrese
+Unión Cívica Radical · Palmiro Bartolomé Bogliano
+Unión Cívica Radical · Pedro Ciarlotti
+Unión Cívica Radical · Pedro Matos
+Unión Cívica Radical · Rafael Tomás Vidarte
+Unión Cívica Radical · Raúl A. Panizza
+Unión Cívica Radical · Raúl David Vacarezza
+Unión Cívica Radical · Raúl J. Zarriello
+Unión Cívica Radical · Raúl M. Rabanaque Gallardo
+Unión Cívica Radical · Ricardo A. González
+Unión Cívica Radical · Ricardo Fernández Irujo
+Unión Cívica Radical · Roberto López Bravo
+Unión Cívica Radical · Rodolfo A. Weidmann
+Unión Cívica Radical · Rodolfo Cabrera
+Unión Cívica Radical · Romeo E. Bonazzola
+Unión Cívica Radical · Santiago C. Fassi
+Unión Cívica Radical · Santiago Israel Nudelman
+Unión Cívica Radical · Teodoro E. Marcó
+Unión Cívica Radical · Valentín A. Mercado
+Unión Cívica Radical · Vicente Mastrángelo
+Unión Cívica Radical · Virgilio Raffinetti
+Unión Cívica Radical · Wenceslao Cabral
+Unión Cívica Radical · Álvaro R. Fuentes
+Unión Cívica Radical · Ángel F. Grella
+Unión Cívica Radical · Ángel R. Gutiérrez
+Unión Cívica Radical- Alianza Frente para los Correntinos - Nueva Dirigencia - Socialista
+Unión Cívica Radical- Movimiento Popular Catamarqueño - La Voz del Pueblo
+Unión Cívica Republicana
+Unión Cívica y Movimiento Radical Nacional y Popular
+Unión Democrática
+Unión Demócrata de Centro
+Unión Demócrata del Chubut
+Unión Departamental Paclín
+Unión Federal
+Unión Jubilados Argentinos
+Unión Liberal
+Unión Nacional
+Unión Nacional Agraria
+Unión PRO
+Unión PRO Federal
+Unión PRO Santa Fe Federal
+Unión Pd-PRO
+Unión Popular
+Unión Popular (La Rioja)
+Unión Popular - Federal Republi.
+Unión Popular - Federal Republicano
+Unión Popular - Partido Populista
+Unión Popular Demócrata Cristiano
+Unión Popular Federal
+Unión Popular Populista
+Unión Propietarios Inmuebles
+Unión Propietarios de Inmuebles
+Unión Provincial
+Unión Provincial (Salta)
+Unión Provincial Compromiso Federal
+Unión Republicana
+Unión Socialista - Democracia Cristiana
+Unión Vecinal Provincial
+Unión Vecinal de Córdoba
+Unión con Fe
+Unión de Centro Democrático
+Unión de Centro Democrático - Demócrata
+Unión de Centro Democrático - Demócrata Progresista
+Unión de Centro Democrático - Movimiento Popular Provincial - Demócrata Liberal
+Unión de Fuerzas Sociales
+Unión de Voces y Gente Nueva
+Unión de los Neuquinos
+Unión de los Trabajadores y la Izquierda
+Unión del Centro Democrático
+Unión del Centro Democrático (U.Ce.De.)
+Unión del Centro Democrático - Demócrata
+Unión del Centro Democrático - Demócrata Progresista
+Unión del Centro Democrático - Demócrata Progresista - Unión Conservadora - Unión Católica Democrática
+Unión del Centro Democrático - Movimiento Popular Provincial - Demócrata Liberal
+Unión del Centro Democrático - Social Republicano
+Unión del Centro Democrático - Socialista Republicano
+Unión del Pueblo Argentino
+Unión del Pueblo Argentino - Partido Demócrata Progresista
+Unión para Desarrollo Social
+Unión para Vivir Mejor
+Unión para Vivir Mejor - Cambiemos
+Unión para el Desarrollo Social
+Unión para el Futuro
+Unión por Chaco
+Unión por Córdoba
+Unión por Jujuy
+Unión por La Rioja
+Unión por Salta
+Unión por San Luis
+Unión por Todos
+Unión por Todos - MID
+Unión por Tucumán
+Unión por la Libertad
+Unión por la Patria
+Unión por la Patria - Más para Entre Ríos
+Unión por la Rioja
+Unión y Libertad
+Unión y Libertad (Pul)
+Unión y Progreso Social
+Upfu
+Vamos
+Vamos ! Mendocinos
+Vamos Chaco
+Vamos Corrientes
+Vamos Juntos
+Vamos La Rioja
+Vamos Todos a Vivir Mejor
+Vamos Tucumán
+Vamos con Todos
+Vamos con Vos
+Vanguardia Federal
+Vanguardia Provincial
+Vanguardia Social
+Vecinal
+Vecinal de la Ciudad
+Vecinalismo Independiente
+Vecinalista de Integ. Ciudadana
+Vecinos Unidos
+Veinticinco de Mayo
+Venturino - Pinto Kramer
+Verde
+Verde Ecologista
+Verde Ecologista Pacifista
+Vicente - Zamora
+Vida - Vol. P / Int. Des. Aut. Ent.
+Videla
+Vilma Ripoll
+Viva Entre Rios
+Viva Entre Ríos
+Viva la Libertad
+Voluntad Objetiva de Servir
+Voluntad P/Integ. Desarr. Autentico
+Voluntad para la Integración y el Desarrollo Auténtico
+Vía + Libertarios
+Walsh - Parrilli
+Walsh - de Leonardi
+Wayar Gobernador
+Zaffore - Perie
+Zamora - Díaz
+de Participación Popular
+de los Trabajadores Socialista
+de los Trabajadores Socialistas
+
+[Fuerza]
+Acción Chaqueña
+Acción Federalista por Buenos Aires
+Acción por la República
+Adolfo Rodríguez Saá (Frente Movimiento Popular)
+Agrario y Social
+Alberto Rodríguez Saá (FREJULI)
+Alfredo Bravo
+Alianza
+Alianza Bloquista
+Alianza Compromiso con San Juan
+Alianza Demócrata Federal
+Alianza Demócrata Socialista
+Alianza Frente Cívico Federal - UDESO Mendoza
+Alianza Frente Primero Jujuy
+Alianza Frente Salteño
+Alianza Frente Unión Chubut Somos Todos
+Alianza Sur
+Alianza Unión por Entre Ríos
+Alianza de Centro
+Alianza para el Trabajo, la Justicia y la Educación
+Américo Ghioldi (PSD)
+Arturo Frondizi (UCRI)
+Autodeterminación y Libertad
+Carlos Ibarguren (Partido Demócrata Progresista)
+Carlos Menem (Frente por la Lealtad)
+Carlos Zaffore
+Chubut Somos Todos
+Coalición Cívica
+Compromiso Cívico Neuquino
+Compromiso Federal
+Concentración Conservadora
+Concentración Cívica
+Concentración Obrera
+Concertación para Una Nación Avanzada
+Concordancia
+Confederación Federalista
+Confederación Federalista Indep.
+Confederación Vecinal
+Confederación de las Derechas
+Consenso Federal
+Consenso Porteño
+Convergencia Socialista
+Convocatoria Independiente
+Cristina Fernández de Kirchner (Frente para la Victoria)
+Cruzada Renovadora
+Cruzada Santiagueña
+Defendamos Córdoba
+Defensa Provincial - Bandera Blanca
+Demócrata Cristiano
+Demócrata Progresista
+Desarrollo y Justicia
+Despierta Santiago
+Dignidad Ciudadana
+Domingo Cavallo (Acción por la República)
+Eduardo Angeloz (UCR + CFI)
+Eduardo Duhalde (Concertación Justicialista)
+El Movimiento de las Provincias Unidas
+Elisa Carrió (Arg. x una Rep. de Iguales)
+Elisa Carrió (Coalición Cívica)
+Enrique Venturino
+Espert - Rosales (Unite por la Libertad y la Dignidad)
+Ezequiel Martínez (ARF)
+Fe
+Fed. de Partidos de Centro
+Federalista Pampeano
+Federalista Pampeano (La Pampa)
+Fernando Solanas (Proyecto Sur)
+Fernando de la Rúa (Alianza)
+Francisco Manrique (APF)
+Frejudepa
+Frente Amplio del Trabajo y la Producción
+Frente Amplio hacia la Unidad Latinoamericana
+Frente Anticorrupción
+Frente Cambia Buenos Aires
+Frente Chubut para Todos
+Frente Compromiso para el Cambio
+Frente Cívico y Social de Catamarca
+Frente Justicialista
+Frente Nuevo
+Frente Nuevo - Frente Grande
+Frente Obrero Revolucionario
+Frente Patriótico Laborista
+Frente País Solidario
+Frente Plural
+Frente Popular
+Frente Popular Agrario y Social
+Frente Popular Salteño
+Frente Primero Corrientes
+Frente Primero Jujuy
+Frente Primero Jujuy Avanza
+Frente Progresista Cívico y Social
+Frente Propuesta Federal
+Frente Proyecto Corrientes - PDP - PCP
+Frente Renovador de la Concordia
+Frente SI + Prs
+Frente Tercera Posicion (F3P) Unidad Catamarqueña
+Frente Unidos por Corrientes
+Frente Unión por Buenos Aires
+Frente de Acción Provinciana
+Frente de Izquierda
+Frente de Izquierda y los Trabajadores por el Socialismo
+Frente de Todos
+Frente del Pueblo Unido
+Frente por la Justicia y el Progreso Social
+Fuerza Republicana
+Guillermo Estévez Boero (Unidad Socialista)
+Guillermo Sullings
+Gustavo Breide Obeid
+Gustavo Breide Obeid (Partido Popular de la Reconstrucción)
+Hipólito Yrigoyen (Unión Cívica Radical)
+Horacio Massaccesi (UCR)
+Héctor J. Cámpora (FREJULI)
+Integración y Desarrollo
+Intransigente
+Izquierda Unida
+Jorge Abelardo Ramos (FIP)
+Jorge Altamira
+Jorge Sobisch (Movimiento Provincias Unidas)
+José Carlos Arcagni
+José Montes (PTS-MAS-Izquierda Socialista)
+José N. Matienzo (UCR Ferrocarril (San Juan))
+José Octavio Bordón (FREPASO)
+José P. Tamborini (Unión Democrática)
+Juan Carlos Coral (PST)
+Juan Ricardo Mussa
+Juan Ricardo Mussa (Confederación Lealtad Popular)
+Julio Chamizo (Nueva Fuerza)
+Juntos Defendemos Río Negro
+Juntos Somos Río Negro
+La Fuerza de Santa Fe
+La Fuerza del Trabajo Chubutense
+La Libertad Avanza
+La Neuquinidad
+Leopoldo Melo (Confederación de las Derechas)
+Leopoldo Moreau
+Liga Socialista Revolucionaria
+Liga del Sur
+Luis Ammann (Frente Amplio hacia la Unidad Latinoamericana)
+Línea Las Flores-Luján
+Manuel Herrera
+Marcelo T. de Alvear (Unión Cívica Radical)
+Mario Bravo (Partido Socialista)
+Mario Mazzitelli
+Mid
+Modin
+Mov. Popular Neuquino (Neuquén)
+Movimiento Independiente Justicia y Dignidad
+Movimiento Independiente de Jubilados y Desocupados
+Movimiento Libres del Sur
+Movimiento Norte Grande
+Movimiento Popular Fueguino
+Movimiento Popular Jujeño
+Movimiento Popular Neuquino
+Movimiento Popular Neuquino (Neuquén)
+Movimiento Popular Salteño
+Movimiento Socialista de los Trabajadores
+Movimiento Vecinalista Provincial
+Movimiento al Socialismo
+Movimiento al Socialismo - Partido de los Trabajadores Socialistas
+Movimiento de Acción Popular
+Movimiento de Acción Rionegrina
+Movimiento de Integración y Desarrollo
+Movimiento de Unidad Popular
+Movimiento por la Dignidad y la Independencia
+Más por Neuquén
+Nicolás Repetto (Partido Socialista)
+Norberto Piñero (Concentración Nacional)
+Nuevo Encuentro
+Néstor Kirchner (Frente para la Victoria)
+Néstor Pitrola (Partido Obrero)
+Oscar Alende (APR)
+PRO
+Pacto Autonomista
+Pacto Autonomista - Liberal
+Pacto Autonomista - Liberal (Corrientes)
+Pacto Autonomista Liberal
+Partido Acción Chubutense
+Partido Agrario y Social
+Partido Autonomista
+Partido Bloquista
+Partido Bloquista (San Juan)
+Partido Comunista
+Partido Demócrata
+Partido Demócrata Cristiano
+Partido Demócrata Progresista
+Partido Demócrata de Mendoza
+Partido Federal Fueguino
+Partido Humanista
+Partido Independiente de Chubut
+Partido Independiente del Chubut
+Partido Intransigente
+Partido Jubilados en Acción
+Partido Laborista de Tucumán
+Partido Liberal de Corrientes
+Partido Nacionalista Constitucional
+Partido Nuevo
+Partido Nuevo de Corrientes - Partido Federal
+Partido Obrero
+Partido Obrero de la Revolución
+Partido Peronista
+Partido Popular de la Reconstrucción
+Partido Populista (Catamarca)
+Partido Provincial Rionegrino
+Partido Renovador de Salta
+Partido Socialista
+Partido Socialista Auténtico
+Partido Unidad Federalista
+Partido Unidad Nacional
+Partido de Acción Chubutense
+Partido de la Generación Intermedia
+Partido de la Independencia
+Partido de los Trabajadores Socialistas
+Partido del Frente
+Partido para la Acción Solidaria Independiente Bonaerense
+Patricia Walsh
+Peronismo Federal
+Polo Social
+Política Abierta para la Integridad Social
+Por San Juan
+Por Santa Cruz
+Primero La Gente
+Primero Los Salteños
+Primero la Gente - Unión Vecinal de Córdoba
+Principios y Convicción
+Protectora Fuerza Política
+Provincial Rionegrino
+Provincias Unidas
+Proyecto Sur
+Pueblo Nuevo
+Raúl Alfonsín (Unión Cívica Radical)
+Raúl Castells (Movimiento Independiente de Jubilados y Desocupados)
+Republicanos Unidos
+Ricardo Balbín (UCR)
+Ricardo Balbín (UCRP)
+Ricardo López Murphy (Mov. Federal Recrear)
+Ricardo López Murphy (Recrear)
+Ricardo Terán
+Roberto Lavagna (Concertación UNA)
+Roberto M. Ortiz (Concordancia)
+Salta Somos Todos
+Soberanía Popular
+Socialista Argentino
+Socialista Democrático
+Socialista Independiente
+Socialista de la Revolución Nacional
+Somos Energía para Renovar Santa Cruz -SER-
+Somos Fueguinos
+Todos - Movimiento Político para la Defensa de los Derechos Civiles y Sociales
+UCR Antipersonalista
+UCR Bloquista
+UCR Bloquista (San Juan)
+UCR Disidente
+UCR Intransigente
+UCR Lencinista
+UCR Lencinista (Mendoza)
+UCR Unificada
+UCR de Santiago del Estero (Unificada)
+UCR del Pueblo
+UCRI Rojo y Blanco (Santiago del Estero)
+Unidad Bloquista
+Unidad Bonaerense
+Unidad Federalista
+Unidad Socialista
+Unidos por Salta
+Unidos por la Libertad y el Trabajo
+Unite por la Libertad y la Dignidad
+Unión Cívica
+Unión Cívica Nacionalista
+Unión Cívica Radical
+Unión Nacional
+Unión Popular
+Unión Provincial
+Unión con Fe
+Unión de los Neuquinos
+Unión del Centro Democrático
+Unión por Córdoba
+Unión por Salta
+Unión por Todos
+Vecinalismo Independiente
+Verde
+Vilma Ripoll (Movimiento Socialista de los Trabajadores)
+Voluntad para la Integración y el Desarrollo Auténtico
+Álvaro Alsogaray (Alianza de Centro)
+Ítalo Luder (Partido Justicialista)
+
+[Seccion]
+1 de Mayo
+1.º de Mayo
+12 de Octubre
+1°  de Mayo
+1° de Mayo
+1º de Mayo
+2 de Abril
+25 de Mayo
+3 de Febrero
+4 de Junio
+9 de Julio
+9 de julio
+Adolfo Alsina
+Adolfo Gonzales Chaves
+Adolfo Gonzáles Chaves
+Aguirre
+Albardon
+Albardón
+Alberdi
+Alberti
+Almirante Brown
+Alumine
+Aluminé
+Ambato
+Ancasti
+Andalgala
+Andalgalá
+Anelo
+Angaco
+Anta
+Antofagasta de la Sierra
+Antártida Argentina
+Apostoles
+Apóstoles
+Arauco
+Arrecifes
+Arrecifes (Bartolomé Mitre)
+Atamisqui
+Atreuco
+Atreucó
+Avellaneda
+Ayacucho
+Azul
+Añelo
+Bahia Blanca
+Bahía Blanca
+Balcarce
+Banda
+Baradero
+Bariloche
+Bartolome Mitre
+Bartolomé Mitre
+Belen
+Belgrano
+Bella Vista
+Belén
+Benito Juárez
+Berazategui
+Berisso
+Bermejo
+Beron de Astrada
+Berón de Astrada
+Biedma
+Bolivar
+Bolívar
+Bragado
+Brandsen
+Brigadier J. Felipe Ibarra
+Burruyacu
+Burruyacú
+C. de M. Leonardo Rosales
+CHASCOMUS
+Cachi
+Cachí
+Cafayate
+Cainguas
+Cainguás
+Calamuchita
+Caldera
+Caleu Caleu
+Caleu-Caleu
+Calingasta
+Campana
+Campo Santo
+Candelaria
+Candelarias
+Canuelas
+Cap. General O'Higgins
+Capayan
+Capayán
+Capital
+Capitan Sarmiento
+Capitán Sarmiento
+Carlos Casares
+Carlos Tejedor
+Carmen de Areco
+Caseros
+Castellanos
+Castelli
+Castro Barros
+Catan Lil
+Catrilo
+Catriló
+Catán Lil
+Catán-Lil
+Caucete
+Cañuelas
+Cerrillos
+Chacabuco
+Chalileo
+Chamical
+Chapaleufu
+Chapaleufú
+Chascomus
+Chascomús
+Chical Co
+Chical Có
+Chical-Có
+Chicligasta
+Chicligastá
+Chicoana
+Chilecito
+Chimbas
+Chivilcoy
+Chos Malal
+Chos-Malal
+Choya
+Chubut
+Ciudad
+Ciudad de Mendoza
+Cochinoca
+Collon Cura
+Collón Curá
+Collón-Curá
+Colon
+Colón
+Comandante Fernandez
+Comandante Fernández
+Comodoro Rivadavia
+Comuna 1
+Comuna 10
+Comuna 11
+Comuna 12
+Comuna 13
+Comuna 14
+Comuna 14 · Palermo
+Comuna 15
+Comuna 2
+Comuna 2 · Recoleta
+Comuna 3
+Comuna 4
+Comuna 5
+Comuna 6
+Comuna 6 · Caballito
+Comuna 7
+Comuna 8
+Comuna 9
+Concepcion
+Concepcion de la Sierra
+Concepción
+Concepción de la Sierra
+Concepción del Uruguay
+Concordia
+Conesa
+Confluencia
+Conhello
+Conhelo
+Constitucion
+Constitución
+Copo
+Coronel Dorrego
+Coronel Felipe Varela
+Coronel Pringles
+Coronel Rosales
+Coronel Suarez
+Coronel Suárez
+Coronel de Marina L. Rosales
+Coronel de Marina Leonardo Rosales
+Corpe-Aike
+Corpen Aike
+Cruz Alta
+Cruz del Eje
+Cura Co
+Cura-Có
+Curacó
+Curuzu Cuatia
+Curuzú Cuatiá
+Cushamen
+Daireaux
+Deseado
+Diamante
+Dolores
+Dr. Manuel Belgrano
+Dr.Manuel Belgrano
+El Alto
+El Carmen
+El Cuy
+El Dorado
+Eldorado
+Empedrado
+Ensenada
+Escalante
+Escobar
+Esquina
+Esteban Echeverría
+Exaltacion de la Cruz
+Exaltación de la Cruz
+Ezeiza
+Facundo Quiroga
+Famailla
+Famaillá
+Famallá
+Famatina
+Federacion
+Federación
+Federal
+Feliciano
+Felipe Varela
+Figueroa
+Florencio Varela
+Florentino Ameghino
+Formosa
+Fray Justo S. María de Oro
+Fray Justo Santa María de Oro
+Fray Justo Sta.Ma. De Oro
+Fray Mamerto Esquiu
+Fray Mamerto Esquiú
+Futaleufu
+Futaleufú
+Gaiman
+Gaimán
+Garay
+Gastre
+Gdor. Dupuy
+General Alvarado
+General Alvear
+General Angel V. Peñaloza
+General Angel Vicente Peñaloza
+General Arenales
+General Belgrano
+General Conesa
+General Donovan
+General Guemes
+General Guido
+General Güemes
+General José de San Martín
+General Juan F. Quiroga
+General Juan F.Quiroga
+General Juan Facundo Quiroga
+General Juan Madariaga
+General La Madrid
+General Lamadrid
+General Las Heras
+General Lavalle
+General Lopez
+General López
+General Madariaga
+General Manuel Belgrano
+General Martín Miguel de Güemes
+General Obligado
+General Ocampo
+General Ortiz de Ocampo
+General Paz
+General Pedernera
+General Pinto
+General Pueyrredon
+General Pueyrredón
+General Roca
+General Rodriguez
+General Rodríguez
+General San Martin
+General San Martín
+General Sarmiento
+General Taboada
+General Viamonte
+General Villegas
+General Ángel V. Peñaloza
+Gimenez
+Gnral.Angel V.Peñaloza
+Gnral.José San Martín
+Gnral.Juan F.Quiroga
+Gnral.Juan Madariaga
+Gnral.Sarmiento
+Gobernador Dupuy
+Gobernador Gordillo
+Gobernador Vicente Dupuy
+Godoy Cruz
+Gonzalez Chaves
+González Chaves
+Goya
+Gral Angel Penaloza
+Gral Belgrano
+Gral Guemes
+Gral M Belgrano
+Gral. Martín Miguel de Güemes
+Gral.San martín
+Graneros
+Guachapas
+Guachipas
+Gualeguay
+Gualeguaychu
+Gualeguaychú
+Guamini
+Guaminí
+Guarani
+Guaraní
+Guasayan
+Guasayán
+Guatrache
+Guatraché
+Guaymallen
+Guaymallén
+Guer Aike
+Güemes
+Güer Aike
+Güer-Aike
+Hipolito Irigoyen
+Hipólito Irigoyen
+Hipólito Yrigoyen
+Hucal
+Huiliches
+Humahuaca
+Hurlingham
+Iglesia
+Iguazu
+Iguazú
+Independencia
+Iriondo
+Iruya
+Ischilin
+Ischillín
+Ischilín
+Islas del Ibicuy
+Itati
+Itatí
+Ituzaingo
+Ituzaingó
+Jachal
+Jimenez
+Jiménez
+José C. Paz
+Juan B. Alberdi
+Juan B.Alberdi
+Juan Bautista Alberdi
+Juan F. Ibarra
+Juan F.Ibarra
+Juan Martín de Pueyrredón
+Juan Martín de Pueyrredón (La Capital)
+Juarez
+Juarez Celman
+Junin
+Junín
+Juárez
+Juárez Celman
+Jáchal
+L Gran San Martin
+LEZAMA
+La Caldera
+La Candelaria
+La Capital
+La Cocha
+La Costa
+La Matanza
+La Paz
+La Plata
+La Poma
+La Vina
+La Viña
+Lacar
+Lago Argentino
+Lago Buenos Aires
+Laishi
+Laishí
+Languineo
+Languiñeo
+Lanus
+Lanús
+Laprida
+Las Colonias
+Las Flores
+Las Heras
+Lavalle
+Leales
+Leandro N Alem
+Leandro N. Alem
+Ledesma
+Leventue
+Leventué
+Lezama
+Lib General San Martin
+Lib. General San Martín
+Libertad
+Libertador General San Martín
+Libres
+Lihuel Calel
+Lihuel-Calel
+Limay Mahuida
+Limay-Mahuida
+Lincoln
+Loberia
+Lobería
+Lobos
+Lomas de Zamora
+Loncopue
+Loncopué
+Loreto
+Los Andes
+Los Lagos
+Loventué
+Lujan
+Luján
+Luján de Cuyo
+Lules
+Lácar
+Magallanes
+Magdalena
+Maipu
+Maipú
+Malargue
+Malargüe
+Malvinas Argentinas
+Mar Chiquita
+Maraco
+Maracó
+Marcos Juarez
+Marcos Juárez
+Marcos Paz
+Mariano Moreno
+Martires
+Matacos
+Matanza
+Matara
+Matará
+Mayor Luis J Fontana
+Mayor Luis J. Fontana
+Mayor Luís J. Fontana
+Mburcuya
+Mburucuya
+Mburucuyá
+Mercedes
+Merlo
+Metan
+Metán
+Minas
+Mitre
+Molinos
+Monte
+Monte Carlo
+Monte Caseros
+Monte Hermoso
+Montecarlo
+Monteros
+Moreno
+Morón
+Mártires
+Navarro
+Necochea
+Neuquén
+Nogoya
+Nogoyá
+Norquin
+Norquinco
+Nueve de Julio
+Nuevo de Julio
+O Higgins
+O'Higgins
+Obera
+Oberá
+Ojo de Agua
+Ojo de agua
+Olavarria
+Olavarría
+Oran
+Orán
+Paclin
+Paclín
+Palpalá
+Parana
+Paraná
+Paso de Indios
+Paso de los Indios
+Paso de los Libres
+Patagones
+Patino
+Patiño
+Pdte. De la Plaza
+Pdte.Roque Saenz Peña
+Pedernera
+Pehuajo
+Pehuajó
+Pehuenches
+Pelegrini
+Pellegrini
+Pergamino
+Pichi Mahuida
+Pichi Mahuída
+Pichi-Mahuida
+Picun Leufu
+Picunches
+Picún Leufú
+Picún-Leufú
+Pila
+Pilagas
+Pilagás
+Pilar
+Pilcaniyeu
+Pilcomayo
+Pilnaniyeu
+Pinamar
+Pirane
+Pirané
+Pocho
+Pocito
+Poman
+Pomán
+Presidencia de la Plaza
+Presidente Perón
+Presidente Roque Sáenz Peña
+Presidente de la Plaza
+Primero de Mayo
+Pringles
+Pte Roque Saenz Pena
+Pte. Roque Saenz Peña
+Puan
+Puelen
+Puelén
+Punilla
+Punta Indio
+Puán
+Púan
+Quebracho
+Quebrachos
+Quemu Quemu
+Quemú Quemú
+Quemú-Quemú
+Quilmes
+Quitilipi
+Ramallo
+Ramon Lista
+Ramón Lista
+Rancul
+Rauch
+Rawson
+Realico
+Realicó
+Rinconada
+Rio Chico
+Rio Cuarto
+Rio Hondo
+Rio Primero
+Rio Seco
+Rio Segundo
+Rio Senguer
+Rivadavia
+Robles
+Rojas
+Roque Perez
+Roque Pérez
+Roque Saenz Pena
+Rosario
+Rosario Tala
+Rosario Vera Penaloza
+Rosario Vera Peñaloza
+Rosario de Lerma
+Rosario de la Frontera
+Río Chico
+Río Cuarto
+Río Grande
+Río Hondo
+Río Primero
+Río Seco
+Río Segundo
+Río Senguer
+Río Senguerr
+Saavedra
+Saladas
+Saladillo
+Salavina
+Salliquelo
+Salliqueló
+Salto
+San Alberto
+San Andres de Giles
+San Andrés de Giles
+San Antonio
+San Antonio Oeste
+San Antonio de Areco
+San Blas de los Sauces
+San Carlos
+San Cayetano
+San Cosme
+San Cristobal
+San Cristóbal
+San Fernando
+San Ignacio
+San Isidro
+San Javier
+San Jeronimo
+San Jerónimo
+San Justo
+San Lorenzo
+San Luis
+San Luis del Palmar
+San Martin
+San Martín
+San Miguel
+San Miguel de Tucuman
+San Nicolas
+San Nicolás
+San Pedro
+San Rafael
+San Roque
+San Salvador
+San Vicente
+Sanagasta
+Santa Barbara
+Santa Bárbara
+Santa Catalina
+Santa Cruz
+Santa Lucia
+Santa Lucía
+Santa Maria
+Santa María
+Santa Rosa
+Santa Victoria
+Santo Tome
+Santo Tomé
+Sargento Cabral
+Sarmiento
+Sauce
+Sgto. Cabral
+Silipica
+Silípica
+Simoca
+Sobremonte
+Suipacha
+Susques
+Tafi
+Tafí
+Tafí Viejo
+Tafí del Valle
+Tala
+Tandil
+Tapalque
+Tapalqué
+Tapenaga
+Tapenagá
+Tehuelches
+Telsen
+Tercero Abajo
+Tercero Arriba
+Tierra del Fuego
+Tigre
+Tilcara
+Tinogasta
+Toay
+Tolhuin
+Tordillo
+Tornquist
+Totoral
+Trancas
+Trenel
+Trenque Lauquen
+Tres Arroyos
+Tres Lomas
+Tres de Febrero
+Tulumba
+Tumbaya
+Tunuyan
+Tunuyán
+Tupungato
+Ullum
+Ullun
+Ullún
+Union
+Unión
+Uruguay
+Ushuaia
+Utracan
+Utracán
+Valcheta
+Valle Fertil
+Valle Fértil
+Valle Grande
+Valle Viejo
+Veinticinco de Mayo
+Vera
+Vicente Lopez
+Vicente López
+Victoria
+Villa Gesell
+Villaguay
+Villarino
+Vinchina
+Vélez Sarsfield
+Vélez Sársfield
+Yavi
+Yaví
+Yerba Buena
+Zapala
+Zarate
+Zonda
+Zárate
+Ñorquinco
+Ñorquincó
+Ñorquín

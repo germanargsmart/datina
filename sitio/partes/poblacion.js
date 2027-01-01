@@ -285,7 +285,7 @@ lineas(G("divorcios-evolucion"), {anim: a, data, x: "anio", y0: 0, vf: tasa ? n1
 TABLA_PROPIA["f-divorcios-evolucion"] = () => cargarTabla("divorcios_provincias").then(filas => filas.map(r => ({codigo_indec: r.codigo_indec, territorio: r.territorio, "año": r.anio, "período": r.periodo, organismo: r.organismo,
 "qué cuenta": r.que_cuenta, alcance: r.alcance, cantidad: r.divorcios, "cada 1.000 habitantes": r.cada_1000_habitantes, "se puede comparar": r.comparable, "tipo de fuente": r.tipo_de_fuente})));
 DIB["divorcios-duracion"] = conTablas("divorcios-duracion", ["divorcios_duracion"], a => {
-const D = Object.keys(L.dvDuracion), cl = [["#C9DDF1", "#18212B"], [css("--celeste"), "#18212B"], [css("--azul-hondo")], [css("--sol"), "#18212B"]].map(([c, texto], i) => ({k: "d" + i, lab: L.dvDuracion[D[i]], c, texto}));
+const D = Object.keys(L.dvDuracion), cl = [tono("#C9DDF1"), css("--celeste"), css("--azul-hondo"), css("--sol")].map((c, i) => ({k: "d" + i, lab: L.dvDuracion[D[i]], c}));
 leyenda("divorcios-duracion-ley", cl);
 const anios = [...new Set(T.divorcios_duracion.map(r => r.anio))];
 apiladasH(G("divorcios-duracion"), {anim: a, sinProv: true, izq: () => 52, claves: cl, data: anios.map(y => ({codigo_indec: "a" + y, territorio: String(y),
@@ -322,7 +322,7 @@ el.resaltar = null;
 TABLA_PROPIA["f-separados-aglomerados"] = () => cargarTabla("estado_conyugal_aglomerados").then(filas => filas.map(r => ({nombre: r.nombre, "separadas o divorciadas (%)": r.separados, "margen de error, separadas (puntos)": r.margen_separados,
 "casadas (%)": r.casados, "margen de error, casadas (puntos)": r.margen_casados, "casadas, 2016 a 2018 (%)": r.casados_2016_2018, encuestas: r.encuestados})));
 DIB["hijos-separados"] = conTablas("hijos-separados", ["hijos_padres_separados"], a => {
-const cl = [{k: "con_la_madre", lab: L.conMadre, c: css("--azul-hondo")}, {k: "con_el_padre", lab: L.conPadre, c: css("--sol"), texto: "#18212B"}];
+const cl = [{k: "con_la_madre", lab: L.conMadre, c: css("--azul-hondo")}, {k: "con_el_padre", lab: L.conPadre, c: css("--sol")}];
 leyenda("hijos-separados-ley", cl);
 apiladasH(G("hijos-separados"), {anim: a, sinProv: true, izq: () => 84, claves: cl, data: T.hijos_padres_separados.map((r, i) => ({...r, codigo_indec: "h" + i, territorio: L.hijosEdad(r.edad)})),
 fuerte: d => d.codigo_indec === "h0", tipExtra: L.hijosTip});

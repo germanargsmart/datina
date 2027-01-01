@@ -39,8 +39,8 @@ const L = TXP.energia = {
   tarifa: c => `${c} kWh por mes, sin subsidio`,
 };
 // centrales eléctricas: un color por tecnología, el mismo en el mapa y en la potencia del país. La tabla nombra la tecnología en castellano
-const TEC_CEN = [{k: "termica", es: "Térmica", c: "#8C9AAB"}, {k: "hidraulica", es: "Hidroeléctrica", c: "#2C74B5"}, {k: "nuclear", es: "Nuclear", c: "#85340A"},
-  {k: "eolica", es: "Eólica", c: "#74ACDF"}, {k: "solar", es: "Solar", c: "#F6B40E"}, {k: "biogas", es: "Biomasa y biogás", c: "#5E9E6E"}];
+const TEC_CEN = [{k: "termica", es: "Térmica", c: tono("#8C9AAB")}, {k: "hidraulica", es: "Hidroeléctrica", c: tono("#2C74B5")}, {k: "nuclear", es: "Nuclear", c: tono("#85340A")},
+  {k: "eolica", es: "Eólica", c: tono("#74ACDF", "junto")}, {k: "solar", es: "Solar", c: tono("#F6B40E")}, {k: "biogas", es: "Biomasa y biogás", c: tono("#5E9E6E")}];
 const COL_CEN = Object.fromEntries(TEC_CEN.map(t => [t.es, t.c]));
 // con el nombre de la tecnología en el idioma de la página, para la leyenda y la potencia del país
 const tecCen = () => TEC_CEN.map(t => ({k: t.k, lab: L.tec[t.k], c: t.c}));
@@ -104,8 +104,8 @@ function mapaCentrales(el, cfg) {
   const vis = T.centrales.map(c => { const [px, py] = proy([c.x, c.y]); return {...c, px, py, r: c.potencia_mw ? radio(c.potencia_mw) : 2.8}; })
     .sort((a, b) => b.r - a.r);  // las grandes abajo, así no tapan a las chicas
   const circ = svg.append("g").selectAll("circle").data(vis).join("circle").attr("cx", c => c.px).attr("cy", c => c.py).attr("r", c => c.r)
-    .attr("fill", c => c.potencia_mw ? COL_CEN[c.tecnologia] : "#fff").attr("fill-opacity", .85)
-    .attr("stroke", c => c.potencia_mw ? "#fff" : COL_CEN[c.tecnologia]).attr("stroke-width", c => c.potencia_mw ? .6 : 1.4);
+    .attr("fill", c => c.potencia_mw ? COL_CEN[c.tecnologia] : tono("#fff", "fondo")).attr("fill-opacity", .85)
+    .attr("stroke", c => c.potencia_mw ? tono("#fff", "fondo") : COL_CEN[c.tecnologia]).attr("stroke-width", c => c.potencia_mw ? .6 : 1.4);
   if (cfg.anim && !REDUCIR) circ.attr("opacity", 0).transition().delay(escalon).duration(DUR_G).attr("opacity", 1);
   const anillo = svg.append("circle").attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.5).attr("opacity", 0);
   const dl = d3.Delaunay.from(vis, c => c.px, c => c.py);
@@ -140,9 +140,9 @@ Object.assign(DIB, {
     const mapa = MED["gas-hogares-vista"] === "mapa";
     $("gas-hogares-ley").hidden = mapa;
     if (mapa) return mapaDep(G("gas-hogares"), {anim: a, filas: T.vivienda_departamentos, k: "pct_gas_red", nombre: L.gasRedMapa, vf: pct});
-    const cl = [{k: "pct_gas_red", lab: L.gasRed, c: "#1F5E97"}, {k: "pct_zeppelin", lab: L.zeppelin, c: "#74ACDF", texto: "#18212B"},
-      {k: "pct_garrafa", lab: L.garrafa, c: "#F6B40E", texto: "#18212B"}, {k: "pct_electricidad", lab: L.electricidad, c: "#C6DCF1", texto: "#18212B"},
-      {k: "pct_lena", lab: L.lena, c: "#85340A"}];
+    const cl = [{k: "pct_gas_red", lab: L.gasRed, c: tono("#1F5E97")}, {k: "pct_zeppelin", lab: L.zeppelin, c: tono("#74ACDF")},
+      {k: "pct_garrafa", lab: L.garrafa, c: tono("#F6B40E")}, {k: "pct_electricidad", lab: L.electricidad, c: tono("#C6DCF1")},
+      {k: "pct_lena", lab: L.lena, c: tono("#85340A")}];
     leyenda("gas-hogares-ley", cl);
     const filas = [{codigo_indec: "00", territorio: L.todoElPais, ...VV}, ...[...T.vivienda_provincias].sort((p, q) => q.pct_gas_red - p.pct_gas_red)];
     apiladasH(G("gas-hogares"), {anim: a, claves: cl, data: filas});
@@ -229,8 +229,8 @@ Object.assign(DIB, {
     const k = MED["electricidad-sectores"], el = G("electricidad-sectores");
     // la Ciudad y la provincia de Buenos Aires son una sola fila en CAMMESA: con cualquiera de las dos elegida, se usa esa fila
     const cod = prov === "02" || prov === "06" ? "02-06" : prov, fp = prov ? T.electricidad_sectores.find(r => r.codigo_indec === cod) : null;
-    const cl = [{k: "pct_res", lab: L.hogares, c: "#74ACDF", texto: "#18212B"}, {k: "pct_com", lab: L.comercios, c: "#F6B40E", texto: "#18212B"},
-      {k: "pct_ind", lab: L.industrias, c: "#1F5E97"}];
+    const cl = [{k: "pct_res", lab: L.hogares, c: tono("#74ACDF")}, {k: "pct_com", lab: L.comercios, c: tono("#F6B40E")},
+      {k: "pct_ind", lab: L.industrias, c: tono("#1F5E97")}];
     let txt = LEAD["electricidad-sectores"](k);
     $("electricidad-sectores-ley").hidden = k !== "partes";
     if (k === "partes") {

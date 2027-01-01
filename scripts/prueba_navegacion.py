@@ -5,7 +5,8 @@ Prueba de la navegación (Fase 2 del rediseño, paso 1, 23 de octubre de 2026). 
 - cada sección de tema esté una sola vez en los menús, y estén todas las herramientas, Tu provincia, el Laboratorio y la Corte Suprema.
   Desde la etapa 6 del plan de mejora (menú simplificado, decisión del autor del 27 de octubre de 2026), el Diagnóstico educativo va en
   Educación, Consultas con IA en el pie (y la ofrece el Catálogo), el consultor de pobreza en Pobreza y hogares, y el Explorador de
-  relaciones fuera de los menús, enlazado desde Sobre nosotros, el pie y el Catálogo;
+  relaciones fuera de los menús, enlazado desde Sobre nosotros, el pie y el Catálogo. Desde el 29 de diciembre de 2026 ("Menú B", decisión
+  del autor) Consultas con IA vuelve al menú Herramientas de la barra, y no al del celular;
 - el pie tenga las mismas partes que la barra, más Datina;
 - sigan existiendo las 52 direcciones del 22 de octubre de 2026 y el consultor, y ninguna página quede sin enlaces que lleguen a ella.
 La corre 03_construir_sitio.py al final. Sola: python scripts/prueba_navegacion.py
@@ -28,7 +29,7 @@ trabajo turismo""".split()
 # las que no llevan la barra común: el Explorador (que la tiene como enlaces) y las redirecciones (REDIRECCIONES de 03_construir_sitio.py:
 # las páginas que cambiaron de nombre y, desde la etapa 5 del plan de mejora, los artículos que se juntaron con otro o se retiraron)
 SIN_BARRA = {"relaciones.html"}
-# las páginas que son de un menú sin estar en él (FUERA_DE_MENU en 03_construir_sitio.py)
+# las páginas que son de un menú sin estar en el del celular (FUERA_DE_MENU en 03_construir_sitio.py): en la barra están en su menú
 FUERA_DE_MENU = {"consulta-ia"}
 es_redireccion = lambda h: '<meta name="robots" content="noindex">' in h and "Esta página se mudó" in h
 
@@ -114,23 +115,35 @@ def revisar():
         if d not in destinos:
             problemas.append(f"{d} no está en ningún menú")
     # lo que salió de los menús: no vuelve a ellos y se llega desde donde dice la decisión
-    for d in ["relaciones.html", "pobreza/", *[f"{p}.html" for p in FUERA_DE_MENU]]:
+    for d in ["relaciones.html", "pobreza/"]:
         if d in destinos:
             problemas.append(f"{d} está en un menú (desde la etapa 6 del plan de mejora va fuera)")
+    # Consultas con IA: en el menú Herramientas de la barra una vez, y fuera del menú del celular
+    for p in FUERA_DE_MENU:
+        if f"{p}.html" in html and (destinos.count(f"{p}.html") != 1 or f'href="{p}"' in tramo(ref, '<nav class="menu-panel" id="menu-panel"', "</nav>")):
+            problemas.append(f"{p}.html tiene que estar una vez en el menú de la barra y no en el del celular")
     for d, donde in [("relaciones.html", ["pie", "nosotros.html", "catalogo.html"]), ("pobreza/", ["pobreza.html"]),
                      *[(f"{p}.html", ["pie", "catalogo.html"]) for p in FUERA_DE_MENU if f"{p}.html" in html]]:
         for x in donde:
             if f'href="{d.removesuffix(".html")}' not in (pie_ref if x == "pie" else html.get(x, "")):
                 problemas.append(f"{d}: no lo enlaza {'el pie' if x == 'pie' else x}")
-    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el pie del menú Temas, la Corte Suprema dentro del
+    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el menú Temas, la Corte Suprema dentro del
     # Laboratorio, en Historias, y Provincias y Temas tienen su entrada a la vista (Tu provincia, Todos los temas)
     panel = lambda m: tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>")
-    if 'href="datos-destacados"' not in tramo(panel("temas"), '<div class="mp-pie">', "</div>"):
-        problemas.append("Datos destacados no está en el pie del menú Temas")
+    if 'href="datos-destacados"' not in tramo(panel("temas"), '<div class="mn-cab">', "</div></div>"):
+        problemas.append("Datos destacados no está arriba del menú Temas")
     if 'href="datos-destacados"' in panel("historias"):
         problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
-    if not re.search(r'href="laboratorio".*?<li class="sub"><a href="corte-suprema"', panel("historias"), re.S):
-        problemas.append("la Corte Suprema no va debajo del Laboratorio en Historias")
+    if not re.search(r'id="mn-r-lab">[^<]+</p><ul aria-labelledby="mn-r-lab"><li><a class="[^"]*" href="corte-suprema"', panel("historias")):
+        problemas.append("la Corte Suprema no va primera entre las piezas del Laboratorio en Historias")
+    # "Menú B" (29 de diciembre de 2026): en cada menú, una sola ficha a la vista al abrir, y cada fila con su ficha (data-ficha) la tiene armada
+    for m in BARRA:
+        x = panel(m)
+        if x.count("data-inicial") != 1 or x.count("es-actual") != 1:
+            problemas.append(f"el menú {m} no tiene una sola ficha inicial")
+        for f in re.findall(r'data-ficha="([\w-]+)"', x):
+            if x.count(f'id="{f}"') != 1:
+                problemas.append(f"el menú {m} pide la ficha {f}, que no está")
     # cada capítulo de una sección (nav.capitulos de su página) está en el menú Temas del celular ("Menú"), debajo de ella, y cada capítulo
     # del menú existe. Desde los menús en cajas (30 de noviembre de 2026, elegidos por el autor) el menú Temas de la barra no lleva capítulos
     caps_menu = re.findall(r'<a class="tm-cap" href="([\w-]+)#(g-[\w-]+)"', tramo(ref, '<nav class="menu-panel" id="menu-panel"', "</nav>"))

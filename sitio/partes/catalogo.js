@@ -1,5 +1,13 @@
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["catalogo"] = () => {
+const CATALOGO_TX = textosDe("catalogo", {
+mas: (resto, paso) => resto === 1 ? "Mostrar la última tabla" : resto <= paso ? `Mostrar las ${resto} tablas que quedan` : `Mostrar ${paso} tablas más (quedan ${resto})`,
+cuenta: (n, total, filtrado) => filtrado ? `<b>${n}</b> de ${total} tablas` : `<b>${n}</b> tablas`,
+cargando: "Cargando las primeras filas…",
+primeras: (n, total, nombre) => `Primeras ${n} de ${n0(total)} filas de ${nombre}`,
+previa: nombre => `Vista previa de ${nombre}`,
+falla: "No se pudo cargar la vista previa. Cerrala y volvé a abrirla para probar de nuevo.",
+});
 (() => {
 const lista = document.getElementById("cat-lista");
 if (!lista) return;
@@ -25,9 +33,9 @@ return pal.every(p => textos.get(li).includes(p)) && (!tema || d.tema === tema) 
 const aLaVista = new Set(coinciden.slice(0, tope)), n = coinciden.length, resto = n - aLaVista.size;
 items.forEach(li => { li.hidden = !aLaVista.has(li); });
 mas.hidden = resto <= 0;
-mas.textContent = resto <= 0 ? "" : resto === 1 ? "Mostrar la última tabla" : resto <= PASO ? `Mostrar las ${resto} tablas que quedan` : `Mostrar ${PASO} tablas más (quedan ${resto})`;
+mas.textContent = resto <= 0 ? "" : CATALOGO_TX.mas(resto, PASO);
 const filtrado = pal.length || tema || org || cob || anio;
-cuenta.innerHTML = filtrado ? `<b>${n}</b> de ${items.length} tablas` : `<b>${n}</b> tablas`;
+cuenta.innerHTML = CATALOGO_TX.cuenta(n, items.length, filtrado);
 vacio.hidden = n > 0;
 limpiar.hidden = !filtrado;
 if (ia) {
@@ -58,7 +66,7 @@ filtrar(); q.focus();
 async function vistaPrevia(caja) {
 const filas = caja.querySelector(".cat-filas");
 if (filas.dataset.listo) return;
-filas.innerHTML = `<p class="nota" role="status">Cargando las primeras filas…</p>`;
+filas.innerHTML = `<p class="nota" role="status">${CATALOGO_TX.cargando}</p>`;
 try {
 const r = await fetch(filas.dataset.csv);
 if (!r.ok) throw new Error(r.status);
@@ -66,18 +74,19 @@ const [cab, ...resto] = d3.csvParseRows(await r.text()), total = resto.length, m
 const nombre = filas.dataset.csv.split("/").pop();
 const t = document.createElement("table");
 t.className = "tabla-areas";
-t.createCaption().textContent = `Primeras ${muestra.length} de ${n0(total)} filas de ${nombre}`;
+t.createCaption().textContent = CATALOGO_TX.primeras(muestra.length, total, nombre);
 const tr = t.createTHead().insertRow();
 cab.forEach(c => { const th = document.createElement("th"); th.scope = "col"; th.textContent = c; tr.appendChild(th); });
 const tb = t.createTBody();
 muestra.forEach(f => { const fila = tb.insertRow(); cab.forEach((_, i) => { fila.insertCell().textContent = f[i] ?? ""; }); });
+if (IDIOMA === "en") { t.tHead.lang = "es"; tb.lang = "es"; }
 const caja2 = document.createElement("div");
-caja2.className = "tabla-desliza"; caja2.tabIndex = 0; caja2.setAttribute("role", "region"); caja2.setAttribute("aria-label", `Vista previa de ${nombre}`);
+caja2.className = "tabla-desliza"; caja2.tabIndex = 0; caja2.setAttribute("role", "region"); caja2.setAttribute("aria-label", CATALOGO_TX.previa(nombre));
 caja2.appendChild(t);
 filas.replaceChildren(caja2);
 filas.dataset.listo = "1";
 } catch {
-filas.innerHTML = `<p class="nota" role="status">No se pudo cargar la vista previa. Cerrala y volvé a abrirla para probar de nuevo.</p>`;
+filas.innerHTML = `<p class="nota" role="status">${CATALOGO_TX.falla}</p>`;
 }
 }
 lista.addEventListener("click", ev => {

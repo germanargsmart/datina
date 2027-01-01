@@ -81,6 +81,19 @@ const TP = textosDe("provincia", {
   censoDeA: (r, p) => `De ${pct(r.valor_2010)} en 2010 a ${pct(r.valor_2022)} en 2022.${p ? ` País: de ${pct(p.valor_2010)} a ${pct(p.valor_2022)}.` : ""}`,
   censosTabla: n => `${n} en los censos 2010 y 2022`,
   cambioCol: "Cambio",
+  // Grandes empresas
+  empresas: "Grandes empresas",
+  empresasSub: n => `Hasta tres empresas de la lista de empresas grandes de ARCA con un establecimiento que produce en ${n}, en orden alfabético. No es un orden de tamaño. Lista revisada en ${R.grandes_empresas.revisado}.`,
+  empresaQue: r => `${esc(r.actividad)}, ${esc(r.lugar)}`,
+  empresaFuente: r => `Fuente de ${r.senal_fecha.slice(0, 4)}`,
+  empresasNota: n => n ? `La lista suma ${n === 1 ? "otra" : `otras ${n}`} en la provincia, y dice cuáles tuvieron una parada, un recorte o un cierre.` : "Son todas las de la lista en la provincia.",
+  empresasVer: "Ver el mapa de todas",
+  lideres: "Quién lidera, rubro por rubro",
+  lideresSub: n => `Las tres con la parte más grande de cada rubro en ${n}: empresas, bancos o marcas.`,
+  lideresRubro: {"petróleo": "Producción de petróleo", "gas": "Producción de gas", "nafta y gasoil": "Venta de nafta y gasoil", "bancos": "Sucursales bancarias", "autos nuevos": "Autos nuevos inscriptos"},
+  lideresPer: r => r.desde === r.hasta ? mesPer(r.hasta) : `${mesPer(r.desde)} a ${mesPer(r.hasta)}`,
+  lideresFuente: "Fuentes: Secretaría de Energía, Banco Central y DNRPA.",
+  lideresVer: "Ver el mapa por rubro",
   censosNota: "Cuadros del INDEC de los censos 2010 y 2022. El de 2010 fue un censo de hecho (contó a las personas donde estaban esa noche) y " +
     "el de 2022, de derecho (donde viven). En 2022 la computadora incluye notebook y tableta, así que su suba puede ser en parte por la pregunta.",
   // Escuelas y hospitales: las categorías (singular y plural), el mes de cada fuente y cada frase
@@ -169,7 +182,7 @@ function tiras() {
       .attr("fill", css("--celeste")).attr("opacity", .45);
     if (c.pais != null) svg.append("line").attr("x1", c.x(c.pais)).attr("x2", c.x(c.pais)).attr("y1", 4).attr("y2", h - 4).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
     svg.append("circle").attr("class","elegida").attr("cy", h/2).attr("r", 6.5).attr("fill", css("--celeste-fuerte"))
-      .attr("stroke", "#fff").attr("stroke-width", 2).attr("opacity", 0);
+      .attr("stroke", tono("#fff", "fondo")).attr("stroke-width", 2).attr("opacity", 0);
   });
 }
 function cambiarTexto(el, t, animar) {
@@ -272,7 +285,7 @@ function pintarPuestos() {
       const ini = s[0], fin = s[s.length - 1], dif = ini.puesto - fin.puesto, neutro = ini.sentido === "neutro";
       const clase = neutro || !dif ? "igual" : dif > 0 ? "sube" : "baja";
       const cambio = TP.cambio(dif, neutro);
-      return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"><span class="dp-lab">${TP.dato(ini.indicador)}</span>` +
+      return `<a class="tarjeta dp" href="${destinoDe("#" + ini.ficha) || "#" + ini.ficha}"${RAIZ && (destinoDe("#" + ini.ficha) || "").startsWith(RAIZ) ? ' hreflang="es"' : ""}><span class="dp-lab">${TP.dato(ini.indicador)}</span>` +
         `<span class="dp-det">${TP.dato(ini.unidad)}</span><svg class="dp-pendiente ${clase}" data-v="${v}" aria-hidden="true"></svg>` +
         `<span class="solo-lector">${TP.porAnio(s)}</span>` +
         `<span class="dp-pos"><b class="dp-cambio ${clase}">${cambio}.</b> ${TP.deA(ini, fin, num)}</span></a>`;
@@ -306,6 +319,29 @@ function pintarCensos() {
       `<td class="n">${puntos(r.cambio)}</td></tr>`).join("") + `</tbody></table></div>` +
     `<p class="tabla-nota">${TP.censosNota}</p>`;
 }
+// Las grandes empresas que producen en la provincia (28 de diciembre de 2026): las tres del mapa de Sector privado, cada una con lo que hace y su
+// fuente, y las demás de la lista con el enlace a la ficha
+function pintarEmpresas() {
+  const caja = document.getElementById("prov-empresas"); if (!caja) return;
+  if (NOMBRES[prov] && !(T.grandes_empresas && T.empresas_lideres)) { Promise.all(["grandes_empresas", "empresas_lideres"].map(cargarTabla)).then(pintarEmpresas, () => {}); return; }
+  const filas = (T.grandes_empresas || []).filter(r => r.codigo_indec === prov), tres = filas.filter(r => r.en_el_mapa === "sí");
+  if (!NOMBRES[prov] || !tres.length) { caja.hidden = true; caja.innerHTML = ""; return; }
+  caja.hidden = false;
+  const en = destinoDe("#f-grandes-empresas") || "#f-grandes-empresas";
+  yaEscrito(caja).innerHTML = `<h2 class="bloque-grupo" id="prov-empresas-t">${TP.empresas}</h2>` +
+    `<p class="prov-destaca-sub">${TP.empresasSub(TP.nom(prov))}</p><ul class="ge-tarjetas">` + tres.map(r => `<li class="tarjeta"><b>${esc(r.empresa)}</b><p>${TP.empresaQue(r)}</p>` +
+      `<p class="ge-fu"><a href="${esc(r.senal_fuente)}" target="_blank" rel="noopener">${TP.empresaFuente(r)}</a></p></li>`).join("") + `</ul>` +
+    `<p class="tabla-nota">${TP.empresasNota(filas.length - tres.length)} <a href="${en}?prov=${prov}">${TP.empresasVer}</a></p>` + lideresProv();
+}
+// quién lidera en la provincia (29 de diciembre de 2026): las tres primeras de cada rubro, con su parte. Petróleo y gas, solo donde se producen
+function lideresProv() {
+  const en = destinoDe("#f-empresas-lideres") || "#f-empresas-lideres", filas = T.empresas_lideres.filter(r => r.codigo_indec === prov && r.puesto && r.puesto <= 3);
+  const rubros = [...new Set(filas.map(r => r.rubro))].map(k => filas.filter(r => r.rubro === k));
+  return `<h3 class="li-titulo">${TP.lideres}</h3><p class="prov-destaca-sub">${TP.lideresSub(TP.nom(prov))}</p><ul class="ge-tarjetas li-tarjetas">` + rubros.map(xs =>
+    `<li class="tarjeta"><h4>${TP.lideresRubro[xs[0].rubro]}</h4><p class="ge-fu">${TP.lideresPer(xs[0])}</p><ol class="li-barras">` + xs.map(r =>
+      `<li><b>${esc(r.empresa)}</b><span>${pct(r.pct)}</span><i style="--w:${(r.pct / xs[0].pct * 100).toFixed(2)}%"></i></li>`).join("") + `</ol></li>`).join("") +
+    `</ul><p class="tabla-nota">${TP.lideresFuente} <a href="${en}?prov=${prov}">${TP.lideresVer}</a></p>`;
+}
 /* Escuelas y hospitales de la provincia (9 de noviembre de 2026, docs/roadmap/ESTABLECIMIENTOS.md). La tabla de cada jurisdicción
    (datos/establecimientos/<código>.csv, la arma establecimientos_sitio.py) se baja cuando la sección se acerca a la pantalla. El marcado es fijo
    en la plantilla: pintarPanel llama a esta función también cada vez que cambia el ancho, y entonces el mapa solo se acomoda, sin perder lo
@@ -323,7 +359,7 @@ const EST_CAT = {
 };
 const EST_DEP_FUERA = {"94028": "Antártida Argentina"};  // en Georef, pero no en el mapa de departamentos del sitio
 const EST_IGN = "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/";
-const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#2C74B5";
+const estColor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || tono("#2C74B5");
 const estNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const estMes = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? TP.mes(+m[2], m[1]) : ""; };
 const estDep = c => EST.nombreDep?.[c] || EST_DEP_FUERA[c] || c;
@@ -473,11 +509,12 @@ function estArmar() {
 // el mapa, una sola vez: los tres fondos, sin los botones de Leaflet (van los del sitio) y sin que la rueda ni un dedo le roben la página
 function estCrearMapa() {
   const L = window.L, cont = $("est-mapa");
-  const ign = n => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18,
+  // className: de noche, noche.css oscurece los dos mapas claros, y el satélite y sus nombres quedan como son
+  const ign = (n, className = "est-claro") => L.tileLayer(`${EST_IGN}${n}@EPSG%3A3857@png/{z}/{x}/{y}.png`, {tms: true, maxZoom: 18, className,
     attribution: `<a href="https://www.ign.gob.ar/">${TP.ign}</a>`});
   EST.fondos = {gris: [ign("mapabase_gris")], color: [ign("capabaseargenmap")],
     satelite: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido")]};
+      {maxZoom: 18, attribution: TP.imagen}), ign("mapabase_hibrido", "")]};
   // en las pantallas táctiles un dedo sigue bajando la página: se mueve y se acerca con dos dedos
   const tactil = matchMedia("(pointer: coarse)").matches;
   EST.mapa = L.map(cont, {zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomSnap: .25, minZoom: 3, maxZoom: 18,
@@ -614,6 +651,7 @@ function pintarPanel(animar) {
   pintarCompara();
   pintarPuestos();
   pintarCensos();
+  pintarEmpresas();
   pintarEstablecimientos();
   const pie = $("prov-pie"); if (pie) pie.hidden = !nombre;
   // el título de la pestaña lleva el nombre de la provincia, también al compartir el enlace (etapa 6 del plan de mejora)

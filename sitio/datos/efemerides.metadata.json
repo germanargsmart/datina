@@ -1,0 +1,59 @@
+{
+ "tabla": "efemerides.csv",
+ "titulo": "¿Qué pasó un día como hoy?",
+ "descripcion": "Efemérides de cada día del año, con su año, su tema y sus fuentes. Son las que pasan en la portada",
+ "seccion": "Portada",
+ "ficha": "https://datina.com.ar/",
+ "fuente": "Diarios, archivos oficiales y páginas de historia, reunidos por Datina",
+ "organismos": [],
+ "actualizacion": "Se actualiza a mano.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1431 a 2026",
+ "anio_desde": 1431,
+ "anio_hasta": 2026,
+ "filas": 862,
+ "columnas": [
+  {
+   "nombre": "mes",
+   "tipo": "Texto",
+   "valores": "12 valores distintos"
+  },
+  {
+   "nombre": "dia",
+   "tipo": "Número",
+   "valores": "1 a 31"
+  },
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1431 a 2026"
+  },
+  {
+   "nombre": "efemeride",
+   "tipo": "Texto",
+   "valores": "862 valores distintos"
+  },
+  {
+   "nombre": "tema",
+   "tipo": "Texto",
+   "valores": "8 valores distintos"
+  },
+  {
+   "nombre": "fuentes",
+   "tipo": "Texto",
+   "valores": "140 valores distintos"
+  },
+  {
+   "nombre": "url",
+   "tipo": "Texto",
+   "valores": "763 valores distintos"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Es una selección de Datina, no una lista completa. Cada fecha se controló con las fuentes de la columna fuentes, que tienen su dirección en la columna url.",
+ "origen": [],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué pasó un día como hoy? Con datos de Diarios, archivos oficiales y páginas de historia, reunidos por Datina. https://datina.com.ar/. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

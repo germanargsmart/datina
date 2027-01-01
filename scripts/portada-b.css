@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Datina · Portada, opción B (28 de diciembre de 2026, diseño del autor)
+   Las cuatro secciones de la portada: Datos destacados, Explorá la Argentina por tema, Historias con datos y Herramientas.
+   Todo vive bajo .pb y usa el prefijo pb- para no chocar con datina.css. Reutiliza --azul y --azul-hondo del sitio.
+   La pide solo la portada (en castellano y en inglés), después de datina.css. 03 la copia a sitio/portada-b.css.
+   ========================================================================== */
+
+.pb {
+  --pb-azul: var(--azul, #2C74B5);
+  --pb-azul-hondo: var(--azul-hondo, #1F5E97);
+  --pb-azul-claro: #9DB9D8;
+  --pb-tinta: #17212E;
+  --pb-texto-2: #556170;
+  --pb-fondo: #F7F9FC;
+  --pb-sup: #FFFFFF;
+  --pb-sup-2: #F2F6FB;
+  --pb-borde: #DCE4EE;
+  --pb-linea: #E6ECF3;
+  --pb-pista: #EEF2F7;
+  --pb-ok-fondo: #E1F2E7;
+  --pb-ok-texto: #17532F;
+  --pb-sol: #F6B40E;
+  --pb-sol-trazo: #C98F00;
+  --pb-sol-fondo: #FFF4D1;
+  /* lo que de noche cambia de papel (scripts/noche.css): el vidrio de los botones y del bloque de temas, y la tinta sobre el sol */
+  --pb-sobre-sol: #17212E;
+  --pb-vidrio: rgb(255 255 255 / .6);
+  --pb-vidrio-borde: rgb(23 33 46 / .14);
+  --pb-vidrio-luz: rgb(255 255 255 / .9);
+  --pb-prim-fondo: rgb(44 116 181 / .14);
+  --pb-prim-borde: rgb(44 116 181 / .38);
+  --pb-temas-fondo: #D9E7F6;
+  --pb-panel: rgb(255 255 255 / .58);
+  --pb-panel-borde: rgb(255 255 255 / .75);
+  --pb-panel-linea: rgb(23 33 46 / .12);
+  --pb-riel: rgb(35 95 154 / .86);
+  --pb-tab-fondo: #FFFFFF;
+  --pb-tab-tinta: #17212E;
+  --pb-r-card: 14px;
+  --pb-r-panel: 20px;
+  --pb-mono: var(--mono, "Roboto Mono", ui-monospace, monospace);
+  --pb-dur: .18s;
+
+  background: var(--pb-fondo);
+  color: var(--pb-tinta);
+  line-height: normal;
+  font-family: var(--f, "Roboto Flex", Roboto, system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 48px 0;
+}
+.pb *, .pb *::before, .pb *::after { box-sizing: border-box; }
+.pb h2, .pb h3, .pb p { margin: 0; }
+.pb a:where(:not(.pb-boton, .pb-enlace)) { color: inherit; }
+.pb a { text-decoration: none; }
+.pb :focus-visible { outline: 2px solid var(--pb-azul); outline-offset: 3px; border-radius: 6px; }
+
+.pb-seccion { width: min(1136px, 100% - 32px); margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
+.pb-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pb-tit { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.pb-etq { font-family: var(--pb-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.pb-etq--azul { color: var(--pb-azul-hondo); }
+.pb-etq--gris { color: var(--pb-texto-2); }
+.pb-nav { display: flex; align-items: center; gap: 12px; }
+.pb-botones { display: flex; gap: 12px; flex-wrap: wrap; }
+.pb-enlace { align-self: flex-start; font-size: 13.5px; line-height: 1.45; color: var(--pb-azul-hondo); }
+.pb a.pb-enlace { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Botones de vidrio ---------- */
+.pb-boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer;
+  font-family: var(--pb-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pb-tinta);
+  background: var(--pb-vidrio);
+  border: 1px solid var(--pb-vidrio-borde);
+  box-shadow: inset 0 1px 0 var(--pb-vidrio-luz), 0 1px 2px rgb(23 33 46 / .06);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: background-color var(--pb-dur) ease-out, border-color var(--pb-dur) ease-out, color var(--pb-dur) ease-out;
+}
+.pb-boton--primario {
+  color: var(--pb-azul-hondo);
+  background: var(--pb-prim-fondo);
+  border-color: var(--pb-prim-borde);
+}
+.pb-boton:hover, .pb-boton:active, .pb-boton:focus-visible {
+  background: var(--pb-sol); border-color: var(--pb-sol-trazo); color: var(--pb-sobre-sol);
+}
+.pb-boton[disabled] { opacity: .4; pointer-events: none; }
+
+/* ---------- Recuadro de ícono y hover en color sol de mayo ---------- */
+.pb-caja {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 12px; background: var(--pb-sup-2);
+  transition: background-color var(--pb-dur) ease-out;
+}
+.pb-caja .iso { width: 40px; height: 40px; }
+.pb-caja--g { width: 72px; height: 72px; border-radius: 16px; }
+.pb-caja--g .iso { width: 52px; height: 52px; }
+.pb .iso path, .pb .iso ellipse, .pb .iso circle { transition: fill var(--pb-dur) ease-out, stroke var(--pb-dur) ease-out; }
+.pb a:hover .iso, .pb a:focus-visible .iso, .pb a:active .iso { --ic: var(--pb-sol); }
+.pb a:hover .pb-caja, .pb a:focus-visible .pb-caja, .pb a:active .pb-caja { background: var(--pb-sol-fondo); }
+
+/* ---------- 1. Datos destacados ---------- */
+/* Doce fichas en tres páginas de cuatro, en una fila que se desliza: la mueven los botones, los puntos, las flechas del teclado o el dedo
+   (datina.js). Las tres páginas comparten las cinco filas (subgrid): al pasar de una a otra nada salta. Los 6 píxeles de aire alrededor son
+   para que el contorno del foco no quede cortado */
+.pb-datos {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: repeat(5, auto); column-gap: 16px;
+  margin: -6px; padding: 6px; scroll-padding: 6px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.pb-datos::-webkit-scrollbar { display: none; }
+.pb-tanda { grid-row: span 5; display: grid; grid-template-rows: subgrid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; scroll-snap-align: start; }
+.pb-dato {
+  grid-row: span 5; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 10px; min-width: 0;
+  padding: 20px; background: var(--pb-sup); border: 1px solid var(--pb-borde); border-radius: var(--pb-r-card);
+  transition: border-color var(--pb-dur) ease-out;
+}
+/* los puntos, uno por página: el redondel mide 10 y lo que se toca, 24 de ancho por 44 de alto */
+.pb-puntos { display: flex; }
+.pb-punto { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.pb-punto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pb-sup); box-shadow: inset 0 0 0 1px var(--pb-texto-2); transition: background-color var(--pb-dur) ease-out; }
+.pb-punto[aria-current="true"]::before { background: var(--pb-azul); box-shadow: none; }
+.pb-punto:hover::before, .pb-punto:focus-visible::before { background: var(--pb-sol); box-shadow: inset 0 0 0 1px var(--pb-sol-trazo); }
+.pb-cuenta { white-space: nowrap; }
+html:not(.js) .pb-nav { display: none; }
+.pb-dato:hover, .pb-dato:focus-visible { border-color: var(--pb-azul); }
+.pb-dato__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pb-dato__preg { font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--pb-texto-2); }
+.pb-dato__cifra { font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* el espaciado, apenas menor: con el normal la pobreza pedía un cuarto renglón por un píxel */
+.pb-dato__ctx { font-size: 13.5px; line-height: 1.45; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pb-ok { background: var(--pb-ok-fondo); color: var(--pb-ok-texto); border-radius: 4px; padding: 1px 5px; font-weight: 500; }
+
+.pb-pie { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--pb-linea); display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.pb-pie__tit { display: flex; justify-content: space-between; gap: 8px; color: var(--pb-texto-2); }
+.pb-pie__tit b, .pb-pie b { font-weight: 600; color: var(--pb-tinta); }
+.pb-pie__ext { display: flex; justify-content: space-between; gap: 8px; }
+.pb-pie__ext span { color: var(--pb-texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-pie svg { display: block; width: 100%; height: 40px; overflow: visible; }
+/* con una provincia elegida, la suya debajo de las dos puntas */
+.pb-pie__prov { display: flex; align-items: center; gap: 6px; color: var(--pb-texto-2); }
+.pb-pie__prov::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pb-azul-hondo); }
+
+/* pie-tendencia: dos momentos de una serie, con el eje en cero. Los puntos son trazos de largo cero con punta redonda: siguen redondos
+   aunque el gráfico se estire a lo ancho */
+.pb-tend__eje, .pb-tend__linea, .pb-tend__ini, .pb-tend__fin { fill: none; vector-effect: non-scaling-stroke; }
+.pb-tend__eje { stroke: var(--pb-linea); stroke-width: 1px; }
+.pb-tend__linea { stroke: var(--pb-azul); stroke-width: 2px; }
+.pb-tend__ini, .pb-tend__fin { stroke-width: 8px; stroke-linecap: round; }
+.pb-tend__ini { stroke: var(--pb-azul-claro); }
+.pb-tend__fin { stroke: var(--pb-azul); }
+
+/* pie-rango: mínimo, promedio y máximo */
+.pb-rango { position: relative; height: 40px; }
+.pb-rango__eje { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--pb-borde); }
+.pb-rango__prom { position: absolute; top: 0; left: clamp(42px, var(--p), 100% - 42px); transform: translateX(-50%); white-space: nowrap; color: var(--pb-texto-2); }
+.pb-rango i { position: absolute; top: 25px; width: 12px; height: 12px; border-radius: 50%; }
+.pb-rango__min { left: 0; background: var(--pb-azul-claro); }
+.pb-rango__max { right: 0; background: var(--pb-azul); }
+.pb-rango__med { left: calc(var(--p) - 6px); background: var(--pb-sup); border: 2px solid var(--pb-tinta); }
+.pb-rango .pb-rango__prov { left: calc(var(--e) - 4px); top: 27px; width: 8px; height: 8px; background: var(--pb-azul-hondo); }
+
+/* pie-barras: dos categorías */
+.pb-barra { display: flex; flex-direction: column; gap: 4px; }
+.pb-barra__txt { display: flex; justify-content: space-between; gap: 8px; }
+.pb-barra__txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-barra__pista { height: 6px; border-radius: 3px; background: var(--pb-pista); }
+.pb-barra__valor { display: block; height: 6px; border-radius: 3px; width: var(--v); background: var(--pb-azul-claro); }
+.pb-barra--mayor .pb-barra__valor { background: var(--pb-azul); }
+
+/* pie-partes: dos partes de un total */
+.pb-partes { display: flex; gap: 2px; height: 14px; margin: 12px 0 6px; }
+.pb-partes i { background: var(--pb-azul-claro); border-radius: 0 4px 4px 0; flex: 1 1 0; }
+.pb-partes i:first-child { background: var(--pb-azul); border-radius: 4px 0 0 4px; flex: 0 0 var(--v); }
+
+/* ---------- 2. Explorá por tema: bloque de vidrio ---------- */
+.pb-temas { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: var(--pb-temas-fondo); }
+.pb-temas__luz { position: absolute; border-radius: 50%; pointer-events: none; }
+.pb-temas__luz--azul { left: -90px; top: -150px; width: 420px; height: 420px; background: var(--pb-azul); opacity: .55; filter: blur(70px); }
+.pb-temas__luz--sol { right: 60px; bottom: -190px; width: 380px; height: 380px; background: var(--pb-sol); opacity: .5; filter: blur(80px); }
+.pb-temas__luz--blanca { right: -60px; top: -120px; width: 300px; height: 300px; background: #fff; opacity: .7; filter: blur(60px); }
+.pb-temas__panel {
+  position: relative; display: flex; min-height: 348px; overflow: hidden;
+  border-radius: var(--pb-r-panel); border: 1px solid var(--pb-panel-borde);
+  background: var(--pb-panel);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+.pb-temas__riel { flex: none; width: 304px; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--pb-riel); }
+.pb-temas__tab {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; height: 58px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
+  font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; text-align: left; color: #fff; background: transparent;
+  transition: background-color var(--pb-dur) ease-out, color var(--pb-dur) ease-out;
+}
+.pb-temas__tab small { font-family: var(--pb-mono); font-size: 12px; font-weight: 500; }
+.pb-temas__tab:hover { background: rgb(255 255 255 / .14); }
+.pb-temas__tab[aria-selected="true"] { background: var(--pb-tab-fondo); color: var(--pb-tab-tinta); }
+.pb-temas__tab:focus-visible { outline-color: #fff; }
+.pb-temas__detalle { flex: 1 1 0; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 32px; }
+.pb-tema { display: flex; flex-direction: column; gap: 24px; }
+.pb-tema[hidden] { display: none; }
+/* hasta que llega portada-b.js se ve solo el primer tema, como va a quedar: así la página no salta. Si ese archivo no llega (pb-abierto) o no
+   hay JavaScript, se ven los cinco, uno debajo del otro, y el riel, que no podría hacer nada, no se muestra */
+.js:not(.pb-abierto) .pb-temas:not(.pb-listo) .pb-tema:not(:first-child) { display: none; }
+html:not(.js) .pb-temas__riel, .pb-abierto .pb-temas__riel { display: none; }
+.pb-tema__tit { font-size: 22px; font-weight: 600; padding-bottom: 16px; border-bottom: 1px solid var(--pb-panel-linea); }
+.pb-tema__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.pb-item { display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.pb-item__txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pb-item__txt b { font-size: 18px; line-height: 1.3; font-weight: 600; }
+.pb-item__txt span { font-size: 14px; line-height: 1.4; color: var(--pb-texto-2); }
+
+/* ---------- 3. Historias con datos ---------- */
+/* La opción C (31 de diciembre de 2026, elegida por el autor): la nota más nueva en grande, con su gráfico, y las otras cinco en una lista, cada una con un
+   gráfico chico. El dibujo del gráfico grande se estira con la tarjeta y sus textos van en HTML encima, siempre del mismo tamaño */
+.pb-historias { display: grid; grid-template-columns: minmax(0, 532fr) minmax(0, 588fr); gap: 16px; }
+.pb-historia--g, .pb-lista, .pb-herr {
+  background: var(--pb-sup); border: 1px solid var(--pb-borde); border-radius: var(--pb-r-card); padding: 20px;
+  transition: border-color var(--pb-dur) ease-out;
+}
+.pb-historia--g:hover, .pb-herr:hover { border-color: var(--pb-sol-trazo); }
+.pb-lista { padding: 4px 20px; display: flex; flex-direction: column; }
+.pb-historia { display: flex; align-items: center; gap: 16px; }
+.pb-lista .pb-historia { flex: 1 0 auto; padding: 10px 0; }
+.pb-lista .pb-historia + .pb-historia { border-top: 1px solid var(--pb-linea); }
+.pb-historia__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pb-historia__txt b { font-size: 15.5px; line-height: 1.3; font-weight: 600; }
+.pb-historia__txt small { font-size: 13px; line-height: 1.4; color: var(--pb-texto-2); }
+.pb-mini { flex: none; display: flex; align-items: center; justify-content: center; width: 68px; height: 48px; border-radius: 10px; background: var(--pb-sup-2); transition: background-color var(--pb-dur) ease-out; }
+.pb-mini svg { display: block; width: 56px; height: 40px; }
+.pb-historia:hover .pb-mini { background: var(--pb-sol-fondo); }
+.pb-mini .f { fill: var(--pb-azul); }
+.pb-mini .c { fill: var(--pb-azul-claro); }
+.pb-mini .eje { fill: none; stroke: var(--pb-borde); stroke-width: 2; }
+.pb-mini .med { fill: var(--pb-sup); stroke: var(--pb-tinta); stroke-width: 2; }
+.pb-mini .vac { fill: none; stroke: var(--pb-texto-2); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.pb-mini .area, .pb-graf .area { fill: var(--pb-azul-claro); opacity: .35; }
+.pb-mini .lin, .pb-graf .lin { fill: none; stroke: var(--pb-azul); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pb-mini .ref, .pb-graf .ref { fill: none; stroke: var(--pb-texto-2); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+
+.pb-historia--g { flex-direction: column; align-items: stretch; gap: 14px; }
+.pb-historia--g .pb-historia__txt { gap: 8px; }
+.pb-historia--g .pb-historia__txt b { font-size: 22px; line-height: 1.2; }
+.pb-historia--g .pb-historia__txt small { font-size: 14px; }
+.pb-graf { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.3; color: var(--pb-texto-2); font-variant-numeric: tabular-nums; }
+.pb-graf b { font-weight: 600; }
+.pb-graf__area { position: relative; flex: 1 1 auto; min-height: 216px; margin-right: 4px; }
+.pb-graf__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pb-graf__area i { position: absolute; border-radius: 50%; }
+.pb-graf__ult { right: -4px; width: 8px; height: 8px; margin-top: -4px; background: var(--pb-azul); }
+.pb-graf__punto { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--pb-sup); border: 2px solid var(--pb-tinta); }
+.pb-graf__area .pb-graf__guia { width: 1px; margin-left: -.5px; height: 33%; border-radius: 0; background: var(--pb-texto-2); }
+.pb-graf__ref { position: absolute; right: 0; padding-bottom: 3px; text-align: right; }
+.pb-graf__nota { position: absolute; transform: translateX(-50%); white-space: nowrap; color: var(--pb-tinta); }
+.pb-graf__nota--fin { right: 0; transform: none; }
+.pb-graf__anios { position: relative; height: 16px; }
+.pb-graf__anios span { position: absolute; transform: translateX(-50%); }
+.pb-graf__anios span:first-child { transform: none; }
+.pb-graf__anios span:last-child { transform: translateX(-100%); }
+/* la nota grande por provincia: un punto por jurisdicción */
+.pb-graf--tira { position: relative; justify-content: center; gap: 12px; min-height: 140px; }
+.pb-graf--tira .pb-rango__prom { position: relative; align-self: flex-start; }
+.pb-graf--tira b { color: var(--pb-tinta); }
+.pb-graf__tira { position: relative; height: 16px; margin: 0 8px; background: linear-gradient(var(--pb-borde), var(--pb-borde)) center / 100% 2px no-repeat; }
+.pb-graf__tira i { position: absolute; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--pb-azul); opacity: .55; }
+.pb-graf__tira .pb-graf__pais { background: var(--pb-sup); border: 2px solid var(--pb-tinta); opacity: 1; }
+
+/* ---------- 4. Herramientas ---------- */
+.pb-herrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 16px; }
+.pb-herr { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 8px; }
+.pb-herr .pb-caja { margin-bottom: 6px; }
+.pb-herr b { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.pb-herr span:last-child { font-size: 13.5px; line-height: 1.45; color: var(--pb-texto-2); }
+
+/* ---------- Sin soporte de vidrio ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pb-temas__panel { background: var(--pb-sup); }
+  .pb-temas__riel { background: var(--pb-azul-hondo); }
+  .pb-boton { background: var(--pb-sup); }
+  .pb-boton--primario { background: #E3EEF9; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1099px) {
+  .pb-herrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-datos { grid-template-rows: repeat(10, auto); row-gap: 16px; }
+  .pb-tanda { grid-row: span 10; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-historias { grid-template-columns: minmax(0, 1fr); }
+  .pb-temas__panel { flex-direction: column; }
+  .pb-temas__riel { width: auto; flex-direction: row; overflow-x: auto; padding: 12px; scrollbar-width: none; }
+  .pb-temas__tab { width: auto; flex: none; height: 44px; white-space: nowrap; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 719px) {
+  .pb { gap: 48px; padding: 32px 0; }
+  .pb-tit { font-size: 26px; }
+  .pb-datos { display: flex; gap: 12px; }
+  .pb-tanda { display: contents; }
+  .pb-puntos { display: none; }
+  .pb-dato { flex: 0 0 86%; scroll-snap-align: start; display: flex; flex-direction: column; }
+  .pb-dato .pb-pie { margin-top: auto; }
+  .pb-herrs, .pb-tema__lista { grid-template-columns: minmax(0, 1fr); }
+  .pb-lista .pb-historia__txt b { font-size: 16px; }
+  .pb-graf__area { min-height: 150px; }
+  .pb-graf__ref { max-width: 104px; }
+  .pb-herr { grid-row: auto; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; align-items: start; }
+  .pb-herr .pb-caja { grid-row: span 2; margin: 0; }
+  .pb-temas { padding: 12px; border-radius: 20px; }
+  .pb-temas__detalle { padding: 24px 20px; }
+  .pb-caja--g { width: 56px; height: 56px; border-radius: 12px; }
+  .pb-caja--g .iso { width: 40px; height: 40px; }
+  .pb-item__txt b { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb *, .pb *::before, .pb *::after { transition: none !important; }
+}
+
+/* ---------- Al imprimir: las doce fichas y los cinco temas ---------- */
+@media print {
+  .pb-datos { display: block; overflow: visible; }
+  .pb-tanda { display: grid; grid-template-rows: repeat(5, auto); break-inside: avoid; margin-bottom: 16px; }
+  .pb-nav, .pb-temas__riel, .pb-temas__luz { display: none; }
+  .pb-tema[hidden] { display: flex; }
+}
+/* el celular más angosto: el texto del final llega más a la izquierda, sobre una parte más alta de la línea */
+@media (max-width: 359px) {
+  .pb-graf__nota--fin { margin-bottom: 7px; }
+}
+
+/* ---------- El zócalo de efemérides, al pie del bloque azul (31 de diciembre de 2026, elegido por el autor: "Letras y línea", "Más baja") ----------
+   A la izquierda la fecha, después la cinta. Cada hecho es un año grande, con la letra del logo, y dos renglones. El alto va reservado
+   desde el comienzo, así nada se corre cuando llegan los datos. Lo dibuja scripts/partes/efemerides.js */
+.ef { --ef-out: cubic-bezier(.23,1,.32,1); --ef-sol: #FFD24A;
+  position: relative; background: var(--cabecera); color: #fff; min-height: 79px; }
+.ef[hidden], html:not(.js) .ef { display: none; }
+.ef-zoc { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; height: 79px;
+  width: calc(100% - 2 * var(--margen)); max-width: calc(var(--ancho-max) - 2 * var(--margen)); margin: 0 auto; border-top: 1px solid var(--en-azul-linea); }
+.ef-fe, .ef-an { font-weight: 500; line-height: 1; font-variation-settings: "wdth" 30,"opsz" 144; font-family: var(--f-c30); white-space: nowrap; }
+.ef-fe { display: grid; align-items: center; margin: 0; padding-right: var(--e-6); height: 42px; font-size: 24px; font-variant-numeric: tabular-nums;
+  text-transform: uppercase; letter-spacing: .01em; border-right: 1px solid var(--en-azul-linea); }
+.ef-fe > span { grid-area: 1/1; transition: opacity .2s ease, transform .25s var(--ef-out), filter .2s ease; }
+.ef-hace { opacity: 0; transform: translateY(60%); filter: blur(2px); color: var(--ef-sol); }
+.ef.ef-sel .ef-dia { opacity: 0; transform: translateY(-60%); filter: blur(2px); }
+.ef.ef-sel .ef-hace { opacity: 1; transform: none; filter: none; }
+.ef-pista { height: 100%; overflow: hidden; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  --m: linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 72px),transparent); -webkit-mask: var(--m); mask: var(--m); }
+.ef-pista.lleva { cursor: grabbing; }
+.ef-pista:focus-visible { outline: none; }
+.ef-cinta { position: relative; display: flex; width: max-content; height: 100%; will-change: transform; }
+.ef-cinta ul { flex: none; display: flex; margin: 0; padding: 0; list-style: none; }
+.ef-cinta li { position: relative; flex: none; display: flex; align-items: center; margin: 0; padding: 0 var(--e-3); }
+/* la marca de cada hecho cuelga de la línea, como en una regla */
+.ef-cinta li::before { content: ""; position: absolute; left: 28px; top: 0; width: 1px; height: 9px; background: currentColor; opacity: .6; }
+.ef-cinta li.ef-vuelta::before, .ef-luz li::before { display: none; }
+.ef-he { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 18px 0 16px; color: inherit; text-decoration: none; cursor: inherit; }
+a.ef-he { cursor: pointer; }
+a.ef-he:focus-visible { outline: none; }
+.ef-an { font-size: 40px; font-variant-numeric: tabular-nums; }
+.ef-tx { font-size: 15px; line-height: 18px; white-space: nowrap; }
+.ef-tx.dos { white-space: normal; text-wrap: balance; }
+a.ef-he .ef-tx { text-decoration: underline 1px; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+.ef-cinta li.ef-vuelta { padding: 0 26px; }
+.ef-vuelta svg { display: block; width: 28px; height: 28px; fill: #F6B40E; }
+.ef-luz { position: absolute; inset: 0; display: flex; background: var(--cabecera); color: var(--ef-sol); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.ef-luz .ef-tx { color: #fff; }
+.ef-luz.ve { opacity: 1; }
+.ef-luz.viaja { transition: opacity .15s ease, clip-path .28s var(--ef-out); }
+.ef-luz a.ef-he .ef-tx { text-decoration-color: currentColor; }
+.ef-raya { position: absolute; left: 0; top: 0; width: 100px; height: 4px; background: #F6B40E; transform-origin: 0 50%; opacity: 0; transition: opacity .15s ease; }
+.ef-raya.ve { opacity: 1; }
+.ef-raya.viaja { transition: opacity .15s ease, transform .28s var(--ef-out); }
+.ef-ic { position: relative; width: 44px; height: 44px; margin-right: -15px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer;
+  transition: transform .16s var(--ef-out), background-color .15s ease; }
+.ef-ic:active { transform: scale(.95); }
+.ef-ic:focus-visible { outline: 2px solid var(--sol); outline-offset: -2px; }
+.ef-ic svg { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; fill: currentColor; transition: opacity .15s ease, transform .15s var(--ef-out); }
+.ef-ic[data-p="0"] .pl, .ef-ic[data-p="1"] .pa { opacity: 0; transform: scale(.9); }
+@media (hover: hover) and (pointer: fine) { .ef-ic:hover { background-color: var(--en-azul-velo); } }
+/* entra después de los textos de la portada, que llegan hasta los 120 ms */
+.ef-zoc.entra { animation: aparece .3s var(--ef-out) .2s both; }
+@media (max-width: 760px) {
+  .ef { min-height: 115px; }
+  .ef-zoc { grid-template-columns: minmax(0,1fr) auto; height: 115px; padding-top: var(--e-2); align-content: start; }
+  .ef-fe { padding: 0; border: 0; height: 44px; font-size: 22px; }
+  .ef-pista { order: 3; grid-column: 1/-1; height: 62px; margin: 0 calc(-1 * var(--margen)); --m: linear-gradient(90deg,transparent,#000 7px,#000 calc(100% - 32px),transparent); }
+  .ef-cinta li { padding: 0 6px; }
+  .ef-cinta li:first-child { padding-left: var(--e-2); }
+  .ef-cinta li::before { display: none; }
+  .ef-he { height: 54px; }
+  .ef-an { font-size: 36px; }
+  .ef-cinta li.ef-vuelta { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-zoc.entra { animation: none; }
+  .ef-ic { display: none; }
+  .ef-pista { overflow-x: auto; cursor: auto; touch-action: auto; scrollbar-width: none; }
+  .ef-luz.viaja, .ef-raya.viaja { transition: opacity .15s ease; }
+  .ef-fe > span { transform: none !important; }
+}
+@media print { .ef { display: none; } }

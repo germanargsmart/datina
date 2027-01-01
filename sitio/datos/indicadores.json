@@ -1071,6 +1071,18 @@
    "ficha": null
   },
   {
+   "variable": "consumo_cafe_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "INDEC, comercio exterior y población",
+   "desde": "2002",
+   "hasta": "2025",
+   "filas": 24,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba"
+  },
+  {
    "variable": "consumo_carne_vacuna_por_habitante",
    "unidad": "kilos por habitante por año",
    "fuente": "Ministerio de Economía, SSPMI",
@@ -1081,6 +1093,18 @@
     "00"
    ],
    "ficha": "https://datina.com.ar/curiosidades#f-carne"
+  },
+  {
+   "variable": "consumo_yerba_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "Ministerio de Economía, SSPMI, e INDEC",
+   "desde": "2005",
+   "hasta": "2025",
+   "filas": 21,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba"
   },
   {
    "variable": "corte_casos_ingresados",
@@ -1636,6 +1660,53 @@
    "ficha": "https://datina.com.ar/naturaleza#f-emisiones"
   },
   {
+   "variable": "empleadores_cada_1000_habitantes",
+   "unidad": "empleadores cada 1.000 habitantes",
+   "fuente": "Superintendencia de Riesgos del Trabajo e INDEC",
+   "desde": "2026-09",
+   "hasta": "2026-09",
+   "filas": 24,
+   "jurisdicciones": [
+    "02",
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "58",
+    "62",
+    "66",
+    "70",
+    "74",
+    "78",
+    "82",
+    "86",
+    "90",
+    "94"
+   ],
+   "ficha": "https://datina.com.ar/empresas#f-empresas"
+  },
+  {
+   "variable": "empleadores_con_personal",
+   "unidad": "empleadores",
+   "fuente": "Superintendencia de Riesgos del Trabajo",
+   "desde": "1996-07",
+   "hasta": "2026-09",
+   "filas": 363,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/empresas#f-empresas"
+  },
+  {
    "variable": "empleo_construccion_cada_1000_hab",
    "unidad": "asalariados registrados cada 1.000 habitantes",
    "fuente": "OEDE, Secretaría de Trabajo (SIPA)",
@@ -1669,41 +1740,6 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/construccion#f-empleo-construccion"
-  },
-  {
-   "variable": "empresas_privadas_cada_1000_habitantes",
-   "unidad": "empresas",
-   "fuente": "OEDE, Secretaría de Trabajo (SIPA)",
-   "desde": "2024",
-   "hasta": "2024",
-   "filas": 24,
-   "jurisdicciones": [
-    "02",
-    "06",
-    "10",
-    "14",
-    "18",
-    "22",
-    "26",
-    "30",
-    "34",
-    "38",
-    "42",
-    "46",
-    "50",
-    "54",
-    "58",
-    "62",
-    "66",
-    "70",
-    "74",
-    "78",
-    "82",
-    "86",
-    "90",
-    "94"
-   ],
-   "ficha": "https://datina.com.ar/empresas#f-empresas"
   },
   {
    "variable": "escuelas_primarias_cada_1000_chicos_5_14",
@@ -7373,6 +7409,18 @@
     "94"
    ],
    "ficha": "https://datina.com.ar/politica#f-elecciones"
+  },
+  {
+   "variable": "yerba_mate_exportada",
+   "unidad": "millones de kg",
+   "fuente": "INDEC, comercio exterior",
+   "desde": "2002",
+   "hasta": "2025",
+   "filas": 24,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-yerba-exportacion"
   },
   {
    "variable": "yerba_mate_salida_de_molino",

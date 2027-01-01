@@ -11,6 +11,7 @@ El autor no programa. Claude Code es el asistente principal: explicar cada cambi
 3. Un solo frente de trabajo (pedido del autor del 24 de octubre de 2026): antes de cambiar algo, mirar los PR abiertos del repositorio. Si hay uno abierto, no abrir otro: seguir en su rama, o esperar a que se una y empezar desde `main`. Qué está abierto y qué es cada rama: "Trabajo en curso", al comienzo de `docs/roadmap/ESTADO.md`. La actualización mensual se lanza a mano solo sobre la rama de ese PR.
 4. Las reglas por tipo de archivo están en `.claude/rules/` (se cargan solas al tocar esos archivos). La historia completa de las etapas 1 a 38 (decisiones del autor, advertencias de cada fuente, medidas) está en `docs/historico/etapas-previas.md`: buscar ahí por título de sección antes de cambiar algo que ya tiene historia, sin leerla entera.
 5. Cada tarea: un cambio funcional, un commit. Informe final breve: archivos, qué cambió, pruebas y resultado, riesgos, siguiente tarea.
+6. Cada conversación con su nombre (pedido del autor del 31 de diciembre de 2026): apenas se sabe de qué es la tarea, ponerle a la propia conversación un título con la forma "emoji Apodo · Proyecto · Tema", por ejemplo "📜 Alberdi · Datina web · Historia constitucional". El apodo es una palabra corta que se relacione con el tema, y ni el emoji ni el apodo pueden repetir los de otra conversación sin archivar (se ven en la lista de sesiones). Proyecto: "Datina web" para el sitio, "Datina videos" para videos y redes, o el nombre del proyecto si es otro. Si ya tiene un título con esa forma, se conserva, y si cambia el tema se cambia solo esa parte. Se hace con la herramienta que cambia el título de la sesión (`set_session_title`). Si no está disponible, como puede pasar en la computadora del autor, decirle en el primer mensaje qué título ponerle. No renombrar conversaciones ajenas sin que el autor lo pida.
 
 ## Estructura
 
@@ -22,6 +23,14 @@ scripts/02_procesar.py         arma datos/ordenado/tabla_larga.csv, datos/ordena
 scripts/03_construir_sitio.py  corre pruebas_datos.py y escribe sitio/datos/fichas.js, sitio/datina.css, sitio/datina.js y una página por sección
 scripts/plantilla.html         el marcado de todas las secciones: títulos, textos fijos y fichas
 scripts/datina.css / datina.js el diseño (valores en :root) y los textos calculados, gráficos (D3 7.8.5) y comportamiento
+scripts/menu-b.css / .js       desde el 29 de diciembre de 2026, el diseño de los cuatro menús de la barra ("Menú B", del autor) y el cambio de su ficha: los pide toda página
+                               con la barra. El contenido lo escribe 03 (docs/roadmap/NAVEGACION.md)
+scripts/efemerides_sitio.py    desde el 31 de diciembre de 2026, el zócalo de efemérides de la portada: controla datos/manual/efemerides.csv y publica un archivo por mes. Lo dibuja
+                               scripts/partes/efemerides.js: docs/roadmap/EFEMERIDES.md
+scripts/constitucion_sitio.py  desde el 31 de diciembre de 2026, el libro de la Constitución de Instituciones políticas (datos/manual/constitucion/): la lista de las versiones en el HTML,
+                               los textos y las imágenes. El libro es scripts/partes/constitucion.js, con scripts/constitucion.css: docs/roadmap/CONSTITUCION.md
+scripts/portada-b.css / .js    desde el 28 de diciembre de 2026, el diseño de los cuatro bloques de la portada debajo del mapa (opción B, del autor) y las pestañas de
+                               los temas. Los pide solo la portada. Los gráficos chicos del pie de cada dato destacado los dibuja datina.js (PIE_DEST)
 scripts/lib/                   D3 7.8.5, topojson-client 3.1.0, Leaflet 1.9.4 (solo el mapa de escuelas y hospitales) y, desde el 24 de noviembre de 2026,
                                MapLibre GL 5.24.0 y el mapa del mundo a 1:50 millones (world-atlas 2.0.2), solo Rutas comerciales, con sus licencias: 03 los copia a
                                sitio/lib/ (ninguna página los pide a una CDN)
@@ -47,8 +56,9 @@ scripts/pruebas_datos.py       pruebas de los datos: si fallan, no se arma ni se
 scripts/ingles.py              desde el 28 de noviembre de 2026, la edición en inglés (docs/roadmap/INGLES.md): 03 la llama al final y arma sitio/en/ desde
                                las páginas castellanas en memoria. Los textos fijos en inglés están en scripts/en/textos.json (con la huella del castellano),
                                lo que escribe el código en scripts/en/nucleo.js y scripts/en/partes/<página>.js, y las huellas del castellano de lo que
-                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Apagada para el público ("ingles": false
-                               en datos/manual/sitio.json: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
+                               escribe el código en scripts/en/huellas.json (python scripts/ingles.py --anotar). Artículos y el Catálogo los pasa
+                               scripts/ingles_listas.py: una respuesta de artículo con una forma nueva lleva ahí su inglés, o el armado frena. Publicada desde el 28 de diciembre de 2026
+                               ("ingles": true en datos/manual/sitio.json, con el botón de idioma. Con false: noindex y sin enlaces). Si falla en la actualización automática, el castellano se publica igual.
                                En castellano, los textos fijos de la interfaz de datina.js pasan por tr() y dan el mismo texto
 scripts/seo_indicadores.py     desde el 4 de diciembre de 2026, las 48 páginas pobreza-en-<provincia> y salarios-en-<provincia> (estrategia de posicionamiento,
                                docs/roadmap/SEO_Y_CONTACTO.md): el texto sale de fichas.json y 03 las arma sobre la página de Contacto. Se miden de muestra
@@ -94,6 +104,8 @@ scripts/encuestas.js           desde el 29 de noviembre de 2026, lo común de la
                                los paneles de una encuesta por vez, el mapa de las cuatro zonas y la tabla de las regiones). Lo pide cada una antes de su archivo
 scripts/creencias.js           desde el 29 de noviembre de 2026, la herramienta Mapa de creencias (mapa-de-creencias.html): la religión de las mismas encuestas
                                y del CEIL-CONICET y la libertad de religión de V-Dem. 03 arma sitio/datos/mapa_creencias.json con democracia_sitio.py
+scripts/cafe_yerba.py          desde el 29 de diciembre de 2026, el comercio exterior del café y de la yerba (INDEC) y la yerba y la población de otros países (Naciones
+                               Unidas y Banco Mundial) en datos/manual/, para el bloque "Mate y café" de Curiosidades. Se corre a mano una vez por año
 scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas primarias y secundarias y los hospitales públicos con internación de cada
                                provincia (padrón, Mapa Educativo, REFES y Georef) en datos/manual/establecimientos/. Se corre a mano con un padrón nuevo.
                                03 publica una tabla por provincia con scripts/establecimientos_sitio.py para la sección de la página de provincia (Leaflet
@@ -157,7 +169,7 @@ docs/roadmap/                  plan vigente, estado, decisiones, criterios de ac
 ## Diseño (resumen; completo en `.claude/rules/visualizaciones.md`)
 
 - Roboto Flex con reemplazos medidos (Roboto, Verdana). Nada de serif ni Arial. Roboto Mono para etiquetas. La bajada de cada página, en Roboto Flex 340 con su propio reemplazo (`--f-bajada`).
-- Colores de la bandera sobre fondo blanco: celeste (`--celeste`, `--celeste-fuerte`) y el amarillo del Sol de Mayo (`--sol`). Nada de azul marino. Solo modo claro. Violeta solo para la OCDE. Verde y rojo solo para cambios buenos o malos indiscutidos.
+- Colores de la bandera sobre fondo blanco: celeste (`--celeste`, `--celeste-fuerte`) y el amarillo del Sol de Mayo (`--sol`). Nada de azul marino. Desde el 29 de diciembre de 2026, modo nocturno en gris carbón con su botón (aprobado por el autor): un color nuevo va con su valor de noche, `docs/roadmap/NOCHE.md`. Violeta solo para la OCDE. Verde y rojo solo para cambios buenos o malos indiscutidos.
 - Todo valor sale de `:root` en `datina.css` (colores, letra, espacios, radios, sombras, duraciones). Espacios en la escala del autor (4, 8, 12, 16, 24, 32, 48, 72, 96 y 144) con tres ritmos: dentro de un componente, entre bloques (`--bloque`, de 24 a 40) y entre capítulos (`--capitulo`, de 48 a 72, solo donde cambia el tema de la página). El autor pidió el 10 de octubre de 2026 menos espacio en blanco: lo que va junto, junto. Ninguna animación de interfaz pasa de 300 ms. Respetar movimiento reducido.
 - Las secciones se ordenan en grupos y categorías que salen de `GRUPOS` y `MENUS` en `03_construir_sitio.py`: la barra (desde el 23 de octubre de 2026, Temas, Provincias, Historias y Herramientas, cada uno con su menú, y "Menú" hasta 1080 píxeles; desde el 6 de noviembre de 2026, logo a la izquierda y menús con la lupa a la derecha), migas, pie, portada y recorrido. Barra y portada usan siempre el mismo orden y los mismos nombres. `scripts/prueba_navegacion.py` lo controla.
 - Seis tipos de botón y nada más. Sin viñetas. Sin flechas decorativas.

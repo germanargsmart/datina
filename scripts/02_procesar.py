@@ -2005,7 +2005,7 @@ def en_lo_que_va(fechas, valores):
 
 
 _vm = mi_v[mi_v.frecuencia_nombre == "Mensual"]
-YTD = {"vino": en_lo_que_va(_vm.indice_tiempo, _vm.valor), "yerba": en_lo_que_va(molino.indice_tiempo, molino.valor),
+YTD = {"vino": en_lo_que_va(_vm.indice_tiempo, _vm.valor),
        "demanda": en_lo_que_va(e.indice_tiempo, e.demanda_total), "residencial": en_lo_que_va(e.indice_tiempo, e.demanda_residencial)}
 for tabla_, col, var, uni in [(carne, "kg_por_habitante", "consumo_carne_vacuna_por_habitante", "kg por habitante por anio"),
                                (vino, "millones_litros", "vino_mercado_interno", "millones de litros"),
@@ -2013,6 +2013,99 @@ for tabla_, col, var, uni in [(carne, "kg_por_habitante", "consumo_carne_vacuna_
     d = tabla_[["anio", col]].rename(columns={"anio": "periodo", col: "valor"})
     d["codigo_indec"], d["territorio"] = "00", "Argentina"
     agregar(d, var, uni, "Ministerio de Economia, SSPMI")
+
+# Mate y café (pedido del autor del 29 de diciembre de 2026): cuánto se consume de cada uno, de dónde viene, cuánta yerba se exporta y la comparación
+# con Uruguay. La salida de molino y la hoja verde salen de la planilla de la yerba, y el comercio exterior, de datos/manual/comercio_cafe_yerba.csv
+# (INDEC, scripts/cafe_yerba.py, una vez por año). La serie llega hasta el último año que tienen las dos. El café es lo importado menos lo exportado,
+# en los kilos con que pasa por la aduana y con las preparaciones a base de café, porque en 2012 y 2013 parte de ellas entró declarada como
+# soluble y sin ellas la serie da un salto falso (decisión del autor del 29 de diciembre de 2026).
+cyb_com = pd.read_csv(RAIZ / "datos" / "manual" / "comercio_cafe_yerba.csv")
+cyb_com["es_yerba"] = cyb_com.producto.str.startswith("yerba")
+CYB_ULT = int(min(yerba.anio.max(), cyb_com.anio.max()))
+cyb_com = cyb_com[cyb_com.anio <= CYB_ULT]
+cyb_sg = cyb_com.kg.where(cyb_com.flujo == "importación", -cyb_com.kg)
+cyb_neto = cyb_com.assign(neto=cyb_sg)[~cyb_com.es_yerba].pivot_table(index="anio", columns="producto", values="neto", aggfunc="sum", fill_value=0)
+cyb_exp = cyb_com[cyb_com.es_yerba & (cyb_com.flujo == "exportación")]
+cyb_imp = cyb_com[cyb_com.flujo == "importación"]
+cyb_pob = _dmp.groupby("anio").pob.sum()  # la población del país de cada año: INDEC, base Censo 2001, 2010 y 2022, como en las causas de muerte
+cafe_yerba = pd.DataFrame({"anio": range(int(cyb_com.anio.min()), CYB_ULT + 1)})
+cafe_yerba["yerba_millones_kg"] = cafe_yerba.anio.map(yerba.set_index("anio").millones_kg)
+cafe_yerba["cafe_millones_kg"] = cafe_yerba.anio.map(cyb_neto.sum(axis=1)) / 1e6
+cafe_yerba["poblacion"] = cafe_yerba.anio.map(cyb_pob).astype(int)
+for cyb_p in ("yerba", "cafe"):
+    cafe_yerba[f"{cyb_p}_kg_por_habitante"] = cafe_yerba[f"{cyb_p}_millones_kg"] * 1e6 / cafe_yerba.poblacion
+cafe_yerba["yerba_por_kg_de_cafe"] = cafe_yerba.yerba_millones_kg / cafe_yerba.cafe_millones_kg
+cafe_yerba = cafe_yerba[["anio", "yerba_kg_por_habitante", "cafe_kg_por_habitante", "yerba_por_kg_de_cafe", "yerba_millones_kg", "cafe_millones_kg", "poblacion"]]
+assert 0.6 <= cafe_yerba.cafe_kg_por_habitante.iloc[-1] <= 1.2, "el café por persona del último año salió del rango conocido: revisar comercio_cafe_yerba.csv"
+yerba_exportacion = (cyb_exp.groupby("anio").kg.sum() / 1e6).rename("millones_kg").reset_index()
+for cyb_t, cyb_c, cyb_v, cyb_u, cyb_f in [
+        (cafe_yerba, "yerba_kg_por_habitante", "consumo_yerba_por_habitante", "kg por habitante por anio", "Ministerio de Economia, SSPMI, e INDEC"),
+        (cafe_yerba, "cafe_kg_por_habitante", "consumo_cafe_por_habitante", "kg por habitante por anio", "INDEC, comercio exterior y poblacion"),
+        (yerba_exportacion, "millones_kg", "yerba_mate_exportada", "millones de kg", "INDEC, comercio exterior")]:
+    d = cyb_t[["anio", cyb_c]].rename(columns={"anio": "periodo", cyb_c: "valor"}).dropna()
+    d["codigo_indec"], d["territorio"] = "00", "Argentina"
+    agregar(d, cyb_v, cyb_u, cyb_f)
+# de dónde viene: la hoja verde por departamento (Agricultura, donde se cosecha) y lo importado de café por país de origen
+cyb_hoja = ym[(ym.indicador == "Producción") & (ym.alcance_tipo == "DEPARTAMENTO") & (ym.valor > 0)]
+CYB_HOJA = int(cyb_hoja.anio.max())
+cyb_hoja = cyb_hoja[cyb_hoja.anio == CYB_HOJA].copy()
+cyb_hoja["prov"] = cyb_hoja.alcance_id.astype(int).astype(str).str.zfill(5).str[:2]
+assert set(cyb_hoja.prov) == {"54", "18"}, f"hoja verde de yerba en otra provincia: {set(cyb_hoja.prov)}"
+cyb_a = pd.DataFrame({"producto": "Yerba", "lugar": [nombre_dep(c, n) for c, n in zip(cyb_hoja.prov, cyb_hoja.alcance_nombre)],
+                      "provincia": cyb_hoja.prov.map(NOMBRE), "anio": CYB_HOJA, "toneladas": cyb_hoja.valor})
+cyb_b = (cyb_imp[(cyb_imp.anio == CYB_ULT) & ~cyb_imp.es_yerba].groupby("pais").kg.sum() / 1e3).rename("toneladas").rename_axis("lugar").reset_index()
+cyb_b = cyb_b.assign(producto="Café", provincia=None, anio=CYB_ULT)
+origen_yerba_cafe = pd.concat([x.assign(pct=x.toneladas / x.toneladas.sum() * 100).sort_values("toneladas", ascending=False)
+                               for x in (cyb_a, cyb_b)])[["producto", "lugar", "provincia", "anio", "toneladas", "pct"]].reset_index(drop=True)
+yerba_exportacion_destinos = cyb_exp[cyb_exp.anio == CYB_ULT].groupby("pais").kg.sum().rename("millones_kg").reset_index()
+yerba_exportacion_destinos["pct"] = yerba_exportacion_destinos.millones_kg / yerba_exportacion_destinos.millones_kg.sum() * 100
+yerba_exportacion_destinos["millones_kg"] /= 1e6
+yerba_exportacion_destinos = yerba_exportacion_destinos.assign(anio=CYB_ULT).sort_values("pct", ascending=False).reset_index(drop=True)
+# otros países, promedio de los últimos tres años (las importaciones saltan de un año al otro). Con Naciones Unidas y la población del Banco Mundial:
+# excepción que aprobó el autor el 29 de diciembre de 2026 solo para esta comparación. No va a la tabla larga
+cyb_pa = pd.read_csv(RAIZ / "datos" / "manual" / "yerba_paises.csv")
+assert int(cyb_pa.anio.max()) >= CYB_ULT, "yerba_paises.csv no llega al último año de la serie: correr scripts/cafe_yerba.py"
+cyb_pa = cyb_pa[cyb_pa.anio.between(CYB_ULT - 2, CYB_ULT)].copy()
+cyb_pa["kg"] = cyb_pa.importado_kg - cyb_pa.exportado_kg
+cyb_pa.loc[cyb_pa.pais == "Argentina", "kg"] = cyb_pa.anio.map(yerba.set_index("anio").millones_kg) * 1e6
+cyb_pa.loc[cyb_pa.pais == "Siria", "kg"] = cyb_pa.anio.map(cyb_exp[cyb_exp.pais == "Siria"].groupby("anio").kg.sum())
+cyb_pa = cyb_pa.dropna(subset=["kg"])
+cyb_pa["por_hab"] = cyb_pa.kg / cyb_pa.poblacion
+yerba_paises = (cyb_pa.groupby("pais").agg(kg_por_habitante=("por_hab", "mean"), millones_kg=("kg", lambda x: x.mean() / 1e6), anios=("anio", lambda x: ", ".join(map(str, x))))
+                .reset_index().sort_values("kg_por_habitante", ascending=False).reset_index(drop=True))
+yerba_paises["como_se_mide"] = yerba_paises.pais.map({"Argentina": "Salida de molino al mercado interno", "Siria": "Solo lo que le vendió la Argentina"}).fillna("Importado menos exportado")
+assert set(yerba_paises.pais) == {"Argentina", "Uruguay", "Chile", "Siria", "Líbano"}
+
+
+def cyb_resumen():
+    """Las cifras de las cuatro fichas de "Mate y café"."""
+    t, u, x = cafe_yerba.set_index("anio"), CYB_ULT, yerba_exportacion.set_index("anio").millones_kg
+    prom = lambda s, a: float(s.loc[a - 2:a].mean())
+    # el mismo café en grano verde, con las equivalencias de la Organización Internacional del Café: 1,19 el tostado y 2,6 el soluble (y las preparaciones, como si lo fueran)
+    verde_sin = sum(cyb_neto[p] * k for p, k in (("café verde", 1), ("café tostado", 1.19), ("café soluble", 2.6))) / t.poblacion
+    verde = verde_sin + cyb_neto["preparaciones de café"] * 2.6 / t.poblacion
+    pa, o = yerba_paises.set_index("pais"), origen_yerba_cafe[origen_yerba_cafe.producto == "Café"]
+    imp = cyb_imp[(cyb_imp.anio == u) & cyb_imp.es_yerba]
+    imp_p = imp.groupby("pais").kg.sum().sort_values(ascending=False)
+    pob_a, pob_u = (cyb_pa[cyb_pa.pais == p].poblacion.mean() for p in ("Argentina", "Uruguay"))
+    h = origen_yerba_cafe[origen_yerba_cafe.producto == "Yerba"].groupby("provincia").pct.sum()
+    res = yerba_exportacion_destinos.set_index("pais").pct
+    return {"ini": int(t.index[0]), "yerba_ini": int(yerba.anio.min()), "anio": u, "razon": r1(t.yerba_por_kg_de_cafe[u]),
+            "yerba_hab": r1(t.yerba_kg_por_habitante[u]), "cafe_hab": r1(t.cafe_kg_por_habitante[u]),
+            "p0_ini": u - 22, "p0_fin": u - 20, "p1_ini": u - 2, "cafe_p0": round(prom(t.cafe_kg_por_habitante, u - 20), 2), "cafe_p1": round(prom(t.cafe_kg_por_habitante, u), 2),
+            "cafe_var": r1((prom(t.cafe_kg_por_habitante, u) / prom(t.cafe_kg_por_habitante, u - 20) - 1) * 100),
+            "cafe_verde_var": r1((prom(verde, u) / prom(verde, u - 20) - 1) * 100),
+            "cafe_verde_sin_var": r1((prom(verde_sin, u) / prom(verde_sin, u - 20) - 1) * 100),
+            "cafe_sin_prep": round(float((cyb_neto.sum(axis=1) - cyb_neto["preparaciones de café"])[u] / t.poblacion[u]), 2),
+            "yerba_imp_pct": r1(imp[imp.producto == "yerba elaborada"].kg.sum() / 1e6 / t.yerba_millones_kg[u] * 100),
+            "hoja_anio": CYB_HOJA, "misiones": round(float(h["Misiones"])), "corrientes": 100 - round(float(h["Misiones"])),
+            "cafe_pais": [[r.lugar, round(float(r.pct))] for r in o.head(2).itertuples()],
+            "yerba_imp": r1(imp.kg.sum() / 1e6), "yerba_imp_paises": list(imp_p.index[:2]),
+            "exp": r1(x[u]), "exp_var": r1((x[u] / x[u - 1] - 1) * 100), "exp_max_anio": int(x.idxmax()), "exp_max": r1(x.max()),
+            "exp_top": res.index[0], "exp_top_pct": round(float(res.iloc[0])), "exp_reservado": r1(float(res.get("Reservado", 0))),
+            "ar_hab": r1(pa.kg_por_habitante["Argentina"]), "uy_hab": r1(pa.kg_por_habitante["Uruguay"]),
+            "ar_tot": round(float(pa.millones_kg["Argentina"])), "uy_tot": round(float(pa.millones_kg["Uruguay"])), "pob_veces": round(float(pob_a / pob_u))}
+
 
 # Glaciares por provincia (Inventario Nacional de Glaciares, IANIGLA, via CIAM). El archivo repite las filas.
 gl = pd.read_csv(CRUDO / "ciam_glaciares.csv", sep=";", dtype=str).dropna(how="all").drop_duplicates()
@@ -3054,11 +3147,14 @@ if (CRUDO / "riesgo_pais_bcrp.csv").exists() and (CRUDO / "riesgo_pais_argentina
     _rp_d["codigo_indec"], _rp_d["territorio"] = "00", "Argentina"
     agregar(_rp_d, "riesgo_pais_pb", "puntos básicos", "JP Morgan (EMBIG), vía el Banco Central de Reserva del Perú y ArgentinaDatos")
 
-# Empresas privadas empleadoras (OEDE, en base al SIPA). Una empresa con personal en varias provincias se cuenta en cada
-# una (cuadro 1). La apertura y el cierre usan las empresas locales: cada empresa es local en la provincia donde declara
-# la mayor parte de su empleo, asi que las provincias suman el total del pais (cuadros 6 y 7). La provincia de Buenos
-# Aires viene separada en partidos del GBA y resto: se suman las cantidades y las tasas se recalculan con el denominador
-# implicito (aperturas / tasa de entrada).
+# Empresas privadas empleadoras (OEDE, en base al SIPA). La cantidad (cuadro 2), la apertura y el cierre (cuadros 6 y 7) usan
+# las empresas locales: cada empresa es local en la provincia donde declara la mayor parte de su empleo, asi que las provincias
+# suman el total del pais. La provincia de Buenos Aires viene separada en partidos del GBA y resto: se suman las cantidades y las
+# tasas se recalculan con el denominador implicito (aperturas / tasa de entrada).
+# Hasta el 27 de diciembre de 2026 la cantidad por provincia salia del cuadro 1, que cuenta a cada empresa en todas las zonas donde
+# declara personal: sumar las dos zonas de Buenos Aires contaba dos veces a las que tienen personal en las dos (193.912 en 2024, un
+# maximo). La planilla no publica el total de la provincia sin repetir (la fila "Buenos Aires" del cuadro 5 es el resto de la
+# provincia). Decision del autor de ese dia: las locales en las 24 jurisdicciones.
 empresas, empresas_serie, emp_res = None, None, None
 if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     _xo = pd.ExcelFile(CRUDO / "oede_empresas_provincias.xlsx")
@@ -3070,11 +3166,15 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     _anio_emp = int(re.search(r"(20\d\d)", " ".join(_xo.parse("Indice", header=None)[0].dropna().astype(str))).group(1))
     _fila_tit = _t1.index[_t1[0].astype(str).str.strip() == "Provincia"][0]
     _col_tot = [j for j in range(_t1.shape[1]) if str(_t1.iat[_fila_tit, j]).strip() == "Total"][0]
+    _t2 = _xo.parse("T2", header=None)
+    _f_loc = _t2.index[_t2.apply(lambda r: r.astype(str).str.strip().eq("Locales").any(), axis=1)][0]
+    _c_loc = [j for j in range(_t2.shape[1]) if str(_t2.iat[_f_loc, j]).strip() == "Locales"][0]
+    _c_tot2 = [j for j in range(_c_loc, _t2.shape[1]) if str(_t2.iat[_f_loc + 1, j]).strip() == "Total"][0]
     _cant = {}
-    for i in range(_fila_tit + 1, len(_t1)):
-        c = _cod_oede(_t1.iat[i, 0])
-        if c and pd.notna(_t1.iat[i, _col_tot]):
-            _cant[c] = _cant.get(c, 0) + float(_t1.iat[i, _col_tot])
+    for i in range(_f_loc + 2, len(_t2)):
+        c = _cod_oede(_t2.iat[i, 0])
+        if c and pd.notna(_t2.iat[i, _c_tot2]):
+            _cant[c] = _cant.get(c, 0) + float(_t2.iat[i, _c_tot2])
     _filas = []
     for hoja, tipo in [("T6", "cantidad"), ("T7", "tasa")]:
         t = _xo.parse(hoja, header=None)
@@ -3127,12 +3227,9 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     # El total del país sin doble conteo (E2 de docs/roadmap/PLAN_MEJORA.md, 26 de octubre de 2026). La fila Total del cuadro 1 suma las
     # provincias, y una empresa con personal en varias cuenta en cada una. Según la nota metodológica del OEDE, cada empresa es "local"
     # en una sola provincia, la de más empleo: el total de las empresas locales del cuadro 2 es la cantidad de empresas del país
-    _t2 = _xo.parse("T2", header=None)
-    _f_loc = _t2.index[_t2.apply(lambda r: r.astype(str).str.strip().eq("Locales").any(), axis=1)][0]
-    _c_loc = [j for j in range(_t2.shape[1]) if str(_t2.iat[_f_loc, j]).strip() == "Locales"][0]
-    _c_tot2 = [j for j in range(_c_loc, _t2.shape[1]) if str(_t2.iat[_f_loc + 1, j]).strip() == "Total"][0]
-    EMP_PAIS = int(float(_t2[_t2[0].astype(str).str.strip() == "Total"].iloc[0, _c_tot2]))
+    EMP_PAIS = round(float(_t2[_t2[0].astype(str).str.strip() == "Total"].iloc[0, _c_tot2]))
     EMP_SUMA = int(float(_t1[_t1[0].astype(str).str.strip() == "Total"].iloc[0, _col_tot]))
+    assert abs(sum(_cant.values()) - EMP_PAIS) <= 12, f"OEDE: las empresas locales de las provincias ({sum(_cant.values()):.0f}) no suman el total del país ({EMP_PAIS})"
     assert EMP_PAIS < EMP_SUMA, f"OEDE: las empresas locales del país ({EMP_PAIS}) no dan menos que la suma de las provincias ({EMP_SUMA})"
     emp_res = {"anio": _anio_emp, "ult": _ult, "total_pais": EMP_PAIS, "suma_provincias": EMP_SUMA,
                "top": _e.iloc[-1].territorio, "top_v": r1(_e.cada_1000_hab.max()), "low": _e.iloc[0].territorio, "low_v": r1(_e.cada_1000_hab.min()),
@@ -3143,11 +3240,11 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
                "positivas": int((empresas[f"tasa_neta_{_ult}"] > 0).sum()), "ini": int(_es.index.min()),
                "te_max_anio": int(_es.tasa_entrada.idxmax()), "te_max": r1(_es.tasa_entrada.max()),
                "anios_negativos": len(_neg), "ultimos_negativos": [a_ for a_ in _neg if a_ > _ult - 5]}
-    d = empresas[["codigo_indec", "territorio", "cada_1000_hab"]].rename(columns={"cada_1000_hab": "valor"}); d["periodo"] = _anio_emp
-    agregar(d, "empresas_privadas_cada_1000_habitantes", "empresas", "OEDE, Ministerio de Capital Humano, en base al SIPA")
     # Por sector y por tamaño (plan de mejora, etapa 4, 27 de octubre de 2026): los cuadros 1 (siete sectores) y 3 (tamaño, solo de industria,
     # comercio y servicios, los sectores que el OEDE clasifica por tamaño). Buenos Aires suma sus tres filas (partidos del conurbano, resto
-    # de la provincia y, en el cuadro 1, su total). El país suma las provincias: una empresa con personal en varias cuenta en cada una
+    # de la provincia y, en el cuadro 1, su total). El país suma las provincias: una empresa con personal en varias cuenta en cada una.
+    # El cuadro 3 no separa las empresas locales: acá las cantidades de Buenos Aires siguen siendo un máximo (la nota de la ficha y la
+    # del Catálogo, "notas" de datos/manual/catalogo.json, lo dicen)
     EMP_SEC = {"agricultura, ganaderia y pesca": "agro", "mineria y petroleo": "mineria", "industria": "industria", "electricidad, gas y agua": "energia",
                "construccion": "construccion", "comercio": "comercio", "servicios": "servicios"}
     emt_sec = {j: EMP_SEC[norm(str(_t1.iat[_fila_tit, j])).strip()] for j in range(1, _col_tot)}
@@ -3198,6 +3295,66 @@ if (CRUDO / "oede_empresas_provincias.xlsx").exists():
     })
     d = emt_v[["codigo_indec", "territorio", "pct_micro"]].rename(columns={"pct_micro": "valor"}); d["periodo"] = _anio_emp
     agregar(d, "microempresas_pct_empresas_industria_comercio_servicios", "% de las empresas", "OEDE, Ministerio de Capital Humano, en base al SIPA")
+
+# Empleadores por provincia (27 de diciembre de 2026, pedido del autor: "necesito datos de 2026", el OEDE llega a 2024): las unidades productivas
+# de la Superintendencia de Riesgos del Trabajo, las empresas y entidades con al menos una persona en su nómina y un contrato vigente con una ART
+# o autoseguro. Reemplaza en f-empresas a la cantidad de empresas del OEDE, que sigue en las fichas de tamaño y de aperturas y cierres. Son dos
+# cuadros: el 6.2 cuenta a cada empleador en todas las provincias donde declara personal (la fuente pide no sumarlas) y el 3.2, una sola vez, por
+# su domicilio fiscal (el total del país). No son solo empresas privadas (hay organismos públicos) y no incluye casas particulares, que van en
+# otras filas de los mismos cuadros. Que la cantidad baje no quiere decir que hayan cerrado: un empleador sale también si se queda sin personal
+def srt_cuadro(archivo, hoja):
+    """Un cuadro de la SRT: {código: {mes: cantidad}} de las 24 jurisdicciones, y el total del país por mes si el cuadro lo publica."""
+    x = pd.read_excel(CRUDO / archivo, sheet_name=hoja, header=None)
+    cab = next(i for i in range(len(x)) if norm(x.iat[i, 0]) == "jurisdiccion")
+    meses = {j: f"{x.iat[cab, j]:%Y-%m}" for j in range(1, x.shape[1]) if hasattr(x.iat[cab, j], "year") and pd.notna(x.iat[cab, j])}
+    prov, total = {}, None
+    for i in range(cab + 1, len(x)):
+        rot = norm(x.iat[i, 0])
+        c = "02" if rot == "c.a.b.a." else codigo(rot)
+        if c or rot.startswith("sin datos"):
+            assert (c or "sin datos") not in prov, f"SRT, {hoja}: {rot} está dos veces"
+            prov[c or "sin datos"] = {m: float(pd.to_numeric(x.iat[i, j], errors="coerce")) for j, m in meses.items()}
+        elif rot.startswith("parte empleadora afiliada de unidades productivas"):
+            total = {m: float(pd.to_numeric(x.iat[i, j], errors="coerce")) for j, m in meses.items()}
+            break
+    assert len(set(prov) - {"sin datos"}) == 24 and total is not None, f"SRT, {hoja}: cambió el cuadro"
+    return prov, total
+
+
+srt_p, _ = srt_cuadro("srt_empleadores_ubicacion_personal.xlsx", "Cuadro 6.2")
+srt_f, srt_t = srt_cuadro("srt_empleadores_domicilio_fiscal.xlsx", "Cuadro 3.2")
+# el último mes que está en los dos cuadros: si una descarga falla y queda la planilla anterior, el sitio sigue con ese mes
+SRT_ULT = min(max(srt_p["02"]), max(srt_t))
+SRT_PREV = f"{int(SRT_ULT[:4]) - 1}{SRT_ULT[4:]}"
+assert all(m in x for m in (SRT_ULT, SRT_PREV) for x in (srt_p["02"], srt_f["02"], srt_t)), f"SRT: falta {SRT_ULT} o {SRT_PREV} en uno de los cuadros"
+for _srt_m in (SRT_ULT, SRT_PREV):
+    # las provincias por domicilio fiscal suman el total del país, y contadas donde tienen personal dan más, porque algunas se repiten
+    assert abs(sum(v[_srt_m] for v in srt_f.values()) - srt_t[_srt_m]) < 1, f"SRT: las jurisdicciones no suman el total de {_srt_m}"
+    assert srt_t[_srt_m] < sum(v[_srt_m] for c, v in srt_p.items() if c != "sin datos") < srt_t[_srt_m] * 1.4, f"SRT: la suma con repetidos de {_srt_m} no cierra"
+POB_SRT = pob_anio(int(SRT_ULT[:4]), "empleadores_provincias")
+empleadores = pd.DataFrame([{"codigo_indec": c, "territorio": CORTO[c], "empleadores": int(srt_p[c][SRT_ULT]), "empleadores_hace12": int(srt_p[c][SRT_PREV])}
+                            for c in sorted(set(srt_p) - {"sin datos"})])
+empleadores["cada_1000_hab"] = (empleadores.empleadores / empleadores.codigo_indec.map(POB_SRT) * 1000).round(4)
+empleadores["var_12m"] = ((empleadores.empleadores / empleadores.empleadores_hace12 - 1) * 100).round(4)
+empleadores_pais = pd.DataFrame([{"periodo": m, "empleadores": int(v)} for m, v in sorted(srt_t.items()) if pd.notna(v) and m <= SRT_ULT])
+assert len(empleadores_pais) >= 363 and empleadores_pais.empleadores.between(250000, 700000).all(), "SRT: la serie del país vino incompleta"
+_srt_o = empleadores.sort_values("cada_1000_hab", ascending=False)
+_srt_v = empleadores.assign(v=[r1(x) for x in empleadores.var_12m]).sort_values("var_12m")  # con un decimal, como se muestra
+_srt_x = empleadores_pais.loc[empleadores_pais.empleadores.idxmax()]
+_srt_mes = lambda p: f"{MES[int(p[5:7]) - 1]} de {p[:4]}"
+srt_res = {"mes": _srt_mes(SRT_ULT), "mes_prev": _srt_mes(SRT_PREV), "anio": int(SRT_ULT[:4]), "total": int(srt_t[SRT_ULT]), "total_prev": int(srt_t[SRT_PREV]),
+           "dif": int(srt_t[SRT_ULT] - srt_t[SRT_PREV]), "var": r1((srt_t[SRT_ULT] / srt_t[SRT_PREV] - 1) * 100),
+           "pais_1000": r1(srt_t[SRT_ULT] / sum(POB_SRT.values()) * 1000),
+           "top": _srt_o.iloc[0].territorio, "top_v": r1(_srt_o.iloc[0].cada_1000_hab), "top2": _srt_o.iloc[1].territorio, "top2_v": r1(_srt_o.iloc[1].cada_1000_hab),
+           "low": _srt_o.iloc[-1].territorio, "low_v": r1(_srt_o.iloc[-1].cada_1000_hab),
+           # las que bajan, suben o quedan igual al redondear a un decimal: Neuquén pasó de 9.270 a 9.268 en septiembre de 2026
+           "bajan": list(_srt_v[_srt_v.v < 0].territorio), "suben": list(_srt_v[_srt_v.v > 0].territorio), "iguales": list(_srt_v[_srt_v.v == 0].territorio),
+           "var_min": [_srt_v.iloc[0].territorio, _srt_v.iloc[0].v], "var_max": [_srt_v.iloc[-1].territorio, _srt_v.iloc[-1].v],
+           "ini": _srt_mes(empleadores_pais.periodo.iloc[0]), "max": int(_srt_x.empleadores), "max_mes": _srt_mes(_srt_x.periodo)}
+agregar(empleadores.assign(valor=empleadores.cada_1000_hab, periodo=SRT_ULT), "empleadores_cada_1000_habitantes", "empleadores cada 1.000 habitantes",
+        "Superintendencia de Riesgos del Trabajo e INDEC")
+agregar(empleadores_pais.assign(valor=empleadores_pais.empleadores, codigo_indec="00", territorio="Argentina"), "empleadores_con_personal", "empleadores",
+        "Superintendencia de Riesgos del Trabajo")
 
 # Antiguedad en el empleo de los asalariados (EPH, cuatro ultimos trimestres, resumen armado en 01_descargar.py)
 rotacion, rot_res = None, None
@@ -8695,8 +8852,8 @@ for c in CENSO_COLS:
 cru["internet_fijo"] = columna(internet_fijo, "accesos_100_hogares")
 cru["velocidad"] = columna(internet_fijo, "mbps")
 cru["exportaciones"] = columna(exp_prov, "usd_por_habitante")
+cru["empresas"] = columna(empleadores, "cada_1000_hab")
 if empresas is not None:
-    cru["empresas"] = columna(empresas, "cada_1000_hab")
     cru["empresas_neta"] = columna(empresas, f"tasa_neta_{emp_res['ult'] - 4}_{emp_res['ult']}")
 cru["extranjeros"] = columna(nacidos_otro_pais_provincias, "pct_otro_pais")
 cru["otra_provincia"] = columna(nacidos_otro_pais_provincias, "pct_otra_provincia")
@@ -8780,8 +8937,8 @@ CRUCES_META = {
     "pct_hog_nbi_2022": ("Hogares con necesidades básicas insatisfechas", "% de los hogares", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_25mas_secundario_completo_o_mas": ("Adultos con secundario completo", "% de la población de 25 años o más", "2022", "Educación", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
     "pct_hog_cloaca": ("Hogares con cloacas", "% de los hogares con desagüe a red pública", "2022", "Pobreza", "INDEC, Censo 2022", "f-adolescentes-nse", 1),
-    **({"empresas": ("Empresas privadas empleadoras", "empresas cada 1.000 habitantes", str(emp_res["anio"]), "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-empresas", 1),
-        "empresas_neta": ("Cambio neto de empresas locales", "aperturas menos cierres, % de las empresas, promedio de cinco años", f"{emp_res['ult'] - 4} a {emp_res['ult']}", "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-dinamica-empresas", 1)}
+    "empresas": ("Empleadores", "empresas y entidades con personal cada 1.000 habitantes", srt_res["mes"], "Empresas y oportunidades", "Superintendencia de Riesgos del Trabajo (SRT)", "f-empresas", 1),
+    **({"empresas_neta": ("Cambio neto de empresas locales", "aperturas menos cierres, % de las empresas, promedio de cinco años", f"{emp_res['ult'] - 4} a {emp_res['ult']}", "Empresas y oportunidades", "OEDE, Secretaría de Trabajo (SIPA)", "f-dinamica-empresas", 1)}
        if emp_res else {}),
     "vejez": ("Personas mayores por cada 100 en edad de trabajar", "personas de 65 años o más cada 100 de 15 a 64", str(ANIO_PROY), "Población", "INDEC, proyecciones de población", "f-envejecimiento", 1),
     "atn_hab": ("ATN por habitante", f"pesos de {TR_ULT} por habitante por año, promedio 2000 a {TR_ULT}", f"2000 a {TR_ULT}", "Política", "Presupuesto Abierto, Secretaría de Hacienda", "f-atn", 0),
@@ -9294,6 +9451,153 @@ for _dvc_o, _dvc_v, _dvc_n in (("Registro Civil", "divorcios_inscriptos_registro
 for _dvc_k in ("casados", "conviven", "separados"):
     agregar(estado_conyugal_serie[estado_conyugal_serie.edad == "14 o más"].assign(codigo_indec="AGLO", territorio="31 aglomerados urbanos", periodo=lambda x: "2T" + x.anio.astype(str), valor=lambda x: x[_dvc_k]),
             f"estado_conyugal_{_dvc_k}_31_aglomerados", "% de las personas de 14 años o más", "INDEC, Encuesta Permanente de Hogares, procesamiento propio de las bases")
+
+# ---------------------------------------------------------------- quién lidera en cada provincia (29 de diciembre de 2026, segunda parte de
+# docs/roadmap/MICRODATOS_PROVINCIAS.md). Prefijo de este bloque: lid_. La empresa con la parte más grande de cinco rubros en cada provincia:
+# producción de petróleo y de gas, venta de nafta y gasoil al público, sucursales bancarias y vehículos nuevos inscriptos. La tabla lleva las diez
+# primeras de cada provincia y el resto junto, así que cada una suma 100. Los nombres son los que la gente conoce y al lado va el de la fuente
+LID_TOPE = 10
+# petróleo y gas: el nombre corto, y juntas las sociedades que son la misma empresa. En los doce meses de fines de 2025 a 2026, tres dejaron de
+# informar y otra siguió con las mismas áreas: CGC absorbió a CGC Energía (ex Sinopec), Petrolera Aconcagua Energía pasó a llamarse Tango Energy y
+# Petrolera El Trébol es de Phoenix. Kilwer también era de El Trébol. Sin sumarlas, la primera de Río Negro salía otra
+LID_PETROLERA = {"Compañía General de Combustibles": "CGC", "CGC Energía": "CGC", "Petrolera Aconcagua Energía": "Tango Energy", "Tango Energy Argentina": "Tango Energy",
+                 "Petrolera El Trébol": "Phoenix", "Kilwer": "Phoenix", "Phoenix Global Resources": "Phoenix", "Recursos y Energía Formo": "REFSA", "Vista Energy Argentina": "Vista",
+                 "Shell Argentina": "Shell", "Chevron Argentina": "Chevron", "Compañías Asociadas Petroleras": "CAPSA", "Petroquímica Comodoro Rivadavia": "PCR", "Pecom Servicios Energía": "Pecom",
+                 "Quintana E&P Argentina": "Quintana", "Crown Point Energía": "Crown Point",
+                 # nombre_empresa() les saca de más la forma societaria, o la fuente los escribe sin tilde
+                 "E.M.E": "EMESA", "Edhip": "EDHIPSA", "Flxs Oge": "FLXS", "Petrolera Santa Maria": "Petrolera Santa María", "Brest S.A. de Servicios Petroleros": "Brest", "Copesa Cia Constructora Petrolera": "Copesa"}
+# la petrolera que vende, con la marca de sus estaciones
+LID_NAFTA = {"YPF S.A.": "YPF", "SHELL C.A.P.S.A.": "Shell", "PAN AMERICAN ENERGY SL": "Axion", "Trafigura Argentina S.A.": "Puma", "DeltaPatagonia S.A.": "Gulf",
+             "Destilería Argentina de Petróleo S.A.": "DAPSA", "REFINERIA DEL NORTE S.A.( REFINOR)": "Refinor"}
+LID_BANCO = {"Banco de la Nacion Argentina": "Banco Nación", "Banco de la Provincia de Buenos Aires": "Banco Provincia", "Banco de Galicia y Buenos Aires": "Banco Galicia",
+             "Banco Credicoop Cooperativo Limitado": "Banco Credicoop", "BBVA Banco Frances": "BBVA", "Banco de la Provincia de Cordoba": "Bancor", "Industrial and Commercial Bank of China": "ICBC",
+             "Banco de la Ciudad de Buenos Aires": "Banco Ciudad", "Nuevo Banco de Entre Rios": "Banco Entre Ríos", "Nuevo Banco de Santa Fe": "Banco Santa Fe", "Banco de la Pampa": "Banco de La Pampa",
+             "Banco Provincia del Neuquen": "Banco Provincia del Neuquén", "Banco Provincia de Tierra del Fuego": "Banco de Tierra del Fuego", "Banco Santander": "Santander", "Montemar Compañia Financiera": "Montemar"}
+LID_MARCA = {"CITROEN": "Citroën", "MERCEDES BENZ": "Mercedes-Benz", "HYUNDAI": "Hyundai"}
+def lid_marca(m):
+    """La marca de un vehículo como se escribe: las siglas de hasta cuatro letras sin una lectura conocida quedan en mayúsculas."""
+    return LID_MARCA.get(m, m if len(m) <= 3 or m in ("BAIC", "DFSK") else " ".join(w.capitalize() for w in m.split()))
+def lid_ventana(hasta):
+    return [str(x) for x in pd.period_range(end=pd.Period(hasta, "M"), periods=12, freq="M")]
+def lid_partes(d, rubro, unidad, meses):
+    """De una fila por provincia, empresa y nombre de la fuente (columnas lugar, empresa, fuente y valor), las diez primeras de cada provincia."""
+    # el Banco Central escribe a su modo el nombre largo de Tierra del Fuego
+    d = d.assign(codigo_indec=d.lugar.map(lambda t: "94" if norm(t).startswith("tierra del fuego") else codigo(t)))
+    assert d.codigo_indec.notna().all(), f"quién lidera, {rubro}: un lugar sin código: {sorted(set(d[d.codigo_indec.isna()].lugar))}"
+    d = d.groupby(["codigo_indec", "empresa"]).agg(valor=("valor", "sum"), fuente=("fuente", lambda x: " y ".join(sorted(set(x))))).reset_index()
+    filas = []
+    for c, g in d[d.valor > 0].groupby("codigo_indec"):
+        g, total = g.sort_values(["valor", "empresa"], ascending=[False, True], kind="stable"), g.valor.sum()
+        # lo que la fuente trae sin marca no es una empresa: va con el resto
+        # y la que no llega ni a 0,05% se vería como 0%
+        con = g[(g.empresa != "") & (g.valor >= total * .0005)].head(LID_TOPE)
+        filas += [(c, CORTO[c], rubro, meses[0], meses[-1], i, x.empresa, x.fuente, x.valor, unidad, x.valor / total * 100) for i, x in enumerate(con.itertuples(), 1)]
+        resto = total - con.valor.sum()
+        if resto > total * 1e-9:
+            filas.append((c, CORTO[c], rubro, meses[0], meses[-1], None, "Otras", "Otras", resto, unidad, resto / total * 100))
+    return pd.DataFrame(filas, columns=["codigo_indec", "territorio", "rubro", "desde", "hasta", "puesto", "empresa", "empresa_en_la_fuente", "cantidad", "unidad", "pct"])
+
+# petróleo y gas: los mismos doce meses que las fichas de Energía. "Estado Nacional" es el mar a más de 12 millas: no es de ninguna provincia
+lid_p = pd.read_csv(CRUDO / "se_produccion_provincia_empresa.csv")
+lid_p["periodo"] = lid_p.anio.astype(str) + "-" + lid_p.mes.astype(str).str.zfill(2)
+lid_p = lid_p[lid_p.periodo.isin(VENTANA)].copy()
+# las dos planillas salen del mismo archivo: si no suman lo mismo, una quedó vieja. La Secretaría corrige meses hacia atrás: hasta 0,5% pasa
+assert lid_p.periodo.nunique() == 12 and all(abs(lid_p[k].sum() / _eh[k].sum() - 1) < .005 for k in ("prod_pet", "prod_gas")), \
+    "quién lidera: el petróleo o el gas por provincia no suman lo mismo que por empresa"
+lid_p = lid_p[lid_p.provincia.map(norm) != "estado nacional"]
+lid_p = lid_p.assign(lugar=lid_p.provincia, fuente=lid_p.empresa.str.strip(), empresa=lid_p.empresa.map(nombre_empresa).map(lambda n: LID_PETROLERA.get(n, n)))
+
+# nafta y gasoil: las petroleras informan con demora. El último mes que se usa es el más reciente en el que informaron todas las que venden al
+# menos el 0,5% del país, con la mitad o más de lo que venden en un mes normal
+lid_v = pd.read_csv(CRUDO / "se_ventas_combustibles_empresas.csv")
+_lid_m = lid_v.pivot_table(index="periodo", columns="empresa", values="m3", aggfunc="sum").fillna(0)
+_lid_g = _lid_m.loc[:, _lid_m.sum() >= .005 * _lid_m.values.sum()]
+_lid_ok = (_lid_g >= .5 * _lid_g.median()).all(axis=1)
+lid_vm = lid_ventana(_lid_ok[_lid_ok].index.max())
+assert set(lid_vm) <= set(_lid_ok[_lid_ok].index), "quién lidera: falta un mes completo de ventas de nafta y gasoil"
+lid_v = lid_v[lid_v.periodo.isin(lid_vm)]
+lid_v = lid_v.assign(lugar=lid_v.provincia, fuente=lid_v.empresa.str.split().str.join(" "), valor=lid_v.m3)
+lid_v["empresa"] = lid_v.fuente.map(lambda n: LID_NAFTA.get(n, nombre_empresa(n)))
+
+# sucursales: el último mes que publica el Banco Central, bancos y compañías financieras
+lid_b = pd.read_csv(CRUDO / "bcra_sucursales.csv")
+lid_bm = [lid_b.periodo.max()]
+lid_b = lid_b.assign(lugar=lid_b.provincia, fuente=lid_b.entidad, empresa=lid_b.entidad.map(lambda n: LID_BANCO.get(n, n)), valor=lid_b.sucursales)
+
+# vehículos: los últimos doce meses que están también en la serie oficial por provincia, con la que tienen que coincidir
+lid_a = pd.read_csv(CRUDO / "dnrpa_marcas.csv")
+_lid_au = au.assign(periodo=au.anio.astype(str) + "-" + au.mes.astype(str).str.zfill(2))
+lid_am = lid_ventana(min(lid_a.periodo.max(), _lid_au.periodo.max()))
+lid_a = lid_a[lid_a.periodo.isin(lid_am)]
+_lid_c = pd.DataFrame({"marcas": lid_a.assign(c=lid_a.provincia.map(codigo)).groupby("c").inscripciones.sum(), "serie": _lid_au[_lid_au.periodo.isin(lid_am)].groupby("codigo_indec").autos.sum()})
+assert lid_a.periodo.nunique() == 12 and len(_lid_c) == 24 and (_lid_c.marcas / _lid_c.serie - 1).abs().max() < .02, \
+    f"quién lidera: las inscripciones por marca no coinciden con la serie oficial: {(_lid_c.marcas / _lid_c.serie - 1).abs().nlargest(3).to_dict()}"
+lid_a = lid_a.assign(lugar=lid_a.provincia, fuente=lid_a.marca, empresa=lid_a.marca.map(lambda m: "" if m == "SIN MARCA" else lid_marca(m)), valor=lid_a.inscripciones)
+
+empresas_lideres = pd.concat([
+    lid_partes(lid_p.assign(valor=lid_p.prod_pet), "petróleo", "m3", VENTANA), lid_partes(lid_p.assign(valor=lid_p.prod_gas), "gas", "miles de m3", VENTANA),
+    lid_partes(lid_v, "nafta y gasoil", "m3", lid_vm), lid_partes(lid_b, "bancos", "sucursales", lid_bm), lid_partes(lid_a, "autos nuevos", "inscripciones", lid_am)], ignore_index=True)
+empresas_lideres["puesto"] = empresas_lideres.puesto.astype("Int64")
+LID_CLAVES = {"petróleo": "petroleo", "gas": "gas", "nafta y gasoil": "nafta", "bancos": "bancos", "autos nuevos": "autos"}
+assert (empresas_lideres.groupby(["rubro", "codigo_indec"]).pct.sum() - 100).abs().max() < 1e-6 and all(
+    empresas_lideres[empresas_lideres.rubro == k].codigo_indec.nunique() == 24 for k in ("nafta y gasoil", "bancos", "autos nuevos")), "quién lidera: una provincia no suma 100 o falta"
+resumen_lid = {}
+for _lid_k, _lid_c in LID_CLAVES.items():
+    _lid_r = empresas_lideres[empresas_lideres.rubro == _lid_k]
+    _lid_1 = _lid_r[_lid_r.puesto == 1]
+    _lid_n = _lid_1.groupby("empresa").agg(n=("codigo_indec", "size"), cods=("codigo_indec", list)).reset_index().sort_values(["n", "empresa"], ascending=[False, True], kind="stable")
+    resumen_lid[_lid_c] = {"desde": _mes_per(_lid_r.desde.iloc[0]), "hasta": _mes_per(_lid_r.hasta.iloc[0]), "jur": int(_lid_r.codigo_indec.nunique()),
+                           "primeras": [[x.empresa, int(x.n), x.cods] for x in _lid_n.itertuples()]}
+resumen_lid["desde"], resumen_lid["hasta"] = _mes_per(empresas_lideres.desde.min()), _mes_per(empresas_lideres.hasta.max())
+
+# ---------------------------------------------------------------- las grandes empresas de cada provincia (28 de diciembre de 2026,
+# docs/roadmap/GRANDES_EMPRESAS.md). Prefijo de este bloque: gem_. Ningún organismo publica las ventas de cada empresa por provincia: la tabla
+# dice qué grandes empresas producen en cada una, no cuál vende más. Está armada a mano en datos/manual/grandes_empresas.csv: una empresa entra si
+# está en la lista de empresas grandes de ARCA y tiene ahí un establecimiento productivo con una fuente pública y una señal del año de la revisión.
+# mapa = 1 son las que llevan su nombre en el mapa: las elige Datina, y acá se controla que la elección cumpla sus reglas
+GEM_ARCA, GEM_REVISADO = "2026-09", "2026-12"  # la lista de ARCA que se usó y el mes de la última revisión: se cambian al volver a revisar
+GEM_TIPOS = ["fábrica", "yacimiento", "mina", "campo", "central o parque", "puerto"]
+gem_d = pd.read_csv(RAIZ / "datos" / "manual" / "grandes_empresas.csv", dtype=str, keep_default_na=False)
+assert not gem_d.duplicated(["codigo_indec", "empresa"]).any() and (gem_d.territorio == gem_d.codigo_indec.map(CORTO)).all(), "grandes empresas: una repetida o una provincia mal escrita"
+assert gem_d.tipo.isin(GEM_TIPOS).all() and gem_d.mapa.isin(["", "1"]).all() and (gem_d[["grupo", "industria", "actividad", "lugar", "razon_social"]] != "").all().all(), "grandes empresas: falta un dato"
+# los CUIT que empiezan con 2 son de personas: acá solo van empresas
+assert gem_d.cuit.str.fullmatch(r"3[034]\d{9}").all(), "grandes empresas: un CUIT que no es de una empresa"
+assert gem_d.fuente.str.startswith("http").all() and gem_d.senal_fuente.str.startswith("http").all() and (gem_d.senal_fecha.str[:4] == GEM_REVISADO[:4]).all(), \
+    "grandes empresas: una sin fuente o sin una señal del año de la revisión"
+assert ((gem_d.hecho != "") == (gem_d.hecho_fuente != "")).all() and ((gem_d.hecho != "") == (gem_d.hecho_fecha != "")).all(), "grandes empresas: un hecho sin fuente o sin fecha"
+gem_m = gem_d[gem_d.mapa == "1"]
+for _gem_c, _gem_g in gem_d.groupby("codigo_indec"):
+    _gem_e = gem_m[gem_m.codigo_indec == _gem_c]
+    _gem_l = _gem_g[_gem_g.hecho == ""]
+    assert len(_gem_e) == min(3, _gem_l.grupo.nunique()), f"grandes empresas, {_gem_c}: en el mapa van tres, o todas si hay menos"
+    assert not _gem_e.grupo.duplicated().any() and (_gem_e.hecho == "").all(), f"grandes empresas, {_gem_c}: un grupo dos veces o una con una parada, un recorte o un cierre"
+    assert (_gem_e.tipo == "fábrica").any() or not (_gem_l.tipo == "fábrica").any(), f"grandes empresas, {_gem_c}: tiene fábricas y ninguna va en el mapa"
+# la primera en su actividad: en petróleo o en gas (lo que dice su actividad) sale de la misma cuenta que quién lidera en cada provincia (arriba), y
+# en las demás, de la fuente anotada a mano
+for _gem_i, _gem_f in gem_d.iterrows():
+    if _gem_f.tipo != "yacimiento" and "yacimientos" not in _gem_f.actividad:
+        continue
+    _gem_k = "gas" if "gas" in _gem_f.actividad and "petróleo" not in _gem_f.actividad else "petróleo"
+    _gem_s = empresas_lideres[(empresas_lideres.rubro == _gem_k) & (empresas_lideres.codigo_indec == _gem_f.codigo_indec)]
+    # con una sola empresa en la provincia no hay a quién ganarle
+    if len(_gem_s) > 1 and _gem_s[_gem_s.puesto == 1].empresa.iloc[0] == _gem_f.empresa:
+        gem_d.loc[_gem_i, ["primera_en", "primera_pct", "primera_anio", "primera_fuente"]] = [
+            f"producción de {_gem_k} de la provincia", str(round(float(_gem_s.pct.max()), 4)), VENTANA[-1][:4],
+            "http://datos.energia.gob.ar/dataset/produccion-de-petroleo-y-gas-por-pozo"]
+assert ((gem_d.primera_en != "") == (gem_d.primera_pct != "")).all(), "grandes empresas: una primera sin su parte"
+grandes_empresas = gem_d.assign(en_el_mapa=gem_d.mapa.map({"1": "sí", "": "no"}))[
+    ["codigo_indec", "territorio", "empresa", "grupo", "industria", "tipo", "actividad", "lugar", "en_el_mapa", "primera_en", "primera_pct", "primera_anio", "primera_fuente",
+     "hecho", "hecho_fecha", "hecho_fuente", "fuente", "fuente_fecha", "senal_fuente", "senal_fecha"]].copy()
+for _gem_k in ("primera_pct", "primera_anio"):
+    grandes_empresas[_gem_k] = pd.to_numeric(grandes_empresas[_gem_k].replace("", None))
+grandes_empresas["primera_anio"] = grandes_empresas.primera_anio.astype("Int64")
+grandes_empresas = grandes_empresas.replace("", None).sort_values(["codigo_indec", "empresa"], key=lambda s: s.str.lower() if s.name == "empresa" else s, kind="stable").reset_index(drop=True)
+_gem_gr = gem_d.groupby("grupo").agg(n=("codigo_indec", "nunique"), fab=("tipo", lambda s: bool((s == "fábrica").all()))).reset_index()
+_gem_gr = _gem_gr[_gem_gr.n > 1].sort_values(["n", "grupo"], ascending=[False, True], kind="stable")
+resumen_gem = {"arca": f"{MES[int(GEM_ARCA[5:]) - 1]} de {GEM_ARCA[:4]}", "revisado": f"{MES[int(GEM_REVISADO[5:]) - 1]} de {GEM_REVISADO[:4]}", "anio": int(GEM_REVISADO[:4]),
+               "pet_mes": resumen_lid["petroleo"]["hasta"], "n": len(gem_d), "grupos_n": int(gem_d.grupo.nunique()), "jur": int(gem_d.codigo_indec.nunique()),
+               "fab": int((gem_d.tipo == "fábrica").sum()), "fab_jur": int(gem_d[gem_d.tipo == "fábrica"].codigo_indec.nunique()), "hechos": int((gem_d.hecho != "").sum()),
+               "grupos": [[g.grupo, int(g.n), g.fab] for g in _gem_gr.itertuples()]}
 
 # ---------------------------------------------------------------- rutas y trenes (23 de diciembre de 2026, docs/roadmap/TRANSPORTE.md)
 # Dos capítulos de Movilidad, pedido del autor. Prefijo de este bloque: tyr_. Las tablas se llaman vial_* y trenes_*: rutas_* es de Rutas comerciales
@@ -10459,6 +10763,8 @@ tablas = {
     "carne_vacuna": carne.round(1),
     "vino_mercado_interno": vino,
     "yerba_molino": yerba,
+    "cafe_yerba": cafe_yerba, "origen_yerba_cafe": origen_yerba_cafe, "yerba_exportacion": yerba_exportacion,
+    "yerba_exportacion_destinos": yerba_exportacion_destinos[["pais", "anio", "millones_kg", "pct"]], "yerba_paises": yerba_paises,
     "glaciares_provincias": glaciares,
     "cumbres_ign": cumbres[["id", "nombre", "nombre_ign", "provincia", "codigo_indec", "altura_m", "lat", "lon"]],
     "antartida_instalaciones": antartida_instalaciones, "antartida_bases": antartida_bases, "antartida_paises": antartida_paises,
@@ -10521,6 +10827,8 @@ tablas = {
     "escuelas_secundarias_provincias": escuelas_secundarias_provincias,
     "privadas_aprender_departamentos": privadas_aprender,
     "sociedades_provincias": sociedades_provincias,
+    "grandes_empresas": grandes_empresas,
+    "empresas_lideres": empresas_lideres,
     "sociedades_pais": sociedades_pais,
     "puestos_provincias": puestos_provincias,
     "pobreza_provincias": pobreza_provincias,
@@ -10575,6 +10883,8 @@ tablas = {
                          "bcra_variables": bcra_variables, "bcra_variables_lista": bcra_variables_lista}.items() if v is not None},
     **({"exportaciones_destinos": se_destinos} if se_destinos is not None else {}),
     **({"exportaciones_complejos": se_complejos} if se_complejos is not None else {}),
+    "empleadores_provincias": empleadores,
+    "empleadores_pais": empleadores_pais,
     **({"empresas_provincias": empresas, "empresas_serie_pais": empresas_serie, "empresas_tamano_sector": empresas_tamano_sector}
        if empresas is not None else {}),
     **({"rotacion_laboral": rotacion} if rotacion is not None else {}),
@@ -11016,6 +11326,7 @@ resumen = {
                        "tot": int(vp_tot), "par_var": r1((vpp.visitas_par.sum() / vpp.visitas_par_ant.sum() - 1) * 100) if VP_PAR else None,
                        # los años de la descripción de la ficha (etapa 37): "2025 y 2026" o un solo año
                        "anios": f"{VP_ULT} y {VP_PAR}" if VP_PAR else str(VP_ULT)},
+    "cafe_yerba": cyb_resumen(),
     "curiosidades": {
         "nom_anio": ANIO_N, "nom_ini": ini_n, "nena": top_f.mostrar, "nena_n": int(top_f.cantidad), "varon": top_m.mostrar, "varon_n": int(top_m.cantidad),
         "nena0": top_f0.mostrar, "varon0": top_m0.mostrar,
@@ -11033,8 +11344,6 @@ resumen = {
         "vino_ini": int(vino.anio.iloc[0]), "vino_ini_v": round(float(vino.millones_litros.iloc[0])), "vino_anio": ANIO_V,
         "vino_v": round(float(vino.millones_litros.iloc[-1])), "vino_caida": r1((vino.millones_litros.iloc[-1] / vino.millones_litros.iloc[0] - 1) * 100),
         "vino_mza": r1(mza_pct),
-        "yerba_ini": int(yerba.anio.iloc[0]), "yerba_anio": int(yerba.anio.iloc[-1]), "yerba_v": r1(yerba.millones_kg.iloc[-1]),
-        "yerba_max_anio": int(yerba.loc[yerba.millones_kg.idxmax(), "anio"]), "yerba_max": r1(yerba.millones_kg.max()),
         "gl_total": int(glaciares.glaciares.sum()), "gl_n": int(len(glaciares)), "gl_ing_anio": GL_ING.get(int(glaciares.glaciares.sum())),
         "gl_top": glaciares.sort_values("glaciares").iloc[-1].territorio, "gl_top_v": int(glaciares.glaciares.max()),
         "gl_2": glaciares.sort_values("glaciares").iloc[-2].territorio, "gl_2_v": int(glaciares.sort_values("glaciares").iloc[-2].glaciares),
@@ -11119,6 +11428,8 @@ resumen["escuelas_primarias"] = ESCP_RES
 resumen["escuelas_secundarias"] = ESCS_RES
 resumen["privadas_aprender"] = PAP_RES
 resumen["sociedades"] = SOC_RES
+resumen["grandes_empresas"] = resumen_gem
+resumen["empresas_lideres"] = resumen_lid
 resumen["censos"] = CZ_RES
 resumen["inflacion_personal"] = INFP_RES
 if CAL_RES:
@@ -11147,6 +11458,7 @@ resumen["causas_muerte"] = causas_muerte_res
 resumen["transito"] = TRN_RES
 resumen["externo"] = SE_RES
 resumen["empresas"] = emp_res
+resumen["empleadores"] = srt_res
 resumen["rotacion"] = rot_res
 resumen["jubilaciones"] = jub_res
 resumen["haberes"] = hab_res

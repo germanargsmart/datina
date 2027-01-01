@@ -187,8 +187,8 @@ textosParte({
     `No incluyen las que usan solo los trenes de pasajeros del área metropolitana. TAC es Trenes Argentinos Cargas, la empresa estatal que opera las líneas Belgrano, San Martín y Urquiza.`,
 });
 Object.assign(MED, {"red-vial": "km", "rutas-nacionales-sel": VRT[0][0], "vias-mapa-sel": prov, "red-vial-provincias": "km", "vias-historia": "vias", "trenes-pasajeros": "amba", "trenes-cargas": "anio"});
-const SUPERFICIES = () => [{k: "pavimento", lab: L.pavimento, c: NAR, texto: tintaSobre(NAR)}, {k: "ripio", lab: L.ripio, c: css("--sol"), texto: tintaSobre(css("--sol"))},
-  {k: "tierra", lab: L.tierra, c: "#C9CFD6", texto: tintaSobre("#C9CFD6")}];
+const SUPERFICIES = () => [{k: "pavimento", lab: L.pavimento, c: NAR}, {k: "ripio", lab: L.ripio, c: css("--sol")},
+  {k: "tierra", lab: L.tierra, c: tono("#C9CFD6")}];
 /* El tablero de cada capítulo (23 de diciembre de 2026, maqueta "Tablero por capítulo", elegida por el autor entre tres): arriba, cuatro cifras
    (las tarjetas de Rutas comerciales), y la primera ficha a todo el ancho, con el mapa, un cuadro con lo elegido y la lista al costado. El
    mapa, la lista y el selector eligen lo mismo. Al elegir no se vuelve a dibujar: cambian el trazo marcado, el cuadro, la fila y el texto */
@@ -200,7 +200,7 @@ const TT_ANCHO = 700, TT_FILAS = 14, TT_CHICO = 6, TT = {};
 let nTablero = 0;
 // el cartel de las rutas nacionales, con su número
 const ESCUDO = "M5 2.5h22a2.5 2.5 0 0 1 2.5 2.5v13c0 6.8-7.5 10.8-13.5 13C10 28.8 2.5 24.8 2.5 18V5A2.5 2.5 0 0 1 5 2.5z";
-const escudoDentro = n => `<path d="${ESCUDO}" fill="#fff" stroke="${css("--ink")}" stroke-width="2"/><text x="16" y="20.5" text-anchor="middle" font-family="${css("--f").replace(/"/g, "'")}" font-weight="700" font-size="${String(n).length > 2 ? 12.5 : 15.5}" fill="${css("--ink")}">${n}</text>`;
+const escudoDentro = n => `<path d="${ESCUDO}" fill="${tono("#fff", "fondo")}" stroke="${css("--ink")}" stroke-width="2"/><text x="16" y="20.5" text-anchor="middle" font-family="${css("--f").replace(/"/g, "'")}" font-weight="700" font-size="${String(n).length > 2 ? 12.5 : 15.5}" fill="${css("--ink")}">${n}</text>`;
 const cartel = (n, lado) => `<svg class="tt-cartel" width="${lado}" height="${lado}" viewBox="0 0 32 33" aria-hidden="true">${escudoDentro(n)}</svg>`;
 const anilloKpi = p => { const v = 2 * Math.PI * 19;
   return `<svg class="tt-anillo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle class="v" cx="24" cy="24" r="19" stroke-dasharray="${(v * p / 100).toFixed(2)} ${v.toFixed(2)}" transform="rotate(-90 24 24)"/></svg>`; };
@@ -216,7 +216,7 @@ function mapaTablero(caja, o, w, h) {
   const proy = d3.geoMercator().fitExtent([[w * .05, 14], [w - 8, h - 14]], GEO), camino = d3.geoPath(proy);
   const fuera = d3.geoPath(d3.geoMercator().scale(proy.scale()).translate(proy.translate()).clipExtent([[-20, -20], [w + 20, h + 20]]));
   svg.append("g").selectAll("path").data(TOPO_VEC).join("path").attr("d", fuera).attr("fill", css("--tt-vecino")).attr("stroke", css("--tt-frontera")).attr("stroke-width", .8);
-  const provs = svg.append("g").attr("class", "tt-provs").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", "#fff").attr("stroke", css("--tt-limite")).attr("stroke-width", .8);
+  const provs = svg.append("g").attr("class", "tt-provs").selectAll("path").data(GEO.features).join("path").attr("d", camino).attr("fill", tono("#fff", "fondo")).attr("stroke", css("--tt-limite")).attr("stroke-width", .8);
   const g = k => svg.append("g").attr("class", k).attr("fill", "none").attr("stroke-linejoin", "round").attr("stroke-linecap", "round");
   const marcar = o.capas({svg, g, proy, camino, provs, chico: w < 440, imagen: o.imagen});
   return k => { svg.attr("aria-label", o.nombreMapa(k)); marcar(k); };
@@ -285,7 +285,7 @@ const cuadroTT = (marca, tit, sub, cifra, texto) => `<div class="tt-c-cab">${mar
 const capasRutas = (o, filas) => ({svg, g, proy, camino, provs, chico}) => {
   const de = new Map(filas.map(r => [r.ruta, r])), rutas = topojson.feature(TOPO_TRANSP, TOPO_TRANSP.objects.rutas).features.filter(f => de.has(f.properties.r)), traza = new Map(rutas.map(f => [f.properties.r, f]));
   const todas = g("tt-rutas").selectAll("path").data(rutas).join("path").attr("d", camino).attr("stroke", css("--tt-ruta")).attr("stroke-width", 1.2);
-  const marca = g("tt-elegida"), blanco = marca.append("path").attr("stroke", "#fff").attr("stroke-width", chico ? 6 : 8), azul = marca.append("path").attr("stroke", css("--azul-hondo")).attr("stroke-width", chico ? 3 : 4);
+  const marca = g("tt-elegida"), blanco = marca.append("path").attr("stroke", tono("#fff", "fondo")).attr("stroke-width", chico ? 6 : 8), azul = marca.append("path").attr("stroke", css("--azul-hondo")).attr("stroke-width", chico ? 3 : 4);
   // un trazo invisible y ancho sobre cada ruta, para señalarla o tocarla. Con el teclado se elige en la lista o en el selector
   if (!o.imagen) g("tt-toques").selectAll("path").data(rutas).join("path").attr("d", camino).attr("stroke", "transparent").attr("stroke-width", 12)
     .on("pointermove", (ev, f) => { const r = de.get(f.properties.r), el = G("rutas-nacionales"), [x, y] = d3.pointer(ev, el); todas.filter(q => q === f).attr("stroke-width", 2.6); mostrarTip(el, L.rutaTip(r.ruta, r.km, r.pasa), x, y); })
@@ -300,7 +300,7 @@ const capasRutas = (o, filas) => ({svg, g, proy, camino, provs, chico}) => {
   return k => {
     const f = traza.get(k), pasa = new Set(de.get(k).pasa.map(t => COD_PROV[t]));
     blanco.attr("d", camino(f)); azul.attr("d", camino(f));
-    provs.attr("fill", d => pasa.has(d.properties.codigo_indec) ? css("--tt-pasa") : "#fff");
+    provs.attr("fill", d => pasa.has(d.properties.codigo_indec) ? css("--tt-pasa") : tono("#fff", "fondo"));
     // el de la elegida va primero, así los demás se corren
     gc.selectAll("*").remove();
     const suyo = lugar(k, []), ocupados = [suyo.p];
@@ -309,7 +309,7 @@ const capasRutas = (o, filas) => ({svg, g, proy, camino, provs, chico}) => {
   };
 };
 // Las vías: un color por estado, y en la provincia elegida, más anchas
-const ESTADOS_VIA = () => [{k: "activas_km", id: "activa", lab: L.activas, c: NAR, ancho: 2.2}, {k: "abandonadas_km", id: "abandonada", lab: L.abandonadas, c: css("--sol-fuerte"), ancho: 1.8}, {k: "desmanteladas_km", id: "desmantelada", lab: L.desmanteladas, c: "#6F7A86", ancho: 1.5, raya: "5 3"}];
+const ESTADOS_VIA = () => [{k: "activas_km", id: "activa", lab: L.activas, c: NAR, ancho: 2.2}, {k: "abandonadas_km", id: "abandonada", lab: L.abandonadas, c: css("--sol-fuerte"), ancho: 1.8}, {k: "desmanteladas_km", id: "desmantelada", lab: L.desmanteladas, c: tono("#6F7A86"), ancho: 1.5, raya: "5 3"}];
 const viasOcultas = new Set();
 const capasVias = (o, filas) => ({svg, g, camino, provs, chico}) => {
   const de = new Map(filas.map(d => [d.codigo_indec, d])), vias = topojson.feature(TOPO_TRANSP, TOPO_TRANSP.objects.vias).features, est = ESTADOS_VIA().reverse(), id = `tt-recorte-${++nTablero}`;
@@ -325,7 +325,7 @@ const capasVias = (o, filas) => ({svg, g, camino, provs, chico}) => {
   return k => {
     const f = GEO.features.find(q => q.properties.codigo_indec === k);
     recorteP.attr("d", camino(f)); borde.attr("d", camino(f));
-    provs.attr("fill", d => d === f ? css("--tt-pasa") : "#fff");
+    provs.attr("fill", d => d === f ? css("--tt-pasa") : tono("#fff", "fondo"));
   };
 };
 Object.assign(DIB, {
@@ -388,7 +388,7 @@ Object.assign(DIB, {
     refrescarTabla("f-trenes-cargas");
     ley.hidden = k === "anio";
     if (k === "anio") return lineas(el, {anim: a, data: T.trenes_cargas, x: "anio", y0: 0, vf: L.millones1, yf: v => L.millones1(v).replace(/[.,]0/, ""), series: [{k: "toneladas", lab: L.toneladas, c: NAR, w: 3}]});
-    const cl = [{k: "km_en_explotacion", lab: L.enUso, c: NAR, texto: tintaSobre(NAR)}, {k: "km_sin_operacion", lab: L.sinOperacion, c: css("--sol"), texto: tintaSobre(css("--sol"))}];
+    const cl = [{k: "km_en_explotacion", lab: L.enUso, c: NAR}, {k: "km_sin_operacion", lab: L.sinOperacion, c: css("--sol")}];
     leyenda("trenes-cargas-ley", cl);
     const angosto = el.clientWidth < 520;
     apiladasH(el, {anim: a, claves: cl, sinProv: true, minValor: 47, max: 8000, ticks: [0, 2000, 4000, 6000, 8000], ejeF: n0, tipF: L.km, izq: x => x ? 118 : 290,

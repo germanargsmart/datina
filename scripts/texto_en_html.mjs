@@ -15,12 +15,13 @@
 //   respuesta de cada artículo en la página Artículos y "Artículos con este dato" en el pie de cada ficha. Lo calcula, con el código de los
 //   artículos, window.DATINA_ARMADO_ARTICULOS() en cada página que lo tiene: todas tienen que dar lo mismo (si no, el armado frena), así que el
 //   resultado no depende de qué página se abre primero. Se escribe en todas las páginas cuando ya se leyeron todas.
-// - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la cifra, qué mide y sus filas,
+// - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la fecha, la cifra, el contexto y su pie,
 //   sin provincia elegida. Sin esto, sin JavaScript las tarjetas quedaban vacías y la portada no tenía ninguna cifra escrita. Si una tarjeta
 //   no se puede escribir, el armado frena. datina.js las vuelve a escribir al cargar (con una provincia guardada, con la suya)
 // - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
-//   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Sin lo de los artículos: sus páginas
-//   están en castellano y lo calculan ellas
+//   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Los artículos que están en inglés quedan escritos
+//   como en castellano (30 de diciembre de 2026). Lo de los artículos fuera de sus páginas no se calcula otra vez: ya lo escribió scripts/ingles.py. Si solo
+//   fallan páginas de artículos, lo dice con una línea aparte ("ARTICULOS EN INGLES CON FALLA: ..."), y en la actualización automática 03 sigue sin ellos
 // Uso: node scripts/texto_en_html.mjs 2026-11-15 [--en]   (Node 22 o más y Google Chrome: otra ruta, variable CHROME)
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -60,7 +61,10 @@ const PAGINAS = readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html"
 }).sort();
 
 // lo que corre en la página antes que datina.js: el reloj fijo y el registro de lo primero que se escribe en cada artículo
+// ninguna página lee ni guarda nada en el navegador (30 de diciembre de 2026): las cuatro pestañas comparten lo guardado, y con la computadora cargada la
+// portada en inglés quedó escrita con el dato de Chaco, que había elegido la página de esa provincia abierta al lado
 const ANTES = `{
+  Storage.prototype.getItem = () => null; Storage.prototype.setItem = () => {};
   const D = Date, T = ${RELOJ};
   function F(...a) { if (!new.target) return new D(T).toString(); return new D(...(a.length ? a : [T])); }
   F.prototype = D.prototype; F.now = () => T; F.UTC = D.UTC; F.parse = D.parse; window.Date = F;
@@ -69,42 +73,52 @@ const ANTES = `{
   Object.defineProperty(Element.prototype, "innerHTML", {configurable: true, get() { return ih.get.call(this); }, set(v) {
     if (this.matches && this.matches("article.nota") && this.id && !(this.id in window.__notas)) window.__notas[this.id] = String(v);
     // de las secciones de la provincia que datina.js escribe con yaEscrito(), lo último que escribió (para su huella)
-    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
+    if (this.id && ${JSON.stringify(["prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"])}.includes(this.id) && v) window.__secciones[this.id] = String(v);
     ih.set.call(this, v);
   }});
 }`;
 
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
-const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos"];
+const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"];
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
-  dest: [...document.querySelectorAll(".destacado[data-clave]")].map(a => [a.dataset.clave, a.querySelector(".c-num")?.innerHTML || "",
-    a.querySelector(".c-txt")?.innerHTML || "", a.querySelector(".c-rango")?.innerHTML || "", !!a.querySelector(".c-rango.con-filas")]),
-  arts: window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null,
+  dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
+    [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
+  arts: ${EN ? "null" : "window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null"},
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
     // los enlaces a una ficha de otra página (#f-empleo) los resuelve datina.js al tocarlos: en el HTML van con la dirección de su página,
     // como hace destinoDe en datina.js (en inglés, con enlaceIdioma: una página que no está en inglés lleva a la castellana)
     const I = window.DATINA.indice, pag = id => I.ubic[id] || I.ubic[(I.alias || {})[id]];
     c.querySelectorAll('a[href^="#"]').forEach(a => { const id = a.getAttribute("href").slice(1).split("?")[0], p = id && pag(id);
-      if (p && p !== document.body.dataset.pagina) a.setAttribute("href", enlaceIdioma((p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id))); });
+      if (!p || p === document.body.dataset.pagina) return;
+      const u = enlaceIdioma((p === "inicio" ? "./" : p) + (p === id ? "" : "#" + id));
+      a.setAttribute("href", u);
+      // en inglés, "../" es una página que sigue en castellano (scripts/ingles.py, _avisar_castellano)
+      if (u.startsWith("../")) a.setAttribute("hreflang", "es"); });
     return [e.id, {html: c.innerHTML, oculto: e.hidden}]; })) : {}}))()`;
 
 async function pestana(ch) {
   const p = await ch.pestana();
   await p.send("Network.enable");
-  let enVuelo = 0, ultimo = Date.now();
-  p.on("Network.requestWillBeSent", () => { enVuelo++; ultimo = Date.now(); });
-  const fin = () => { enVuelo = Math.max(0, enVuelo - 1); ultimo = Date.now(); };
+  // lo que falta bajar, por su número de pedido. Sin lo que la página arma ella misma (blob: y data:), que no es una descarga: del programa auxiliar
+  // de MapLibre (Rutas comerciales) Chrome no avisa nunca que terminó
+  const enVuelo = new Set();
+  let ultimo = Date.now();
+  p.on("Network.requestWillBeSent", e => { if (/^(blob|data):/.test(e.request.url)) return; enVuelo.add(e.requestId); ultimo = Date.now(); });
+  const fin = e => { if (enVuelo.delete(e.requestId)) ultimo = Date.now(); };
   p.on("Network.loadingFinished", fin); p.on("Network.loadingFailed", fin);
   await p.send("Page.addScriptToEvaluateOnNewDocument", {source: ANTES});
   await p.tamano(1440, 900);
-  // espera a que no quede nada por bajar durante medio segundo (hasta 15 segundos)
-  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 15000) { if (!enVuelo && Date.now() - ultimo > 500) return; await espera(100); } };
-  p.reiniciar = () => { enVuelo = 0; ultimo = Date.now(); };
+  // espera a que no quede nada por bajar durante medio segundo (hasta 60 segundos). Si no llega, la página no está completa: hasta el 28 de diciembre
+  // de 2026 eran 15 segundos y seguía sin avisar, y una página en inglés quedó guardada sin una de sus secciones (la computadora se había suspendido)
+  p.quieta = async () => { const t0 = Date.now(); while (Date.now() - t0 < 60000) { if (!enVuelo.size && Date.now() - ultimo > 500) return true; await espera(100); } return false; };
+  p.reiniciar = () => { enVuelo.clear(); ultimo = Date.now(); };
   return p;
 }
 
-const ch = await abrirChrome(9351);
+// un puerto al azar, como las pruebas (28 de diciembre de 2026): con uno fijo, dos armados a la vez en la misma computadora, cada uno en su
+// copia del repositorio, se colgaban
+const ch = await abrirChrome(9351 + Math.floor(Math.random() * 140));
 const resultado = {}, problemas = [];
 const cola = [...PAGINAS];
 await Promise.all(Array.from({length: 4}, async () => {
@@ -112,13 +126,22 @@ await Promise.all(Array.from({length: 4}, async () => {
   for (let f; (f = cola.shift()); ) {
     p.reiniciar();
     await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
-    await p.quieta();
+    // una página que no terminó de cargar se abre otra vez, y si tampoco termina, el armado frena
+    if (!await p.quieta()) {
+      p.reiniciar();
+      await p.ir(B + f.replace(/\.html$/, "").replace(/^index$/, ""), 300);
+      if (!await p.quieta()) problemas.push(`${f}: no terminó de cargar en 60 segundos`);
+    }
     resultado[f] = await p.eval(LEER);
     if (p.errores.length) problemas.push(`${f}: ${p.errores.slice(0, 3).join(" | ")}`);
+    // la página de un artículo sin su título escrito: no se armó
+    else if (/^(en\/)?a-/.test(f) && !Object.values(resultado[f].notas).some(x => x.includes("<h1"))) problemas.push(`${f}: el artículo no se escribió`);
   }
 }));
 await ch.cerrar();
 servidor.close();
+const conFalla = problemas.map(x => /^en\/(a-[\w-]+)\.html:/.exec(x)?.[1]);
+if (problemas.length && conFalla.every(Boolean)) console.error("ARTICULOS EN INGLES CON FALLA: " + [...new Set(conFalla)].join(" "));
 if (problemas.length) { console.error("Errores en las páginas al tomar su texto: el texto no se escribió.\n" + problemas.join("\n")); process.exit(1); }
 // lo de los artículos: el mismo en todas las páginas que lo calculan
 const conArts = PAGINAS.filter(f => resultado[f].arts);
@@ -169,23 +192,22 @@ function pieArts(h, id, html) {
 let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0, nDest = 0;
 for (const f of PAGINAS) {
   let h = leer(f);
-  // lo de los artículos (DATINA_ARMADO_ARTICULOS): las tarjetas de la portada antes de las piezas del Laboratorio, la respuesta de cada
+  // lo de los artículos (DATINA_ARMADO_ARTICULOS): la primera fila de la lista de Historias de la portada, la respuesta de cada
   // tarjeta de Artículos (sin respuesta, la tarjeta va sin su lugar, como cuando la escribía datina.js) y los pies de las fichas
   if (!EN) {
-    h = h.replace(/(<div class="art-grid" id="art-grid-home">)/, (_, a) => { nPortada++; return a + ARTS.portada; });
+    h = h.replace(/(<div class="pb-lista") data-art-fuerte>/, (_, a) => { nPortada++; return `${a}>${ARTS.portada}`; });
     h = h.replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) => { nResp++;
       return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
     for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
   }
   const {notas, secciones, dt, prov, dest} = resultado[f];
-  // los datos destacados: cada tarjeta, en su lugar vacío de la plantilla. Las doce tienen que quedar escritas, con su cifra
-  for (const [id, num, txt, rango, filas] of dest) {
-    const re = new RegExp(`(<a class="tarjeta destacado"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>(?:(?!</a>)[\\s\\S])*?<span class="c-num">)</span>` +
-      `<span class="c-pie"><span class="c-txt"></span><span class="c-rango"></span>`);
-    const h2 = num.trim() ? h.replace(re, (_, a) => `${a}${num}</span><span class="c-pie"><span class="c-txt">${txt}</span>` +
-      `<span class="c-rango${filas ? " con-filas" : ""}">${rango}</span>`) : h;
-    if (h2 === h) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${num.trim() ? "no está su lugar vacío en la plantilla" : "sin cifra"})`); process.exit(1); }
-    h = h2; nDest++;
+  // los datos destacados: cada ficha de la portada, entera (la fecha, la pregunta, la cifra, el contexto y el pie). Las doce tienen que quedar
+  // escritas, sin ningún lugar vacío
+  for (const [id, html, vacios] of dest) {
+    const re = new RegExp(`(<a class="pb-dato"[^>]*\\sdata-clave="${reEsc(id)}"[^>]*>)(?:(?!</a>)[\\s\\S])*</a>`);
+    if (/pb-pie__prov/.test(html)) { console.error(`${f}: el dato destacado ${id} salió con una provincia elegida: el texto no quedó completo.`); process.exit(1); }
+    if (vacios.length || !re.test(h)) { console.error(`${f}: el dato destacado ${id} no se pudo escribir (${vacios.length ? `sin ${vacios.join(", ")}` : "no está su lugar en la plantilla"})`); process.exit(1); }
+    h = h.replace(re, (_, a) => `${a}${html}</a>`); nDest++;
   }
   for (const [id, {html, oculto}] of Object.entries(prov)) {
     const nuevo = reemplazarTodo(h, id, html, oculto, secciones[id]);
@@ -206,19 +228,34 @@ for (const f of PAGINAS) {
   }
   writeFileSync(join(SITIO, f), h);
 }
-// la 404 no se abre en Chrome, pero lleva los mismos menús de la barra: el menú Historias en cajas (30 de noviembre de 2026) tiene respuestas de
-// artículos (span.art-resp), que van escritas igual que en las demás páginas
-if (!EN) {
-  const f404 = CARPETA + "404.html";
-  try {
-    const h = leer(f404).replace(/<span class="art-resp" data-art="(a-[\w-]+)"><\/span>/g, (_, id) =>
-      ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`);
-    writeFileSync(join(SITIO, f404), h);
-  } catch (err) { if (err.code !== "ENOENT") throw err; }
-}
 // la portada tiene que quedar con sus doce datos destacados escritos (en castellano y en inglés)
-const conDest = PAGINAS.filter(f => /<a class="tarjeta destacado"/.test(leer(f)));
-const vacias = conDest.filter(f => (leer(f).match(/<span class="c-cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="tarjeta destacado"/g) || []).length);
-if (vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ")}: el texto no quedó completo.`); process.exit(1); }
+const conDest = PAGINAS.filter(f => /<a class="pb-dato"/.test(leer(f)));
+// (sin contar las fichas de los menús, que todavía van vacías)
+const vacias = conDest.filter(f => (leer(f).match(/<span class="pb-dato__cifra">[^<]+<\/span>/g) || []).length < (leer(f).match(/<a class="pb-dato"/g) || []).length);
+if (!conDest.length || vacias.length) { console.error(`Datos destacados sin su cifra escrita en ${vacias.join(", ") || "la portada"}: el texto no quedó completo.`); process.exit(1); }
+// Los menús de la barra ("Menú B", 29 de diciembre de 2026) son los mismos en todas las páginas, también en las que este paso no abre (la 404). La ficha de
+// cada tema del menú Temas (data-mn-dato) copia lo de adentro de su dato destacado de la portada, ya escrito, con la pregunta en un párrafo para no
+// sumar títulos a cada página. La respuesta de cada artículo va en su fila (data-txt, que lee menu-b.js) y en la ficha del último. En inglés salen de la
+// página Artículos en inglés, donde las dejó escritas scripts/ingles.py. Si queda un lugar sin escribir, el armado frena
+const deLaPortada = Object.fromEntries((resultado[CARPETA + "index.html"]?.dest || []).map(([id, html]) =>
+  [id, html.replace(/<h3 class="pb-dato__preg">([\s\S]*?)<\/h3>/, '<p class="pb-dato__preg">$1</p>')]));
+const deHtml = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&");
+const respMenu = EN ? Object.fromEntries([...leer(CARPETA + "articulos.html").matchAll(/<span class="art-resp" data-art="(a-[\w-]+)"[^>]*>([^<]+)<\/span>/g)].map(([, id, t]) => [id, deHtml(t)]))
+  : ARTS.respuestas;
+if (!EN && nPortada !== 1) { console.error(`La fila de Historias que se calcula con los datos se escribió ${nPortada} veces en la portada, y va una: el texto no quedó completo.`); process.exit(1); }
+let nMenus = 0;
+for (const f of readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html")).map(f => CARPETA + f)) {
+  const antes = leer(f);
+  if (!/\sdata-mn-(dato|art)="/.test(antes)) continue;
+  const h = antes
+    .replace(/\sdata-mn-dato="(f-[\w-]+)">(?=<\/a>)/g, (x, id) => deLaPortada[id] ? ">" + deLaPortada[id] : x)
+    .replace(/(<span class="mn-ficha__txt") data-mn-art="(a-[\w-]+)">(?=<\/span>)/g, (x, a, id) => respMenu[id] ? `${a}>${esc(respMenu[id])}` : x)
+    .replace(/(<a class="mn-item[^>]*?) data-mn-art="(a-[\w-]+)"/g, (x, a, id) => respMenu[id] ? `${a} data-txt="${esc(respMenu[id]).replace(/"/g, "&quot;")}"` : x);
+  const falta = /\sdata-mn-(?:dato|art)="([^"]+)"/.exec(h);
+  if (falta || /<h3 class="pb-dato__preg">/.test(h.replace(/<a class="pb-dato"[\s\S]*?<\/a>/g, ""))) {
+    console.error(`${f}: ${falta ? `la ficha de ${falta[1]} de los menús quedó sin escribir` : "una ficha de los menús quedó con su pregunta como título"}`); process.exit(1); }
+  writeFileSync(join(SITIO, f), h); nMenus++;
+}
+if (!nMenus) { console.error("Ninguna página tiene los menús de la barra con sus fichas (data-mn-dato): el texto no quedó completo."); process.exit(1); }
 console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias y ${nDest} datos destacados. ` +
-  `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas.`);
+  `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas. Los menús, en ${nMenus} páginas.`);

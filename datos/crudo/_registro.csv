@@ -7,7 +7,7 @@ EPH antiguedad en el empleo,"indec.gob.ar EPH bases usuarias 3T2025, 4T2025, 1T2
 empresas por provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empresas2_2.xlsx,2026-12-23T18:34:20,ok,2026-12-23T18:34:20
 petróleo y gas (resúmenes del Capítulo IV),,2026-12-23T18:35:20,error: <urlopen error timed out>,
 reservas de petróleo y gas,,2026-12-23T18:36:21,error: <urlopen error timed out>,
-empleo por rama y provincia (OEDE),,2026-12-23T18:36:23,error: 'NoneType' object has no attribute 'groups',2026-12-16T14:29:09
+empleo por rama y provincia (OEDE),https://www.argentina.gob.ar/sites/default/files/provinciales_serie_empleo_trimestral_2dig_8.xlsx,2026-12-28T16:52:35,ok,2026-12-28T16:52:35
 producción de petróleo y gas por país (EIA),,2026-12-23T18:36:23,error: HTTP Error 403: Forbidden,2026-12-16T14:29:13
 producción por pozo no convencional,,2026-12-23T18:37:24,error: <urlopen error timed out>,
 centrales de generación eléctrica,,2026-12-23T18:38:25,error: <urlopen error timed out>,
@@ -216,3 +216,8 @@ bm_IT.NET.USER.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;
 bm_SP.DYN.CBRT.IN.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:36,ok,2026-12-23T19:29:36
 bm_NY.GDP.DEFL.ZS.json,https://api.worldbank.org/v2/country/ARG;AUS;AUT;BEL;CAN;CHL;COL;CRI;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;ISL;IRL;ISR;ITA;JPN;KOR;LVA;LTU;LUX;MEX;NLD;NZL;NOR;POL;PRT;SVK;SVN;ESP;SWE;CHE;TUR;GBR;USA/indicator/NY.GDP.DEFL.ZS?format=json&per_page=20000&date=1990:2030,2026-12-23T19:29:57,ok,2026-12-23T19:29:57
 cnrt_trenes_cargas.csv,https://www.argentina.gob.ar/sites/default/files/cargas_explotacion_nov2026.xlsx,2026-12-23T09:28:49,ok,2026-12-23T09:28:49
+srt_empleadores_domicilio_fiscal.xlsx,https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Fiscal%20-%20UP.xlsx,2026-12-27T16:29:28,ok,2026-12-27T16:29:28
+srt_empleadores_ubicacion_personal.xlsx,https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Persona%20Trabajadora%20-%20UP.xlsx,2026-12-27T16:29:29,ok,2026-12-27T16:29:29
+se_ventas_combustibles_empresas.csv,http://datos.energia.gob.ar/dataset/53236640-6a79-4033-b4ff-c543fd2a3689/resource/fbe9686c-9ec6-4785-939c-e04e2f3ccc00/download/ventas_excluye_ventas_a_empresas_del_sector_322.csv,2026-12-29T09:32:04,ok,2026-12-29T09:32:04
+dnrpa_marcas.csv,https://datos.jus.gob.ar/dataset/37c9ad39-f092-44be-9b7f-1201b3c4b7a8/resource/895a63ac-f180-4d2b-84c8-cd89fa18109d/download/dnrpa-inscripciones-iniciales-autos-2025.zip https://datos.jus.gob.ar/dataset/37c9ad39-f092-44be-9b7f-1201b3c4b7a8/resource/f854085c-73e9-447f-b725-6226b81a1caf/download/dnrpa-inscripciones-iniciales-autos-2026.zip,2026-12-29T09:34:41,ok,2026-12-29T09:34:41
+bcra_sucursales.csv,https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/inclusion-financiera/inclusion-financiera-puntos-acceso-entidad-tipo-provincia.xlsx,2026-12-29T09:32:52,ok,2026-12-29T09:32:52

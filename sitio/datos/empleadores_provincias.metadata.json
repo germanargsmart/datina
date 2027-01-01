@@ -1,0 +1,76 @@
+{
+ "tabla": "empleadores_provincias.csv",
+ "titulo": "¿Cuántos empleadores hay en cada provincia?",
+ "descripcion": "Empresas y entidades con personal en relación de dependencia, contadas en cada provincia donde lo declaran, septiembre de 2026",
+ "seccion": "Sector privado",
+ "ficha": "https://datina.com.ar/empresas#f-empresas",
+ "fuente": "Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población.",
+ "organismos": [
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "SRT (Superintendencia de Riesgos del Trabajo)"
+ ],
+ "actualizacion": "Se actualiza cada mes.",
+ "cobertura": "Las 24 jurisdicciones",
+ "periodo": "",
+ "anio_desde": 2026,
+ "anio_hasta": 2026,
+ "filas": 24,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "24 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "24 valores distintos"
+  },
+  {
+   "nombre": "empleadores",
+   "tipo": "Número",
+   "valores": "2.198 a 158.784"
+  },
+  {
+   "nombre": "empleadores_hace12",
+   "tipo": "Número",
+   "valores": "2.354 a 163.628"
+  },
+  {
+   "nombre": "cada_1000_hab",
+   "tipo": "Número",
+   "valores": "3,54 a 38,71"
+  },
+  {
+   "nombre": "var_12m",
+   "tipo": "Número",
+   "valores": "-10,72 a -0,02"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Cada empleador se cuenta en todas las provincias donde declara personal, así que las provincias suman más que el total del país, que está en empleadores_pais y cuenta a cada uno una sola vez.",
+ "origen": [
+  {
+   "archivo": "datos/crudo/srt_empleadores_ubicacion_personal.xlsx",
+   "nombre": "Empleadores por jurisdicción donde declaran al personal, por mes",
+   "organismo": "SRT",
+   "descargado": "2026-12-27",
+   "ultimo_intento": "2026-12-27",
+   "estado": "ok",
+   "url": "https://www.srt.gob.ar/estadisticas/series/co/up/Serie_historica_Segun_Jurisdiccion%20-%20Ubicacion%20Persona%20Trabajadora%20-%20UP.xlsx"
+  },
+  {
+   "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+   "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+   "organismo": "INDEC",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuántos empleadores hay en cada provincia? Con datos de Superintendencia de Riesgos del Trabajo (SRT), series históricas de unidades productivas, e INDEC, proyecciones de población. https://datina.com.ar/empresas#f-empresas. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

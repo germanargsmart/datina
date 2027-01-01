@@ -1,0 +1,121 @@
+{
+ "tabla": "empresas_lideres.csv",
+ "titulo": "¿Qué empresas lideran en cada provincia?",
+ "descripcion": "La empresa con la parte más grande de la producción de petróleo y de gas, de la venta de nafta y gasoil, de las sucursales bancarias y de los autos nuevos en cada provincia, septiembre de 2025 a noviembre de 2026",
+ "seccion": "Sector privado",
+ "ficha": "https://datina.com.ar/empresas#f-empresas-lideres",
+ "fuente": "Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA).",
+ "organismos": [
+  "BCRA (Banco Central de la República Argentina)",
+  "DNRPA (Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor y de Créditos Prendarios)",
+  "SE (Secretaría de Energía)"
+ ],
+ "actualizacion": "Se actualiza cada mes.",
+ "cobertura": "Las 24 jurisdicciones",
+ "periodo": "",
+ "anio_desde": 2025,
+ "anio_hasta": 2026,
+ "filas": 780,
+ "columnas": [
+  {
+   "nombre": "codigo_indec",
+   "tipo": "Código",
+   "valores": "24 códigos"
+  },
+  {
+   "nombre": "territorio",
+   "tipo": "Texto",
+   "valores": "24 valores distintos"
+  },
+  {
+   "nombre": "rubro",
+   "tipo": "Texto",
+   "valores": "autos nuevos, bancos, gas, nafta y gasoil, petróleo"
+  },
+  {
+   "nombre": "desde",
+   "tipo": "Fecha",
+   "valores": "septiembre de 2025 a junio de 2026"
+  },
+  {
+   "nombre": "hasta",
+   "tipo": "Fecha",
+   "valores": "junio de 2026 a noviembre de 2026"
+  },
+  {
+   "nombre": "puesto",
+   "tipo": "Número",
+   "valores": "1 a 10 (59 celdas vacías)"
+  },
+  {
+   "nombre": "empresa",
+   "tipo": "Texto",
+   "valores": "99 valores distintos"
+  },
+  {
+   "nombre": "empresa_en_la_fuente",
+   "tipo": "Texto",
+   "valores": "101 valores distintos"
+  },
+  {
+   "nombre": "cantidad",
+   "tipo": "Número",
+   "valores": "1 a 19.152.120,06"
+  },
+  {
+   "nombre": "unidad",
+   "tipo": "Texto",
+   "valores": "inscripciones, m3, miles de m3, sucursales"
+  },
+  {
+   "nombre": "pct",
+   "tipo": "Número",
+   "valores": "0,01 a 100"
+  }
+ ],
+ "unidades": [
+  "inscripciones",
+  "m3",
+  "miles de m3",
+  "sucursales"
+ ],
+ "como_se_calcula": "",
+ "origen": [
+  {
+   "archivo": "datos/crudo/se_produccion_provincia_empresa.csv",
+   "nombre": "Producción mensual de petróleo y gas por provincia y empresa (resumen del Capítulo IV)",
+   "organismo": "SE",
+   "descargado": null,
+   "ultimo_intento": "2026-12-23",
+   "estado": "error: <urlopen error timed out>"
+  },
+  {
+   "archivo": "datos/crudo/se_ventas_combustibles_empresas.csv",
+   "nombre": "Ventas mensuales de nafta y gasoil al público por provincia y petrolera",
+   "organismo": "SE",
+   "descargado": "2026-12-29",
+   "ultimo_intento": "2026-12-29",
+   "estado": "ok"
+  },
+  {
+   "archivo": "datos/crudo/bcra_sucursales.csv",
+   "nombre": "Sucursales de bancos y compañías financieras por provincia",
+   "organismo": "BCRA",
+   "descargado": "2026-12-29",
+   "ultimo_intento": "2026-12-29",
+   "estado": "ok"
+  },
+  {
+   "archivo": "datos/crudo/dnrpa_marcas.csv",
+   "nombre": "Inscripciones iniciales de vehículos por provincia y marca",
+   "organismo": "DNRPA",
+   "descargado": "2026-12-29",
+   "ultimo_intento": "2026-12-29",
+   "estado": "ok"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Qué empresas lideran en cada provincia? Con datos de Secretaría de Energía, Banco Central y Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor (DNRPA). https://datina.com.ar/empresas#f-empresas-lideres. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

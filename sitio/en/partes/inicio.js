@@ -1,20 +1,21 @@
 (() => {
 const {per, nom, mes, Mayus, val} = EN;
-const semCorto = s => { const m = String(s).match(/^(primer|segundo) semestre de (\d{4})$/); if (!m) throw new Error(`datina, inglés: "${s}" no es un semestre`);
-return `${m[1] === "primer" ? "Jan.–June" : "July–Dec."} ${m[2]}`; };
 const CORTOS = {January: "Jan.", February: "Feb.", August: "Aug.", September: "Sept.", October: "Oct.", November: "Nov.", December: "Dec."};
 const mesCorto = s => per(s).replace(/^\w+/, m => CORTOS[m] || m);
 EN.anotar("TXP:destacados", () => EN.textos("destacados", {
 rango: {"f-esperanza": [" years", "By province", () => "By province, in years"],
 "f-salarios": [" million pesos", "By province", () => "By province, millions of pesos"],
-"f-homicidios": ["", `By province, average for ${R.seguridad.hom3_desde} through ${R.seguridad.anio}`,
-() => `Per 100,000 residents, ${R.seguridad.hom3_desde}–${R.seguridad.anio} average`],
 "f-combustibles": [" pesos", "By province", () => "By province, pesos a liter"]},
+ctx: {"f-desocupacion": () => `of people working or looking for work, averaged over the four quarters through ${per(R.desocupacion.ultimo, true)}`},
 nom: s => EN.corto(nom(s)),
-nacimientos: "Registered births", pobreza: "People below the poverty line", desocupacion: "Unemployment rate, same quarter",
+rubro: s => ({"Vivienda, agua, electricidad, gas y otros combustibles": "Housing and utilities"})[s] || val(s),
+medio: id => id === "f-combustibles" ? "Median" : "Argentina",
+inflacion: "12-month increase by category", general: "All items", record: /the most since the series began in \d{4}/,
+nacimientos: "Registered births", homicidios: "Victims per 100,000 residents",
+pobreza: "By urban area", total: "Total", desocupacion: "Unemployment rate, same quarter",
 jueces: "Judgeships without a permanent judge", sinCondena: "Prisoners not convicted", bases: "When they operate", todoElAnio: "Year-round",
-verano: "Summer only", resto: "Rest of Argentina", sem: semCorto, trim: s => per(s, true), fecha: s => per(s),
-maximo: s => `${s}, the peak`, petroleoTit: (desde, hasta) => `${mesCorto(desde)} through ${mesCorto(hasta)}`,
+verano: "Summer only", resto: "Rest of Argentina", trim: s => per(s, true), fecha: s => per(s), mesCorto,
+petroleoTit: (desde, hasta) => `${mesCorto(desde)} through ${mesCorto(hasta)}`,
 petroleo: fp => `${pct(R.petroleo.top_pct)} came from ${nom(R.petroleo.top)} between ${per(R.petroleo.v_desde)} and ${per(R.petroleo.v_hasta)}.` +
 (!NOMBRES[prov] || fp?.territorio === R.petroleo.top ? "" : fp && fp.pct_pet_pais > 0 ? ` ${nom(NOMBRES[prov])}: ${pct(fp.pct_pet_pais)}.`
 : ` ${nom(NOMBRES[prov])} does not produce oil.`),
@@ -30,6 +31,7 @@ return {
 "f-jueces-federales": () => `In ${per(JF.fecha_ant)} it was ${pct(JF.pct_sin_titular_ant)}.`,
 "f-nacimientos": () => `That is ${pct(Math.abs(nac.caida))} ${nac.caida < 0 ? "fewer" : "more"} than in ${nac.anio_pico}, when there were ${n0(nac.pico)}.`,
 "f-inflacion": () => `The category that rose the most was ${val(IPC.div_max[0]).toLowerCase()}: ${pct(IPC.div_max[1])}.`,
+"f-homicidios": () => `In ${SG.anio_ini} the rate was ${n1(SG.hom_ini)}.`,
 "f-pobreza": () => `A year earlier it was ${pct(R.pobreza.pob_prev)}. The peak was ${pct(R.pobreza.max)}, in ${per(R.pobreza.max_sem)}.`,
 "f-sin-condena": () => `In ${SG.sn_ini} it was ${pct(SG.sn_sin_ini)}.`,
 "f-ant-bases": () => `According to COMNAP, the Council of Managers of National Antarctic Programs, ` +

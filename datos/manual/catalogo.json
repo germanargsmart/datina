@@ -1,5 +1,12 @@
 {
- "_leeme": "Catálogo de datos (scripts/catalogo.py). Las tablas publicadas que ninguna ficha ofrece en su pie ni nombra el Explorador de relaciones: en qué ficha, artículo o pieza se usan (en), con la evidencia en el código (un texto exacto de una línea del archivo citado). complementaria: la tabla no se dibuja, sus cifras van en el texto de la ficha o acompañan a la pieza. Las tablas que ya enlaza una ficha, un artículo o el Explorador no van acá: el validador las marca como sobrantes.",
+ "_leeme": "Catálogo de datos (scripts/catalogo.py). Las tablas publicadas que ninguna ficha ofrece en su pie ni nombra el Explorador de relaciones: en qué ficha, artículo o pieza se usan (en), con la evidencia en el código (un texto exacto de una línea del archivo citado). complementaria: la tabla no se dibuja, sus cifras van en el texto de la ficha o acompañan a la pieza. Las tablas que ya enlaza una ficha, un artículo o el Explorador no van acá: el validador las marca como sobrantes. notas: una aclaración sobre cómo leer una tabla, de cualquiera de las publicadas, que va en Cómo se calcula de su entrada, en su archivo de metadatos y en las consultas con IA.",
+ "notas": {
+  "empleadores_provincias": "Cada empleador se cuenta en todas las provincias donde declara personal, así que las provincias suman más que el total del país, que está en empleadores_pais y cuenta a cada uno una sola vez.",
+  "empresas_provincias": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
+  "empresas_tamano_sector": "Una empresa con personal en varias provincias cuenta en cada una, y el país suma las provincias. La fuente separa Buenos Aires en Gran Buenos Aires y resto de la provincia, y una empresa con personal en las dos partes cuenta dos veces: las cantidades de Buenos Aires son un máximo.",
+  "cafe_yerba": "La yerba es lo que despachan los molinos al mercado interno y el café, lo importado menos lo exportado, con las preparaciones a base de café. No es exactamente lo que se toma: una parte puede quedar guardada de un año al otro.",
+  "yerba_paises": "Los países no se miden igual (columna como_se_mide) y algunos no tienen los tres años (columna anios). De Brasil y Paraguay no hay un total oficial: no es un ranking mundial."
+ },
  "tablas": {
   "actividad_anual": {
    "en": [
@@ -100,7 +107,7 @@
    ],
    "evidencia": {
     "archivo": "scripts/partes/corte.js",
-    "contiene": "class=\"boton chico accion\" href=\"${RAIZ}datos/corte_jueces_fuentes.csv\" download>Jueces, con fuentes y"
+    "contiene": "class=\"boton chico accion\" href=\"${RAIZ}datos/corte_jueces_fuentes.csv\" download>${L.csvJueces}</a>`"
    }
   },
   "corte_no_asumieron": {
@@ -625,7 +632,7 @@
    "sub": "Población de 2010 y 2022, personas que llegaron de otra provincia o de otro país entre 2017 y 2022 y viviendas sin personas en 2022, por departamento",
    "fuente": "INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados definitivos, y Censo 2010",
    "frecuencia": "Es del Censo 2022: no cambia hasta el próximo censo.",
-   "nota": "El Censo 2010 contó a cada persona donde pasó la noche anterior y el de 2022, donde vive habitualmente. Lezama y Tolhuin se crearon entre los dos censos: su cambio va junto con Chascomús y Río Grande. Una vivienda sin personas no es una vivienda abandonada.",
+   "nota": "El Censo 2010 contó a cada persona donde pasó la noche anterior y el de 2022, donde vive habitualmente. El de 2010 no separa a Lezama de Chascomús ni a Tolhuin de Río Grande: su cambio va junto con el de esos lugares. Una vivienda sin personas no es una vivienda abandonada.",
    "evidencia": {
     "archivo": "scripts/mudanzas_sitio.py",
     "contiene": "return {\"mudanzas_matriz\": matriz, \"mudanzas_provincias\": provs, \"mudanzas_departamentos\": deps}"
@@ -797,6 +804,30 @@
    "evidencia": {
     "archivo": "scripts/gobiernos_sitio.py",
     "contiene": "\"gobiernos_congreso\": c}"
+   }
+  },
+  "efemerides": {
+   "en": [
+    "inicio"
+   ],
+   "titulo": "¿Qué pasó un día como hoy?",
+   "sub": "Efemérides de cada día del año, con su año, su tema y sus fuentes. Son las que pasan en la portada",
+   "fuente": "Diarios, archivos oficiales y páginas de historia, reunidos por Datina",
+   "frecuencia": "Se actualiza a mano.",
+   "nota": "Es una selección de Datina, no una lista completa. Cada fecha se controló con las fuentes de la columna fuentes, que tienen su dirección en la columna url.",
+   "evidencia": {
+    "archivo": "scripts/efemerides_sitio.py",
+    "contiene": "with open(DATOS / \"efemerides.csv\", \"w\""
+   }
+  },
+  "yerba_molino": {
+   "en": [
+    "f-yerba"
+   ],
+   "complementaria": true,
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "cafe_yerba[\"yerba_millones_kg\"] = cafe_yerba.anio.map(yerba.set_index(\"anio\").millones_kg)"
    }
   }
  }
