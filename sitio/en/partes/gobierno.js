@@ -134,6 +134,18 @@ EN.notas({
 `${DPR.anio}.` +
 (DPR.faltan.length ? ` ${lista(DPR.faltan.map(nom))} did not report ${DPR.faltan.length > 1 ? "their" : "its"} debt for that date and ` +
 `${DPR.faltan.length > 1 ? "have" : "has"} no data.` : ""),
+"presion-tributaria-nota": `Taxes collected by the provinces themselves (the gross receipts tax, property tax, stamp tax, vehicle tax and ` +
+`others), according to the National Directorate of Provincial Affairs, as a share of each province's gross geographic product (the provincial equivalent of GDP, called output in ` +
+`the charts) at current prices. Gross geographic product comes from the provincial breakdown of gross value added by ECLAC (Economic Commission for Latin America and the ` +
+`Caribbean), at 2004 prices, converted to current prices sector by sector with the implicit price deflators of INDEC (National Institute ` +
+`of Statistics and Censuses) national accounts, and brought to market prices with the national ratio of GDP to gross value added. Taxes on ` +
+`products are not published by province, so they are allocated in proportion to value added. ECLAC labels its ${PRT.anio} data ` +
+`preliminary and its ${PRT.anio - 1} data provisional. The last 12 months run from ${per(PRT.doce_desde)} through ${per(PRT.doce_hasta)}, ` +
+`measured against INDEC's GDP from ${per(PRT.doce_pbg_desde)} through ${per(PRT.doce_pbg_hasta)}, allocated among provinces as in ` +
+`${PRT.anio}. Municipal taxes and fees are not included: where a tax such as the vehicle tax is collected by municipalities, the province ` +
+`collects less without residents paying less.` +
+(PRT.faltan.length ? ` ${lista(PRT.faltan.map(nom))} ${PRT.faltan.length > 1 ? "do" : "does"} not have complete ${PRT.anio} data from ` +
+`the National Directorate of Provincial Affairs and ${PRT.faltan.length > 1 ? "are" : "is"} left out of that year's total.` : ""),
 "fiscal-nota": `Non-financial public administration of each province, full-year execution, according to the Ministry of Economy. Own-source ` +
 `revenue: current revenue minus taxes of national origin, such as federal revenue sharing, and minus transfers, plus own capital revenue, as ` +
 `a share of total revenue. It includes provincial taxes and royalties. Overall balance: total revenue minus total spending, as a share of ` +
@@ -195,6 +207,27 @@ impProv: fp => ` ${nom(fp.territorio)} collected ${n0(fp.por_habitante)} pesos p
 `${pct(fp.pct_ingresos_brutos)} of it from the gross receipts tax.`,
 impProvTip: d => `<b>${d.territorio}</b><br>${n0(d.por_habitante)} pesos per resident in ${GBP.anio}<br>${billones(d.millones)}<br>` +
 `${pct(d.pct_ingresos_brutos)} from the gross receipts tax`,
+presTexto: (v, P) => {
+const sin = P.faltan.length ? `, not counting ${lista(P.faltan.map(nom))}` : "";
+return v === "iibb"
+? `The gross receipts tax, the provinces' largest tax, equaled ${pct(P.pais_iibb)} of their output in ${P.anio}${sin}. ` +
+`The share ranged from ${pct(P.bajo_iibb[1])} in ${nom(P.bajo_iibb[0])} to ${pct(P.top_iibb[1])} in ${nom(P.top_iibb[0])}.`
+: v === "serie"
+? `The provinces and Buenos Aires City collected ${pct(P.pais_ini)} of their output in their own taxes in ${P.ini} and ${pct(P.pais)} in ` +
+`${P.anio}. The highest share in the series was ${pct(P.max)}, in ${P.max_anio}.`
+: v === "doce"
+? `In the 12 months from ${per(P.doce_desde)} through ${per(P.doce_hasta)}, the provinces and Buenos Aires City collected ${pct(P.pais_12m)} ` +
+`of their output in their own taxes. The share ranged from ${pct(P.bajo_12m[1])} in ${nom(P.bajo_12m[0])} to ${pct(P.top_12m[1])} in ` +
+`${nom(P.top_12m[0])}.`
+: `In ${P.anio}, the provinces and Buenos Aires City collected ${pct(P.pais)} of their output in their own taxes${sin}. The share ranged ` +
+`from ${pct(P.bajo[1])} in ${nom(P.bajo[0])} to ${pct(P.top[1])} in ${nom(P.top[0])}. In ${P.ini}, it was ${pct(P.pais_ini)}.`;
+},
+presProv: (v, fp, P) => v === "serie" ? ` In ${nom(fp.territorio)}, it was ${pct(fp.ini)} in ${P.ini} and ${pct(fp.ult)} in ${fp.ult_anio}.`
+: ` In ${nom(fp.territorio)}, the share was ${pct(fp[{iibb: "pct_iibb", doce: "pct_12m"}[v] || "pct_total"])}${v === "doce" ? "" : ` in ${P.anio}`}.`,
+presSinDato: (fp, P) => ` ${nom(fp.territorio)} does not have complete ${P.anio} data.`,
+presTip: (v, P) => d => `<b>${d.territorio}</b><br>${pct(d.v)} of its output ${v === "doce" ? `from ${per(P.doce_desde)} through ${per(P.doce_hasta)}` : `in ${P.anio}`}<br>` +
+`${billones(v === "doce" ? d.recaudacion_12m : v === "iibb" ? d.iibb_millones : d.recaudacion_millones)} collected`,
+presPais: "Provinces and Buenos Aires City", presPaisCorto: "Argentina", nomProv: nom,
 });
 });
 })();
