@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datina en el aula</title>
+<meta name="claude:search" content="Plan y primera clase para llevar datos públicos argentinos a la escuela secundaria. Incluye un prototipo donde se elige una provincia, se estima un dato y se compara con las 24 jurisdicciones, la guía docente, la hoja del alumno y la arquitectura técnica por etapas. Fondo blanco y celeste. Plan de clase, lesson plan, propuesta educativa.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@340;400;600;750&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181b);--ink:light-dark(#17202a,#eef1f4);--sec:light-dark(#4b5866,#b3bdc7);--sky:light-dark(#cfe5f7,#1f3a52);--bar:light-dark(#74acdf,#4f8dc4);--deep:light-dark(#22609a,#8fc3ee);--sun:#f6b40e;--line:light-dark(#d5dde5,#3a4149)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Roboto Flex",Roboto,Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.sky{background:var(--sky)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,35px);line-height:1.1;margin:0 0 12px;font-weight:700;text-wrap:balance}h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{max-width:68ch;margin:0 0 14px}.sub{font-size:18px;color:var(--ink)}a{color:var(--deep)}small,.s{font-size:14px;color:var(--sec)}.sky .s{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+label{display:block;font-weight:600;margin:14px 0 6px}select,button{font:inherit;min-height:44px;border-radius:8px;padding:8px 16px}
+select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--sec)}input[type=range]{width:100%;height:44px;accent-color:var(--deep);margin:0}
+button{background:var(--bg);color:var(--ink);border:1px solid var(--sec);font-weight:600;cursor:pointer}button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}button[aria-pressed=true]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#say{min-height:5em;font-size:18px;line-height:1.45}output{font-size:30px;font-weight:750}
+.b{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;height:21px;line-height:1}
+.b b,.b span:first-child{white-space:nowrap}.b i{display:block;height:13px;background:var(--bar)}.b .t{position:relative;background:light-dark(#ffffffa0,#ffffff12);height:13px}.b.me{font-weight:750}.b.me i{background:var(--sun)}.b span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.g{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.st{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}.st>b{font-size:18px}.st p{margin:0}
+ol,ul{padding-left:1.2em;max-width:70ch}li{margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+nav{display:flex;gap:20px;overflow-x:auto;margin-bottom:22px;white-space:nowrap}nav a{flex:none;padding:6px 0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.flow div{background:var(--bg);padding:16px;border-radius:8px}.flow .no{background:none;border:2px dashed var(--sec)}.flow p{margin:0}
+.hoja li{margin-bottom:26px;padding-bottom:26px;border-bottom:1px dotted var(--sec)}
+@media(max-width:760px){.two,.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+@media print{.band{padding:14px 0}nav,.nop{display:none}}
+</style></head><body>
+<header class="band sky"><div class="in">
+<nav aria-label="Partes"><a href="#clase">La clase</a><a href="#hoja">Hoja del alumno</a><a href="#serie">Las que siguen</a><a href="#arquitectura">Arquitectura</a><a href="#etapas">Etapas</a></nav>
+<div class="two"><div>
+<h1>¿Cómo es tu provincia en datos?</h1>
+<p class="sub">Prototipo de la primera clase. Primero se estima, después se mira el dato.</p>
+<label for="prov">Tu provincia</label><select id="prov"></select>
+<label for="est">De cada 100 hogares, ¿cuántos creés que tienen <span id="que"></span>?</label>
+<input type="range" id="est" min="0" max="100" value="50"><output id="num" for="est">50</output>
+<div class="row"><button class="go" id="ver" type="button">Ver el dato</button></div>
+<div class="row" role="group" aria-label="Indicador"><button type="button" id="k1" data-k="1">Internet</button><button type="button" id="k2" data-k="2">Cloacas</button></div>
+<p id="say" aria-live="polite"></p>
+</div><div>
+<h3 id="gt"></h3><div id="chart"></div>
+<p class="s" style="margin-top:10px">Hogares en viviendas particulares. Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados por radio censal. <a href="https://datina.com.ar/pobreza#f-censo">Ver la ficha en Datina</a></p>
+</div></div></div></header>
+
+<main>
+<section class="band" id="clase"><div class="in"><h2>La clase: un solo dato no alcanza para describir un lugar</h2>
+<p class="sub">Para 3.º a 5.º año de la secundaria, en Geografía o Matemática. Dura 80 minutos y funciona con un solo proyector, o sin internet con la hoja impresa.</p>
+<p>La idea central sale de los datos. Córdoba está 8.ª entre las 24 jurisdicciones en hogares con internet y 20.ª en hogares con cloacas. Con Salta pasa lo contrario: 19.ª y 9.ª. Quien mire un solo indicador se lleva una imagen distinta de cada provincia.</p>
+<div class="two"><div><h3>Al terminar, cada alumno puede</h3><ul><li>Leer un porcentaje diciendo de qué total es.</li><li>Comparar su provincia con otras usando dos indicadores.</li><li>Nombrar la fuente, el año y un límite del dato.</li><li>Defender una conclusión sin afirmar una causa que el dato no muestra.</li></ul>
+<h3>Cómo se evalúa</h3><p>Con la frase final de la hoja. Tiene que incluir una cifra con su unidad, la fuente con su año, una comparación y un límite. Un punto por cada una.</p></div>
+<div id="pasos"></div></div>
+<h3 style="margin-top:24px">Lo que puede salir en la discusión</h3>
+<ul><li><strong>"Estamos últimos."</strong> Un puesto ordena, pero no dice cuánta distancia hay. Mirar siempre también el valor.</li>
+<li><strong>"Sin cloacas es porque el gobierno no hizo nada."</strong> El dato no dice la causa. Influyen la densidad, el suelo, la historia y la inversión. Anotarlo como pregunta para investigar.</li>
+<li><strong>"Sin cloacas es sin baño."</strong> No. Un hogar puede tener baño con cámara séptica o pozo. El dato cuenta los hogares con inodoro con descarga de agua y desagüe a la red pública.</li>
+<li><strong>"En mi casa no hay."</strong> Nadie tiene que contar cómo vive. La clase habla de provincias, nunca de las casas de los chicos.</li></ul>
+</div></section>
+
+<section class="band sky" id="hoja"><div class="in"><h2>Hoja del alumno</h2><p>Se trabaja de a dos. Los valores están en la tabla de abajo.</p>
+<div class="two"><ol class="hoja"><li>Antes de mirar: de cada 100 hogares de nuestra provincia, creemos que tienen internet ____ y cloacas ____.</li><li>El dato es ____ y ____. ¿En cuál nos equivocamos más? ¿Por qué pensábamos otra cosa?</li><li>Elegimos otra provincia: ____________. ¿En qué se parece y en qué se diferencia de la nuestra?</li><li>Buscamos una provincia que esté entre las primeras en un indicador y entre las últimas en otro.</li><li>¿Qué no nos dice este dato? Escribimos dos preguntas que quedan abiertas.</li><li>Nuestra frase: "En ____________, ____ de cada 100 hogares tienen ____________, según ____________ de ____. Es más o menos que en ____________. Este dato no dice ____________."</li></ol>
+<div><h3>Hogares con cada servicio, por provincia, 2022</h3><p class="s">Cada 100 hogares. Internet: conexión en la vivienda, incluida la del celular. Cloacas: inodoro con descarga de agua y desagüe a la red pública. Computadora: incluye tabletas. Hogares en viviendas particulares. Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, resultados por radio censal, sumados por Datina.</p><table><thead><tr><th>Provincia</th><th>Internet</th><th>Cloacas</th><th>Compu&shy;tadora</th></tr></thead><tbody id="tab"></tbody></table></div></div></div></section>
+
+<section class="band" id="serie"><div class="in"><h2>Las cinco clases que seguirían</h2><p>Todas usan páginas que Datina ya tiene. Solo se escriben si el piloto funciona.</p>
+<table class="stack"><thead><tr><th>Pregunta</th><th>Qué se aprende</th><th>Página de Datina</th><th>Materias</th></tr></thead><tbody>
+<tr><td>¿Qué quiere decir ser pobre en una estadística?</td><td>Cómo se construye una medida y qué deja afuera</td><td>Pobreza y hogares</td><td>Ciudadanía, Economía</td></tr>
+<tr><td>¿Si dos cosas van juntas, una causa la otra?</td><td>Correlación y causalidad</td><td>Cruces</td><td>Matemática</td></tr>
+<tr><td>¿Cómo votó tu lugar?</td><td>Leer un resultado electoral y un mapa</td><td>Elecciones por mesa</td><td>Ciudadanía, Historia</td></tr>
+<tr><td>¿De dónde vienen y adónde van los que se mudan?</td><td>Flujos, saldos y datos que faltan</td><td>Migración interna</td><td>Geografía</td></tr>
+<tr><td>¿Qué vende tu provincia al mundo?</td><td>Producción, territorio y comercio</td><td>Rutas comerciales</td><td>Geografía, Economía</td></tr></tbody></table></div></section>
+
+<section class="band sky" id="arquitectura"><div class="in"><h2>Arquitectura: una sección de Datina, no un sitio aparte</h2>
+<p class="sub">Así las clases usan los mismos datos, ya revisados, y suman visitas al mismo dominio. Un sitio nuevo obligaría a mantener todo dos veces.</p>
+<div class="flow"><div><h3>Contenido</h3><p>Un archivo por clase, con objetivos, pasos, preguntas y las tablas que usa. Corregir un texto no toca el código.</p></div><div><h3>Armado</h3><p>El mismo programa que arma Datina crea la página, la guía docente y la hoja. Si falta un dato o una fuente, frena.</p></div><div><h3>Publicación</h3><p>Páginas fijas en Cloudflare, como hoy: datina.com.ar/aula y una dirección por clase. Sin cuentas ni contraseñas.</p></div></div>
+<h3>Cuatro reglas de diseño</h3><ul><li><strong>Sin registro.</strong> El docente abre un enlace y empieza.</li><li><strong>Pensado para el celular y para poca conexión.</strong> La hoja impresa alcanza para dar toda la clase.</li><li><strong>La edición queda fija.</strong> Cada clase dice de qué año son sus datos, y la hoja impresa y la pantalla coinciden todo el año escolar. Los datos nuevos entran en la edición siguiente.</li><li><strong>Lo que escribe el alumno no sale de su aparato.</strong></li></ul>
+<h3 style="margin-top:28px">Más adelante: "Tu escuela en datos"</h3>
+<p>El curso contesta una encuesta anónima y compara sus respuestas con las de su provincia. Es lo único que necesita guardar datos, y por eso va al final.</p>
+<div class="flow"><div><h3>Primero, en papel</h3><p>El curso cuenta a mano y el docente carga solo los totales. Nada se guarda en Datina.</p></div><div class="no"><h3>Después, con un código</h3><p>El docente crea un código de clase. Una función de Cloudflare suma las respuestas en una base D1.</p></div><div class="no"><h3>Con estos límites</h3><p>Sin nombre, escuela, edad exacta ni texto libre. Nada a la vista con menos de 10 respuestas. Todo se borra a los 30 días.</p></div></div>
+<p>Las respuestas de un curso no representan a la provincia, y la página lo diría siempre. Antes de guardar cualquier respuesta hace falta que un abogado revise la ley 25.326 y los criterios sobre menores de la Agencia de Acceso a la Información Pública.</p></div></section>
+
+<section class="band" id="etapas"><div class="in"><h2>Etapas: cada una se gana la siguiente</h2><div id="et"></div>
+<h2 style="margin-top:40px">Costos y riesgos</h2><div class="cols"><div><h3>Costo de infraestructura</h3><p>Las páginas de las clases no agregan servicios. La base D1 tiene un plan gratis con 100.000 filas escritas por día, que alcanza de sobra para una prueba.</p></div><div><h3>El mayor riesgo</h3><p>Que ningún docente lo use. Por eso el piloto va antes que el código, y se mide si lo repetirían.</p></div><div><h3>Lo que falta confirmar</h3><p>Cómo encaja cada clase en el diseño curricular de cada provincia. Lo tiene que revisar alguien de pedagogía.</p></div></div></div></section>
+</main>
+<script>{
+const D=[["Buenos Aires", 81.4, 56.74, 58.04], ["CABA", 90.0, 97.16, 80.03], ["Catamarca", 63.74, 49.71, 48.07], ["Chaco", 62.04, 30.39, 44.37], ["Chubut", 78.57, 79.58, 62.88], ["Corrientes", 56.77, 57.46, 44.28], ["Córdoba", 77.82, 44.42, 58.19], ["Entre Ríos", 74.02, 75.65, 54.38], ["Formosa", 56.43, 37.94, 37.21], ["Jujuy", 66.67, 63.99, 45.96], ["La Pampa", 85.62, 66.72, 62.51], ["La Rioja", 74.98, 57.35, 55.59], ["Mendoza", 75.04, 65.27, 53.39], ["Misiones", 61.44, 24.81, 41.66], ["Neuquén", 77.06, 74.28, 62.25], ["Río Negro", 75.13, 66.28, 60.34], ["Salta", 62.66, 66.39, 46.89], ["San Juan", 63.64, 47.21, 48.06], ["San Luis", 78.17, 71.96, 56.62], ["Santa Cruz", 85.17, 78.63, 66.62], ["Santa Fe", 76.85, 57.73, 57.98], ["Santiago del Estero", 46.7, 25.74, 37.35], ["Tierra del Fuego", 82.58, 89.11, 71.93], ["Tucumán", 64.21, 50.22, 46.75]],$=i=>document.getElementById(i),r1=x=>Math.floor(Math.round(x*100)/10+.5)/10,f=x=>r1(x).toFixed(1).replace('.',','),N={1:'internet',2:'cloacas'};
+let S={p:'Córdoba',k:1,e:{1:50,2:50},v:{1:false,2:false}};
+$('prov').innerHTML=D.map(d=>`<option>${d[0]}</option>`).join('');
+$('tab').innerHTML=D.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${f(d[2])}</td><td>${f(d[3])}</td></tr>`).join('');
+const ord=k=>[...D].sort((a,b)=>b[k]-a[k]),pos=(p,k)=>ord(k).findIndex(d=>d[0]===p)+1;
+function draw(){const{p,k,e,v}=S,me=D.find(d=>d[0]===p),on=v[k];
+$('prov').value=p;$('est').value=e[k];$('num').textContent=e[k];$('que').textContent=N[k];
+for(const i of[1,2])$('k'+i).setAttribute('aria-pressed',i===k);
+$('gt').textContent=`Hogares con ${N[k]}, por provincia, 2022 (cada 100 hogares)`;
+$('chart').innerHTML=(on?ord(k):D).map(d=>{const m=d[0]===p;return`<div class="b${m?' me':''}"><span>${d[0]}</span><div class="t"><i style="width:${on?d[k]:0}%"></i>${m?`<u class="g" style="left:${e[k]}%"></u>`:''}</div><span>${on?f(d[k]):'?'}</span></div>`}).join('');
+const o=k===1?2:1;let t='La raya negra es tu estimación.';
+if(on){const x=Math.abs(r1(me[k])-e[k]);t=`En ${p}, ${f(me[k])} de cada 100 hogares tienen ${N[k]}. Está en el puesto ${pos(p,k)} de 24. Tu estimación quedó a ${f(x)} puntos.`;
+t+=v[o]?` En ${N[o]} está en el puesto ${pos(p,o)}.`:` ¿Estará en un puesto parecido en ${N[o]}?`}
+$('say').textContent=t}
+$('prov').onchange=x=>{S.p=x.target.value;S.v={1:false,2:false};draw()};
+$('est').oninput=x=>{S.e[S.k]=+x.target.value;draw()};
+$('ver').onclick=()=>{S.v[S.k]=true;draw()};
+for(const i of[1,2])$('k'+i).onclick=()=>{S.k=i;draw()};
+$('pasos').innerHTML=[['10 min','Estimar','Cada pareja elige un número para internet y otro para cloacas, y lo escribe antes de ver nada.'],['15 min','Observar','Se muestra el gráfico de internet. Dos preguntas: qué ven y qué se preguntan. Todavía no se explica.'],['20 min','Comparar','Se pasa a cloacas. ¿Qué provincias cambiaron mucho de puesto? Buscan un caso.'],['15 min','Dudar','Qué cuenta el censo, de qué año es y qué no dice. Se separa lo que se ve de lo que se supone.'],['20 min','Escribir y defender','Cada pareja escribe su frase y otra pareja la revisa con los cuatro puntos de la evaluación.']].map(a=>`<div class="st"><b>${a[0]}</b><div><h3>${a[1]}</h3><p>${a[2]}</p></div></div>`).join('');
+$('et').innerHTML=[['Enero','Cerrar la clase piloto','Corregir este borrador y armar la hoja y la guía para imprimir.','Se pasa si vos la darías tal como está.'],['Febrero','Revisarla con docentes','Dos o tres docentes y alguien de pedagogía la leen y la corrigen.','Se pasa si al menos dos la quieren probar.'],['Marzo y abril','Probarla en 3 a 5 cursos','Estar en alguna clase, mirar dónde se traban y preguntar al final.','Se pasa si la mayoría de los docentes la repetiría.'],['Mayo','Publicar datina.com.ar/aula','La página de la sección, la clase piloto corregida y una segunda clase.','Se pasa si llegan docentes que no conocías.'],['Segundo semestre','Más clases y "Tu escuela en datos"','Completar la serie y probar la encuesta en papel.','La versión con código, solo con la revisión legal hecha.']].map(a=>`<div class="st"><b>${a[0]}</b><div><h3>${a[1]}</h3><p>${a[2]}</p><p class="s">${a[3]}</p></div></div>`).join('');
+const h=window.claude?.hot;h?.snapshot?.(()=>S);const go=d=>{if(d?.p&&d.e&&d.v)S=d;draw()};h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
