@@ -106,7 +106,7 @@ scripts/salud.js              desde el 28 de noviembre de 2026, la herramienta S
 scripts/encuestas.js           desde el 29 de noviembre de 2026, lo común de las herramientas de encuestas (window.DatinaEncuestas: las funciones de ayuda,
                                los paneles de una encuesta por vez, el mapa de las cuatro zonas y la tabla de las regiones). Lo pide cada una antes de su archivo
 scripts/creencias.js           desde el 29 de noviembre de 2026, la herramienta Mapa de creencias (mapa-de-creencias.html): la religión de las mismas encuestas
-                               y del CEIL-CONICET y la libertad de religión de V-Dem. 03 arma sitio/datos/mapa_creencias.json con democracia_sitio.py
+                               y del CEIL-CONICET, la comparación con otros países y la libertad de religión de V-Dem. 03 arma sitio/datos/mapa_creencias.json con democracia_sitio.py
 scripts/cafe_yerba.py          desde el 29 de diciembre de 2026, el comercio exterior del café y de la yerba (INDEC) y la yerba y la población de otros países (Naciones
                                Unidas y Banco Mundial) en datos/manual/, para el bloque "Mate y café" de Curiosidades. Se corre a mano una vez por año
 scripts/establecimientos.py    desde el 9 de noviembre de 2026, las escuelas primarias y secundarias y los hospitales públicos con internación de cada
@@ -127,6 +127,7 @@ sitio/                         lo único que se publica (Cloudflare Pages, _head
 docs/roadmap/                  plan vigente, estado, decisiones, criterios de aceptación e inventario
 .github/workflows/actualizar.yml  actualización automática, los días 5, 15 y 23 de cada mes (desde el 14 de noviembre de 2026): descarga, procesa, prueba, arma y publica
 .github/workflows/pruebas.yml     en cada PR: arma sin descargar y corre las pruebas (un PR en rojo no se une)
+.github/workflows/deportes.yml    desde el 1 de enero de 2027, los partidos de la Liga Profesional una vez por semana, a mano hasta que arranque el torneo (docs/roadmap/DEPORTES.md)
 .github/workflows/semanal.yml     desde el 24 de noviembre de 2026 (T2), los lunes sobre main: prueba_320.mjs, peso_paginas.mjs y linea_base.mjs
 ```
 

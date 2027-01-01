@@ -335,6 +335,33 @@ def creencias_tablas():
     }
 
 
+# la vista Países (21 de diciembre de 2026, pedido del autor): los católicos en los ocho países de la primera oleada de Latinobarómetro. Las dos
+# oleadas con microdatos salen de democracia_latinobarometro_paises.csv, con su margen, y la última medición, del informe, sin margen: es el
+# mismo criterio de Salud democrática con la medición que todavía no tiene microdatos. Sin tabla descargable
+BANDERAS_PAISES = {"Argentina": "ar", "Brasil": "br", "Chile": "cl", "México": "mx", "Paraguay": "py", "Perú": "pe", "Uruguay": "uy", "Venezuela": "ve"}
+ROTULO_INFORME = {2026: "2025/26"}  # como rotula el informe la medición
+
+
+def creencias_paises():
+    """anios (la primera oleada y la última con microdatos), informe (el rótulo de la última medición) y paises, una lista por país: nombre,
+    bandera, por oleada [católicos, margen, casos, no contesta] y del informe [católicos, evangélicos, sin religión]."""
+    filas = leer("democracia_latinobarometro_paises.csv")
+    anios = sorted({int(r["anio"]) for r in filas})
+    respuestas = ("religion_catolica", "religion_evangelica", "sin_religion")
+    pub = [r for r in leer("democracia_encuestas.csv") if r["fuente"] == "Latinobarómetro" and r["indicador"] in respuestas and int(r["anio"]) > anios[-1]]
+    ult = max(int(r["anio"]) for r in pub)
+    inf = {(r["territorio"], r["indicador"]): float(r["valor"]) for r in pub if int(r["anio"]) == ult}
+    paises = []
+    for t, bandera in BANDERAS_PAISES.items():
+        olas = []
+        for a in anios:
+            f = {r["indicador"]: r for r in filas if r["territorio"] == t and int(r["anio"]) == a}
+            v, n = float(f["catolicos"]["porcentaje"]), int(f["catolicos"]["casos_territorio"])
+            olas.append([round(v, 2), margen_simple(v, n), n, round(float(f["no_contesta"]["porcentaje"]), 2)])
+        paises.append([t, bandera, olas, [inf[t, i] for i in respuestas]])
+    return {"anios": anios, "informe": ROTULO_INFORME[ult], "paises": sorted(paises, key=lambda p: -p[3][0])}
+
+
 def creencias_resumen():
     """Los años de Mapa de creencias, para la plantilla ({{mapa_creencias.…}})."""
     t = creencias_tablas()
@@ -365,6 +392,7 @@ def creencias_json(carpeta):
         "vdem": vd,
         "restricciones": [[r["variable"], r["anio"], r["valor"], r["descripcion"]] for r in t["mapa_creencias_libertad"] if r["fuente"] == "Pew"],
         "notas": NOTAS_ACADEMICAS_CREENCIAS,
+        "paises": creencias_paises(),
     }
     (carpeta / "mapa_creencias.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     return f"mapa de creencias: {len(datos['encuestas'])} mediciones, {len(datos['zonas'])} filas por zona, {len(datos['conicet'])} del CONICET"

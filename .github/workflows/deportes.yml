@@ -1,0 +1,42 @@
+# La temporada de la Liga Profesional, una vez por semana (1 de enero de 2027, docs/roadmap/DEPORTES.md): baja solo los partidos de ESPN, arma y
+# publica. Por ahora se lanza a mano desde la pestana Actions. Decision del autor del 1 de enero de 2027: el horario se prende cuando arranque el
+# torneo 2027 (24 de enero), sacando el # de las dos lineas de schedule. Los dias 5, 15 y 23 estos datos los baja tambien actualizar.yml
+name: Deportes, semanal
+on:
+  workflow_dispatch:
+  # los lunes a las 13 UTC (10 de la Argentina), despues de cada fecha
+  # schedule:
+  #   - cron: "0 13 * * 1"
+permissions:
+  contents: write
+# el mismo grupo que actualizar.yml: nunca corren las dos a la vez
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+jobs:
+  deportes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      DATINA_INGLES_TOLERANTE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # si ESPN no contesta o algo no cierra, termina aca en rojo con los archivos anteriores, sin armar ni publicar
+      - run: python scripts/01_descargar.py --solo futbol_lpf_partidos.csv
+      # sin la fecha de hoy: el resto de los datos del sitio no cambio
+      - run: python scripts/correr_02_con_fecha.py
+      - run: python scripts/pruebas_datos.py
+      - run: python scripts/03_construir_sitio.py
+      - run: node scripts/prueba_paginas.mjs
+      - name: Guardar cambios
+        run: bash scripts/guardar_actualizacion.sh
+        env:
+          DATINA_ARMAR: scripts/correr_02_con_fecha.py
+          DATINA_MENSAJE: Actualizacion semanal de deportes

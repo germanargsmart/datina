@@ -153,9 +153,9 @@ EN.anotar("gobierno", () => {
       (DPR.faltan.length ? ` ${lista(DPR.faltan.map(nom))} did not report ${DPR.faltan.length > 1 ? "their" : "its"} debt for that date and ` +
         `${DPR.faltan.length > 1 ? "have" : "has"} no data.` : ""),
     "presion-tributaria-nota": `Taxes collected by the provinces themselves (the gross receipts tax, property tax, stamp tax, vehicle tax and ` +
-      `others), according to the National Directorate of Provincial Affairs, as a share of each province's gross geographic product (the provincial equivalent of GDP, called output in ` +
-      `the charts) at current prices. Gross geographic product comes from the provincial breakdown of gross value added by ECLAC (Economic Commission for Latin America and the ` +
-      `Caribbean), at 2004 prices, converted to current prices sector by sector with the implicit price deflators of INDEC (National Institute ` +
+      `others), according to the National Directorate of Provincial Affairs, as a share of each province's gross geographic product (the provincial equivalent of GDP, called output ` +
+      `here) at current prices. Gross geographic product comes from a provincial breakdown of gross value added, at 2004 prices, published by ECLAC (Economic Commission for Latin America and the ` +
+      `Caribbean). It is converted to current prices industry by industry with the implicit price deflators of INDEC (National Institute ` +
       `of Statistics and Censuses) national accounts, and brought to market prices with the national ratio of GDP to gross value added. Taxes on ` +
       `products are not published by province, so they are allocated in proportion to value added. ECLAC labels its ${PRT.anio} data ` +
       `preliminary and its ${PRT.anio - 1} data provisional. The last 12 months run from ${per(PRT.doce_desde)} through ${per(PRT.doce_hasta)}, ` +
@@ -238,9 +238,9 @@ EN.anotar("gobierno", () => {
           `of their output in their own taxes. The share ranged from ${pct(P.bajo_12m[1])} in ${nom(P.bajo_12m[0])} to ${pct(P.top_12m[1])} in ` +
           `${nom(P.top_12m[0])}.`
         : `In ${P.anio}, the provinces and Buenos Aires City collected ${pct(P.pais)} of their output in their own taxes${sin}. The share ranged ` +
-          `from ${pct(P.bajo[1])} in ${nom(P.bajo[0])} to ${pct(P.top[1])} in ${nom(P.top[0])}. In ${P.ini}, it was ${pct(P.pais_ini)}.`;
+          `from ${pct(P.bajo[1])} in ${nom(P.bajo[0])} to ${pct(P.top[1])} in ${nom(P.top[0])}. In ${P.ini}, the overall share was ${pct(P.pais_ini)}.`;
     },
-    presProv: (v, fp, P) => v === "serie" ? ` In ${nom(fp.territorio)}, it was ${pct(fp.ini)} in ${P.ini} and ${pct(fp.ult)} in ${fp.ult_anio}.`
+    presProv: (v, fp, P) => v === "serie" ? ` In ${nom(fp.territorio)}, the share was ${pct(fp.ini)} in ${P.ini} and ${pct(fp.ult)} in ${fp.ult_anio}.`
       : ` In ${nom(fp.territorio)}, the share was ${pct(fp[{iibb: "pct_iibb", doce: "pct_12m"}[v] || "pct_total"])}${v === "doce" ? "" : ` in ${P.anio}`}.`,
     presSinDato: (fp, P) => ` ${nom(fp.territorio)} does not have complete ${P.anio} data.`,
     presTip: (v, P) => d => `<b>${d.territorio}</b><br>${pct(d.v)} of its output ${v === "doce" ? `from ${per(P.doce_desde)} through ${per(P.doce_hasta)}` : `in ${P.anio}`}<br>` +

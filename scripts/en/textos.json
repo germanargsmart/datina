@@ -3352,8 +3352,8 @@
           "Pew has two lines of the same color. One is its spring surveys (Global Attitudes), one per year. The other, with diamonds, “Pew (religion),” is the comparison Pew publishes between its religion survey, which has a different question and a different sample, and the religion questions in one of its spring surveys. In the same year, the two surveys can give different figures."
         ],
         [
-          "2255cfa3",
-          "“No religion” means “none,” atheists and agnostics in all three surveys. Latinobarómetro's own report counts only “none.”"
+          "e6134db2",
+          "“No religion” means “none,” atheists and agnostics in all three surveys. Latinobarómetro's 2024 report counts only “none.”"
         ],
         [
           "94c74310",
@@ -3390,6 +3390,18 @@
         [
           "69e26800",
           "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "760c850b",
+          "Countries"
+        ],
+        [
+          "d194fd91",
+          "Religion in Latin America (in Spanish)"
+        ],
+        [
+          "8bc57a01",
+          "The Countries view compares only the countries Latinobarómetro surveyed in its first wave. The average is a simple one: each country counts the same, whatever its population. The latest figure has no microdata and no margin of error, and it is not in the Surveys view."
         ]
       ],
       "programas": [
@@ -3406,7 +3418,8 @@
           "regiones.*.3",
           "conicet.*.2",
           "restricciones.*.0",
-          "notas.*.citas.*"
+          "notas.*.citas.*",
+          "paises.paises.*.1"
         ]
       }
     },
@@ -6372,12 +6385,16 @@
       "What the experts of V-Dem (Varieties of Democracy) say about Argentina for each year since $1, and what Argentines say in three surveys: Latinobarómetro since $2, LAPOP since $3 and Pew since $4. Religion is covered in"
     ],
     [
-      "Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde (\\d{4}), LAPOP, Pew y el CEIL-CONICET, por año y por zona, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde (\\d{4})\\. Lo que piensan de la democracia está en",
-      "What Argentines say about their religion in four surveys, by year and by area: Latinobarómetro since $1, LAPOP, Pew and CEIL-CONICET (a research center of Argentina's national research council). The page also covers what V-Dem's experts say about freedom of religion for each year since $2. What Argentines think of democracy is covered in"
+      "Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde (\\d{4}), LAPOP, Pew y el CEIL-CONICET, por año y por zona, cómo cambió en otros países de América Latina, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde (\\d{4})\\. Lo que piensan de la democracia está en",
+      "What Argentines say about their religion in four surveys, by year and by area: Latinobarómetro since $1, LAPOP, Pew and CEIL-CONICET (a research center of Argentina's national research council). The page also covers how the share of Catholics has changed in other Latin American countries, and what V-Dem's experts say about freedom of religion for each year since $2. What Argentines think of democracy is covered in"
     ],
     [
       "(\\d{4}) a (\\d{4}), calculado con los microdatos de cada oleada\\.",
       "$1 through $2, calculated from the microdata of each wave."
+    ],
+    [
+      "(\\d{4}) a (\\d{4}), calculado con los microdatos de cada oleada\\. En Países, la última medición es la que publica su informe",
+      "$1 through $2, calculated from the microdata of each wave. In the Countries view, the latest figure is the one published in Latinobarómetro's report"
     ],
     [
       "Barómetro de las Américas, (\\d{4}) a (\\d{4}), Vanderbilt University, calculado con los microdatos de cada ronda \\(cada una con su DOI en la tabla\\)\\.",
