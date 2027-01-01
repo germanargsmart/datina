@@ -102,7 +102,8 @@ EN.anotar("TXP:provincia", () => EN.textos("provincia", {
     if (r.u === "c") return "Location not confirmed: the source places it far from its department and no official source confirms where it is. It is not shown on the map.";
     if (r.u === "n") return "The source does not give its location. It is not shown on the map.";
     const partes = [];
-    if (r.cor === "p") partes.push(`Location corrected by Datina: the source placed it far from its department, so ${r.u === "m" ? "its street address" : "the center of its town"} was used, from Georef (IGN).`);
+    if (r.cor === "p") partes.push(`Location corrected by Datina: the source placed it somewhere else, so ${r.u === "m" ? "its street address" : "the center of its town"} was used, from Georef (IGN).`);
+    else if (r.cor === "a") partes.push(`Location added by Datina: the source did not give one, so ${r.u === "m" ? "its street address" : "the center of its town"} was used, from Georef (IGN).`);
     else if (r.u === "m") partes.push("Location taken from its street address with Georef (IGN): the source gave only the center of its town.");
     else if (r.u === "a") partes.push("Approximate location: the source gives the center of its town, not the building.");
     if (r.cor === "d") partes.push(`Department corrected by Datina: the source lists it in another one, but the place is in ${dep}, according to Georef (IGN).`);
@@ -132,7 +133,7 @@ EN.anotar("TXP:provincia", () => EN.textos("provincia", {
     "Two locations can share a building, and one location can offer both levels. Hospitals: the public facilities with inpatient care in the Federal Registry " +
     `of Health Facilities (Ministry of Health${refes ? `, ${refes}` : ""}), excluding residences for older people. In ${n}, ` +
     `${pl(aprox, "school has", "schools have")} an approximate location (the center of the town)` +
-    (corr.length ? `, Datina corrected ${lista(corr.map(([k, v]) => k === "p" ? pl(v, "location", "locations") : pl(v, "department", "departments")))} by hand with Georef (IGN)` : "") +
+    (corr.length ? `, Datina corrected or added ${lista(corr.map(([k, v]) => k === "p" ? pl(v, "location", "locations") : pl(v, "department", "departments")))} by hand with Georef (IGN)` : "") +
     (sinConf ? ` and ${sinConf === 1 ? "one is not shown" : `${n0(sinConf)} are not shown`} because no official source confirms where ${sinConf === 1 ? "it is" : "they are"}` : "") +
     ". Base map: National Geographic Institute (IGN). Satellite imagery: Esri, Maxar and Earthstar Geographics. ",
   descargar: n => `Download the table for ${n} (CSV)`,

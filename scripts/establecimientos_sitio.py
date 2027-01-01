@@ -14,7 +14,7 @@ Columnas (cortas, porque Buenos Aires tiene más de 10.600 filas):
 - lat, lon: vacíos si no se dibuja (sin dato, o sin confirmar en la revisión a mano: decisión 6 del autor).
 - u: ubicación. "p" precisa, "m" mejorada con su domicilio, "a" aproximada (el centro de su localidad), "c" sin confirmar, "n" sin dato.
 - fk: si el punto cae fuera del departamento en que cuenta, a cuántos km (más de 1 km: menos es el borde de los límites simplificados).
-- cor: "p" punto corregido a mano, "d" departamento corregido a mano.
+- cor: "p" punto corregido a mano, "a" punto agregado a mano porque la fuente no lo daba, "d" departamento corregido a mano.
 """
 import json
 from pathlib import Path
@@ -29,7 +29,7 @@ BORDE_KM = 1
 SECTOR = {"Estatal": "est", "Privado": "priv", "Social/cooperativa": "soc"}
 DEPENDENCIA = {"Provincial": "prov", "Municipal": "mun", "Nacional": "nac", "Universitario público": "univ", "Mixta": "mixta"}
 UBICACION = {"precisa": "p", "mejorada": "m", "aproximada": "a", "sin confirmar": "c", "sin dato": "n"}
-CORRECCION = {"punto": "p", "departamento": "d", "sin confirmar": ""}
+CORRECCION = {"punto": "p", "punto agregado": "a", "departamento": "d", "sin confirmar": ""}
 COLUMNAS = ["t", "id", "nombre", "dep", "loc", "dom", "cat", "niv", "det", "lat", "lon", "u", "fk", "cor"]
 
 

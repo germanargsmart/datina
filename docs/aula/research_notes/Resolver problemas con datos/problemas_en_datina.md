@@ -1,5 +1,7 @@
 # Qué problemas públicos reales puede mostrar Datina hoy, y con qué detalle
 
+> **Actualización del 1 de enero de 2027:** las cifras de distancia de estas notas son anteriores a la corrección de 84 hospitales. Las secundarias rurales a más de 30 km pasan de 502 a 477 (13,8%), y las que están a más de 10 km, de 2.275 a 2.238 (64,9%). Detalle: `docs/roadmap/ESTABLECIMIENTOS.md`.
+
 Auditoría del repositorio en modo lectura, 1 de enero de 2027, sobre el commit `7d14b4071`. No se corrió 02, 03 ni ninguna descarga. Las fuentes son archivos del repositorio, con su línea (la línea 1 de un CSV es el encabezado). Las líneas de código valen para ese commit. "Calculado" quiere decir que la cuenta la hizo esta auditoría y que no está publicada así en el sitio. El suicidio queda afuera por completo.
 
 Abreviaturas: `EST/` es `datos/manual/establecimientos/`, `SD/` es `sitio/datos/`, `PLAN` es `docs/roadmap/ESTABLECIMIENTOS.md`.

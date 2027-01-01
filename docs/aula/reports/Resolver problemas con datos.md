@@ -1,6 +1,6 @@
 # Del dato que incomoda a la propuesta probada
 
-**Datina puede ser el lugar donde un curso encuentra un problema público, averigua por qué pasa y pone a prueba una parte de la solución.** No lo logra sumando un simulador ni copiando un taller de diseño. Lo logra con un recorrido de seis pasos, **Ver, Escuchar, Desarmar, Elegir, Probar y Mover**, en el que el dato muestra dónde mirar, las personas explican lo que el dato no dice y el equipo prueba un supuesto antes de pedir nada. Recomendamos un solo camino: empezar por escuelas y hospitales, corregir primero los datos dudosos, probar el recorrido en papel entre marzo y junio de 2027 y programar después, solo si los docentes lo repiten. Las soluciones que un curso puede ver terminadas son casi siempre de escuela o de barrio. Con los hospitales, el resultado realista es documentar, preguntar, revisar qué se prometió y no se hizo, y probar un supuesto. La idea no se va de tema: le agrega a la propuesta anterior qué hacer con lo que se descubrió.
+**Datina puede ser el lugar donde un curso encuentra un problema público, averigua por qué pasa y pone a prueba una parte de la solución.** No lo logra sumando un simulador ni copiando un taller de diseño. Lo logra con un recorrido de seis pasos, **Ver, Escuchar, Desarmar, Elegir, Probar y Mover**, en el que el dato muestra dónde mirar, las personas explican lo que el dato no dice y el equipo prueba un supuesto antes de pedir nada. Recomendamos un solo camino: empezar por escuelas y hospitales, con los datos dudosos ya corregidos, probar el recorrido en papel entre marzo y junio de 2027 y programar después, solo si los docentes lo repiten. Las soluciones que un curso puede ver terminadas son casi siempre de escuela o de barrio. Con los hospitales, el resultado realista es documentar, preguntar, revisar qué se prometió y no se hizo, y probar un supuesto. La idea no se va de tema: le agrega a la propuesta anterior qué hacer con lo que se descubrió.
 
 *Cómo leer este informe.* Lo que lleva enlace viene de una fuente. "Inferencia" es nuestra lectura y "propuesta", diseño sin probar. "Cálculo propio" es una cuenta hecha con los archivos de Datina, que no está publicada así en el sitio. El signo † marca fuentes vistas solo en el resumen de un buscador, que hay que abrir antes de citar en público. La lista final dice qué se leyó solo por su resumen.
 
@@ -39,7 +39,7 @@ Es un ciclo: si Escuchar o Probar contradicen la idea inicial, se vuelve a Ver. 
 
 > **Ejemplo ilustrativo.** El curso, las personas y lo que averiguan son inventados. Sirve para mostrar el recorrido, no es un caso real.
 
-El disparador sí es real: **una de cada siete secundarias rurales del país está a más de 30 kilómetros en línea recta del hospital público con internación más cercano.** Son 502 de 3.450 (cálculo propio, padrón educativo de junio de 2026 y registro de hospitales de noviembre de 2026). Según cómo se traten los puntos dudosos, el resultado va de 13,2% a 14,9%. Cuenta escuelas, no alumnos.
+El disparador sí es real: **una de cada siete secundarias rurales del país está a más de 30 kilómetros en línea recta del hospital público con internación más cercano.** Son 477 de 3.450, el 13,8% (cálculo propio con las ubicaciones corregidas el 1 de enero de 2027, padrón educativo de junio de 2026 y registro de hospitales de noviembre de 2026). Según cómo se traten los puntos dudosos, el resultado va de 12,5% a 14,2%. Cuenta escuelas, no alumnos.
 
 **Ver.** Datina muestra el mapa de la provincia, la distancia y qué no mide: caminos, tiempo, ambulancias, salitas ni clínicas privadas. La docente modela una oración con otra escuela. Los chicos escriben la suya y su primera explicación: "falta un hospital".
 
@@ -83,20 +83,20 @@ Para preguntar existe un canal firme. La ley nacional de acceso a la informació
 
 ## 5. El primer territorio es bueno porque también se equivoca
 
-Escuelas y hospitales es **el único tema de Datina que llega al edificio**: 35.346 escuelas y 1.468 hospitales públicos con internación (auditoría del repositorio, 1 de enero de 2027). También tiene errores, y uno sirve como lección.
+Escuelas y hospitales es **el único tema de Datina que llega al edificio**: 35.346 escuelas y 1.468 hospitales públicos con internación (auditoría del repositorio, 1 de enero de 2027). También tenía errores, y uno sirve como lección.
 
-**El hospital de San Martín de los Andes figura sin coordenadas.** Por eso sus secundarias aparecen a unos 30 kilómetros de un hospital, aunque el registro le da un domicilio en la misma ciudad. Un vecino lo nota enseguida. El error altera una cifra que Datina ya publica: la distancia de las escuelas rurales de Neuquén a una terapia intensiva.
+**El hospital de San Martín de los Andes figuraba sin coordenadas.** Por eso sus secundarias aparecían a unos 30 kilómetros de un hospital, aunque el registro le da un domicilio en la misma ciudad. Un vecino lo nota enseguida. El error inflaba una cifra de Datina: la distancia de las escuelas rurales de Neuquén a una terapia intensiva pasó de 185,5 a 150,6 kilómetros al corregirlo.
 
 De ahí sale una tarea con valor público. **El trabajo de campo puede corregir el dato.** Un curso comprueba si el hospital está donde dice el mapa, anota dirección, fecha y fuente, y el docente lo manda por el aviso de error que ya existe. Una persona lo contrasta, se corrige y queda escrito qué cambió. Es una mejora real y a su alcance (propuesta).
 
-**Antes de llevarlo al aula hay que revisar** los 43 hospitales sin ubicación confirmada, 16 de ellos en Córdoba, y otros 41 que figuran como precisos pero están a más de 10 kilómetros del centro de las escuelas urbanas de su localidad. **Esos 41 son sospechas, no errores confirmados**: algunos tienen explicación. También hay que aclarar que "hospital" incluye en el registro hogares geriátricos y otros establecimientos con internación.
+**Ya se revisó, el 1 de enero de 2027.** Se comparó cada hospital, salvo los de CABA, con la localidad que declara, usando Georef, el servicio oficial de direcciones. Salieron 84 correcciones: 43 hospitales que estaban en otro lugar y 41 que no tenían ubicación. **Quedan cinco sin resolver**, y son buenos candidatos para que los confirme un curso de la zona ([detalle](../../roadmap/ESTABLECIMIENTOS.md)). Muchos quedaron en el centro de su localidad, no en el edificio. También hay que aclarar que "hospital" incluye en el registro hogares geriátricos y otros establecimientos con internación.
 
 | No citar | Por qué |
 |---|---|
-| Las cifras actuales de Neuquén a una terapia intensiva | Salen del hospital sin coordenadas |
-| Lácar y San Justo (Córdoba) entre los departamentos más alejados | Cambian al corregir un hospital |
-| Cualquier orden de departamentos por distancia | Inestable hasta terminar la revisión |
-| Resultados de "agregar un hospital" en pruebas internas | Son pruebas técnicas, con puntos sin revisar |
+| 185,5 kilómetros de Neuquén a una terapia intensiva, o 502 secundarias rurales | Son las cifras de antes de corregir los hospitales |
+| Lácar y San Justo (Córdoba) entre los departamentos más alejados | Salían de hospitales mal ubicados |
+| Cualquier orden de departamentos por distancia | Hay que volver a calcularlo con los datos corregidos |
+| Resultados de "agregar un hospital" en pruebas internas | Son pruebas técnicas, hechas antes de corregir los hospitales |
 | "Chicos sin hospital", "sin atención" o minutos de viaje | Se miden escuelas y línea recta, nada más |
 | 30 kilómetros como "lo que corresponde" | No buscamos una norma de distancia. Es un corte nuestro |
 | "Está probado que design thinking mejora el aprendizaje" | La evidencia es dispar y débil |
@@ -134,7 +134,7 @@ Si el piloto pasa, se construye una **sección Aula dentro del mismo sitio**. Ca
 
 | Etapa | Qué incluye | Qué necesita |
 |---|---|---|
-| **0. Antes del aula** | Revisar hospitales y corregir la cifra de Neuquén | Trabajo de datos |
+| **0. Antes del aula** | Revisar hospitales y corregir la cifra de Neuquén | Hecho el 1 de enero de 2027 |
 | **1. Piloto** | Cuadernillo, guía y mapa actual | Papel y docentes |
 | **2. Sección Aula** | Un problema completo, distancia por escuela y las dos capas juntas | Páginas fijas, sin servidor |
 | **3. Probador** | Un punto nuevo en el mapa, resultado en tabla y uso con teclado | La cuenta corre en el navegador. Falta medirla en un celular barato |
@@ -152,7 +152,7 @@ El paso de dudar se conserva dentro de Ver, y los resguardos de privacidad sigue
 
 ## 7. El piloto decide antes de escribir código
 
-**Marzo: escuchar y corregir.** Entre 8 y 12 entrevistas a docentes de provincias y sectores distintos. Cinco preguntas: qué proyecto hicieron y qué pasó después, en qué materia entraría esto, cuánto pueden preparar, qué salida o entrevista autoriza la escuela, y qué los haría abandonarlo. En paralelo se revisan los hospitales.
+**Marzo: escuchar y corregir.** Entre 8 y 12 entrevistas a docentes de provincias y sectores distintos. Cinco preguntas: qué proyecto hicieron y qué pasó después, en qué materia entraría esto, cuánto pueden preparar, qué salida o entrevista autoriza la escuela, y qué los haría abandonarlo. Los hospitales ya están revisados.
 
 **Abril: una clase de 80 minutos** con tres a cinco docentes, al menos uno solo con papel. **Mayo y junio: cuatro o cinco clases** con quienes quieran seguir. El Probador se ensaya con mapa impreso, regla y una ficha. Si la discusión no funciona en papel, la pantalla no la va a arreglar. **Fines de junio: decidir** con umbrales fijados antes de empezar, que son propuestas nuestras.
 
@@ -184,7 +184,7 @@ Que el municipio conteste **no es criterio de éxito**, porque no depende de los
 | Decisión | Recomendación |
 |---|---|
 | ¿Se adopta el ciclo de seis pasos? | Sí, como versión a prueba |
-| ¿Se revisan ya los hospitales? | Sí, antes de mostrarlos en un aula. La cifra de Neuquén es urgente porque está publicada |
+| ¿Se revisan ya los hospitales? | Hecho. Falta confirmar cinco y publicar la corrección |
 | ¿Se programa el Probador antes del piloto? | No |
 | ¿Quién contacta a los docentes y quién contesta los avisos de datos? | Una persona con nombre y horas asignadas. Sin eso, no empezar |
 | ¿Se publican trabajos de estudiantes? | No hasta tener consulta legal y revisión humana |
@@ -238,4 +238,4 @@ La solución de los chicos no tiene que ser más grande que su escuela para ser 
 **Datos de Datina**
 
 - Distancias, coordenadas y hospitales dudosos: cálculo propio con `datos/manual/establecimientos/escuelas.csv` y `datos/manual/establecimientos/hospitales.csv`. El detalle y las pruebas están en las notas de auditoría del 1 de enero de 2027.
-- [Distancia al hospital por provincia](https://datina.com.ar/salud#f-distancia-hospital), la ficha publicada, pendiente de corrección en Neuquén.
+- [Distancia al hospital por provincia](https://datina.com.ar/salud#f-distancia-hospital), la ficha del sitio, corregida el 1 de enero de 2027.

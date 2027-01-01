@@ -213,6 +213,20 @@ ver(tt.loc["4", "correccion"] == "" and tt.loc["4", "lat"] == -38.95, "aplicar_c
 ver(r == {"aplicadas": {"punto": 1, "departamento": 1, "sin_confirmar": 1}, "no_encontradas": ["9"], "la_fuente_cambio": ["4"]},
     f"aplicar_correcciones: resumen {r}")
 
+# ---- un hospital sin punto en la fuente (1 de enero de 2027): se agrega mientras la fuente siga sin darlo, y un punto puede llevar su departamento
+toy = pd.DataFrame({"refes_id": ["1", "2", "3"], "codigo_dep": ["94008"] * 3, "lat": [float("nan"), -53.8, -53.8], "lon": [float("nan"), -67.7, -67.7],
+                    "ubicacion": ["sin dato", "precisa", "precisa"]})
+base = {"tipo": "hospital", "accion": "punto", "codigo_dep_origen": "94008", "lat": -54.5, "lon": -67.2, "precision": "aproximada",
+        "fuente": "Georef X", "fecha": "2027-01-01"}
+cor = pd.DataFrame([{**base, "id": "1", "lat_origen": float("nan"), "lon_origen": float("nan"), "codigo_dep": None},
+                    {**base, "id": "2", "lat_origen": float("nan"), "lon_origen": float("nan"), "codigo_dep": None},
+                    {**base, "id": "3", "lat_origen": -53.8, "lon_origen": -67.7, "codigo_dep": "94011"}])
+r = est.aplicar_correcciones(toy, cor, "hospital", "refes_id")
+tt = toy.set_index("refes_id")
+ver(tuple(tt.loc["1", ["lat", "ubicacion", "correccion", "codigo_dep"]]) == (-54.5, "aproximada", "punto agregado", "94008"), "aplicar_correcciones: agregar un punto que faltaba")
+ver(tt.loc["2", "lat"] == -53.8 and r["la_fuente_cambio"] == ["2"], "aplicar_correcciones: si la fuente ya da el punto, no se agrega otro")
+ver(tuple(tt.loc["3", ["lat", "correccion", "codigo_dep"]]) == (-54.5, "punto", "94011"), "aplicar_correcciones: un punto con su departamento")
+
 # ---- lo escrito, contra su control
 D = est.SALIDA
 if (D / "control.json").exists():
