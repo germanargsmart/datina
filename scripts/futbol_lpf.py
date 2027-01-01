@@ -58,6 +58,7 @@ NOMBRES = {
     "Aldosivi": "Aldosivi", "Argentinos Juniors": "Argentinos Juniors", "Atlético Tucumán": "Atlético Tucumán", "Banfield": "Banfield",
     "Barracas Central": "Barracas Central", "Belgrano (Córdoba)": "Belgrano de Córdoba", "Boca Juniors": "Boca Juniors",
     "Central Córdoba (Santiago del Estero)": "Central Córdoba de Santiago del Estero", "Defensa y Justicia": "Defensa y Justicia",
+    "Deportivo Madryn": "Deportivo Madryn",  # ascendió a Primera para la temporada 2027, con Godoy Cruz
     "Deportivo Riestra": "Deportivo Riestra", "Estudiantes de La Plata": "Estudiantes de La Plata",
     "Estudiantes de Río Cuarto": "Estudiantes de Río Cuarto", "Gimnasia (Mendoza)": "Gimnasia y Esgrima de Mendoza",
     "Gimnasia La Plata": "Gimnasia y Esgrima La Plata", "Godoy Cruz Antonio Tomba": "Godoy Cruz", "Huracán": "Huracán",

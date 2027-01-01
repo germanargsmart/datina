@@ -1571,7 +1571,16 @@ dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr)
 .explora-txt{display:flex;flex-direction:column;gap:var(--e-1)}
 .explora-txt b{font-size:var(--t-4);line-height:var(--i-tarjeta);font-weight:600}
 .explora-txt small{font-size:var(--t-2);font-weight:500;color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.explora:hover .sol-ir{transform:rotate(45deg)}}
+/* apoyada, enfocada o apretada, como los enlaces del menú (menu-b.css): el fondo en el amarillo suave del sol y el ícono en amarillo (1 de enero de
+   2027, pedido del autor). Hasta entonces no cambiaba: el gris de .tarjeta.explora, que va después y pesa lo mismo, tapaba el de .tarjeta:hover */
+.explora .iso path,.explora .iso ellipse,.explora .iso circle{transition:fill var(--dur-2) var(--ease-out),stroke var(--dur-2) var(--ease-out)}
+.tarjeta.explora:focus-visible,.tarjeta.explora:active{background:var(--sol-suave);border-color:transparent}
+.explora:focus-visible .iso,.explora:active .iso{--ic:var(--sol)}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta.explora:hover{background:var(--sol-suave);border-color:transparent}
+  .explora:hover .iso{--ic:var(--sol)}
+  .explora:hover .sol-ir{transform:rotate(45deg)}
+}
 @media (max-width:760px){
   .pasos-grid{grid-template-columns:1fr;gap:var(--e-3)}
   .tarjeta.explora{grid-template-columns:72px minmax(0,1fr);gap:var(--e-4);padding:var(--e-3)}
@@ -3107,6 +3116,26 @@ html.js #ms-resultado:empty~.ms-pie,html.js #ms-resultado:empty~.ms-limites{visi
 .mc-n{font:500 var(--t-1) var(--mono);color:var(--muted)}
 .mc-pasos dd{margin:var(--e-1) 0 0;font-size:var(--t-1);line-height:var(--i-chico);color:var(--muted)}
 .mc-pasos>.cerca dd{color:var(--ink)}
+/* La vista Países de Mapa de creencias (21 de diciembre de 2026): la Argentina en celeste y los demás en gris */
+.mc-pais{--c:var(--muted);cursor:pointer}
+.mc-pais.ar{--c:var(--celeste-fuerte)}
+.mc-fila{fill:transparent}
+.mc-pais:focus-visible{outline:none}
+.mc-pais.activo .mc-fila{fill:var(--superficie-2)}
+.mc-pais:focus-visible .mc-fila{stroke:var(--celeste-fuerte);stroke-width:2}
+.mc-nom{font:400 var(--t-2) var(--f);fill:var(--ink)}
+.mc-pais:is(.ar,.prom) .mc-nom{font-weight:600}
+.mc-tramo{stroke:var(--c);stroke-width:3;opacity:.45}
+.mc-ini{fill:var(--bg);stroke:var(--c);stroke-width:2}
+.mc-fin{fill:var(--c)}
+.mc-medio{stroke:var(--c);stroke-width:2}
+.mc-cifra{font:600 var(--t-2) var(--f);fill:var(--ink)}
+.mc-cifra-ini{font:400 var(--t-2) var(--f);fill:var(--muted)}
+.mc-pais :is(text,line,circle,image){pointer-events:none}
+.mc-ley i{flex:none;margin-right:var(--e-2)}
+.mc-l-ini{width:10px;height:10px;border:2px solid var(--muted);border-radius:50%}
+.mc-l-fin{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.mc-l-medio{width:2px;height:12px;background:var(--muted)}
 .mc-esc-nota{margin-top:var(--e-6)}
 /* las fuentes, una por fila, y las descargas aparte */
 .sd-pie{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--e-6) var(--e-7);align-items:start}

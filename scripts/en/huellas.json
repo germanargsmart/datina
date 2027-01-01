@@ -203,6 +203,7 @@
     "CLAVE.f-coparticipacion": "598f2ea3",
     "CLAVE.f-deuda-provincias": "fb649975",
     "CLAVE.f-impuestos-provinciales": "b247ace0",
+    "CLAVE.f-presion-tributaria": "193ae0ef",
     "CLAVE.f-fiscal": "d93dab27",
     "INDP.f-fiscal|autonomia": "b9fa0fbc",
     "INDP.f-empleo-publico|cada_1000": "9a567bb8",
@@ -571,7 +572,7 @@
     "TX.vivienda": "fb8c0ec4"
   },
   "gobierno": {
-    "parte": "f1a75efb",
+    "parte": "59e6d6e8",
     "LEAD.cuentas-nacion": "b6d2ead8",
     "LEAD.recaudacion": "a1e4f0fc",
     "LEAD.deuda": "c35ab1c1",
@@ -682,7 +683,7 @@
     "LEAD.cobertura-suelo": "4bd15c4b"
   },
   "deportes": {
-    "parte": "fdf2dbec",
+    "parte": "5a85742d",
     "TX.olim-medallas": "177483e5",
     "TX.olim-deportes": "d679fcb0",
     "TX.olim-atletas": "083baac3",
@@ -717,7 +718,7 @@
   "curiosidades": {
     "parte": "a99207e2",
     "LEAD.precio-consumo": "c4558849",
-    "TX.nombres": "b2482dcd",
+    "TX.nombres": "82528be2",
     "TX.carne": "0eca39e1",
     "TX.vino": "565b1cb6",
     "TX.yerba": "5f9762b7",
@@ -852,7 +853,7 @@
   },
   "mapa-de-creencias": {
     "programa.encuestas": "de819f21",
-    "programa.creencias": "daf2a87a"
+    "programa.creencias": "bb6dd881"
   },
   "migracion-interna": {
     "programa.mudanzas": "d97d5171"
@@ -942,7 +943,7 @@
     "serie": "e3d13f9e"
   },
   "a-nombres-provincias": {
-    "articulo": "f84cfbad",
+    "articulo": "059a3723",
     "serie": "e3d13f9e"
   },
   "a-vaca-muerta": {

@@ -114,8 +114,14 @@ def main(argv=None):
     ya = a.carpeta / "ya.txt"
     ya.write_text("\n".join(sorted(locales | (subidas or set()))) + "\n", encoding="utf-8")
     # la tabla por sucursal queda solo acá (no se sube): sirve para rehacer el resumen si cambia cómo se ubican las sucursales
-    codigo |= sc.main(["--salida", str(captura), "--ya", str(ya), "--referencia", str(captura), "--por-sucursal",
-                       "--ubicaciones", str(a.carpeta / "ubicaciones.json")])
+    # si el portal no responde, lo ya guardado se sube igual (1 de enero de 2027: con el portal caído, el error cortaba el programa antes de
+    # subir nada)
+    try:
+        codigo |= sc.main(["--salida", str(captura), "--ya", str(ya), "--referencia", str(captura), "--por-sucursal",
+                           "--ubicaciones", str(a.carpeta / "ubicaciones.json")])
+    except Exception as e:  # noqa: BLE001 (la próxima corrida vuelve a intentar los días que falten)
+        print(f"No se pudo capturar del portal: {type(e).__name__}: {e}", flush=True)
+        codigo = 1
     if subidas is None or a.sin_subir:
         return codigo
     faltan = sorted({f.stem.removeprefix("cobertura_") for f in captura.glob("cobertura_*.json")} - subidas)

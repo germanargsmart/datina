@@ -547,3 +547,27 @@ Con las dos herramientas unidas (PR #201 y #202), el autor pidió cambios de dis
 - **Las fuentes, una por fila**, y las descargas aparte. El aviso de Pew queda igual, en inglés.
 - **Más aire entre los bloques**, todo dentro de `.sd`, para que Rutas comerciales y Migración interna no cambien.
 - **Textos de ayuda y de la libertad de religión, reescritos.** La frase de la libertad dice ahora que Pew mide otra cosa, las restricciones.
+
+## La vista Países (21 de diciembre de 2026)
+
+El autor pidió comparar la religión de la Argentina con la de otros países y pasar el gráfico a Datina. Va como tercera vista de Mapa de creencias, entre Encuestas y Libertad (`?vista=paises`).
+
+**Qué países**: los ocho de la primera oleada de Latinobarómetro (1995): Argentina, Brasil, Chile, México, Paraguay, Perú, Uruguay y Venezuela. Los demás entraron después y no tienen el mismo punto de partida.
+
+**De dónde sale cada cifra**:
+
+- 1995 y 2024, de los microdatos, con las definiciones y el ponderador de la herramienta, en `democracia_latinobarometro_paises.csv`. Se rehace con `python scripts/democracia_latinobarometro.py --fuentes CARPETA --solo-paises`.
+- 2025/26, del informe "La religión en América Latina 1995-2025/2026" (p. 4), en `democracia_encuestas.csv`. No tiene microdatos ni margen. Es el mismo criterio de Salud democrática con la medición de 2026.
+- `prueba_democracia.py` controla la primera oleada contra la p. 10 del informe.
+
+**Qué hay que saber**:
+
+- El gráfico lleva una raya corta en 2024. Sin ella, el 55% de la Argentina parecería contradecir el 63% de la vista Encuestas.
+- Entre 2024 y 2025/26 hay saltos grandes en poco tiempo: Venezuela, Paraguay y la Argentina. La nota debajo del gráfico sale de los datos (ocho puntos o más) y dice que pueden venir de la muestra.
+- En Paraguay, en 2024, casi un 15% no contestó y nadie quedó como "sin religión". La nota también lo dice.
+- La muestra de Paraguay de 1995 tiene 587 casos, la mitad que las demás.
+- El promedio es simple: cada país pesa lo mismo.
+
+**Sin tabla descargable**: "Ver tabla" muestra todo, pero la vista no suma un CSV. La medición de 2025/26 es de un informe con derechos reservados.
+
+**Para cuando salgan los microdatos de 2025/2026**: al sumar la oleada a `OLEADAS`, `creencias_paises()` se queda sin una medición posterior del informe y el armado frena. Hay que rehacer la vista para que la última medición salga de los microdatos, con su margen, y los evangélicos y los sin religión también.

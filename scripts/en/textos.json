@@ -752,6 +752,7 @@
         "f-deuda",
         "f-empleo-publico",
         "f-impuestos-provinciales",
+        "f-presion-tributaria",
         "f-fiscal",
         "f-coparticipacion",
         "f-deuda-provincias"
@@ -3351,8 +3352,8 @@
           "Pew has two lines of the same color. One is its spring surveys (Global Attitudes), one per year. The other, with diamonds, “Pew (religion),” is the comparison Pew publishes between its religion survey, which has a different question and a different sample, and the religion questions in one of its spring surveys. In the same year, the two surveys can give different figures."
         ],
         [
-          "2255cfa3",
-          "“No religion” means “none,” atheists and agnostics in all three surveys. Latinobarómetro's own report counts only “none.”"
+          "e6134db2",
+          "“No religion” means “none,” atheists and agnostics in all three surveys. Latinobarómetro's 2024 report counts only “none.”"
         ],
         [
           "94c74310",
@@ -3389,6 +3390,18 @@
         [
           "69e26800",
           "How many workers pay into the pension system for each retirement benefit?"
+        ],
+        [
+          "760c850b",
+          "Countries"
+        ],
+        [
+          "d194fd91",
+          "Religion in Latin America (in Spanish)"
+        ],
+        [
+          "8bc57a01",
+          "The Countries view compares only the countries Latinobarómetro surveyed in its first wave. The average is a simple one: each country counts the same, whatever its population. The latest figure has no microdata and no margin of error, and it is not in the Surveys view."
         ]
       ],
       "programas": [
@@ -3405,7 +3418,8 @@
           "regiones.*.3",
           "conicet.*.2",
           "restricciones.*.0",
-          "notas.*.citas.*"
+          "notas.*.citas.*",
+          "paises.paises.*.1"
         ]
       }
     },
@@ -5180,6 +5194,7 @@
     "CLAVE.f-coparticipacion",
     "CLAVE.f-deuda-provincias",
     "CLAVE.f-impuestos-provinciales",
+    "CLAVE.f-presion-tributaria",
     "CLAVE.f-fiscal",
     "INDP.f-fiscal|autonomia",
     "INDP.f-empleo-publico|cada_1000",
@@ -6370,12 +6385,16 @@
       "What the experts of V-Dem (Varieties of Democracy) say about Argentina for each year since $1, and what Argentines say in three surveys: Latinobarómetro since $2, LAPOP since $3 and Pew since $4. Religion is covered in"
     ],
     [
-      "Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde (\\d{4}), LAPOP, Pew y el CEIL-CONICET, por año y por zona, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde (\\d{4})\\. Lo que piensan de la democracia está en",
-      "What Argentines say about their religion in four surveys, by year and by area: Latinobarómetro since $1, LAPOP, Pew and CEIL-CONICET (a research center of Argentina's national research council). The page also covers what V-Dem's experts say about freedom of religion for each year since $2. What Argentines think of democracy is covered in"
+      "Lo que contestan sobre su religión en cuatro encuestas, Latinobarómetro desde (\\d{4}), LAPOP, Pew y el CEIL-CONICET, por año y por zona, cómo cambió en otros países de América Latina, y lo que dicen los expertos de V-Dem sobre la libertad de religión desde (\\d{4})\\. Lo que piensan de la democracia está en",
+      "What Argentines say about their religion in four surveys, by year and by area: Latinobarómetro since $1, LAPOP, Pew and CEIL-CONICET (a research center of Argentina's national research council). The page also covers how the share of Catholics has changed in other Latin American countries, and what V-Dem's experts say about freedom of religion for each year since $2. What Argentines think of democracy is covered in"
     ],
     [
       "(\\d{4}) a (\\d{4}), calculado con los microdatos de cada oleada\\.",
       "$1 through $2, calculated from the microdata of each wave."
+    ],
+    [
+      "(\\d{4}) a (\\d{4}), calculado con los microdatos de cada oleada\\. En Países, la última medición es la que publica su informe",
+      "$1 through $2, calculated from the microdata of each wave. In the Countries view, the latest figure is the one published in Latinobarómetro's report"
     ],
     [
       "Barómetro de las Américas, (\\d{4}) a (\\d{4}), Vanderbilt University, calculado con los microdatos de cada ronda \\(cada una con su DOI en la tabla\\)\\.",
@@ -6437,6 +6456,7 @@
     "Se actualiza cada mes": "Updated monthly",
     "Se actualiza cada año": "Updated yearly",
     "¿Cómo se compara tu provincia con el país?": "How does your province compare with the country?",
+    "¿Cuánto pesan los impuestos de cada provincia?": "How large are each province's taxes relative to its economy?",
     "Provincia": "Province",
     "Todo el país": "Argentina",
     "Ninguna provincia coincide": "No province matches",
@@ -8118,6 +8138,14 @@
     "f-impuestos-provinciales": {
       "millones": "Collected (millions of pesos)",
       "por_habitante": "Per resident (pesos)"
+    },
+    "f-presion-tributaria": {
+      "recaudacion_millones": "Collected (millions of pesos)",
+      "iibb_millones": "Gross receipts tax (millions of pesos)",
+      "pct_total": "All taxes (% of output)",
+      "pct_iibb": "Gross receipts tax (% of output)",
+      "recaudacion_12m": "Collected in the last 12 months (millions of pesos)",
+      "pct_12m": "Last 12 months (% of output)"
     },
     "f-cuentas-nacion": {
       "tipo": "Spending item",
@@ -13075,6 +13103,36 @@
       "fuente": [
         "4251c23e",
         "Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC, population projections"
+      ]
+    },
+    "f-presion-tributaria": {
+      "h2": [
+        "70360e3e",
+        "How large are each province's taxes relative to its economy?"
+      ],
+      "sub": [
+        "217b3715",
+        "Provincial own-source tax revenue as a % of gross geographic product, by province, {{gobierno.presion.ini}} through {{gobierno.presion.anio}}, and in the 12 months through {{gobierno.presion.doce_hasta|per}}"
+      ],
+      "m.total": [
+        "ca2f50e8",
+        "All taxes"
+      ],
+      "m.iibb": [
+        "9656a88d",
+        "Gross receipts tax"
+      ],
+      "m.serie": [
+        "9a3f5a37",
+        "Since {{gobierno.presion.ini}}"
+      ],
+      "m.doce": [
+        "4263954a",
+        "Last 12 months"
+      ],
+      "fuente": [
+        "9e00cd28",
+        "Sources: National Directorate of Provincial Affairs, Ministry of Economy, ECLAC (Economic Commission for Latin America and the Caribbean), provincial breakdown of gross value added with 2004 as the base year, and INDEC, national accounts"
       ]
     },
     "f-fiscal": {
@@ -23316,6 +23374,18 @@
       "ds:cnrt_trenes_interurbanos.csv": [
         "f08ec4e6",
         "Passengers on long-distance, regional and tourist trains, since 1994"
+      ],
+      "ds:dnap_recaudacion_mensual.csv": [
+        "77969434",
+        "Provincial own-source tax revenue by province and month, for the current and previous year"
+      ],
+      "ds:indec_vab_ramas.csv": [
+        "a53d25c2",
+        "Gross value added by industry, at current and 2004 prices, by year and quarter"
+      ],
+      "ds:manual/cepal_vab_provincias.csv": [
+        "249ea428",
+        "Gross value added by province and industry, at 2004 prices, 2004–2025"
       ]
     },
     "organismos": {

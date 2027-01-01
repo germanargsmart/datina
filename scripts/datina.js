@@ -514,7 +514,7 @@ const depsTop = top => top.every(d => d[1] === top[0][1])
 // Gobierno (etapa 25): las cuentas de la Nación, la recaudación, la deuda, el empleo público y los impuestos de las provincias
 // la desocupación de los aglomerados de la EPH (plan de mejora, etapa 4)
 const DSO = R.desocupacion, PZA = R.pobreza_aglomerados, INF = R.informalidad, DVC = R.divorcios, VIAL = R.vial, TREN = R.trenes;
-const GOB = R.gobierno, GBN = GOB.nacion, GRT = GOB.recaudacion, GBD = GOB.deuda, GBC = GOB.empleo, GBP = GOB.provincial, CPA = R.coparticipacion;
+const GOB = R.gobierno, GBN = GOB.nacion, GRT = GOB.recaudacion, GBD = GOB.deuda, GBC = GOB.empleo, GBP = GOB.provincial, PRT = GOB.presion, CPA = R.coparticipacion;
 // la deuda de cada provincia (plan de mejora, sección 10, 31 de octubre de 2026): en el texto, "2,48 millones de pesos", "780 mil pesos" o
 // "392 pesos", y en las barras lo mismo sin "pesos", como el eje
 const DPR = R.deuda_provincias;
@@ -1865,7 +1865,7 @@ const TX = {
   emae: LEAD.emae("mes"),
   combustibles: LEAD.combustibles("nafta", "prov"),
   // la cifra destacada ya dice los nombres más elegidos: el texto empieza por los del primer año de la serie y cuántos bebés los recibieron
-  nombres: `En ${cu.nom_anio} se inscribieron ${n0(cu.nena_n)} bebés con el nombre ${cu.nena} ${yE(n0(cu.varon_n))} con el nombre ${cu.varon}. ${cu.varon_prov} fue el nombre de varón más elegido en ${cu.varon_prov_n} de las 24 jurisdicciones. ` +
+  nombres: `En ${cu.nom_anio} se inscribieron ${n0(cu.nena_n)} bebés con el nombre ${cu.nena} ${yE(n0(cu.varon_n))} con el nombre ${cu.varon}. ${cu.varon_prov} fue el nombre de varón más elegido en ${cu.varon_prov_n} de las 24 jurisdicciones${cu.varon_prov_empates ? `, sin contar ${cu.varon_prov_empates} con empate en el primer puesto` : ""}. ` +
     `En ${cu.nom_ini}, el primer año de la serie, los más inscriptos habían sido ${cu.nena0} para las nenas ${yE(cu.varon0)} para los varones.` +
     (cu.lionel_anio ? ` En ${cu.lionel_anio} se inscribieron ${n0(cu.lionel_max)} bebés llamados Lionel, ${veces(cu.lionel_max, cu.lionel_prev)} veces los del año anterior.` : ""),
   // la cifra destacada ya dice el consumo del último año y el del primero: el texto empieza por lo que va del año
@@ -4059,6 +4059,8 @@ const CLAVE = {
   "f-deuda-provincias": [pesosDeuda(DPR.pais_hab), `por habitante debían las provincias y CABA al ${DPR.fecha_txt}` +
     (DPR.faltan.length ? `, sin contar ${lista(DPR.faltan)}` : ""), DPR.faltan.length ? "de deuda por habitante, promedio de las jurisdicciones con datos" : "de deuda por habitante, promedio del país"],
   "f-impuestos-provinciales": [`${n0(GBP.pais)} pesos`, `por habitante recaudaron de impuestos propios las provincias y CABA en ${GBP.anio}` + (GBP.faltan.length ? `, sin contar ${lista(GBP.faltan)}` : ""), GBP.faltan.length ? "por habitante, promedio de las jurisdicciones con datos" : "por habitante, promedio del país"],
+  "f-presion-tributaria": [pct(PRT.pais), `de su producto recaudaron de impuestos propios las provincias y CABA en ${PRT.anio}` + (PRT.faltan.length ? `, sin contar ${lista(PRT.faltan)}` : ""),
+    PRT.faltan.length ? `de su producto en impuestos propios, sin contar ${lista(PRT.faltan)}` : "de su producto en impuestos propios"],
   "f-nacidos-otro-pais": [pct(MGC.pct), `de las personas que vivían en el país en 2022 había nacido en otro país, según el Censo`,
     "de la población del país, según el Censo"],
   "f-migracion-interna": [pct(MGC.otra_pct), `de las personas que vivían en el país en 2022 había nacido en otra provincia, según el Censo`,

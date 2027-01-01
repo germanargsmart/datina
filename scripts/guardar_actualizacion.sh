@@ -10,10 +10,15 @@
 # demás queda), y _registro.csv suma las filas que la rama nueva tenga y esta corrida no (una fuente nueva bajada con --solo). Después
 # corren los mismos pasos que en el flujo (02, las pruebas de los datos, 03 y la prueba de páginas): si alguno falla, no se sube nada.
 #
+# El programa que arma los datos es 02_procesar.py, que pone la fecha de hoy. El flujo semanal de deportes (.github/workflows/deportes.yml, 1 de enero
+# de 2027) pide scripts/correr_02_con_fecha.py con la variable DATINA_ARMAR: la fecha del sitio no cambia porque se haya jugado una fecha.
+#
 # Todo va dentro de las llaves para que bash lea el programa entero antes de empezar: "git reset" puede cambiar este mismo archivo.
 {
 set -euo pipefail
 
+armar="${DATINA_ARMAR:-scripts/02_procesar.py}"
+mensaje="${DATINA_MENSAJE:-Actualizacion automatica de datos}"
 rama="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
 git config user.name "actualizador"
 git config user.email "actualizador@users.noreply.github.com"
@@ -24,7 +29,7 @@ if git diff --cached --quiet; then
   echo "Sin cambios para guardar."
   exit 0
 fi
-git commit -q -m "Actualizacion automatica de datos"
+git commit -q -m "$mensaje"
 
 # a lo sumo dos armados más: cada uno tarda unos diez minutos y el trabajo se corta a las dos horas
 for intento in 1 2 3; do
@@ -59,7 +64,7 @@ if nuestro:
         csv.writer(f).writerows(nuestro + [f for f in arriba[1:] if f and f[0] not in vistos])
 PY
   pip install -q -r requirements.txt
-  python scripts/02_procesar.py
+  python "$armar"
   python scripts/pruebas_datos.py
   python scripts/03_construir_sitio.py
   node scripts/prueba_paginas.mjs
@@ -69,7 +74,7 @@ PY
     echo "Armado sobre la rama nueva, sin cambios para guardar."
     exit 0
   fi
-  git commit -q -m "Actualizacion automatica de datos"
+  git commit -q -m "$mensaje"
 done
 echo "La rama $rama siguió cambiando: no se guardó nada. Volver a lanzar la actualización." >&2
 exit 1

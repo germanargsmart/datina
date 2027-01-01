@@ -14,7 +14,7 @@ const cu = R.curiosidades, CY = R.cafe_yerba;
 const vaDelAnio = (o, ultimo, que) => o && o.anio > ultimo ? ` From January through ${mes(o.mes)} ${o.anio}, ${que} ${cambio(o.var).replace(/^was unchanged$/, "were unchanged")} from the same months of ${o.anio - 1}.` : "";
 return {
 nombres: `In ${cu.nom_anio}, ${n0(cu.nena_n)} babies were registered with the name ${cu.nena} and ${n0(cu.varon_n)} with the name ${cu.varon}. ${cu.varon_prov} was the ` +
-`most popular boys' name in ${cu.varon_prov_n} of the 24 jurisdictions. In ${cu.nom_ini}, the first year of the series, the top names were ${cu.nena0} for girls and ` +
+`most popular boys' name in ${cu.varon_prov_n} of the 24 jurisdictions${cu.varon_prov_empates ? `, not counting ${cu.varon_prov_empates} with a tie for first place` : ""}. In ${cu.nom_ini}, the first year of the series, the top names were ${cu.nena0} for girls and ` +
 `${cu.varon0} for boys.` + (cu.lionel_anio ? ` In ${cu.lionel_anio}, ${n0(cu.lionel_max)} babies were registered with the name Lionel, ` +
 `${(t => t === "2" ? "twice" : `${t} times`)(veces(cu.lionel_max, cu.lionel_prev))} as many as the year before.` : ""),
 carne: EN.breves.carne(),

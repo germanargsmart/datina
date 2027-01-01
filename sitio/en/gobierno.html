@@ -50,7 +50,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
      mismas versiones que daban cdnjs y jsDelivr): si una de esas CDN fallaba o estaba bloqueada, las páginas quedaban vacías -->
 <script src="../lib/d3-7.8.5.min.js?v=a029baa963" defer></script>
 <script src="../lib/topojson-client-3.1.0.min.js?v=bc057598e8" defer></script>
-<link rel="stylesheet" href="../datina.css?v=7159429a8d">
+<link rel="stylesheet" href="../datina.css?v=3ade4fb947">
 <link rel="stylesheet" href="../menu-b.css?v=b59f22705a">
 <link rel="alternate" hreflang="es" href="https://datina.com.ar/gobierno">
 <link rel="alternate" hreflang="en" href="https://datina.com.ar/en/gobierno">
@@ -232,6 +232,23 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       <div class="pie"><span>Sources: National Directorate of Provincial Affairs, Ministry of Economy, and INDEC, population projections. Updated yearly.</span><a href="../datos/impuestos_provinciales.csv" download>Download table (CSV)</a></div>
     </article>
 
+    <!-- la presión tributaria provincial (pedido del autor, 23 de diciembre de 2026, docs/roadmap/PRESION_TRIBUTARIA.md): los impuestos de la
+         ficha anterior sobre el producto de cada provincia, que arma 02 con la CEPAL y el INDEC -->
+    <article class="ficha" id="f-presion-tributaria">
+      <h2>How large are each province's taxes relative to its economy?</h2>
+      <p class="ficha-sub">Provincial own-source tax revenue as a % of gross geographic product, by province, 2004 through 2025, and in the 12 months through October 2026</p>
+      <div class="conmutador" role="group" aria-label="Measure" data-g="presion-tributaria" style="--n:4">
+        <button type="button" data-m="total" aria-pressed="true">All taxes</button>
+        <button type="button" data-m="iibb" aria-pressed="false">Gross receipts tax</button>
+        <button type="button" data-m="serie" aria-pressed="false">Since 2004</button>
+        <button type="button" data-m="doce" aria-pressed="false">Last 12 months</button>
+      </div>
+      <div class="grafico" data-g="presion-tributaria" data-forma="barras"></div>
+      <p class="lead" data-t="presion-tributaria"></p>
+      <p class="nota" data-t="presion-tributaria-nota">Taxes collected by the provinces themselves (the gross receipts tax, property tax, stamp tax, vehicle tax and others), according to the National Directorate of Provincial Affairs, as a share of each province's gross geographic product (the provincial equivalent of GDP, called output here) at current prices. Gross geographic product comes from a provincial breakdown of gross value added, at 2004 prices, published by ECLAC (Economic Commission for Latin America and the Caribbean). It is converted to current prices industry by industry with the implicit price deflators of INDEC (National Institute of Statistics and Censuses) national accounts, and brought to market prices with the national ratio of GDP to gross value added. Taxes on products are not published by province, so they are allocated in proportion to value added. ECLAC labels its 2025 data preliminary and its 2024 data provisional. The last 12 months run from November 2025 through October 2026, measured against INDEC's GDP from the fourth quarter of 2025 through the third quarter of 2026, allocated among provinces as in 2025. Municipal taxes and fees are not included: where a tax such as the vehicle tax is collected by municipalities, the province collects less without residents paying less. La Pampa does not have complete 2025 data from the National Directorate of Provincial Affairs and is left out of that year's total.</p>
+      <div class="pie"><span>Sources: National Directorate of Provincial Affairs, Ministry of Economy, ECLAC (Economic Commission for Latin America and the Caribbean), provincial breakdown of gross value added with 2004 as the base year, and INDEC, national accounts. Updated yearly.</span><a href="../datos/presion_tributaria_serie.csv" download>Download table (CSV)</a></div>
+    </article>
+
     <article class="ficha" id="f-fiscal">
       <h2>How much of its revenue does each province raise on its own?</h2>
       <p class="ficha-sub">Own-source revenue and overall balance as a % of revenue, and payroll as a % of spending, by province, 2025 (La Pampa, 2024)</p>
@@ -360,12 +377,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
 <p class="solo-lector" id="aviso" aria-live="polite"></p>
 
 <!-- los datos van en un archivo aparte que el navegador guarda una sola vez para todas las páginas -->
-<script src="../datos/fichas.js?v=d9e5da5fa8" defer></script>
-<script src="../partes/gobierno.js?v=fb93f59213" defer></script>
+<script src="../datos/fichas.js?v=525dee1bdf" defer></script>
+<script src="../partes/gobierno.js?v=0421ea1a94" defer></script>
 <script src="../menu-b.js?v=35bef9af3b" defer></script>
-<script src="nucleo.js?v=6a0d55d6be" defer></script>
-<script src="comun.js?v=e4eeb90e0b" defer></script>
-<script src="partes/gobierno.js?v=7927595c29" defer></script>
-<script src="../datina.js?v=4a9ccdf83f" defer></script>
+<script src="nucleo.js?v=253002616a" defer></script>
+<script src="comun.js?v=9ace97e725" defer></script>
+<script src="partes/gobierno.js?v=38b468365d" defer></script>
+<script src="../datina.js?v=241f09c316" defer></script>
 </body>
 </html>

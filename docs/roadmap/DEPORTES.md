@@ -179,46 +179,8 @@ A los datos del 13 de diciembre de 2026, con la temporada 2026 terminada: Boca J
 
 **Decisiones que se pueden cambiar** (para el autor): el eje de partidos jugados en lugar de la fecha. La tabla de la fase regular, sin las eliminatorias, como la tabla anual de la AFA. Los nombres de ESPN pasados a los de Datina. Godoy Cruz 2025 con los puntos de sus resultados. 2001 a 2024 fuera, por incompletos.
 
-**Sin verificar**: que ESPN conteste a las máquinas de GitHub. Desde la computadora del autor contesta. Si no contesta, 01 anota el error en el registro, conserva los dos archivos anteriores y el sitio se publica igual, con la fecha del último partido en la descripción de cada ficha. La primera actualización automática (el 15 de diciembre de 2026) lo dice: la fila `futbol_lpf_partidos.csv` de `datos/crudo/_registro.csv` queda en "ok" o en "error". Con un error, la computadora del autor es el respaldo: `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv`, `python scripts/correr_02_con_fecha.py` y el armado, sobre la rama del PR abierto, como SEPA.
+**ESPN contesta a las máquinas de GitHub**: la actualización programada del 23 de diciembre de 2026 bajó sus tablas (fila `futbol_lpf_partidos.csv` de `datos/crudo/_registro.csv`, "ok"). Si un día falla, la computadora del autor es el respaldo: `python scripts/01_descargar.py --solo futbol_lpf_partidos.csv`, `python scripts/correr_02_con_fecha.py` y el armado, sobre la rama del PR abierto.
 
-**Antes de la temporada 2027**: los clubes que asciendan a Primera van en `NOMBRES` de `scripts/futbol_lpf.py` (y, si su nombre es largo, en `clubCorto` de `scripts/partes/deportes.js`) antes de su primer partido. Si no, la captura frena a propósito con el club que no conoce, conserva los archivos de 2026 y el capítulo queda en la temporada 2026 hasta que se sume.
+**La temporada 2027** (1 de enero de 2027): ascendieron Godoy Cruz, que ya estaba, y Deportivo Madryn, cargado en `NOMBRES` de `scripts/futbol_lpf.py`, en `clubCorto` de `scripts/partes/deportes.js` y con su escudo. Los 30 clubes de 2027 que da ESPN están en `NOMBRES`. El Apertura empieza el 24 de enero. Cada año, los ascendidos van ahí antes de su primer partido: si no, la captura frena a propósito con el club que no conoce y conserva los archivos anteriores.
 
-**Propuesta: un flujo semanal (no está en el repositorio)**. Un flujo programado nuevo es infraestructura: se sube solo con el sí del autor, y conviene empezar sin horario, a mano desde la pestaña Actions, hasta ver que ESPN contesta desde GitHub. Corre solo esta fuente, con la fecha del resumen, y comparte el grupo `actualizar-datos` con la actualización de los días 5, 15 y 23, para que nunca corran juntas:
-
-```yaml
-name: Fecha a fecha
-on:
-  workflow_dispatch:
-  # cuando ande a mano: schedule, los lunes a las 13 UTC (10 de la Argentina), después de cada fecha
-  # schedule:
-  #   - cron: "0 13 * * 1"
-permissions:
-  contents: write
-concurrency:
-  group: actualizar-datos
-  cancel-in-progress: false
-jobs:
-  fecha:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env:
-      DATINA_INGLES_TOLERANTE: "1"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - run: python scripts/01_descargar.py --solo futbol_lpf_partidos.csv
-      - run: python scripts/correr_02_con_fecha.py
-      - run: python scripts/pruebas_datos.py
-      - run: python scripts/03_construir_sitio.py
-      - run: node scripts/prueba_paginas.mjs
-      - name: Guardar cambios
-        run: bash scripts/guardar_actualizacion.sh
-```
-
-Falta antes de subirlo: `guardar_actualizacion.sh`, cuando la rama cambió mientras corría, vuelve a armar con `02_procesar.py`, que pone la fecha de hoy. Para este flujo tiene que usar `correr_02_con_fecha.py` (un parámetro o una variable del flujo), o el sitio cambiaría su fecha de actualización cada lunes sin datos nuevos. `01_descargar.py --solo` ya termina con error si la fuente falla: el flujo se detiene en rojo con los archivos anteriores, sin armar ni publicar.
+**El flujo semanal** (`.github/workflows/deportes.yml`, 1 de enero de 2027, decisión del autor: dejarlo hecho y probado con una corrida a mano, y prenderlo cuando arranque el torneo 2027): baja solo los partidos de ESPN, arma con la fecha del resumen (`correr_02_con_fecha.py`), prueba y publica. Se lanza desde la pestaña Actions, "Deportes, semanal". Para prenderlo, los lunes a las 10 de la Argentina, se saca el `#` de las dos líneas de `schedule`. Comparte el grupo `actualizar-datos` con la actualización de los días 5, 15 y 23, así que nunca corren juntas. Si la rama cambia mientras corre, `guardar_actualizacion.sh` vuelve a armar con el programa de la variable `DATINA_ARMAR`, para no cambiar la fecha del sitio.
