@@ -26,7 +26,7 @@ Una página en la que cualquiera elige un problema de su lugar, averigua por qu�
 | `laboratorio.css` | Los estilos, de día y de noche |
 | `laboratorio.html` | La página armada, con los datos del 1 de enero de 2027. No se edita a mano |
 
-Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Ni la actualización mensual ni la prueba de cada PR arman esta página, porque todavía no está en el sitio. Cuando pase, se suman las dos cosas.
+Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy con sus tildes salen de `docs/aula/mesa/datos.json`. Ni la actualización mensual ni la prueba de cada PR arman esta página, porque todavía no está en el sitio. Cuando pase, se suman las dos cosas.
 
 Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
 
@@ -36,7 +36,7 @@ Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde 
 |---|---|---|
 | De acá | 48 | Un documento puntual o un censo, con su año y su enlace |
 | De este siglo | 11 | Cuatro con dato por provincia y siete con uno de todo el país |
-| En toda la provincia | 12 | Las tablas de Datina, para comparar las 24 |
+| En toda la provincia | 12 | Las tablas de Datina, para comparar las 24. El del hospital no tiene dato en CABA, donde no hay secundarias rurales |
 | Del barrio o la escuela | 6 | Ninguna base: lo mide quien lo trabaja |
 
 ### Cómo se escribe uno propio
