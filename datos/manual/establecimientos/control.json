@@ -309,11 +309,11 @@
    }
   },
   "ubicacion": {
-   "aproximada": 11,
-   "mejorada": 2,
-   "precisa": 1412,
+   "aproximada": 77,
+   "mejorada": 20,
+   "precisa": 1369,
    "sin confirmar": 1,
-   "sin dato": 42
+   "sin dato": 1
   },
   "coordenadas_descartadas": 0,
   "departamentos": {
@@ -334,7 +334,7 @@
   },
   "hospitales": {
    "aplicadas": {
-    "punto": 13,
+    "punto": 97,
     "departamento": 2,
     "sin_confirmar": 1
    },
@@ -343,12 +343,12 @@
   }
  },
  "distancias": {
-  "hospitales_con_punto": 1425,
-  "con_terapia_con_punto": 314,
+  "hospitales_con_punto": 1466,
+  "con_terapia_con_punto": 321,
   "escuelas_con_distancia": 35338,
   "rurales": 13218,
-  "mediana_rurales_km_hospital": 15.2,
-  "mediana_rurales_km_terapia": 51.2
+  "mediana_rurales_km_hospital": 14.8,
+  "mediana_rurales_km_terapia": 50.4
  },
- "correcciones_sin_rearmar": "2026-11-15"
+ "correcciones_sin_rearmar": "2027-01-01"
 }
