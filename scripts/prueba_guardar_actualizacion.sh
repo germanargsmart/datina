@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Prueba de scripts/guardar_actualizacion.sh, el último paso de la actualización mensual (5 de noviembre de 2026). Arma repositorios de
 # juguete en una carpeta temporal (un remoto, la copia de la actualización y otra que sube cambios mientras "corre"), con programas 02,
-# pruebas, 03 y prueba de páginas falsos, y controla cinco casos:
+# pruebas, 03 y prueba de páginas falsos, y controla seis casos:
 #   1. sin cambios: no sube nada
 #   2. la rama no cambió: sube la corrida tal cual
 #   3. la rama cambió en las mismas páginas, como el PR #95 en la corrida 34: arma de nuevo con el código nuevo y los datos bajados, deja
 #      lo que la rama nueva cambió en datos/crudo y no bajó la corrida, suma su fila nueva del registro y borra lo que la corrida borró
 #   4. la rama cambió y el armado sobre ella falla: no sube nada
 #   5. la rama cambió solo en la documentación: arma igual y sube
+#   6. el flujo semanal de deportes (DATINA_ARMAR): arma de nuevo con correr_02_con_fecha.py y no con 02_procesar.py
 # No usa la red ni toca este repositorio. Uso: bash scripts/prueba_guardar_actualizacion.sh
 set -euo pipefail
 PROGRAMA="$(cd "$(dirname "$0")" && pwd)/guardar_actualizacion.sh"
@@ -40,7 +41,7 @@ nuevo_remoto() {
 from pathlib import Path
 v = Path("scripts/version.txt").read_text().strip()
 d = Path("datos/crudo/dato.txt").read_text().strip()
-Path("sitio/pagina.html").write_text(f"version {v}\ndato {d}\n")
+Path("sitio/pagina.html").write_text(f"version {v}\ndato {d}\n", newline="\n")
 PY
   cat > scripts/pruebas_datos.py <<'PY'
 import sys
@@ -134,6 +135,21 @@ if guardar; then bien "termina bien"; else mal "terminó con error"; fi
 igual "sube un commit sobre lo unido" "$(git --git-dir="$TMP/remoto.git" rev-parse main~1)" "$unido"
 igual "queda la documentación nueva" "$(en_remoto docs/ESTADO.md)" "doc nueva"
 igual "la página con el dato nuevo" "$(en_remoto sitio/pagina.html)" "$(printf 'version 1\ndato nuevo')"
+
+echo "6. el flujo semanal de deportes: la rama cambió y arma de nuevo con la fecha del resumen"
+nuevo_remoto
+correr nuevo
+cd "$TMP/otro"
+cat > scripts/correr_02_con_fecha.py <<'PY'
+import runpy
+from pathlib import Path
+runpy.run_path("scripts/02_procesar.py")
+Path("sitio/pagina.html").write_text(Path("sitio/pagina.html").read_text() + "con la fecha del resumen\n", newline="\n")
+PY
+git add -A && git commit -q -m "correr_02_con_fecha" && git push -q origin main
+if DATINA_ARMAR=scripts/correr_02_con_fecha.py DATINA_MENSAJE="Actualizacion semanal de deportes" guardar; then bien "termina bien"; else mal "terminó con error: $(tail -3 "$TMP/salida.log")"; fi
+igual "la página armada con la fecha del resumen" "$(en_remoto sitio/pagina.html)" "$(printf 'version 1\ndato nuevo\ncon la fecha del resumen')"
+igual "con su propio mensaje" "$(git --git-dir="$TMP/remoto.git" log -1 --format=%s main)" "Actualizacion semanal de deportes"
 
 echo
 if [ "$fallas" = 0 ]; then echo "Todo en orden."; else echo "$fallas controles fallaron."; exit 1; fi
