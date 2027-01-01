@@ -1182,6 +1182,22 @@ await tecla("Tab");
 if (!(await q.eval(`document.activeElement.classList.contains("saltar")`))) problemas.push(`trabajo.html: la primera parada de Tab no es "Saltar al contenido" (${await enFoco()})`);
 await tecla("Enter");
 if (!(await q.eval(`document.activeElement.tagName === "H1"`))) problemas.push(`trabajo.html: "Saltar al contenido" no lleva el foco al título (${await enFoco()})`);
+// "Seguí explorando" (1 de enero de 2027, pedido del autor): con el puntero encima, la tarjeta toma el fondo y el ícono amarillos del menú, y las demás no.
+// Hasta entonces otra regla de datina.css tapaba el cambio y ninguna se coloreaba
+{
+  await q.eval(`document.querySelector(".pasos").scrollIntoView({block: "center", behavior: "instant"})`); await espera(600);
+  await q.eval(`document.querySelector(".pasos").scrollIntoView({block: "center", behavior: "instant"})`); await espera(200);
+  const colores = async () => JSON.parse(await q.eval(`JSON.stringify([...document.querySelectorAll(".explora")].map(a => getComputedStyle(a).backgroundColor + "|" +
+    getComputedStyle(a.querySelector(".iso") || a).getPropertyValue("--ic").trim()))`));
+  const [ex, ey] = JSON.parse(await q.eval(`JSON.stringify((() => { const r = document.querySelector(".explora").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())`));
+  const antes = await colores();
+  await q.send("Input.dispatchMouseEvent", {type: "mouseMoved", x: ex, y: ey}); await espera(500);
+  const con = await colores();
+  await q.send("Input.dispatchMouseEvent", {type: "mouseMoved", x: 1, y: 1});
+  const [f0, i0] = antes[0].split("|"), [f1, i1] = con[0].split("|");
+  if (f0 === f1 || i0 === i1 || con.slice(1).join() !== antes.slice(1).join())
+    problemas.push(`trabajo.html: la tarjeta de "Seguí explorando" no se colorea sola con el puntero encima (${antes[0]} y ${con[0]})`);
+}
 // en la 404, que se ve en cualquier dirección y tiene <base>, el salto se queda en la página, con JavaScript y sin él (29 de diciembre de 2026: sin
 // JavaScript llevaba a la portada). Un clic de verdad en el enlace enfocado, en los dos idiomas
 for (const js of [true, false]) for (const [u, h1] of [["a/b/no-existe", "Esta página no existe"], ["en/a/b/no-existe", "This page does not exist"]]) {
