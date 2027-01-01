@@ -7,6 +7,7 @@
   "n": "Viviendas donde no vive nadie",
   "q": "¿Por qué hay viviendas sin personas en una ciudad donde tanta gente busca alquilar?",
   "hecho": "En CABA, el 13,8% de las viviendas particulares no tenía personas el día del Censo 2022: 223.096 de 1.614.354. En la Comuna 2 (Recoleta) era el 22,8% y en la Comuna 8 (Villa Soldati, Villa Riachuelo y Villa Lugano), el 5,1%.",
+  "cifra": "13,8%",
   "fu": "INDEC, Censo 2022, en la tabla por departamento de Datina (porcentajes calculados con esa tabla)",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -80,6 +81,7 @@
   "n": "Vivir junto al Riachuelo",
   "q": "¿Por qué hay familias que viven sobre la orilla del Riachuelo, y qué cambia para ellas si se mudan?",
   "hecho": "De los 354 hogares entrevistados en 2017 en la orilla del Riachuelo de la Villa 21-24, en Barracas, el 62,1% tenía el desagüe del baño conectado a la red pública y el 55% estaba construido sobre terreno rellenado.",
+  "cifra": "62,1%",
   "fu": "ACUMAR, Informe final de la evaluación de salud ambiental del Camino de Sirga de la Villa 21-24, 2018",
   "url": "https://www.acumar.gob.ar/wp-content/uploads/2016/12/Informe-Final-Camino-de-Sirga-21-24-CABA.pdf",
   "no": [
@@ -154,6 +156,7 @@
   "n": "El río Reconquista y sus arroyos",
   "q": "¿Por qué un arroyo del Reconquista termina recibiendo lo que tira todo un barrio?",
   "hecho": "En la cuenca del río Reconquista, de 18 municipios y más de 4,6 millones de habitantes, el 24% de la población tenía sus líquidos cloacales recolectados y tratados, según un documento de 2014.",
+  "cifra": "24%",
   "fu": "Banco Interamericano de Desarrollo, propuesta de préstamo AR-L1121, 2014",
   "url": "https://farn.org.ar/wp-content/uploads/2020/06/Programa_de_Saneamiento_Ambiental_de_la_Cuenca_del_R%C3%ADo_Reconquista-38866412.pdf",
   "no": [
@@ -228,6 +231,7 @@
   "n": "La lluvia que baja hacia Bahía Blanca",
   "q": "¿Por qué una misma lluvia inunda unas cuadras de Bahía Blanca y otras no?",
   "hecho": "El 7 de marzo de 2025 la estación de Bahía Blanca del Servicio Meteorológico Nacional registró 290 milímetros de lluvia en 12 horas. Hasta entonces, el récord de ese mes era de unos 108 milímetros.",
+  "cifra": "290 milímetros",
   "fu": "UBA y CONICET, estudio del evento extremo de marzo de 2025 con datos del SMN, 2025",
   "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/193378/Documento_completo.pdf?sequence=1",
   "no": [
@@ -302,6 +306,7 @@
   "n": "La fibra de la vicuña",
   "q": "¿Por qué no es lo mismo para la Puna vender la fibra de vicuña suelta que hilada o tejida?",
   "hecho": "En la temporada 2021, Catamarca juntó unos 1.966,6 kilos de fibra de vicuña en 20 esquilas de animales silvestres, que después se sueltan. En la misma temporada, Jujuy juntó 784 kilos.",
+  "cifra": "1.966,6 kilos",
   "fu": "Secretaría de Medio Ambiente de Catamarca, citada por el diario El Ancasti, 19 de enero de 2022",
   "url": "https://www.elancasti.com.ar/edicion-impresa/catamarca-la-principal-productora-fibra-vicuna-n488585",
   "no": [
@@ -376,6 +381,7 @@
   "n": "Un pueblo de la Puna que crece rápido",
   "q": "¿Por qué a un pueblo de la altura le cuesta crecer al ritmo en que llega la gente?",
   "hecho": "El departamento Antofagasta de la Sierra pasó de 1.436 habitantes en 2010 a 2.022 en 2022. Creció 40,8%.",
+  "cifra": "40,8%",
   "fu": "Datina, con datos de INDEC, Censos 2010 y 2022, resultados definitivos",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -449,6 +455,7 @@
   "n": "El fuego en las sierras",
   "q": "¿Por qué un año se quema mucho más que otro en las sierras de Córdoba?",
   "hecho": "Entre enero y octubre de 2025 se quemaron unas 17.545 hectáreas en la provincia de Córdoba, en 489 incendios. En 2024 habían sido 102.337 hectáreas.",
+  "cifra": "17.545 hectáreas",
   "fu": "La Voz de San Justo, sobre el informe anual del Ministerio de Seguridad de Córdoba, 2025",
   "url": "https://www.lavozdesanjusto.com.ar/cordoba-el-fuego-consumio-este-ano-84-mil-hectareas-menos-que-en-2024",
   "no": [
@@ -523,6 +530,7 @@
   "n": "El lago que se pone verde",
   "q": "¿Por qué el lago San Roque se pone verde, y quiénes tienen que ver con eso?",
   "hecho": "En noviembre de 2026 el INA encontró floraciones de algas o cianobacterias en 3 de las 5 imágenes satelitales del lago San Roque que se podían usar. En su medición del 24 de ese mes calificó como crítica la condición del centro del lago.",
+  "cifra": "3 de las 5",
   "fu": "Instituto Nacional del Agua (INA-CIRSA), informe mensual 11-26 del embalse San Roque, 2026",
   "url": "https://ina.gob.ar/archivos/layca/INA-CIRSA-IMSR%2011-26.pdf",
   "no": [
@@ -597,6 +605,7 @@
   "n": "Cuando se queman los esteros",
   "q": "¿Por qué en Corrientes puede arder hasta un estero, que es un lugar de agua?",
   "hecho": "Hasta el 16 de febrero de 2022 se habían quemado 785.238 hectáreas de Corrientes, el 9% de la provincia. De esas, 245.110 eran esteros y otros bañados.",
+  "cifra": "785.238 hectáreas",
   "fu": "INTA, Estación Experimental Corrientes, Evolución de las áreas quemadas según coberturas vegetales, febrero de 2022",
   "url": "https://bichosdecampo.com/wp-content/uploads/2022/02/Evolucion-del-area-quemada-en-Corrientes-segun-agrosistemas-16-2022.pdf",
   "no": [
@@ -671,6 +680,7 @@
   "n": "Cruzar el puente a Resistencia",
   "q": "¿Por qué cruzar el puente General Belgrano puede llevar una hora?",
   "hecho": "En 2019 pasaron en promedio 20.128 vehículos por día por el puente General Belgrano, que une Corrientes con Resistencia. Cruzarlo demoraba habitualmente 60 minutos, según el resumen oficial del proyecto de un segundo puente.",
+  "cifra": "60 minutos",
   "fu": "Argentina.gob.ar, Conexión física entre las ciudades de Resistencia y Corrientes, resumen ejecutivo, con datos de 2019",
   "url": "https://argentina.gob.ar/sites/default/files/resumen_ejecutivo_2.pdf",
   "no": [
@@ -744,6 +754,7 @@
   "n": "Juntar agua en El Impenetrable",
   "q": "¿Por qué en El Impenetrable cuesta tener agua en la casa todo el año?",
   "hecho": "En 2022, en el departamento Almirante Brown, que abarca parte de El Impenetrable, 47,7 de cada 100 viviendas ocupadas tenían agua por cañería adentro. En toda la provincia del Chaco eran 74,8.",
+  "cifra": "47,7 de cada 100",
   "fu": "INDEC, Censo 2022, Indicadores de las condiciones habitacionales, resultados provisionales, mayo de 2023",
   "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/cnphv2022_condiciones_habitacionales_05_23A5A5DCDF38.pdf",
   "no": [
@@ -817,6 +828,7 @@
   "n": "Las lagunas de Resistencia",
   "q": "¿Por qué en Resistencia cuesta tanto convivir con las lagunas que quedaron dentro de la ciudad?",
   "hecho": "El Área Metropolitana del Gran Resistencia tiene 83 lagunas, que son meandros de la cuenca del río Negro, según un informe de 2019 citado en una tesis de la Universidad Nacional del Nordeste de 2021.",
+  "cifra": "83 lagunas",
   "fu": "Universidad Nacional del Nordeste, Facultad de Ingeniería, tesis sobre la laguna Los Lirios, 2021",
   "url": "https://repositorio.unne.edu.ar/bitstreams/5b73d565-0e2f-4082-8a4d-f857b142791b/download",
   "no": [
@@ -890,6 +902,7 @@
   "n": "Pueblos de la meseta que se achican",
   "q": "¿Por qué hay gente joven que se va de los pueblos de la meseta?",
   "hecho": "En el departamento Gastre vivían 1.427 personas en 2010 y 1.195 en 2022, 16,3% menos. En los mismos años la población de toda la provincia creció. Son datos de los censos del INDEC.",
+  "cifra": "16,3% menos",
   "fu": "INDEC, Censos 2010 y 2022, en Datina, Migración interna",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -964,6 +977,7 @@
   "n": "El agua que viene del lago Musters",
   "q": "¿Por qué en Comodoro Rivadavia hay barrios que se quedan sin agua?",
   "hecho": "En octubre de 2021 el lago Musters, de donde sale el agua que se potabiliza para Comodoro Rivadavia, estaba 0,88 metros por debajo del nivel histórico de ese mes.",
+  "cifra": "0,88 metros",
   "fu": "Comité de Cuenca del Río Chubut, informe Emergencia Hídrica 2021-2022, en el sitio del CENPAT-CONICET",
   "url": "https://cenpat.conicet.gov.ar/wp-content/uploads/sites/91/2022/03/Informe_Emergencia_Hidrica_Web1.pdf",
   "no": [
@@ -1036,6 +1050,7 @@
   "n": "El fuego en las islas entrerrianas",
   "q": "¿Por qué se queman las islas entrerrianas del Paraná, si están rodeadas de agua?",
   "hecho": "Entre enero y septiembre de 2020 se quemaron 283.059 hectáreas de las islas y el Delta de Entre Ríos, el 16% de la parte entrerriana de la zona estudiada.",
+  "cifra": "283.059 hectáreas",
   "fu": "Ministerio de Ambiente de la Nación, Informe de superficies afectadas por incendios en el Delta, noviembre de 2020",
   "url": "https://www.argentina.gob.ar/sites/default/files/2020/12/informe_superficies_afectadas_por_incencios_2020_piecas-dp_final.pdf",
   "no": [
@@ -1110,6 +1125,7 @@
   "n": "Las crecidas del Uruguay en Concordia",
   "q": "¿Por qué en Concordia hay familias que tienen que dejar su casa cada vez que crece el río Uruguay?",
   "hecho": "El 24 de enero de 2019 el río Uruguay marcó 13,80 metros en el puerto de Concordia. El nivel de evacuación en ese puerto era de 12,50 metros.",
+  "cifra": "13,80 metros",
   "fu": "Comisión Administradora del Río Uruguay, Informe crecida río Uruguay, 24 de enero de 2019",
   "url": "https://caru.org.uy/web/wp-content/uploads/2019/01/Informe-24-Enero-2019.pdf",
   "no": [
@@ -1184,6 +1200,7 @@
   "n": "Wichí y castellano en la escuela",
   "q": "¿Por qué a una escuela del oeste de Formosa le cuesta enseñar en las dos lenguas de sus chicos?",
   "hecho": "En el departamento Ramón Lista, 12.533 de sus 17.678 habitantes se reconocían indígenas o descendientes en 2022. En todo el país, el 73,4% de la población wichí habla o entiende su lengua.",
+  "cifra": "12.533 de sus 17.678",
   "fu": "INDEC, Censo 2022, Población indígena o descendiente de pueblos indígenas u originarios, resultados definitivos",
   "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_poblacion_indigena.pdf",
   "no": [
@@ -1257,6 +1274,7 @@
   "n": "Vivir con la frontera en Clorinda",
   "q": "¿Por qué un cambio en el paso de la frontera le cambia el día a tanta gente en Clorinda?",
   "hecho": "El 21 de diciembre de 2026 una inundación cerró el paso entre Clorinda y Puerto José Falcón. En la semana del 21 al 27 de diciembre de 2025 se habían contado ahí 56.716 entradas y salidas. En la misma semana de 2026 no hubo ninguna.",
+  "cifra": "56.716 entradas y salidas",
   "fu": "Dirección Nacional de Migraciones del Paraguay, citada por Prensa Mercosur, 29 de diciembre de 2026",
   "url": "https://prensamercosur.org/2026/12/29/paraguay-medicion-del-impacto-en-la-movilidad-entre-paraguay-y-argentina-tras-cierre-del-paso-fronterizo-puerto-falcon-clorinda-por-inundaciones/",
   "no": [
@@ -1331,6 +1349,7 @@
   "n": "Litio y agua en la Puna",
   "q": "¿Por qué cuesta ponerse de acuerdo sobre el litio y el agua en la Puna?",
   "hecho": "En el departamento Susques, en la Puna de Jujuy, 11,6 de cada 100 personas ocupadas trabajaban en minas o canteras en 2022. Es el tercer porcentaje más alto entre los departamentos del país.",
+  "cifra": "11,6 de cada 100",
   "fu": "INDEC, Censo 2022, en la tabla de viviendas por departamento de Datina",
   "url": "https://datina.com.ar/catalogo#cat-vivienda_departamentos",
   "no": [
@@ -1404,6 +1423,7 @@
   "n": "El plomo que quedó en Abra Pampa",
   "q": "¿Por qué el plomo sigue siendo un tema en Abra Pampa si la fundición ya cerró?",
   "hecho": "En 2006, un grupo de la Universidad Nacional de Jujuy midió el plomo en la sangre de 234 chicos de 6 a 12 años de Abra Pampa. El 81% tenía más de 5 microgramos por decilitro.",
+  "cifra": "81%",
   "fu": "Universidad de Texas, Centro Rapoport, informe de seguimiento sobre Abra Pampa, 2011, que cita el estudio de la Universidad Nacional de Jujuy",
   "url": "https://law.utexas.edu/wp-content/uploads/sites/11/2015/04/2011-HRC-Argentina-AbraPampa-FollowUpReport-ES.pdf",
   "no": [
@@ -1477,6 +1497,7 @@
   "n": "El río Atuel en el oeste pampeano",
   "q": "¿Por qué al oeste de La Pampa le cambió la vida según el agua que trae el Atuel?",
   "hecho": "En julio de 2020 la Corte Suprema fijó como meta interina un caudal mínimo permanente de 3,2 metros cúbicos por segundo para el río Atuel en el límite entre La Pampa y Mendoza.",
+  "cifra": "3,2 metros cúbicos por segundo",
   "fu": "Corte Suprema de Justicia de la Nación, sentencia en La Pampa contra Mendoza, 2020",
   "url": "https://repositorio.mpd.gov.ar/jspui/bitstream/123456789/3940/1/La%20Pampa%20c%20Mendoza%20%28Causa%20N%c2%b0%20243%29.pdf",
   "no": [
@@ -1551,6 +1572,7 @@
   "n": "Una ciudad que desagua en su laguna",
   "q": "¿Por qué lo que pasa en las calles de Santa Rosa termina en la laguna Don Tomás?",
   "hecho": "La laguna Don Tomás, de unas 135 hectáreas, es el principal lugar que recibe los desagües de lluvia de Santa Rosa. Un estudio de 2009 la encontró hipereutrófica, es decir, con un exceso muy alto de nutrientes.",
+  "cifra": "135 hectáreas",
   "fu": "Universidad Nacional de La Pampa, revista Biología Acuática, 2009",
   "url": "https://revistas.unlp.edu.ar/bacuatica/article/download/6613/6407/20993",
   "no": [
@@ -1624,6 +1646,7 @@
   "n": "Los pozos que bajan en el valle",
   "q": "¿Por qué los pozos del valle de Chilecito tienen que buscar el agua cada vez más abajo?",
   "hecho": "En las colonias de Tilimuqui, Malligasta y Anguinán, cerca de Chilecito, el nivel del agua subterránea bajó hasta unos 25 metros entre 2005 y 2015 en la zona más afectada.",
+  "cifra": "25 metros",
   "fu": "INTA Chilecito, trabajo presentado en el encuentro IFRH del Instituto Nacional del Agua, 2018",
   "url": "https://www.ina.gob.ar/ifrh-2018/pdf/IFRH_2018_paper_20.pdf",
   "no": [
@@ -1697,6 +1720,7 @@
   "n": "La siesta a más de 40 grados",
   "q": "¿Por qué en la ciudad de La Rioja el calor decide a qué hora se puede hacer cada cosa?",
   "hecho": "Entre el 10 y el 13 de enero de 2022, la temperatura máxima en la ciudad de La Rioja fue de 43,1 grados.",
+  "cifra": "43,1 grados",
   "fu": "Unidiversidad, Universidad Nacional de Cuyo, con registros del Servicio Meteorológico Nacional, 14 de enero de 2022",
   "url": "https://www.unidiversidad.com.ar/ola-de-calor-la-rioja-santiago-del-estero-y-san-juan-fueron-las-ciudades-mas-calientes-del-pais",
   "no": [
@@ -1770,6 +1794,7 @@
   "n": "Regar con la nieve de cada año",
   "q": "¿Por qué en Mendoza cuesta saber cuánta agua va a haber para regar?",
   "hecho": "El río Mendoza trajo 797 hectómetros cúbicos de agua en la temporada 2025-2026. Para la 2026-2027 se esperan 1.780, un 29% más que el promedio histórico.",
+  "cifra": "797 hectómetros cúbicos",
   "fu": "El Sol, sobre el pronóstico del Departamento General de Irrigación de Mendoza, 2026",
   "url": "https://www.elsol.com.ar/mendoza/irrigacion-pronostico-mas-agua-pero-advierte-un-dato-sobre-potrerillos/",
   "no": [
@@ -1843,6 +1868,7 @@
   "n": "Árboles que viven de las acequias",
   "q": "¿Por qué a unos árboles de la misma vereda les llega agua de la acequia y a otros no?",
   "hecho": "El mapa del arbolado público del Área Metropolitana de Mendoza, presentado en 2023 con datos preliminares, incluye 5.404 kilómetros de acequias.",
+  "cifra": "5.404 kilómetros",
   "fu": "Gobierno de Mendoza, Censo de Arbolado Público y aplicación Mi Árbol, 2023",
   "url": "https://www.mendoza.gov.ar/prensa/unicipio-el-gobierno-presento-los-resultados-preliminares-del-censo-de-arbolado-publico-y-la-aplicacion-mi-arbol/",
   "no": [
@@ -1916,6 +1942,7 @@
   "n": "Los meses sin cosecha de yerba",
   "q": "¿Por qué a muchas familias de Misiones que cosechan yerba se les corta el trabajo una parte del año?",
   "hecho": "En julio de 2026 entraron a los secaderos 151,9 millones de kilos de hoja verde de yerba mate. En octubre del mismo año fueron 3,5 millones, sumando Misiones y Corrientes.",
+  "cifra": "151,9 millones de kilos",
   "fu": "Instituto Nacional de la Yerba Mate, Informe del Sector Yerbatero, noviembre de 2026",
   "url": "https://inym.org.ar/descargar.html?archivo=Njl3OWxEN0RmalRBUTJ0V0IrSWdZUT09",
   "no": [
@@ -1990,6 +2017,7 @@
   "n": "El puente entre Posadas y Encarnación",
   "q": "¿Por qué el puente que une Posadas con Encarnación es a la vez una oportunidad y un dolor de cabeza?",
   "hecho": "En 2023 ingresaron al país por el puente entre Encarnación y Posadas 4.566.212 personas y 2.097.786 vehículos particulares. Una misma persona cuenta cada vez que entra.",
+  "cifra": "4.566.212 personas",
   "fu": "Senasa, con datos de la Dirección Nacional de Migraciones, enero de 2024",
   "url": "https://www.argentina.gob.ar/noticias/en-2023-el-puente-posadas-encarnacion-registro-el-mayor-transito-de-personas",
   "no": [
@@ -2064,6 +2092,7 @@
   "n": "Las huellas de arreo",
   "q": "¿Por qué a los crianceros se les hace más difícil llegar a la veranada?",
   "hecho": "En Neuquén hay 3.807 kilómetros de huellas de arreo, que usan 1.500 familias trashumantes para llevar sus animales entre la invernada y la veranada. Es el relevamiento que la provincia terminó en 2022.",
+  "cifra": "3.807 kilómetros",
   "fu": "Gobierno del Neuquén, relevamiento de huellas de arreo, 2022, citado por Noticias NQN, 2024",
   "url": "https://www.noticiasnqn.com.ar/noticias/2024/03/26/293806-controles-y-acompanamiento-en-la-bajada-de-veranada",
   "no": [
@@ -2138,6 +2167,7 @@
   "n": "Crecer al ritmo de Vaca Muerta",
   "q": "¿Por qué en Añelo cuesta encontrar lugar para vivir y para estudiar?",
   "hecho": "La población del departamento Añelo pasó de 10.786 personas en 2010 a 18.166 en 2022, 68,4% más. Son datos de los censos del INDEC e incluyen a San Patricio del Chañar y a los parajes.",
+  "cifra": "68,4% más",
   "fu": "INDEC, Censos 2010 y 2022, en Datina, Migración interna",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -2212,6 +2242,7 @@
   "n": "Menos chacareros en el Alto Valle",
   "q": "¿Por qué hay familias que dejan la chacra de peras y manzanas?",
   "hecho": "En 2025 había 1.427 productores de frutas en Río Negro y Neuquén. En 2016 eran 2.266. La cuenta incluye frutas de pepita, como la pera y la manzana, y de carozo.",
+  "cifra": "1.427 productores",
   "fu": "SENASA, Anuario Estadístico 2025, Centro Regional Patagonia Norte, cuadro 4",
   "url": "https://www.argentina.gob.ar/sites/default/files/anuario_estadistico_2025_crpn_senasa.pdf",
   "no": [
@@ -2284,6 +2315,7 @@
   "n": "Alquilar en una ciudad turística",
   "q": "¿Por qué a quien trabaja en Bariloche le cuesta encontrar un alquiler para todo el año?",
   "hecho": "En 2022, 26 de cada 100 hogares del departamento Bariloche alquilaban la vivienda. En toda la provincia de Río Negro eran 24 de cada 100. Son datos del Censo 2022 del INDEC.",
+  "cifra": "26 de cada 100",
   "fu": "INDEC, Censo 2022, en Datina, Departamentos",
   "url": "https://datina.com.ar/departamentos#f-mapa",
   "no": [
@@ -2358,6 +2390,7 @@
   "n": "El río Pilcomayo cambia de lugar",
   "q": "¿Por qué es tan difícil vivir al lado del Pilcomayo sin que el río te sorprenda?",
   "hecho": "En Misión La Paz, Salta, cada litro de agua del Pilcomayo llevó en promedio 21 gramos de sedimento en enero, febrero y marzo. Son mediciones de 1993 a 2009.",
+  "cifra": "21 gramos",
   "fu": "Instituto Nacional del Agua, Estudios fluviales: el caso del río Pilcomayo, 2012",
   "url": "https://repositorio.ina.gob.ar/bitstreams/f132ca7b-b3b7-4b66-b6ac-76b65ee6a0a9/download",
   "no": [
@@ -2432,6 +2465,7 @@
   "n": "El arsénico del agua en la altura",
   "q": "¿Por qué en San Antonio de los Cobres el agua clara puede no ser buena para tomar?",
   "hecho": "El río San Antonio, en San Antonio de los Cobres, tiene cerca de 1 miligramo de arsénico por litro, según un manual del INTI de 2020. El máximo que fija el Código Alimentario Argentino para el agua de bebida es 0,01.",
+  "cifra": "1 miligramo",
   "fu": "INTI, Modelo de intervención para el abatimiento de arsénico en aguas de consumo, 2020",
   "url": "https://www.inti.gob.ar/assets/uploads/files/ingenieria-procesos-quimicos/cuadernillo-arsenico_quimica.pdf",
   "no": [
@@ -2506,6 +2540,7 @@
   "n": "Menos agua en el río San Juan",
   "q": "¿Por qué a una chacra del Tulum no le alcanza el turno de riego?",
   "hecho": "En la última década el caudal promedio del río San Juan fue 50% menor que su media histórica. Es lo que informó en marzo de 2026 el centro de investigación del agua de la Universidad Nacional de San Juan, con mediciones que empiezan en 1909.",
+  "cifra": "50% menor",
   "fu": "CIGIAA, Universidad Nacional de San Juan, Sexto Informe Técnico de Coyuntura, 2026",
   "url": "https://exactas.unsj.edu.ar/wp-content/uploads/2026/03/CIGIAA-Sexto-Informe-Tecnico-de-Coyuntura-1.pdf",
   "no": [
@@ -2579,6 +2614,7 @@
   "n": "Una ciudad preparada para temblar",
   "q": "¿Por qué en una misma cuadra unos saben qué hacer en un temblor y otros no?",
   "hecho": "El terremoto del 15 de enero de 1944 en el Gran San Juan destruyó alrededor del 80% de las construcciones que había, según el INPRES, el instituto nacional de prevención sísmica.",
+  "cifra": "80%",
   "fu": "INPRES, Historia del INPRES, documento en argentina.gob.ar, 2022",
   "url": "https://argentina.gob.ar/sites/default/files/2022/11/historia_del_inpres.pdf",
   "no": [
@@ -2652,6 +2688,7 @@
   "n": "Un río que no estaba en el mapa",
   "q": "¿Por qué apareció un río nuevo en los campos de San Luis?",
   "hecho": "Un cañón del Río Nuevo, en la cuenca de El Morro, medía 5 por 5 metros cuando un investigador lo vio en 2008. Al volver para filmar un documental, estrenado en 2016, medía 50 metros de ancho por 25 de profundidad y unos 30 kilómetros de largo.",
+  "cifra": "50 metros de ancho",
   "fu": "CONICET, Informe especial Río Nuevo, 2017",
   "url": "https://www.conicet.gov.ar/wp-content/uploads/01_Informe_Especial_2017_R%C3%ADo-Nuevo.pdf",
   "no": [
@@ -2725,6 +2762,7 @@
   "n": "Merlo y los que llegan a vivir",
   "q": "¿Por qué tanta gente se muda a Merlo, y qué cambia para quienes ya vivían ahí?",
   "hecho": "El departamento Junín de San Luis, donde está Villa de Merlo, pasó de 28.933 habitantes en 2010 a 40.361 en 2022, un 39,5% más. De las personas de 5 años o más, el 12,7% vivía en otra provincia cinco años antes.",
+  "cifra": "39,5% más",
   "fu": "INDEC, Censos 2010 y 2022, en la tabla por departamento de Datina (12,7% calculado con esa tabla)",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -2799,6 +2837,7 @@
   "n": "Yacimientos que dan menos petróleo",
   "q": "¿Por qué preocupa el futuro del trabajo en el norte de Santa Cruz?",
   "hecho": "Santa Cruz produjo 58.100 barriles de petróleo por día en promedio entre septiembre de 2025 y agosto de 2026. Diez años antes producía 109.500.",
+  "cifra": "58.100 barriles",
   "fu": "Secretaría de Energía, producción por provincia (Capítulo IV), en Datina, Petróleo y gas",
   "url": "https://datina.com.ar/petroleo#f-hidro-provincias",
   "no": [
@@ -2872,6 +2911,7 @@
   "n": "Una ciudad que nació de la mina",
   "q": "¿Por qué cuesta tanto imaginar a Río Turbio sin la mina de carbón?",
   "hecho": "Entre 2010 y 2020 la mina de Río Turbio nunca pasó de 105.000 toneladas de carbón depurado por año, la cifra de 2019. Su récord fue de 750.000 toneladas anuales, entre 1970 y 1980.",
+  "cifra": "105.000 toneladas",
   "fu": "Facultad de Ingeniería, UNICEN, diagnóstico de Río Turbio para la Fundación Ambiente y Recursos Naturales, 2021",
   "url": "https://farn.org.ar/wp-content/uploads/2022/01/Rio-Turbio-UNICEN-FINAL.pdf",
   "no": [
@@ -2945,6 +2985,7 @@
   "n": "Los camiones camino a los puertos",
   "q": "¿Por qué en los pueblos del cordón de puertos del Gran Rosario la cosecha se siente en la calle?",
   "hecho": "En el primer semestre de 2025 llegaron a los puertos y las plantas del Gran Rosario casi un millón de camiones con granos, un 8% más que en el mismo período de 2024.",
+  "cifra": "un millón de camiones",
   "fu": "Bolsa de Comercio de Rosario, balance logístico del semestre, 25 de julio de 2025",
   "url": "https://www.bcr.com.ar/es/print/pdf/node/111128",
   "no": [
@@ -3018,6 +3059,7 @@
   "n": "Vivir detrás de las defensas",
   "q": "¿Por qué una ciudad rodeada de terraplenes tiene que seguir preparándose para el agua?",
   "hecho": "A fines de abril de 2003 el río Salado entró a la ciudad de Santa Fe por un tramo abierto del terraplén oeste, que después retuvo el agua adentro. Se inundaron cerca de 130.000 personas, un tercio de la población.",
+  "cifra": "130.000 personas",
   "fu": "Universidad Nacional del Litoral, revista Pampa 3, La inundación en la ciudad de Santa Fe, 2007",
   "url": "https://bibliotecavirtual.unl.edu.ar/publicaciones/index.php/Pampa/article/download/3147/4654/7885",
   "no": [
@@ -3092,6 +3134,7 @@
   "n": "El quichua que se habla en casa",
   "q": "¿Por qué una lengua que se habla en tantas casas santiagueñas aparece poco en la escuela?",
   "hecho": "Cerca de 160.000 personas hablan quichua santiagueño en unos 16 departamentos de Santiago del Estero. Es una estimación publicada en 2021, no un conteo de un censo.",
+  "cifra": "160.000 personas",
   "fu": "Banegas, Universidad Nacional de Santiago del Estero, revista Puriq, 2021",
   "url": "https://doi.org/10.37073/puriq.3.4.243",
   "no": [
@@ -3165,6 +3208,7 @@
   "n": "Una ciudad que vive del invierno",
   "q": "¿Por qué en Termas de Río Hondo el trabajo cambia tanto entre el invierno y el verano?",
   "hecho": "En julio de 2023 se ocuparon 50,1 de cada 100 habitaciones disponibles en los hoteles de Termas de Río Hondo. En diciembre del mismo año, 14,4.",
+  "cifra": "50,1 de cada 100",
   "fu": "INDEC, Encuesta de ocupación hotelera, julio y diciembre de 2023",
   "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eoh_02_244A8CB3A12E.pdf",
   "no": [
@@ -3237,6 +3281,7 @@
   "n": "El limón que se arranca",
   "q": "¿Por qué en Tucumán se están sacando limoneros y otros cítricos?",
   "hecho": "Tucumán tenía 42.317 hectáreas con cítricos en la campaña 2024. Eran 3.442 menos que en 2023, una baja de 7,5%.",
+  "cifra": "3.442 menos",
   "fu": "INTA Famaillá, Superficie implantada con citrus en Tucumán, campaña 2024",
   "url": "https://argentina.gob.ar/sites/default/files/2024/08/inta_citrus_campana2024_1_cris_0.pdf",
   "no": [
@@ -3309,6 +3354,7 @@
   "n": "Un valle con casas de vacaciones",
   "q": "¿Por qué que haya muchas casas en Tafí del Valle no quiere decir que haya dónde vivir todo el año?",
   "hecho": "En el departamento Tafí del Valle, 43,1 de cada 100 viviendas particulares eran de vacaciones o de fin de semana en 2022. Son 6.150 de 14.275.",
+  "cifra": "43,1 de cada 100",
   "fu": "Datina, con datos de INDEC, Censo 2022, resultados definitivos",
   "url": "https://datina.com.ar/migracion-interna",
   "no": [
@@ -3382,6 +3428,7 @@
   "n": "El castor y el bosque fueguino",
   "q": "¿Por qué un animal traído hace décadas cambió los ríos y los bosques de la isla?",
   "hecho": "En 2020 el CONICET informó que había contado 100.951 diques de castor del lado argentino del archipiélago de Tierra del Fuego, con imágenes satelitales. El castor se trajo de Canadá en 1946.",
+  "cifra": "100.951 diques",
   "fu": "CONICET, CADIC, Castores: invasión sin fronteras, 2020",
   "url": "https://www.conicet.gov.ar/castores-invasion-sin-fronteras/",
   "no": [
@@ -3456,6 +3503,7 @@
   "n": "Trabajar en la fábrica electrónica",
   "q": "¿Por qué en Río Grande tantas familias están pendientes de lo que pase con las fábricas?",
   "hecho": "En agosto de 2026 las fábricas electrónicas de Tierra del Fuego tenían 5.091 personas trabajando. Un año antes eran 7.718. El dato es de toda la provincia y es provisorio.",
+  "cifra": "5.091 personas",
   "fu": "IPIEC, Personal activo en establecimientos industriales por rama, serie 2001 a 2026",
   "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/10/14_3_01_Personal_industria_rama1.xlsx",
   "no": [

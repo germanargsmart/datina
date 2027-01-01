@@ -3,15 +3,18 @@
 Desde el 1 de enero de 2027 (docs/aula/laboratorio/LABORATORIO.md). Es un prototipo: se corre a mano y no publica nada en sitio/.
 
     python scripts/aula_laboratorio.py                  (con --revisar controla los problemas sin armar la página)
+    python scripts/aula_laboratorio.py --carpeta DIR    además arma en DIR la carpeta para subir, con sus fotos, su letra y sus licencias
 
-Lee los textos de docs/aula/laboratorio/ (problemas.json, siglo.json y temas.js), el código (motor.js) y los estilos (laboratorio.css), y los datos de
-las tablas que ya publica el sitio, de la tabla larga y de las escuelas y los hospitales. Escribe docs/aula/laboratorio/laboratorio.html, una sola página
-que se abre sin servidor. La prueba es scripts/prueba_aula_laboratorio.mjs.
+Lee los textos de docs/aula/laboratorio/ (problemas.json, siglo.json y temas.js), el código (motor.js, las cuentas, y pantallas.js, lo que se ve), los
+estilos (laboratorio.css), las fotos de satélite (fotos.json, marcos.json y fotos/, de scripts/aula_fotos.py) y los datos de las tablas que ya publica el
+sitio, de la tabla larga y de las escuelas y los hospitales. Escribe docs/aula/laboratorio/laboratorio.html, que se abre sin servidor. La prueba es
+scripts/prueba_aula_laboratorio.mjs.
 """
 import csv
 import json
 import math
 import re
+import shutil
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -19,13 +22,13 @@ from pathlib import Path
 import aula_cuadernillo as cuadernillo
 
 RAIZ = Path(__file__).resolve().parent.parent
-LAB, TABLAS = RAIZ / "docs/aula/laboratorio", RAIZ / "sitio/datos"
+LAB, TABLAS, LETRAS = RAIZ / "docs/aula/laboratorio", RAIZ / "sitio/datos", RAIZ / "scripts/fuentes/web"
 MIN_ALUMNOS = 50                                                # Aprender: un departamento con menos alumnos evaluados no se muestra
 
 # lo que no va en ningún problema: los temas sensibles, los términos que el sitio no usa, el punto y coma, las flechas y los emojis
 NO_VA = re.compile(r"[;→➡•\U0001F300-\U0001FAFF]|las 24 provincias|balotaje|precios de hoy|suicid|homicid|narco|\babus|\bflagelo|\bdram[áa]tic|\balarmante"
                    r"|\btrágic|\bpobre gente|\bvíctima|\b(?-i:[Ll]a Ciudad)\b", re.I)
-CAMPOS = ("id", "p", "amb", "lugar", "n", "q", "hecho", "fu", "url", "no", "voz", "pre", "ca", "id3", "med", "tam")
+CAMPOS = ("id", "p", "amb", "lugar", "n", "q", "hecho", "cifra", "fu", "url", "no", "voz", "pre", "ca", "id3", "med", "tam")
 
 
 def leer(nombre):
@@ -43,9 +46,10 @@ def red(x, d=2):
 
 # ---------------------------------------------------------------- los problemas propios de cada jurisdicción
 
-def revisar(propios, provincias):
-    """Los 48 problemas propios: dos por jurisdicción, uno de una zona amplia y otro de una ciudad, cada uno con su hecho, su año y su fuente."""
-    mal = []
+def revisar(propios, provincias, fotos):
+    """Los 48 problemas propios: dos por jurisdicción, uno de una zona amplia y otro de una ciudad, cada uno con su hecho, su año, su fuente y su foto."""
+    mal = [f"falta la imagen {n}.webp" for n in ["pais", *(f"r{p}" for p in provincias)] if not (LAB / f"fotos/{n}.webp").exists()]
+    mal += [f"{x['id']}: la cifra «{x['cifra']}» tiene que estar una vez en el hecho" for x in json_de("siglo.json") if x["hecho"].count(x["cifra"]) != 1]
     for p in provincias:
         ambitos = sorted(x["amb"] for x in propios if x["p"] == p)
         if ambitos != ["ciudad", "provincia"]:
@@ -75,6 +79,14 @@ def revisar(propios, provincias):
             nota("la dirección de la fuente no es una dirección")
         if not re.search(r"\b(1[89]|20)\d\d\b", x["hecho"]):
             nota("el hecho no dice de qué año es")
+        if x["hecho"].count(x["cifra"]) != 1:
+            nota(f"la cifra «{x['cifra']}» tiene que estar una vez en el hecho")
+        foto = fotos.get(x["id"], {})
+        if not foto.get("pie") or NO_VA.search(foto["pie"]):
+            nota("la foto no tiene su epígrafe, o dice algo que no va")
+        for n in ["", "-c"] + ["-2"] * bool(foto.get("antes") or foto.get("otra")):
+            if not (LAB / f"fotos/{x['id']}{n}.webp").exists():
+                nota(f"falta la foto {x['id']}{n}.webp")
         for m in NO_VA.finditer(json.dumps({k: v for k, v in x.items() if k != "url"}, ensure_ascii=False)):
             nota(f"no va «{m[0]}»")
     return mal
@@ -227,38 +239,59 @@ def datos():
 
     return {"P": provincias, "V": valor, "hog": hogares, "ritmo": ritmo, "muer": muertes, "pier": por_anio, "mas": mas_bajan, "G": contornos(), "S": escuelas(),
             "H": hospitales(), "DP": departamentos, "DV": por_dep, "fut": en_2040, "NAC": nacional, "NV": json_de("problemas.json"),
-            "SG": {x["id"]: x for x in json_de("siglo.json")}}
+            "SG": {x["id"]: x for x in json_de("siglo.json")}, "M": json_de("marcos.json"),
+            "F": {k: {c: v for c, v in f.items() if c != "luz"} for k, f in json_de("fotos.json").items()}}
 
 
 # ---------------------------------------------------------------- la página
 
 PAGINA = """<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8">
 <title>Laboratorio de problemas</title>
-<meta name="claude:search" content="Prototipo de un laboratorio de problemas públicos con datos de las 24 jurisdicciones argentinas. Se elige una provincia en el mapa y un problema propio de ese lugar, de este siglo, de toda la provincia o del barrio, y se recorre en siete pasos: ver, escuchar, desarmar, elegir, probar, mover y dejar. Una ficha se escribe sola al costado y hay una guía docente por paso. Design thinking, método científico, actividad escolar, simulador.">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;600;700;750&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Laboratorio de problemas públicos de la Argentina, de Datina. Se elige uno de 48 lugares por su foto de satélite, un problema de este siglo, de toda la provincia o del barrio, o uno propio, y se trabaja en siete pasos: ver, escuchar, desarmar, elegir, probar, mover y dejar. Queda una ficha y una nota para mandar. Con guía para usarlo en clase.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-%(css)s</style></head><body><div id="app"></div>
+@font-face{font-family:"Roboto Flex";font-weight:300 800;font-stretch:25%% 151%%;font-display:swap;src:url(%(letra)sroboto-flex-latin.woff2) format("woff2")}
+%(css)s</style></head><body><div id="app"></div><dialog id="dlg" aria-labelledby="dlg-t"></dialog><div id="avi" role="status"></div>
 <script>{
 const D=%(datos)s;
 %(codigo)s}</script></body></html>
 """
 
 
+def estilos():
+    """La hoja de estilos. Los colores de noche se escriben una vez: acá se repiten para quien tiene su aparato en oscuro y no eligió un tema."""
+    css = (LAB / "laboratorio.css").read_text(encoding="utf-8")
+    noche = re.search(r':root\[data-theme="dark"\] \{\n(.*?)\n\}\n', css, re.S)
+    return css.replace(noche[0], noche[0] + '@media (prefers-color-scheme: dark) {\n:root:not([data-theme="light"]) {\n' + noche[1] + "\n}\n}\n", 1)
+
+
 def main():
     d = datos()
-    mal = revisar(d["NV"], d["P"])
+    mal = revisar(d["NV"], d["P"], d["F"])
     if mal:
         sys.exit("No se arma el laboratorio:\n- " + "\n- ".join(mal))
-    print(f"{len(d['NV'])} problemas propios revisados, dos por jurisdicción")
+    print(f"{len(d['NV'])} problemas propios revisados, dos por jurisdicción, cada uno con su foto")
     if "--revisar" in sys.argv:
         return
-    texto = lambda nombre: (LAB / nombre).read_text(encoding="utf-8")
-    pagina = PAGINA % {"css": texto("laboratorio.css"), "codigo": texto("temas.js") + texto("motor.js"),
-                       "datos": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
-    with open(LAB / "laboratorio.html", "w", encoding="utf-8", newline="\n") as f:
-        f.write(pagina)
-    print(f"docs/aula/laboratorio/laboratorio.html, {len(pagina.encode()) // 1024} KB")
+    codigo = "".join((LAB / n).read_text(encoding="utf-8") for n in ("temas.js", "motor.js", "pantallas.js"))
+    partes = {"css": estilos(), "codigo": codigo, "datos": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
+
+    def escribe(ruta, letra):
+        pagina = PAGINA % {**partes, "letra": letra}
+        with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+            f.write(pagina)
+        print(f"{ruta}, {len(pagina.encode()) // 1024} KB")
+
+    escribe(LAB / "laboratorio.html", "../../../scripts/fuentes/web/")
+    if "--carpeta" in sys.argv:
+        destino = Path(sys.argv[sys.argv.index("--carpeta") + 1])
+        shutil.copytree(LAB / "fotos", destino / "fotos", dirs_exist_ok=True)
+        (destino / "letra").mkdir(exist_ok=True)
+        for n in ("roboto-flex-latin.woff2", "RobotoFlex-LICENSE.txt"):
+            shutil.copyfile(LETRAS / n, destino / "letra" / n)
+        shutil.copyfile(LAB / "licencias.txt", destino / "licencias.txt")
+        escribe(destino / "index.html", "letra/")
 
 
 if __name__ == "__main__":

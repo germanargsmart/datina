@@ -1,9 +1,10 @@
 # El laboratorio de problemas
 
-Una página en la que cualquiera elige un problema de su lugar, averigua por qué pasa, prueba una idea que puede fallar y deja una ficha para que otro la siga. Sirve sola, sin docente, y también con un curso. Es un prototipo del 1 de enero de 2027: no está en el sitio y nadie la usó todavía.
+Una página en la que cualquiera elige un problema de su lugar, averigua por qué pasa, prueba una idea que puede fallar y deja una ficha para que otro la siga. Sirve sola, sin docente, y también con un curso. Es un prototipo del 1 de enero de 2027, rediseñado ese mismo día: no está en el sitio y nadie la usó todavía.
 
-- La página, privada del autor: https://claude.ai/artifact/2ubbzEL65pRqJyczgm6pS9. Para actualizarla se vuelve a subir `laboratorio.html` a ese mismo enlace.
+- La página, privada del autor: https://claude.ai/artifact/2ubbzEL65pRqJyczgm6pS9. Para actualizarla se arma la carpeta (`python scripts/aula_laboratorio.py --carpeta DIR`) y se sube entera a ese mismo enlace: la página, las fotos, la letra y las licencias.
 - La guía completa del proyecto, también privada: https://claude.ai/artifact/J64uiutq8rPLuq5XxMarki. Ahí están el método, la clase, el plan, los riesgos y las decisiones pendientes. Este documento explica solo cómo está hecho.
+- Cómo se ve y por qué, las piezas y la revisión de accesibilidad: `DISENO.md`.
 - La investigación de la que sale: `docs/aula/reports/` y `docs/aula/laboratorio-opciones.html`.
 
 ## Qué pidió el autor
@@ -12,23 +13,38 @@ Una página en la que cualquiera elige un problema de su lugar, averigua por qu�
 2. No solo hospitales: "una herramienta mucho más amplia", con lugar para muchos problemas.
 3. Problemas "del siglo XXI y más locales".
 4. "Hay problemas nativos de cada provincia y/o núcleo urbano, tener una perspectiva muy generalista también creo que hace pecar de parroquialismo". Por eso la página empieza por los dos problemas propios de la provincia elegida, y no por una lista igual para todo el país.
+5. La primera maqueta le pareció de molde: "pienses en el ux ui del usuario, que sea lindo y responsive". De ahí salió el rediseño: se entra por el lugar y su foto de satélite, y cada pantalla hace una sola pregunta.
 
 ## Cómo se arma
 
-`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, una sola página que se abre sin servidor. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en medio minuto: las 24 jurisdicciones, las cuatro puertas, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles.
+`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, que se abre sin servidor junto con su carpeta `fotos/`. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en un minuto y medio: las 24 jurisdicciones, las cuatro puertas, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche y la letra al doble. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez.
 
 | Archivo | Qué tiene |
 |---|---|
 | `problemas.json` | Los 48 problemas propios, dos por jurisdicción |
 | `temas.js` | Los otros 29 y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
 | `siglo.json` | El dato y la fuente de cinco problemas de este siglo que no salen de una tabla de Datina |
-| `motor.js` | Las pantallas, las cuatro pruebas, la ficha y lo que pasa al tocar |
+| `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
+| `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
 | `laboratorio.css` | Los estilos, de día y de noche |
+| `fotos.json` | De cada uno de los 48 lugares, dónde se centra la foto, cuántos kilómetros abarca, de qué día es y su epígrafe |
+| `fotos/` y `marcos.json` | Las fotos ya armadas, el relieve del país y el de cada jurisdicción, con sus bordes para ubicar puntos encima |
+| `licencias.txt` | De dónde salen las fotos, el relieve, la letra y los íconos |
 | `laboratorio.html` | La página armada, con los datos del 1 de enero de 2027. No se edita a mano |
 
 Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy con sus tildes salen de `docs/aula/mesa/datos.json`. Ni la actualización mensual ni la prueba de cada PR arman esta página, porque todavía no está en el sitio. Cuando pase, se suman las dos cosas.
 
-Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
+Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla, salvo que elija guardarlo en su aparato. Puede empezar varios problemas y volver a cualquiera. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
+
+## Las fotos
+
+Las arma `python scripts/aula_fotos.py --cache CARPETA`, que se corre a mano y necesita `rasterio` y `Pillow` instalados aparte. Con el nombre de un lugar (`p38a`) arma solo ese.
+
+- **Los 48 lugares** son del satélite Sentinel-2, del programa europeo Copernicus: uso libre con la mención "Contiene datos modificados de Copernicus Sentinel" y el año. Cada punto de la foto son 10 metros. Cada una se miró para que se vea lo que dice su epígrafe, y en once hay dos fechas.
+- **El relieve del país y de las jurisdicciones** es EOxCloudless 2016, con licencia CC BY 4.0: el crédito con su enlace va al lado de cada mapa. Las versiones de 2018 en adelante no permiten uso comercial y no se usan.
+- **Un problema sin lugar propio** no lleva foto: se ve su número, el mapa pintado con el dato o su pregunta. No se usan fotos de banco de imágenes.
+
+Un lugar nuevo: se suma a `fotos.json` con su centro, sus kilómetros, un día sin nubes y el epígrafe, se corre el programa y se mira.
 
 ## Los problemas
 
@@ -74,6 +90,7 @@ Las vacunas quedaron afuera: algunas provincias figuran con más de 100% de cobe
 
 1. Que una persona de cada provincia lea sus dos problemas.
 2. Que cinco o seis personas, chicos y adultos, lo usen sin ayuda.
-3. La guía y las hojas para bajar de cualquier problema, e imprimir la ficha.
-4. Decidir cómo se llama: `laboratorio.html` ya existe en el sitio y es una galería de piezas.
-5. Para pasarlo al sitio: la barra, el pie y los estilos de Datina, el inglés, las pruebas de cada PR y los datos de cada mes.
+3. Que alguien la use con un lector de pantalla y en un teléfono de verdad.
+4. La guía y las hojas para bajar de cualquier problema, e imprimir la ficha.
+5. Decidir cómo se llama: `laboratorio.html` ya existe en el sitio y es una galería de piezas.
+6. Para pasarlo al sitio: la barra, el pie y los estilos de Datina, el inglés, las pruebas de cada PR y los datos de cada mes.

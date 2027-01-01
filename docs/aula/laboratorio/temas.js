@@ -12,7 +12,8 @@
 //                                                         se miran varias, en vez de contar cinco días)
 // Con dato por provincia: d (qué mide), a (el año), fu (la fuente), fi (la ficha de Datina), f (%, km o n), frase (cómo se dice), mal (1: más es peor),
 // u, falta y tiene (qué se cuenta en "Con números"), mil (1: se cuenta de cada 1.000 chicos), esc (los extremos de la escala del mapa) y dep (1: también
-// hay dato por departamento). Con un dato de todo el país: hecho, fu y url, o sg, el id de siglo.json que los trae.
+// hay dato por departamento). Con un dato de todo el país: hecho, cifra (el pedazo del hecho que se marca), fu y url, o sg, el id de siglo.json que los
+// trae.
 // s es "De este siglo" y b, "Del barrio o la escuela". Sin ninguno de los dos, "En toda la provincia".
 
 // las cuatro preguntas de Desarmar, de Mario Bunge
@@ -360,7 +361,7 @@ const PASOS = [
   ],
   [
     "Elegir",
-    "¿Por dónde podemos entrar?",
+    "¿Por dónde se puede entrar?",
     25,
     "Primero cada uno piensa solo. Después comparten.",
     "Las tres ideas son la misma: un afiche, una campaña y una app. Por eso van de tipos distintos.",
@@ -368,7 +369,7 @@ const PASOS = [
   ],
   [
     "Probar",
-    "¿Qué esperamos y qué nos haría cambiar de idea?",
+    "¿Qué esperás, y qué te haría cambiar de idea?",
     40,
     "Que escriban lo que esperan antes de ver el resultado.",
     "Cambian dos cosas a la vez y no saben cuál influyó. Una por vez.",
@@ -376,7 +377,7 @@ const PASOS = [
   ],
   [
     "Mover",
-    "¿A quién se lo llevamos?",
+    "¿A quién se lo llevás?",
     20,
     'Buscá al destinatario antes de empezar. "No, por este motivo" vale como respuesta.',
     "Les piden a los chicos lo que le toca al Estado. Separá qué hacen, qué piden y a quién le corresponde.",
@@ -384,7 +385,7 @@ const PASOS = [
   ],
   [
     "Dejar",
-    "¿Qué necesita saber el próximo curso?",
+    "¿Qué necesita saber quien siga?",
     15,
     "¿Otro equipo podría repetir esto leyendo solo la ficha?",
     "Borran lo que salió mal. Es lo más útil para quien sigue.",
@@ -639,6 +640,7 @@ const MAS = {
     n: "Días de más calor",
     q: "¿Cómo se pasa el calor en la escuela y en el barrio?",
     hecho: `En ${D.NAC.calor[0]} la temperatura media del país fue ${r1(D.NAC.calor[1])} grados más alta que el promedio de 1991 a 2020.`,
+    cifra: `${r1(D.NAC.calor[1])} grados`,
     fu: "Servicio Meteorológico Nacional",
     url: "https://datina.com.ar/naturaleza#f-clima",
     cui: "Se mide a la sombra, con agua a mano. Con alerta por calor no se sale a medir.",
@@ -663,6 +665,7 @@ const MAS = {
     n: "El primer trabajo",
     q: "¿Por qué cuesta tanto que el primer trabajo sea en blanco?",
     hecho: `En las ciudades que releva el INDEC, ${r1(D.NAC.joven)} de cada 100 personas de hasta 24 años que trabajan tienen un empleo informal.`,
+    cifra: `${r1(D.NAC.joven)} de cada 100`,
     fu: "INDEC, Encuesta Permanente de Hogares, cuatro trimestres hasta el segundo de 2026",
     url: "https://datina.com.ar/trabajo#f-informalidad",
     cui: "Puede haber compañeros que ya trabajan. Nadie lo cuenta si no quiere, ni da nombres de lugares.",
