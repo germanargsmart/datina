@@ -350,9 +350,7 @@ const Elegir = () => {
   )}${
     c
       ? preg("dec", "¿Quién puede cambiar eso?", esc(c.d), opciones("dec", DE, DE.indexOf(c.d), "par")) +
-        (/provincia|Nación/.test(c.d)
-          ? `<p class="aviso">Lo decide ${mi(c.d).replace("la Nación", "la Nación")}. Igual podés documentarlo, preguntar y pedir.</p>`
-          : "") +
+        (/provincia|Nación/.test(c.d) ? `<p class="aviso">Lo decide ${mi(c.d)}. Igual podés documentarlo, preguntar y pedir.</p>` : "") +
         det(
           "como",
           "Convertirla en una pregunta",

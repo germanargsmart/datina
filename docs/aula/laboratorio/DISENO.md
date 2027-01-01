@@ -6,7 +6,7 @@ Cómo se ve y cómo se usa el laboratorio de problemas, desde el rediseño del 1
 
 1. **Empieza por un lugar y no por una lista.** La entrada es el relieve del país con los 48 lugares marcados, y cada problema propio se ve desde arriba, en su foto de satélite. En once son dos fechas del mismo lugar, que se comparan corriendo una línea.
 2. **Una sola pregunta por pantalla.** El título es lo que hay que contestar. Lo contestado queda en un renglón con "Cambiar", y el foco pasa a la pregunta que sigue.
-3. **Siempre se puede seguir.** "Seguir" nunca se apaga. Lo que no se contestó queda en la ficha como "Lo que falta hacer".
+3. **Siempre se puede seguir.** "Seguir" nunca se apaga, tampoco sin contestar. Lo que hay que hacer lejos de la pantalla, como hablar con alguien o medir, queda en la ficha como "Lo que falta hacer".
 4. **Las causas pasan de a una, como cartas.** Ocho casillas juntas se marcan sin leer.
 5. **La ficha se escribe sola**, al costado en la computadora y detrás de un botón en el celular. Nadie llega al final a llenar un formulario.
 6. **Lo que es para docentes va plegado al pie de cada paso.** Quien entra por su cuenta no lo necesita.
@@ -58,7 +58,7 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Dato | `.dato-g` con `mark` | | La cifra marcada es la misma que dice el texto |
 | Fotos | `foto()`, `.par`, `.cuad` | Una, o dos para comparar | La línea se mueve con el dedo, el mouse o las flechas |
 | Línea de lugares | `tira()`, `.tira` | Provincias o departamentos | El propio en amarillo y el que se compara, con su nombre |
-| Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece, salvo en "Lo que falta hacer" |
+| Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece. Las tareas de afuera van al final, en "Lo que falta hacer" |
 | Aviso | `avisa()`, `#avi` | | Dura seis segundos y lo lee el lector de pantalla |
 
 Una pieza nueva usa estos valores. Si hace falta otro color u otra medida, primero se suma arriba.
