@@ -142,7 +142,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10064692200514,UNIDAD SANITARIA MARTINEZ DE HOZ,06,06469,Lincoln,CORONEL MARTINEZ DE HOZ,Municipal,ESCIG,Bajo riesgo con internación simple,SAN MARTIN 620,-35.33359,-61.61255,precisa,,,
 10064692200523,UNIDAD SANITARIA DE ROBERTS,06,06469,Lincoln,LINCOLN,Municipal,ESCIG,Bajo riesgo con internación simple,MANUEL A. GARCIA 1681,-35.14401,-61.96988,precisa,,,
 10064762200260,HOSPITAL MUNICIPAL GASPAR M. CAMPOS,06,06476,Lobería,LOBERIA,Municipal,ESCIG,Mediano riesgo con internación con cuidados especiales,Avenida San Martín 1150,-38.17186,-58.77268,precisa,,,
-10064762200524,UNIDAD SANITARIA SAN MANUEL,06,06476,Lobería,SAN MANUEL,Municipal,ESCIG,Bajo riesgo con internación simple,Rivadavia 656,-38.1578,-58.78597,precisa,,,
+10064762200524,UNIDAD SANITARIA SAN MANUEL,06,06476,Lobería,SAN MANUEL,Municipal,ESCIG,Bajo riesgo con internación simple,Rivadavia 656,-37.78649,-58.84849,aproximada,,punto,"Georef (IGN), localidad 06476050 San Manuel: su centroide"
 10064832100406,HOSPITAL ZONAL GENERAL DE AGUDOS DE LOBOS,06,06483,Lobos,LOBOS,Provincial,ESCIG,Bajo riesgo con internación simple,Dr. F. Mastropietro s/nº entre Chacabuco y Salgado,-35.18378,-59.09209,precisa,,,
 10064902100232,HOSPITAL INTERZONAL GENERAL AGUDOS L. C. DE GANDULFO,06,06490,Lomas de Zamora,TEMPERLEY,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Balcarce 351,-34.76176,-58.39283,precisa,,,
 10064902218807,HOSPITAL MUNICIPAL DR NORBERTO RAUL PIACENTINI,06,06490,Lomas de Zamora,LLAVALLOL,Municipal,ESCIG,Alto riesgo con terapia intensiva,Doyhenard n 296,-34.79905,-58.42529,precisa,,,
@@ -257,9 +257,9 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10068752200360,HOSPITAL SUBZONAL ESPECIALIZADO DE MEDANOS,06,06875,Villarino,MEDANOS,Municipal,ESCIG,Bajo riesgo con internación simple,MATHEU 41,-38.83211,-62.69277,precisa,,,
 10068822100396,HOSPITAL ZONAL GENERAL DE AGUDOS DESCENTRALIZADO DE ZARATE VIRGEN DEL CARMEN,06,06882,Zárate,ZARATE,Provincial,ESCIG,Alto riesgo con terapia intensiva,Félix Pagola 1502 - Villa Mazzoni,-34.08367,-59.03465,precisa,,,
 10068822217960,HOSPITAL INTERMEDIO MUNICIPAL DR. RENE FAVALORO,06,06882,Zárate,ZARATE,Municipal,ESCIG,Bajo riesgo con internación simple,Avenida Antártida Argentina 3900 y calle 46,-34.11062,-59.05459,precisa,,,
-10100072125032,HOSPITAL ZONAL AGRIPINA SOSA DE CASTRO - EL RODEO,10,10007,Ambato,HUAYCAMA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,RUTA NAC Nº4- EL RODEO - AMBATO,,,sin dato,,,
+10100072125032,HOSPITAL ZONAL AGRIPINA SOSA DE CASTRO - EL RODEO,10,10007,Ambato,HUAYCAMA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,RUTA NAC Nº4- EL RODEO - AMBATO,-28.2127,-65.87649,aproximada,,punto agregado,"Georef (IGN), localidad 10007040 El Rodeo: su centroide"
 10100142124010,ESTABLECIMIENTO SANITARIO PERIFERICO DE ENFERMERIA LA MAJADA,10,10014,Ancasti,LA MAJADA,Provincial,ESCIG,Bajo riesgo con internación simple,LA MAJADA,-29.05617,-65.55542,precisa,,,
-10100212124014,ESTABLECIMIENTO SANITARIO SECCIONAL ACONQUIJA,10,10021,Andalgalá,ACONQUIJA,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL Nº 48,-27.55455,-66.29494,precisa,,,
+10100212124014,ESTABLECIMIENTO SANITARIO SECCIONAL ACONQUIJA,10,10021,Andalgalá,ACONQUIJA,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL Nº 48,-27.4681,-66.01032,aproximada,,punto,"Georef (IGN), localidad 1002106001 Aconquija: su centroide"
 10100212124032,HOSPITAL SANITARIO ZONAL DR. JOSE CHAIN HERRERA DE ANDALGALA,10,10021,Andalgalá,ANDALGALA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,SAN MARTIN 1125,-27.56703,-66.32113,precisa,,,
 10100282124418,HOSPITAL SECCIONAL DR. OMAR BARRIONUEVO ANTOFAGASTA DE LA SIERRA,10,10028,Antofagasta de la Sierra,ANTOFAGASTA DE LA SIERRA,Provincial,ESCIG,Bajo riesgo con internación simple,SAN MARTÍN S/N,-26.06048,-67.41348,precisa,,,
 10100352124009,HOSPITAL DE HUALFIN,10,10035,Belén,HUALFIN,Provincial,ESCIG,Bajo riesgo con internación simple,NACIONAL Nº 40,-27.2241,-66.85455,precisa,,,
@@ -270,14 +270,14 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10100352924365,ESTABLECIMIENTO SANITARIO PERIFERICO FARALLON NEGRO,10,10035,Belén,FARALLON NEGRO,Mixta,ESCIG,Bajo riesgo con internación simple,Distrito Hualfín -Farallón Negro,-27.26806,-66.67191,precisa,,,
 10100422124026,ESTABLECIMIENTO SANITARIO DISTRITAL HOSPITAL DE CHUMBICHA DR. ROBERTO RAMON CARRO,10,10042,Capayán,CHUMBICHA,Provincial,ESCIG,Bajo riesgo con internación simple,COLON S/Nº,-28.85189,-66.23383,precisa,,,
 10100492124029,HOSPITAL SANITARIO INTERZONAL SAN JUAN BAUTISTA (CAPITAL),10,10049,Capital,SAN FERNANDO DEL VALLE DE CATAMARCA,Provincial,ESCIG,Alto riesgo con terapia intensiva,AVDA. ARTURO ILIA 200 Y MARIANO MORENO,-28.46167,-65.78995,precisa,,,
-10100492124991,CENTRO DE ATENCION PRIMERIA DE LA SALUD (CAPS) VALLE CHICO,10,10049,Capital,SAN FERNANDO DEL VALLE DE CATAMARCA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE 23 Y CALLE 16 - CAPITAL CATAMARCA,,,sin dato,,,
+10100492124991,CENTRO DE ATENCION PRIMERIA DE LA SALUD (CAPS) VALLE CHICO,10,10049,Capital,SAN FERNANDO DEL VALLE DE CATAMARCA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE 23 Y CALLE 16 - CAPITAL CATAMARCA,-28.46901,-65.77892,aproximada,,punto agregado,"Georef (IGN), localidad 10049030 San Fernando del Valle de Catamarca: su centroide"
 10100562124028,HOSPITAL FRANCISCO HURTADO,10,10056,El Alto,EL ALTO,Provincial,ESCIG,Bajo riesgo con internación simple,Calle Pública Nacional,-28.29592,-65.36728,precisa,,,
 10100702124021,ESTABLECIMIENTO SANITARIO SECCIONAL QUIROS DR. RAUL SABAGH,10,10070,La Paz,QUIROS,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE PUBLICA S/N,-28.77849,-65.11734,precisa,,,
 10100702124022,ESTABLECIMIENTO SANITARIO SECCIONAL SAN ANTONIO DE LA PAZ,10,10070,La Paz,SAN ANTONIO,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA NACIONAL N° 157,-28.93245,-65.07889,precisa,,,
 10100702124024,ESTABLECIMIENTO SANITARIO DISTRITAL HOSPITAL ZONAL DE ICAÑO,10,10070,La Paz,ICAÑO,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL 2,-28.90781,-65.31441,precisa,,,
 10100702124033,HOSPITAL SANITARIO ZONAL DR. LIBORIO FORTE,10,10070,La Paz,RECREO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,ROQUE SAENZ PEÑA 351,-29.27376,-65.06464,precisa,,,
 10100772124025,ESTABLECIMIENTO SANITARIO DISTRITAL LA MERCED,10,10077,Paclín,LA MERCED,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,CURA VERA S/N,-28.1713,-65.67215,precisa,,,
-10100772124450,ESTABLECIMIENTO SANITARIO DISTRITAL HOSPITAL DE BALCOZNA,10,10077,Paclín,VILLA DE BALCOZNA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE S/N,-28.06229,-65.59387,precisa,,,
+10100772124450,ESTABLECIMIENTO SANITARIO DISTRITAL HOSPITAL DE BALCOZNA,10,10077,Paclín,VILLA DE BALCOZNA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE S/N,-27.88261,-65.72782,aproximada,,punto,"Georef (IGN), localidad 10077110 Villa de Balcozna: su centroide"
 10100842124007,ESTABLECIMIENTO SANITARIO DISTRITAL ROBERTO RAMON CARRO (POMAN),10,10084,Pomán,POMAN,Provincial,ESCIG,Bajo riesgo con internación simple,Bº CENTRO 20 DE ENERO Y PRESIDENTE CASTILLO,-28.40529,-66.21597,precisa,,,
 10100842124012,ESTABLECIMIENTO SANITARIO PERIFERICO DE SIJAN,10,10084,Pomán,SIJAN,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL 222,-28.27899,-66.22971,precisa,,,
 10100842124020,ESTABLECIMIENTO SANITARIO SECCIONAL MUTQUIN,10,10084,Pomán,MUTQUIN,Provincial,ESCIG,Bajo riesgo con internación simple,PROVINCIAL Nº 215,-28.31708,-66.16997,precisa,,,
@@ -295,8 +295,8 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10101052125013,CENTRO MODULAR SANITARIO PASO SAN FRANCISCO,10,10105,Tinogasta,FIAMBALA,Provincial,ESCIG,Bajo riesgo con internación simple,PASAJE LAS GRUTAS - FIAMBALA,,,sin dato,,,
 10140072131249,HOSPITAL REGIONAL EVA PERON DE SANTA ROSA DE CALAMUCHITA,14,14007,Calamuchita,SANTA ROSA DE CALAMUCHITA (SANTA ROSA DE CALAMUCHITA),Provincial,ESCIG,Bajo riesgo con internación simple,España y Ruta Provincial N° 5,-32.06716,-64.54811,precisa,,,
 10140072231180,HOSPITAL MUNICIPAL DE SAN AGUSTIN,14,14007,Calamuchita,SAN AGUSTIN,Municipal,ESCIG,Bajo riesgo con internación simple,PRESIDENTE PERON 225,-31.97357,-64.37594,precisa,,,
-10140072231196,HOSPITAL MUNICIPAL DR. LUIS A RIVAROLA,14,14007,Calamuchita,VILLA DEL DIQUE,Municipal,ESCIG,Bajo riesgo con internación simple,Hipolito Irigoyen esquina Cordoba,-32.3713,-64.53223,precisa,,,
-10140072231420,HOSPITAL MUNICIPAL PADRE PEPE,14,14007,Calamuchita,EMBALSE,Municipal,ESCIG,Bajo riesgo con internación simple,17 de Octubre s/n,,,sin dato,,,
+10140072231196,HOSPITAL MUNICIPAL DR. LUIS A RIVAROLA,14,14007,Calamuchita,VILLA DEL DIQUE,Municipal,ESCIG,Bajo riesgo con internación simple,Hipolito Irigoyen esquina Cordoba,-32.17638,-64.45368,mejorada,,punto,"Georef (IGN), esquina BV HIPOLITO IRIGOYEN y CORDOBA, Villa del Dique, Calamuchita"
+10140072231420,HOSPITAL MUNICIPAL PADRE PEPE,14,14007,Calamuchita,EMBALSE,Municipal,ESCIG,Bajo riesgo con internación simple,17 de Octubre s/n,-32.20675,-64.40064,aproximada,,punto agregado,"Georef (IGN), localidad 14007060 Embalse: su centroide"
 10140142031239,HOSPITAL NACIONAL DE CLINICAS,14,14014,Capital,CORDOBA,Universitario público,ESCIG,Mediano riesgo con internación con cuidados especiales,SANTA ROSA 1564,-31.40629,-64.20375,precisa,,,
 10140142131160,HOSPITAL CORDOBA,14,14014,Capital,CORDOBA,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Av. PATRIA 656 Barrio Pueyrredon,-31.4065,-64.15881,precisa,,,
 10140142131240,HOSPITAL NUESTRA SEÑORA DE LA MISERICORDIA,14,14014,Capital,CORDOBA,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,BELGRANO 1502,-31.43229,-64.19549,precisa,,,
@@ -315,26 +315,26 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10140212131253,HOSPITAL REGIONAL VICENTE AGUERO,14,14021,Colón,JESUS MARIA,Provincial,ESCIG,Alto riesgo con terapia intensiva,ESPAÑA 121,-30.97702,-64.09041,precisa,,,
 10140212231168,HOSPITAL JOSE URRUTIA DE UNQUILLO,14,14021,Colón,UNQUILLO,Provincial,ESCIG,Alto riesgo con terapia intensiva,3 DE FEBRERO 324,-31.23435,-64.32048,precisa,,,
 10140212231210,HOSPITAL MUNICIPAL JOSEFINA PRIEUR,14,14021,Colón,VILLA ALLENDE,Municipal,ESCIG,Bajo riesgo con internación simple,RICARDO BALBIN 77,-31.29553,-64.29905,precisa,,,
-10140282131157,HOSPITAL AURELIO CRESPO,14,14028,Cruz del Eje,CRUZ DEL EJE,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Félix Cáceres S/N,-30.89091,-64.64209,precisa,0.4,,
+10140282131157,HOSPITAL AURELIO CRESPO,14,14028,Cruz del Eje,CRUZ DEL EJE,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Félix Cáceres S/N,-30.74393,-64.79078,aproximada,,punto,"Georef (IGN), localidad 14028050 Cruz del Eje: su centroide"
 10140282231158,HOSPITAL COMUNAL LA HIGUERA,14,14028,Cruz del Eje,LA HIGUERA,Municipal,ESCIG,Bajo riesgo con internación simple,San Martín S/N,-31.01238,-65.10286,precisa,,,
-10140282231173,HOSPITAL MUNICIPAL ALFREDO PANZERI SERREZUELA,14,14028,Cruz del Eje,SERREZUELA,Municipal,ESCIG,Bajo riesgo con internación simple,José María Paz esquina Avenida Malvinas Argentinas,-30.54712,-65.23535,precisa,,,
+10140282231173,HOSPITAL MUNICIPAL ALFREDO PANZERI SERREZUELA,14,14028,Cruz del Eje,SERREZUELA,Municipal,ESCIG,Bajo riesgo con internación simple,José María Paz esquina Avenida Malvinas Argentinas,-30.63877,-65.38874,aproximada,,punto,"Georef (IGN), localidad 14028180 Serrezuela: su centroide"
 10140282231237,HOSPITAL MUNICIPAL VILLA DE SOTO,14,14028,Cruz del Eje,VILLA DE SOTO,Municipal,ESCIG,Bajo riesgo con internación simple,ONCATIVO 451,-30.85742,-64.99318,precisa,,,
-10140352135185,HOSPITAL DR. RENE FAVALORO,14,14035,General Roca,HUINCA RENANCO,Provincial,ESCIG,Bajo riesgo con internación simple,Uruguay 537,,,sin dato,,,
+10140352135185,HOSPITAL DR. RENE FAVALORO,14,14035,General Roca,HUINCA RENANCO,Provincial,ESCIG,Bajo riesgo con internación simple,Uruguay 537,-34.84132,-64.37467,aproximada,,punto agregado,"Georef (IGN), localidad 14035040 Huinca Renancó: su centroide"
 10140352231177,HOSPITAL MUNICIPAL DE BUCHARDO - DR. ENRIQUE ALINCASTRO,14,14035,General Roca,HIPOLITO BOUCHARD,Municipal,ESCIG,Bajo riesgo con internación simple,CHARLES GUERRERO 789,-34.72536,-63.5126,precisa,,,
 10140352231186,HOSPITAL MUNICIPAL DR. ARNALDO GAROFALO,14,14035,General Roca,VILLA HUIDOBRO (EST. CAÑADA VERDE),Municipal,ESCIG,Bajo riesgo con internación simple,ELSA VENTURINI 571,-34.8429,-64.58323,precisa,,,
 10140352231197,HOSPITAL MUNICIPAL DR. LUIS O. RIVERO DE JOVITA,14,14035,General Roca,SANTA MAGDALENA (EST. JOVITA),Municipal,ESCIG,Bajo riesgo con internación simple,Mariano Moreno 140,-34.52194,-63.9448,precisa,,,
 10140352231200,HOSPITAL DR. OSVALDO DEPINO,14,14035,General Roca,VILLA VALERIA,Municipal,ESCIG,Bajo riesgo con internación simple,Humberto Primo 375,-34.34443,-64.91781,precisa,,,
 10140352231206,HOSPITAL MUNICIPAL DR. VICENTE ISAURO GONZALEZ,14,14035,General Roca,DEL CAMPILLO,Municipal,ESCIG,Bajo riesgo con internación simple,Carlos Gardel 538,-34.37836,-64.49643,precisa,,,
-10140352231280,POSTA SANITARIA NICOLAS BRUZZONE,14,14035,General Roca,NICOLAS BRUZZONE,Municipal,ESCIG,Bajo riesgo con internación simple,25 de mayo s/n,-34.83545,-64.26856,precisa,,,
+10140352231280,POSTA SANITARIA NICOLAS BRUZZONE,14,14035,General Roca,NICOLAS BRUZZONE,Municipal,ESCIG,Bajo riesgo con internación simple,25 de mayo s/n,-34.44042,-64.34164,aproximada,,punto,"Georef (IGN), localidad 14035070 Nicolás Bruzzone: su centroide"
 10140422131251,HOSPITAL REGIONAL LUIS PASTEUR,14,14042,General San Martín,VILLA MARIA,Provincial,ESCIG,Alto riesgo con terapia intensiva,MENDOZA 2152,-32.40682,-63.22927,precisa,,,
 10140422231000,CENTRO DE SALUD MUNICIPAL DR. JOSE A. COROLEU DE ETRURIA,14,14042,General San Martín,ETRURIA,Municipal,ESCIG,Bajo riesgo con internación simple,JUAN BOSCHETTI 385,-32.93932,-63.24364,precisa,,,
 10140422231002,(CAPS) CENTRO DE ATENCION PRIMARIO DE LA SALUD MUNICIPAL JACINTO CELEBRE BOSCO,14,14042,General San Martín,LA LAGUNA,Municipal,ESCIG,Bajo riesgo con internación simple,DORREGO 204,-32.80347,-63.2471,precisa,,,
 10140422231159,HOSPITAL COMUNITARIO VILLA NUEVA,14,14042,General San Martín,VILLA NUEVA,Municipal,ESCIG,Bajo riesgo con internación simple,CORDOBA 945,-32.43258,-63.24962,precisa,,,
 10140422231204,HOSPITAL MUNICIPAL DR. ROBERTO GARCIA MONTAÑO,14,14042,General San Martín,LA PLAYOSA,Municipal,ESCIG,Bajo riesgo con internación simple,BOULEVARD ESPAÑA 214,-32.10298,-63.02843,precisa,,,
 10140422231242,HOSPITAL PARA LA COMUNIDAD DR. LUIS AGOTE,14,14042,General San Martín,SILVIO PELLICO,Municipal,ESCIG,Bajo riesgo con internación simple,CORDOBA 278,-32.25119,-62.93013,precisa,,,
-10140422231780,JACINTO CELEBRE BOSCO,14,14042,General San Martín,LA LAGUNA,Municipal,ESCIG,Bajo riesgo con internación simple,DORREGO 204,,,sin dato,,,
-10140422231781,DISPENSARIO DE TICINO,14,14042,General San Martín,TICINO,Municipal,ESCIG,Bajo riesgo con internación simple,San Martin 322,,,sin dato,,,
-10140422238957,CENTRO DE ATENCION PRIMARIO DE LA SALUD DISPENSARIO SANTA MARIA,14,14042,General San Martín,PASCO,Municipal,ESCIG,Bajo riesgo con internación simple,Buenos Aires 188,,,sin dato,,,
+10140422231780,JACINTO CELEBRE BOSCO,14,14042,General San Martín,LA LAGUNA,Municipal,ESCIG,Bajo riesgo con internación simple,DORREGO 204,-32.80253,-63.24709,aproximada,,punto agregado,"Georef (IGN), localidad 14042060 La Laguna: su centroide"
+10140422231781,DISPENSARIO DE TICINO,14,14042,General San Martín,TICINO,Municipal,ESCIG,Bajo riesgo con internación simple,San Martin 322,-32.69313,-63.43711,aproximada,,punto agregado,"Georef (IGN), localidad 14042140 Ticino: su centroide"
+10140422238957,CENTRO DE ATENCION PRIMARIO DE LA SALUD DISPENSARIO SANTA MARIA,14,14042,General San Martín,PASCO,Municipal,ESCIG,Bajo riesgo con internación simple,Buenos Aires 188,-32.74622,-63.34174,aproximada,,punto agregado,"Georef (IGN), localidad 14042110 Pasco: su centroide"
 10140492131248,HOSPITAL REGIONAL DR. ERNESTO ROMAGOSA,14,14049,Ischilín,DEAN FUNES,Provincial,ESCIG,Alto riesgo con terapia intensiva,COLON 247,-30.42349,-64.35574,precisa,,,
 10140492231222,HOSPITAL MUNICIPAL QUILINO,14,14049,Ischilín,QUILINO,Municipal,ESCIG,Bajo riesgo con internación simple,INDEPENDENCIA 261,-30.21375,-64.49962,precisa,,,
 10140562131270,HOSPITAL SAN ANTONIO DE LA CARLOTA,14,14056,Juárez Celman,LA CARLOTA,Provincial,ESCIG,Bajo riesgo con internación simple,DR. ENRIQUE GAUNA 1251,-33.42354,-63.30456,precisa,,,
@@ -342,7 +342,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10140562231154,HOSPITAL MUNICIPAL AMARO E. SASTRE - GENERAL CABRERA -,14,14056,Juárez Celman,GENERAL CABRERA,Municipal,ESCIG,Bajo riesgo con internación simple,LAS HERAS 1090,-32.81085,-63.87246,precisa,,,
 10140562231202,HOSPITAL MUNICIPAL DR. RAMON CARRILLO,14,14056,Juárez Celman,SANTA EUFEMIA,Municipal,ESCIG,Bajo riesgo con internación simple,URQUIZA 557,-33.17635,-63.28739,precisa,,,
 10140562231223,HOSPITAL MUNICIPAL REDUCCION,14,14056,Juárez Celman,VILLA REDUCCION,Municipal,ESCIG,Bajo riesgo con internación simple,CAPITAN DOMINGO ZARCO 20,-33.19767,-63.86106,precisa,,,
-10140562231228,HOSPITAL MUNICIPAL SAN PANTALEON,14,14056,Juárez Celman,HUANCHILLAS,Municipal,ESCIG,Bajo riesgo con internación simple,Intendente Pedro Selinger S/N,-33.81932,-63.74121,precisa,,,
+10140562231228,HOSPITAL MUNICIPAL SAN PANTALEON,14,14056,Juárez Celman,HUANCHILLAS,Municipal,ESCIG,Bajo riesgo con internación simple,Intendente Pedro Selinger S/N,-33.66849,-63.63626,aproximada,,punto,"Georef (IGN), localidad 14056090 Huanchillas: su centroide"
 10140562231236,HOSPITAL MUNICIPAL UCACHA,14,14056,Juárez Celman,UCACHA,Municipal,ESCIG,Bajo riesgo con internación simple,MAIPU 78,-33.03561,-63.50602,precisa,,,
 10140562231262,HOSPITAL VECINAL MUNICIPAL DE ALEJANDRO ROCA,14,14056,Juárez Celman,ALEJANDRO ROCA,Municipal,ESCIG,Bajo riesgo con internación simple,CARLOS ROCHA 72,-33.35492,-63.7172,precisa,,,
 10140632131162,HOSPITAL DR. ABEL AYERZA,14,14063,Marcos Juárez,MARCOS JUAREZ,Provincial,ESCIG,Alto riesgo con terapia intensiva,BELGRANO 350,-32.69694,-62.09595,precisa,,,
@@ -362,7 +362,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10140842131252,HOSPITAL REGIONAL RAMON JOSE CARCANO,14,14084,Presidente Roque Sáenz Peña,LABOULAYE,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA GENERAL JUAN DOMINGO PERON 20,-34.14004,-63.39321,precisa,,,
 10140842231001,HOSPITAL MUNICIPAL DR. LUIS V. RODRIGUEZ.,14,14084,Presidente Roque Sáenz Peña,GENERAL LEVALLE,Municipal,ESCIG,Bajo riesgo con internación simple,DR RODRIGUEZ 100,-34.01018,-63.92804,precisa,,,
 10140842231152,HOSPITAL MUNICIPAL INTENDENTE ANTONIO BUSSO,14,14084,Presidente Roque Sáenz Peña,SERRANO,Municipal,ESCIG,Bajo riesgo con internación simple,ITALIA 342,-34.47509,-63.54292,precisa,,,
-10140842233893,DISPENSARIO DE ROSALES,14,14084,Presidente Roque Sáenz Peña,ROSALES,Municipal,ESCIG,Bajo riesgo con internación simple,CORRIENTES 260,,,sin dato,,,
+10140842233893,DISPENSARIO DE ROSALES,14,14084,Presidente Roque Sáenz Peña,ROSALES,Municipal,ESCIG,Bajo riesgo con internación simple,CORRIENTES 260,-34.17178,-63.15403,aproximada,,punto agregado,"Georef (IGN), localidad 14084070 Rosales: su centroide"
 10140912131247,HOSPITAL REGIONAL DOMINGO FUNES - VILLA CAEIRO,14,14091,Punilla,SANTA MARIA DE PUNILLA,Provincial,ESCIG,Alto riesgo con terapia intensiva,Ruta Provincial N° 38,-31.26652,-64.46507,precisa,,,
 10140912231163,CENTRO DE ATENCION PRIMARIA DE LA SALUD DR. ARMANDO CIMA,14,14091,Punilla,COSQUIN,Municipal,ESCIG,Bajo riesgo con internación simple,Palemon Carranza y San Luis,-31.24242,-64.4637,precisa,,,
 10140912231171,HOSPITAL MUNICIPAL LA CUMBRE DR. OSCAR VIGNAROLI,14,14091,Punilla,LA CUMBRE,Municipal,ESCIG,Bajo riesgo con internación simple,Lopez Y Planes 83,-30.97991,-64.49247,precisa,,,
@@ -376,13 +376,13 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10140982231211,HOSPITAL MUNICIPAL JUAN BAUTISTA MEDEOT,14,14098,Río Cuarto,SAMPACHO,Municipal,ESCIG,Bajo riesgo con internación simple,BELGRANO 650,-33.38305,-64.72207,precisa,,,
 10140982231235,HOSPITAL MUNICIPAL TOMAS PONSONE DE CORONEL MOLDES,14,14098,Río Cuarto,CORONEL MOLDES,Municipal,ESCIG,Bajo riesgo con internación simple,SARMIENTO 537,-33.62235,-64.59807,precisa,,,
 10140982231265,HOSPITAL DR. ENRIQUE CARROZZI,14,14098,Río Cuarto,VICUÑA MACKENNA,Municipal,ESCIG,Bajo riesgo con internación simple,ALBERTO NOVILLO 549,-33.91428,-64.39613,precisa,,,
-10140982231298,CAPS S24 BANDA NORTE,14,14098,Río Cuarto,RIO CUARTO,Municipal,ESCIG,Bajo riesgo con internación simple,MÉXICO 46,,,sin dato,,,
-10140982231299,CAPS S24 ALBERDI,14,14098,Río Cuarto,RIO CUARTO,Municipal,ESCIG,Bajo riesgo con internación simple,PJE GRANDOLI 495,,,sin dato,,,
-10140982231900,C.A.P.S MUNICIPAL DR. RODOLFO CORIA,14,14098,Río Cuarto,ALPA CORRAL,Municipal,ESCIG,Bajo riesgo con internación simple,Los Ligustros,,,sin dato,,,
+10140982231298,CAPS S24 BANDA NORTE,14,14098,Río Cuarto,RIO CUARTO,Municipal,ESCIG,Bajo riesgo con internación simple,MÉXICO 46,-33.10273,-64.33253,mejorada,,punto agregado,"Georef (IGN), dirección MEXICO 46, Río Cuarto, Río Cuarto"
+10140982231299,CAPS S24 ALBERDI,14,14098,Río Cuarto,RIO CUARTO,Municipal,ESCIG,Bajo riesgo con internación simple,PJE GRANDOLI 495,-33.12384,-64.349,aproximada,,punto agregado,"Georef (IGN), localidad 14098230 Río Cuarto: su centroide"
+10140982231900,C.A.P.S MUNICIPAL DR. RODOLFO CORIA,14,14098,Río Cuarto,ALPA CORRAL,Municipal,ESCIG,Bajo riesgo con internación simple,Los Ligustros,-32.69211,-64.7236,aproximada,,punto agregado,"Georef (IGN), localidad 14098040 Alpa Corral: su centroide"
 10141052131258,HOSPITAL SANTA ROSA DE RIO PRIMERO - DR. RAMON B. MESTRE,14,14105,Río Primero,SANTA ROSA DE RÍO PRIMERO (EST. VILLA SANTA ROSA),Provincial,ESCIG,Alto riesgo con terapia intensiva,MOISES QUINTEROS 548,-31.15656,-63.40903,precisa,,,
 10141052231214,HOSPITAL MUNICIPAL LA PARA,14,14105,Río Primero,LA PARA,Municipal,ESCIG,Bajo riesgo con internación simple,BOULEVARD JULIO ARGENTINO ROCA 828,-30.89344,-62.99813,precisa,,,
 10141052231219,HOSPITAL MUNICIPAL OBISPO TREJO,14,14105,Río Primero,OBISPO TREJO,Municipal,ESCIG,Bajo riesgo con internación simple,GENERAL PAZ 1150,-30.78323,-63.40752,precisa,,,
-10141052231924,CENTRO DE SALUD MUNICIPAL MONTE CRISTO.,14,14105,Río Primero,MONTECRISTO,Municipal,ESCIG,Bajo riesgo con internación simple,DAVID LINARES 385,,,sin dato,,,
+10141052231924,CENTRO DE SALUD MUNICIPAL MONTE CRISTO.,14,14105,Río Primero,MONTECRISTO,Municipal,ESCIG,Bajo riesgo con internación simple,DAVID LINARES 385,-31.34199,-63.94723,aproximada,0.6,punto agregado,"Georef (IGN), localidad 14105190 Montecristo: su centroide"
 10141122231183,HOSPITAL MUNICIPAL DEL NORTE,14,14112,Río Seco,VILLA DE MARIA,Municipal,ESCIG,Bajo riesgo con internación simple,Bolivia 173,-29.90024,-63.72082,precisa,,,
 10141122231233,HOSPITAL MUNICIPAL SANTA RITA DE SEBASTIAN ELCANO,14,14112,Río Seco,SEBASTIAN ELCANO,Municipal,ESCIG,Bajo riesgo con internación simple,GRANADERO MARQUEZ 861,-30.16074,-63.59232,precisa,,,
 10141122231266,HOSPITAL VECINAL VILLA CANDELARIA,14,14112,Río Seco,VILLA CANDELARIA NORTE,Municipal,ESCIG,Bajo riesgo con internación simple,Camino Principal Calle Pública S/N,-29.91685,-63.89648,precisa,1.0,,
@@ -399,13 +399,13 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10141402231185,HOSPITAL MUNICIPAL DIEGO MONTOYA,14,14140,San Justo,LAS VARILLAS,Municipal,ESCIG,Alto riesgo con terapia intensiva,SAN MARTIN 542,-31.86718,-62.72297,precisa,,,
 10141402231187,HOSPITAL MUNICIPAL DR. AMANCIO RODRIGUEZ ALVAREZ,14,14140,San Justo,LA FRANCIA,Municipal,ESCIG,Bajo riesgo con internación simple,Ruta Provincial Nº 19 S/N,-31.4036,-62.64053,precisa,,,
 10141402231193,HOSPITAL MUNICIPAL DR. JOSE SAURET MORTEROS,14,14140,San Justo,MORTEROS,Municipal,ESCIG,Bajo riesgo con internación simple,BOULEVARD 25 DE MAYO 1270,-30.70813,-62.01921,precisa,,,
-10141402231226,HOSPITAL MUNICIPAL SAN JOSE,14,14140,San Justo,BALNEARIA,Municipal,ESCIG,Bajo riesgo con internación simple,Padre Quadrelli S/N y Ruta 17,-31.45116,-62.68652,precisa,,,
+10141402231226,HOSPITAL MUNICIPAL SAN JOSE,14,14140,San Justo,BALNEARIA,Municipal,ESCIG,Bajo riesgo con internación simple,Padre Quadrelli S/N y Ruta 17,-31.01285,-62.66537,aproximada,,punto,"Georef (IGN), localidad 14140040 Balnearia: su centroide"
 10141472131165,HOSPITAL DR. ARTURO ILLIA DE ALTA GRACIA,14,14147,Santa María,ALTA GRACIA,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,AVENIDA DEL LIBERTADOR 1450,-31.65854,-64.4162,precisa,,,
-10141472131594,HOSPITAL MODULAR DE BOUWER,14,14147,Santa María,BOUWER,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,"Paraje Alto El Durazno, Ruta Nacional N° 36 Km 797",,,sin dato,,,
+10141472131594,HOSPITAL MODULAR DE BOUWER,14,14147,Santa María,BOUWER,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,"Paraje Alto El Durazno, Ruta Nacional N° 36 Km 797",-31.55813,-64.19069,aproximada,,punto agregado,"Georef (IGN), localidad 14147050 Bouwer: su centroide"
 10141472231184,HOSPITAL MUNICIPAL DESPEÑADEROS,14,14147,Santa María,DESPEÑADEROS (EST. DR. LUCAS A. DE OLMOS),Municipal,ESCIG,Bajo riesgo con internación simple,SARMIENTO 256,-31.81898,-64.28678,precisa,,,
-10141472231218,HOSPITAL MUNICIPAL MALAGUEÑO,14,14147,Santa María,MALAGUEÑO,Municipal,ESCIG,Bajo riesgo con internación simple,General Rosas esq. Mendoza,-31.8253,-64.44434,precisa,,,
+10141472231218,HOSPITAL MUNICIPAL MALAGUEÑO,14,14147,Santa María,MALAGUEÑO,Municipal,ESCIG,Bajo riesgo con internación simple,General Rosas esq. Mendoza,-31.4633,-64.35477,mejorada,,punto,"Georef (IGN), esquina BRIG JUAN MANUEL DE ROSAS y MENDOZA, Malagueño, Santa María"
 10141542231224,HOSPITAL MUNICIPAL SAN FRANCISCO DEL CHAÑAR,14,14154,Sobremonte,SAN FRANCISCO DEL CHAÑAR,Municipal,ESCIG,Bajo riesgo con internación simple,BELGRANO 323,-29.78728,-63.94443,precisa,,,
-10141612131268,HOSPITAL ZONAL OLIVA,14,14161,Tercero Arriba,OLIVA,Provincial,ESCIG,Bajo riesgo con internación simple,Hipólito Yrigoyen y Monseñor Gallardo,-32.5357,-63.5874,precisa,,,
+10141612131268,HOSPITAL ZONAL OLIVA,14,14161,Tercero Arriba,OLIVA,Provincial,ESCIG,Bajo riesgo con internación simple,Hipólito Yrigoyen y Monseñor Gallardo,-32.03826,-63.57068,aproximada,,punto,"Georef (IGN), localidad 14161110 Oliva: su centroide"
 10141612131269,NUEVO HOSPITAL PROVINCIAL RIO TERCERO BRIGADIER GENERAL JUAN BAUTISTA BUSTOS,14,14161,Tercero Arriba,RIO TERCERO,Provincial,ESCIG,Alto riesgo con terapia intensiva,Estanislao del Campo y Amado Nervo,-32.17903,-64.10688,precisa,,,
 10141612231161,HOSPITAL DR. ALFREDO GARIMALDI,14,14161,Tercero Arriba,LAS PERDICES,Municipal,ESCIG,Bajo riesgo con internación simple,SARMIENTO 676,-32.69938,-63.70579,precisa,,,
 10141612231201,HOSPITAL MUNICIPAL DR. PASCUAL A. TIRRO,14,14161,Tercero Arriba,HERNANDO,Municipal,ESCIG,Bajo riesgo con internación simple,NICARAGUA 150,-32.42066,-63.72921,precisa,,,
@@ -414,25 +414,25 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10141682231182,HOSPITAL MUNICIPAL DE VILLA DEL TOTORAL,14,14168,Totoral,VILLA DEL TOTORAL,Municipal,ESCIG,Bajo riesgo con internación simple,HIPOLITO YRIGOYEN 50,-30.70486,-64.06227,precisa,,,
 10141682231232,HOSPITAL MUNICIPAL SANTA RITA (LA PAZ),14,14168,Totoral,LA PAZ,Municipal,ESCIG,Bajo riesgo con internación simple,Mariano Moreno,-30.71099,-64.06744,precisa,,,
 10141752131263,HOSPITAL VECINAL SAN JOSE DE LA DORMIDA,14,14175,Tulumba,SAN JOSE DE LA DORMIDA,Provincial,ESCIG,Bajo riesgo con internación simple,HIPOLITO YRIGOYEN 466,-30.35481,-63.9471,precisa,,,
-10141752231188,HOSPITAL MUNICIPAL DR. BERCOVICH RODRIGUEZ,14,14175,Tulumba,LUCIO V. MANSILLA,Municipal,ESCIG,Bajo riesgo con internación simple,Calle Pública S/N,-30.24388,-64.26856,precisa,,,
+10141752231188,HOSPITAL MUNICIPAL DR. BERCOVICH RODRIGUEZ,14,14175,Tulumba,LUCIO V. MANSILLA,Municipal,ESCIG,Bajo riesgo con internación simple,Calle Pública S/N,-29.80452,-64.71144,aproximada,,punto,"Georef (IGN), localidad 14175060 Lucio V. Mansilla: su centroide"
 10141752231190,HOSPITAL MUNICIPAL DR. CESAR A. GIL GARRO,14,14175,Tulumba,LAS ARRIAS,Municipal,ESCIG,Bajo riesgo con internación simple,San Martin 533,-30.37373,-63.59488,precisa,,,
 10141752231267,HOSPITAL MUNICIPAL DR. PEDRO ARTURO ALBERTINI,14,14175,Tulumba,VILLA TULUMBA,Municipal,ESCIG,Bajo riesgo con internación simple,Monseñor Alfonso Duran,-30.39816,-64.1236,precisa,,,
 10141822131149,HOSPITAL DR. JOSE A. CEBALLOS,14,14182,Unión,BELL VILLE,Provincial,ESCIG,Alto riesgo con terapia intensiva,GERONIMO DEL BARCO 1300,-32.61641,-62.70215,precisa,,,
-10141822231033,HOSPITAL CENTRO DE SALUD MALVINAS ARGENTINAS,14,14182,Unión,NOETINGER,Municipal,ESCIG,Bajo riesgo con internación simple,CORDOBA 48,,,sin dato,,,
+10141822231033,HOSPITAL CENTRO DE SALUD MALVINAS ARGENTINAS,14,14182,Unión,NOETINGER,Municipal,ESCIG,Bajo riesgo con internación simple,CORDOBA 48,-32.36602,-62.30717,aproximada,,punto agregado,"Georef (IGN), localidad 14182190 Noetinger: su centroide"
 10141822231179,HOSPITAL MUNICIPAL DE ORDOÑEZ,14,14182,Unión,ORDOÑEZ,Municipal,ESCIG,Bajo riesgo con internación simple,CALLE 9 ESQUINA 10,-32.83887,-62.86469,precisa,,,
 10141822231192,HOSPITAL MUNICIPAL DR. JOSE MARIA MINELLA,14,14182,Unión,MONTE MAIZ,Municipal,ESCIG,Bajo riesgo con internación simple,SAN JUAN 1709,-33.20147,-62.60094,precisa,,,
-10141822231215,HOSPITAL MUNICIPAL LABORDE,14,14182,Unión,LABORDE,Municipal,ESCIG,Bajo riesgo con internación simple,Dr. Castiñeiras s/n,-33.23317,-63.03809,precisa,,,
+10141822231215,HOSPITAL MUNICIPAL LABORDE,14,14182,Unión,LABORDE,Municipal,ESCIG,Bajo riesgo con internación simple,Dr. Castiñeiras s/n,-33.15484,-62.85748,aproximada,,punto,"Georef (IGN), localidad 14182150 Laborde: su centroide"
 10141822231221,HOSPITAL MUNICIPAL PUEBLO ITALIANO,14,14182,Unión,PUEBLO ITALIANO,Municipal,ESCIG,Bajo riesgo con internación simple,CIRCUNVALACION NORTE 520,-33.87647,-62.83774,precisa,,,
 10141822231227,HOSPITAL MUNICIPAL SAN JUAN DE DIOS DE CANALS,14,14182,Unión,CANALS,Municipal,ESCIG,Bajo riesgo con internación simple,INGENIERO RAUL FIRPO 452,-33.56274,-62.87806,precisa,,,
 10141822231229,HOSPITAL MUNICIPAL SAN ROQUE,14,14182,Unión,JUSTINIANO POSSE,Municipal,ESCIG,Bajo riesgo con internación simple,AVENIDA DE MAYO 851,-32.88883,-62.68025,precisa,,,
 10141822231264,HOSPITAL VECINAL SAN MARCOS SUD,14,14182,Unión,SAN MARCOS,Municipal,ESCIG,Bajo riesgo con internación simple,Libertad 1070,-32.63024,-62.48425,aproximada,,punto,"Georef (IGN), localidad 14182250 San Marcos: su centroide"
-10141822238213,HOSPITAL VECINAL PASCANAS,14,14182,Unión,PASCANAS,Municipal,ESCIG,Bajo riesgo con internación simple,Av. Intendente Albarracín 184,,,sin dato,,,
+10141822238213,HOSPITAL VECINAL PASCANAS,14,14182,Unión,PASCANAS,Municipal,ESCIG,Bajo riesgo con internación simple,Av. Intendente Albarracín 184,-33.1247,-63.04012,aproximada,,punto agregado,"Georef (IGN), localidad 14182210 Pascanas: su centroide"
 10180072139023,HOSPITAL EL SALVADOR,18,18007,Bella Vista,BELLA VISTA,Provincial,ESCIG,Bajo riesgo con internación simple,Montevideo y Sucre,-28.52271,-59.04463,precisa,,,
 10180142139044,HOSPITAL JUAN RAMON VIDAL (BERON DE ASTRADA),18,18014,Berón de Astrada,BERON DE ASTRADA,Provincial,ESCIG,Bajo riesgo con internación simple,P. R. Sánchez 812,-27.55073,-57.52863,precisa,,,
 10180212139021,HOSPITAL ANGELA IGLESIA DE LLANO,18,18021,Capital,CORRIENTES,Provincial,ESCIG,Alto riesgo con terapia intensiva,AYACUCHO 3288,-27.47171,-58.81055,precisa,,,
 10180212139039,HOSPITAL ESCUELA JOSE FRANCISCO DE SAN MARTIN,18,18021,Capital,CORRIENTES,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,RIVADAVIA 1250,-27.4745,-58.83571,precisa,,,
 10180212139042,HOSPITAL JOSE RAMON VIDAL (CAPITAL),18,18021,Capital,CORRIENTES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Necochea 1050,-27.47945,-58.83897,precisa,,,
-10180212140289,HOSPITAL COVID 19 DE CAMPAÑA 19 HOGAR ESCUELA - CORRIENTES,18,18021,Capital,CORRIENTES,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Avenida Ferré N° 2755,,,sin dato,,,
+10180212140289,HOSPITAL COVID 19 DE CAMPAÑA 19 HOGAR ESCUELA - CORRIENTES,18,18021,Capital,CORRIENTES,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Avenida Ferré N° 2755,-27.46335,-58.83947,aproximada,,punto agregado,"Georef (IGN), localidad 18021020 Corrientes: su centroide"
 10180282139040,HOSPITAL INMACULADA CONCEPCION ( CAPITAN ARBO S/N),18,18028,Concepción,CONCEPCION,Provincial,ESCIG,Bajo riesgo con internación simple,Capitán Arbo y Blanco,-28.39147,-57.88825,precisa,,,
 10180282139059,HOSPITAL SANTA ROSA ( RUTA NACIONAL 118 KM 62),18,18028,Concepción,SANTA ROSA,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA NACIONAL 118 KM 62,-28.2659,-58.12069,precisa,,,
 10180282139060,HOSPITAL VIRGEN DE ITATI TABAY,18,18028,Concepción,TABAY,Provincial,ESCIG,Bajo riesgo con internación simple,PEDRO RIOS Y CONSTITUCION NACIONAL,-28.31065,-58.29025,precisa,,,
@@ -444,7 +444,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10180562139035,HOSPITAL DR. MIGUEL SUSSINI - GENERAL ALVEAR,18,18056,General Alvear,ALVEAR,Provincial,ESCIG,Bajo riesgo con internación simple,MANUEL BELGRANO 1428,-29.09733,-56.55044,precisa,,,
 10180632139041,HOSPITAL INMACULADA CONCEPCION ( SAN MARTIN ESQUINA BELGRANO),18,18063,General Paz,ITA IBATE,Provincial,ESCIG,Bajo riesgo con internación simple,SAN MARTIN ESQUINA BELGRANO,-27.42473,-57.3373,precisa,,,
 10180632139057,HOSPITAL SAN VICENTE DE PAUL,18,18063,General Paz,NUESTRA SEÑORA DEL ROSARIO DE CAA CATI,Provincial,ESCIG,Bajo riesgo con internación simple,JUAN BAUTISTA ALBERDI 251,-27.7503,-57.62016,precisa,,,
-10180632140295,HOSPITAL INMACULADA CONCEPCION DE ITA-IBATE,18,18063,General Paz,ITA IBATE,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA SAN MARTIN,,,sin dato,,,
+10180632140295,HOSPITAL INMACULADA CONCEPCION DE ITA-IBATE,18,18063,General Paz,ITA IBATE,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA SAN MARTIN,-27.42588,-57.33813,aproximada,,punto agregado,"Georef (IGN), localidad 18063010 Itá Ibaté: su centroide"
 10180702139048,HOSPITAL REGIONAL DE GOYA PROF. DR. CAMILO MUNIAGURRIA,18,18070,Goya,GOYA,Provincial,ESCIG,Alto riesgo con terapia intensiva,AV. TOMAS MAZZANTI 550,-29.13598,-59.24686,precisa,,,
 10180772139038,HOSPITAL DRES. JUAN C. Y ALBERTO J. GARCIA,18,18077,Itatí,ITATI,Provincial,ESCIG,Bajo riesgo con internación simple,Manuel Belgrano,-27.27417,-58.24737,precisa,,,
 10180842139030,HOSPITAL DE COLONIA LIEBIGS,18,18084,Ituzaingó,COLONIA LIEBIG'S,Provincial,ESCIG,Bajo riesgo con internación simple,ALMIRANTE BROWN S/N ENTRE MITRE Y 9 DE JULIO,-27.9148,-55.82089,precisa,0.1,,
@@ -531,15 +531,15 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10260072129031,HOSPITAL RURAL PUERTO PIRAMIDES,26,26007,Biedma,PUERTO PIRAMIDES,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA DE LAS BALLENAS,-42.57222,-64.28056,precisa,,,
 10260072129040,HOSPITAL ZONAL ANDRES ISOLA,26,26007,Biedma,PUERTO MADRYN,Provincial,ESCIG,Alto riesgo con terapia intensiva,calle Roberto Gómez esq Agustín Pujol,-42.75921,-65.0409,precisa,,,
 10260142129014,HOSPITAL RURAL CHOLILA,26,26014,Cushamen,CHOLILA,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA 15 DE DICIEMBRE,-42.51191,-71.44732,precisa,,,
-10260142129016,HOSPITAL RURAL CUSHAMEN,26,26014,Cushamen,CUSHAMEN CENTRO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA LIBERTADOR,-42.36666,-71.03333,precisa,,,
-10260142129020,HOSPITAL RURAL EL HOYO,26,26014,Cushamen,EL HOYO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA ISLAS MALVINAS,-42.17343,-70.66009,precisa,,,
+10260142129016,HOSPITAL RURAL CUSHAMEN,26,26014,Cushamen,CUSHAMEN CENTRO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA LIBERTADOR,-42.17302,-70.6614,aproximada,,punto,"Georef (IGN), localidad 26014030 Cushamen Centro: su centroide"
+10260142129020,HOSPITAL RURAL EL HOYO,26,26014,Cushamen,EL HOYO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA ISLAS MALVINAS,-42.06405,-71.51914,aproximada,,punto,"Georef (IGN), localidad 26014040 El Hoyo: su centroide"
 10260142129021,HOSPITAL RURAL EPUYEN,26,26014,Cushamen,EPUYEN,Provincial,ESCIG,Bajo riesgo con internación simple,EL AMANCAY 12,-42.23417,-71.35109,precisa,,,
 10260142129024,HOSPITAL RURAL GUALJAINA,26,26014,Cushamen,GUALJAINA,Provincial,ESCIG,Bajo riesgo con internación simple,benito fernandez esq. ricardo berwin,-42.70212,-70.49953,precisa,,,
 10260142129027,HOSPITAL RURAL LAGO PUELO,26,26014,Cushamen,LAGO PUELO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA 2 DE ABRIL S/N,-42.06612,-71.58041,precisa,,,
-10260142129039,HOSPITAL SUBZONAL EL MAITEN,26,26014,Cushamen,EL MAITEN,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,PATAGONIA 615,-42.74701,-71.10352,precisa,,,
+10260142129039,HOSPITAL SUBZONAL EL MAITEN,26,26014,Cushamen,EL MAITEN,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,PATAGONIA 615,-42.05032,-71.16779,aproximada,,punto,"Georef (IGN), localidad 26014050 El Maitén: su centroide"
 10260212129009,HOSPITAL ZONAL ALVEAR,26,26021,Escalante,COMODORO RIVADAVIA,Provincial,ESCIG,Bajo riesgo con internación simple,Juan Ramón Balcarce 1240,-45.83261,-67.46288,precisa,,,
 10260212129011,HOSPITAL REGIONAL COMODORO RIVADAVIA,26,26021,Escalante,COMODORO RIVADAVIA,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Irigoyen 950,-45.86818,-67.48736,precisa,,,
-10260212129017,HOSPITAL RURAL DIADEMA ARGENTINA,26,26021,Escalante,DIADEMA ARGENTINA,Provincial,ESCIG,Bajo riesgo con internación simple,LAGO RIVADAVIA S/N,-45.30387,-67.72467,precisa,,,
+10260212129017,HOSPITAL RURAL DIADEMA ARGENTINA,26,26021,Escalante,DIADEMA ARGENTINA,Provincial,ESCIG,Bajo riesgo con internación simple,LAGO RIVADAVIA S/N,-45.77496,-67.67477,aproximada,,punto,"Georef (IGN), localidad 26021040 Diadema Argentina: su centroide"
 10260282129013,HOSPITAL RURAL CAMARONES,26,26028,Florentino Ameghino,CAMARONES,Provincial,ESCIG,Bajo riesgo con internación simple,25 DE MAYO Nº 321,-44.79621,-65.71315,precisa,,,
 10260352129015,HOSPITAL RURAL CORCOVADO,26,26035,Futaleufú,CORCOVADO,Provincial,ESCIG,Bajo riesgo con internación simple,PERITO MORENO,-43.54636,-71.46331,precisa,,,
 10260352129037,HOSPITAL RURAL TREVELIN,26,26035,Futaleufú,TREVELIN,Provincial,ESCIG,Bajo riesgo con internación simple,San Martín 955,-43.07743,-71.46457,precisa,,,
@@ -561,7 +561,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10260982129026,HOSPITAL RURAL JOSE DE SAN MARTIN,26,26098,Tehuelches,JOSE DE SAN MARTIN,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO,-44.03294,-70.48272,precisa,,,
 10261052129023,HOSPITAL RURAL GAN GAN,26,26105,Telsen,GAN GAN,Provincial,ESCIG,Bajo riesgo con internación simple,25 DE MAYO s/n,-42.52222,-68.28358,precisa,,,
 10261052129036,HOSPITAL RURAL TELSEN,26,26105,Telsen,TELSEN,Provincial,ESCIG,Bajo riesgo con internación simple,galina y 25 de mayo,-42.43566,-66.94358,precisa,,,
-10300082142027,HOSPITAL CHACABUCO,30,30008,Colón,ARROYO BARU,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,COLON 3269,-32.15996,-58.39491,precisa,,,
+10300082142027,HOSPITAL CHACABUCO,30,30008,Colón,ARROYO BARU,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,COLON 3269,-31.86729,-58.44831,aproximada,,punto,"Georef (IGN), localidad 30008010 Arroyo Barú: su centroide"
 10300082142064,HOSPITAL SAN BENJAMIN,30,30008,Colón,COLON,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Esteva Berga 270,-32.22448,-58.13625,precisa,,,
 10300082142069,HOSPITAL SAN JOSE,30,30008,Colón,SAN JOSE,Provincial,ESCIG,Bajo riesgo con internación simple,Doctor Luis Cettour 1274,-32.21158,-58.22834,precisa,,,
 10300082142073,HOSPITAL SAN ROQUE MARIA DE FRANCOU,30,30008,Colón,VILLA ELISA,Provincial,ESCIG,Bajo riesgo con internación simple,Avenida Mitre 2039,-32.15969,-58.39698,precisa,,,
@@ -682,7 +682,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10420212154829,ESTABLECIMIENTO ASISTENCIAL DR. JOSE CURCI,42,42021,Capital,ANGUIL,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO 313,-36.52589,-64.01429,precisa,,,
 10420282153010,ESTABLECIMIENTO ASISTENCIAL AMADA GATICA,42,42028,Catriló,CATRILO,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO 318,-36.40526,-63.41995,precisa,,,
 10420282153031,ESTABLECIMIENTO ASISTENCIAL DR. PABLO LECUMBERRY,42,42028,Catriló,LONQUIMAY,Provincial,ESCIG,Bajo riesgo con internación simple,Nuñez 447,-36.46989,-63.59985,precisa,,,
-10420282154987,HOSPITAL DE URIBURU DR JULIO TAPIA,42,42028,Catriló,URIBURU,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE MESSI ESQUINA ALBERDI S/N,,,sin dato,,,
+10420282154987,HOSPITAL DE URIBURU DR JULIO TAPIA,42,42028,Catriló,URIBURU,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE MESSI ESQUINA ALBERDI S/N,-36.50632,-63.86011,aproximada,,punto agregado,"Georef (IGN), localidad 42028040 Uriburu: su centroide"
 10420352153030,ESTABLECIMIENTO ASISTENCIAL DR. PABLO F. LACOSTE,42,42035,Conhelo,EDUARDO CASTEX,Provincial,ESCIG,Bajo riesgo con internación simple,AV. INDEPENDENCIA 1534,-35.93799,-64.27277,precisa,,,
 10420352153037,ESTABLECIMIENTO ASISTENCIAL JUAN B. SMITH,42,42035,Conhelo,WINIFREDA,Provincial,ESCIG,Bajo riesgo con internación simple,25 DE MAYO 788,-36.22802,-64.22913,precisa,,,
 10420492153029,ESTABLECIMIENTO ASISTENCIAL DR. MANUEL PEREZ,42,42049,Chalileo,SANTA ISABEL,Provincial,ESCIG,Bajo riesgo con internación simple,Emilio Fernández 380,-36.23209,-66.93283,precisa,,,
@@ -695,20 +695,20 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10420982153034,ESTABLECIMIENTO ASISTENCIAL DRA. CECILIA GRIERSON,42,42098,Loventué,TELEN,Provincial,ESCIG,Bajo riesgo con internación simple,AV. SAN MARTIN 766,-36.26304,-65.51229,precisa,,,
 10420982153038,ESTABLECIMIENTO ASISTENCIAL LUISA PEDEMONTE DE PISTARINI,42,42098,Loventué,VICTORICA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE Nº 15 1358,-36.22104,-65.4315,precisa,,,
 10421052153035,ESTABLECIMIENTO ASISTENCIAL GOBERNADOR CENTENO,42,42105,Maracó,GENERAL PICO,Provincial,ESCIG,Alto riesgo con terapia intensiva,CALLE 17 ESQUINA 110,-35.67096,-63.76585,precisa,,,
-10421052154995,HOSPITAL COMUNITARIO BARRIO FEDERAL,42,42105,Maracó,GENERAL PICO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,CALLE 409 NUMERO 2051,,,sin dato,,,
+10421052154995,HOSPITAL COMUNITARIO BARRIO FEDERAL,42,42105,Maracó,GENERAL PICO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,CALLE 409 NUMERO 2051,-35.6593,-63.75787,aproximada,,punto agregado,"Georef (IGN), localidad 42105030 General Pico: su centroide"
 10421122153020,ESTABLECIMIENTO ASISTENCIAL DR. JORGE A. AHUAD,42,42112,Puelén,25 DE MAYO,Provincial,ESCIG,Bajo riesgo con internación simple,VICTORICA 76,-37.77124,-67.7135,precisa,,,
 10421192153011,ESTABLECIMIENTO ASISTENCIAL ANGEL CIVALERO,42,42119,Quemú Quemú,VILLA MIRASOL,Provincial,ESCIG,Bajo riesgo con internación simple,Av. MIRASOL 692,-36.05576,-63.90472,precisa,,,
 10421192153013,ESTABLECIMIENTO ASISTENCIAL ATILIO A. CALANDRI,42,42119,Quemú Quemú,QUEMU QUEMU,Provincial,ESCIG,Bajo riesgo con internación simple,Las Heras 402,-36.02023,-63.55316,precisa,,,
 10421192153036,ESTABLECIMIENTO ASISTENCIAL JOSE INGENIEROS,42,42119,Quemú Quemú,MIGUEL CANE,Provincial,ESCIG,Bajo riesgo con internación simple,San Martín y RIVADAVIA,-36.15944,-63.51148,precisa,,,
 10421192153044,ESTABLECIMIENTO ASISTENCIAL WILFRID BARON,42,42119,Quemú Quemú,COLONIA BARON,Provincial,ESCIG,Bajo riesgo con internación simple,DON BOSCO 994,-36.15326,-63.85254,precisa,,,
 10421262153015,ESTABLECIMIENTO ASISTENCIAL DR. ARMANDO PARODI,42,42126,Rancul,PARERA,Provincial,ESCIG,Bajo riesgo con internación simple,M. Zubirias 462,-35.14691,-64.49593,precisa,,,
-10421262153021,ESTABLECIMIENTO ASISTENCIAL DR. JOSE PADROS,42,42126,Rancul,RANCUL,Provincial,ESCIG,Bajo riesgo con internación simple,Maipú 495,-35.05728,-64.5238,precisa,,,
-10421262153026,ESTABLECIMIENTO ASISTENCIAL DR. LUIS A. PETRELLI,42,42126,Rancul,CALEUFU,Provincial,ESCIG,Bajo riesgo con internación simple,Islas Malvinas 750,-35.12665,-64.52957,precisa,,,
+10421262153021,ESTABLECIMIENTO ASISTENCIAL DR. JOSE PADROS,42,42126,Rancul,RANCUL,Provincial,ESCIG,Bajo riesgo con internación simple,Maipú 495,-35.06777,-64.68422,aproximada,,punto,"Georef (IGN), localidad 42126070 Rancul: su centroide"
+10421262153026,ESTABLECIMIENTO ASISTENCIAL DR. LUIS A. PETRELLI,42,42126,Rancul,CALEUFU,Provincial,ESCIG,Bajo riesgo con internación simple,Islas Malvinas 750,-35.59725,-64.5542,mejorada,,punto,"Georef (IGN), dirección ISLAS MALVINAS 750, Caleufú, Rancul"
 10421262153039,ESTABLECIMIENTO ASISTENCIAL MATILDE Y VIRGINIA GHIOLDI,42,42126,Rancul,LA MARUJA,Provincial,ESCIG,Bajo riesgo con internación simple,MARIO ESCOFFET 371,-35.67388,-64.94214,aproximada,,punto,"Georef (IGN), localidad 42126030 La Maruja: su centroide"
 10421332153024,ESTABLECIMIENTO ASISTENCIAL DR. JUSTO G. FERRARI,42,42133,Realicó,INGENIERO LUIGGI,Provincial,ESCIG,Bajo riesgo con internación simple,Corrientes 218,-35.38434,-64.46465,precisa,,,
 10421332153043,ESTABLECIMIENTO ASISTENCIAL VIRGILIO TEDIN URIBURU,42,42133,Realicó,REALICO,Provincial,ESCIG,Bajo riesgo con internación simple,ESPAÑA 1357,-35.04059,-64.24655,precisa,,,
 10421402153042,ESTABLECIMIENTO ASISTENCIAL SEGUNDO TALADRIZ,42,42140,Toay,TOAY,Provincial,ESCIG,Bajo riesgo con internación simple,San Luis 1150,-36.67439,-64.38385,precisa,,,
-10421472153012,ESTABLECIMIENTO ASISTENCIAL ARISTIDES GRANDA,42,42147,Trenel,ARATA,Provincial,ESCIG,Bajo riesgo con internación simple,Libertad 414,-35.69969,-64.12445,precisa,,,
+10421472153012,ESTABLECIMIENTO ASISTENCIAL ARISTIDES GRANDA,42,42147,Trenel,ARATA,Provincial,ESCIG,Bajo riesgo con internación simple,Libertad 414,-35.63748,-64.35565,mejorada,,punto,"Georef (IGN), dirección LIBERTAD 414, Arata, Trenel"
 10421472153018,ESTABLECIMIENTO ASISTENCIAL DR. GUILLERMO RAWSON,42,42147,Trenel,TRENEL,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO 50,-35.69634,-64.13681,precisa,,,
 10421542153040,ESTABLECIMIENTO ASISTENCIAL PADRE ANGEL BUODO,42,42154,Utracán,GENERAL ACHA,Provincial,ESCIG,Alto riesgo con terapia intensiva,Las Cautivas 67,-37.36574,-64.59753,precisa,,,
 10460072155033,HOSPITAL SECCIONAL VILLA MAZAN,46,46007,Arauco,VILLA MAZAN,Provincial,ESCIG,Bajo riesgo con internación simple,Publica S/N,-28.65724,-66.54689,precisa,,,
@@ -737,7 +737,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10460702155011,HOSPITAL DISTRITAL GREGORIO CHAVEZ - MALANZAN,46,46070,General Juan Facundo Quiroga,MALANZAN,Provincial,ESCIG,Bajo riesgo con internación simple,Calle Principal S/N,-30.80554,-66.60111,precisa,,,
 10460772155021,HOSPITAL DISTRITAL VILLA CASTELLI,46,46077,General Lamadrid,VILLA CASTELLI,Provincial,ESCIG,Bajo riesgo con internación simple,San Martín S/N,-29.01428,-68.2251,precisa,,,
 10460842155019,HOSPITAL DISTRITAL SANTA RITA DE CATUNA,46,46084,General Ortiz de Ocampo,SANTA RITA DE CATUNA,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE PUBLICA S/N,-30.94939,-66.22089,precisa,,,
-10460842155020,HOSPITAL DISTRITAL SEGUNDO B. ROMERO - MILAGRO,46,46084,General Ortiz de Ocampo,MILAGRO,Provincial,ESCIG,Bajo riesgo con internación simple,Calle Uriburu s/n,-31.097,-66.00115,precisa,,,
+10460842155020,HOSPITAL DISTRITAL SEGUNDO B. ROMERO - MILAGRO,46,46084,General Ortiz de Ocampo,MILAGRO,Provincial,ESCIG,Bajo riesgo con internación simple,Calle Uriburu s/n,-31.00582,-65.9924,aproximada,,punto,"Georef (IGN), localidad 46084030 Milagro: su centroide"
 10460912155007,HOSPITAL DISTRITAL DR. DIEGO CATALAN - ULAPES,46,46091,General San Martín,ULAPES,Provincial,ESCIG,Bajo riesgo con internación simple,FACUNDO QUIROGA,-31.57177,-66.23334,precisa,,,
 10460982155018,HOSPITAL DISTRITAL RAMON LINIDOR MARTINEZ - VINCHINA,46,46098,Vinchina,VILLA SAN JOSE DE VINCHINA,Provincial,ESCIG,Bajo riesgo con internación simple,Carlos Menem S/N,-28.75143,-68.2051,precisa,,,
 10461052155029,HOSPITAL SECCIONAL SANTA ROSA DE LIMA - PATQUIA,46,46105,Independencia,PATQUIA,Provincial,ESCIG,Bajo riesgo con internación simple,9 de Julio S/N,-30.04685,-66.88152,precisa,,,
@@ -760,7 +760,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10501262157031,HOSPITAL GREGORIO LAS HERAS.-,50,50126,Tupungato,TUPUNGATO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,LAS HERAS ESQUINA MONSEÑOR FERNÁNDEZ,-33.36377,-69.14742,precisa,,,
 10540072164416,HOSPITAL NIVEL III DE APOSTOLES,54,54007,Apóstoles,APOSTOLES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Tucumán 569,-27.89991,-55.75,precisa,,,
 10540072164418,HOSPITAL DE SAN JOSE - NIVEL I,54,54007,Apóstoles,SAN JOSE,Provincial,ESCIG,Bajo riesgo con internación simple,ISLAS MALVINAS 829,-27.76814,-55.78068,precisa,,,
-10540072166301,HOSPITAL DE NIVEL I DE AZARA,54,54007,Apóstoles,AZARA,Provincial,ESCIG,Bajo riesgo con internación simple,PADRE MARIAÑSKI Y UCRANIA,,,sin dato,,,
+10540072166301,HOSPITAL DE NIVEL I DE AZARA,54,54007,Apóstoles,AZARA,Provincial,ESCIG,Bajo riesgo con internación simple,PADRE MARIAÑSKI Y UCRANIA,-28.06071,-55.67707,aproximada,,punto agregado,"Georef (IGN), localidad 54007020 Azara: su centroide"
 10540142164420,HOSPITAL DE ARISTOBULO DEL VALLE DR.JUSTO JOSE PEREYRA- NIVEL II,54,54014,Cainguás,ARISTOBULO DEL VALLE,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,CORRIENTES 2001,-27.10427,-54.88826,precisa,,,
 10540142164424,HOSPITAL DE CAMPO GRANDE - NIVEL I,54,54014,Cainguás,CAMPO GRANDE,Provincial,ESCIG,Bajo riesgo con internación simple,PASTEUR Y REPUBLICA ARGENTINA,-27.20415,-54.97797,precisa,,,
 10540142164508,HOSPITAL DE DOS DE MAYO - NIVEL I,54,54014,Cainguás,DOS DE MAYO NUCLEO I,Provincial,ESCIG,Bajo riesgo con internación simple,ESPAÑA Y PERU,-27.01682,-54.68766,precisa,,,
@@ -784,7 +784,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10540632164509,HOSPITAL NIVEL I DE PUERTO LIBERTAD,54,54063,Iguazú,LIBERTAD,Provincial,ESCIG,Bajo riesgo con internación simple,AV. JUAN DOMINGO PERON S/N Entre tucuman e Hipolito yrigoyen,-25.92112,-54.58848,precisa,,,
 10540632166064,HOSPITAL NIVEL I DE WANDA,54,54063,Iguazú,WANDA,Provincial,ESCIG,Bajo riesgo con internación simple,Avda San Martín 1300 y Timbó,-25.97148,-54.55626,precisa,,,
 10540632166217,HOSPITAL NIVEL I MODULAR TURISTICO DE PUERTO IGUAZU,54,54063,Iguazú,PUERTO IGUAZU,Provincial,ESCIG,Bajo riesgo con internación simple,"Avda , San Martín N° 127",-25.59606,-54.57358,precisa,,,
-10540702164450,HOSPITAL DE CERRO AZUL - NIVEL I,54,54070,Leandro N. Alem,CERRO AZUL,Provincial,ESCIG,Bajo riesgo con internación simple,Tomás Guido 990,-27.60493,-55.33103,precisa,,,
+10540702164450,HOSPITAL DE CERRO AZUL - NIVEL I,54,54070,Leandro N. Alem,CERRO AZUL,Provincial,ESCIG,Bajo riesgo con internación simple,Tomás Guido 990,-27.63358,-55.49742,aproximada,,punto,"Georef (IGN), localidad 54070040 Cerro Azul: su centroide"
 10540702164453,HOSPITAL SAMIC NIVEL III DE AUTOGESTION L. N. ALEM DR. JUAN FERNANDO ALEGRE,54,54070,Leandro N. Alem,LEANDRO N. ALEM,Provincial,ESCIG,Alto riesgo con terapia intensiva,RIVADAVIA 710,-27.60782,-55.33009,precisa,,,
 10540772164457,HOSPITAL NIVEL I HMNA LUITPOLDA SES DE CAPIOVI,54,54077,Libertador General San Martín,CAPIOVI,Provincial,ESCIG,Bajo riesgo con internación simple,"calle LAS ROSAS 410, entre Yacutinga y Las Camelias",-26.93098,-55.05786,precisa,,,
 10540772164462,HOSPITAL DE PUERTO RICO - NIVEL II - DR. RICARDO GUTIERREZ,54,54077,Libertador General San Martín,PUERTO RICO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,RICARDO GUTIERREZ 55,-26.81526,-55.02742,precisa,,,
@@ -792,7 +792,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10540842165109,HOSPITAL NIVEL I PUERTO PIRAY,54,54084,Montecarlo,PIRAY KILOMETRO 18,Provincial,ESCIG,Bajo riesgo con internación simple,Calle El Mensu S/ N B° SAN ROQUE,-26.46706,-54.70503,precisa,,,
 10540912164469,HOSPITAL DE CAMPO VIERA - NIVEL I,54,54091,Oberá,CAMPO VIERA,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA DEL TE 174,-27.3327,-55.0516,precisa,,,
 10540912164476,HOSPITAL SAMIC DE OBERA - NIVEL III,54,54091,Oberá,OBERA,Provincial,ESCIG,Alto riesgo con terapia intensiva,PIRCEN Y FEDERACIÓN,-27.49086,-55.14513,precisa,,,
-10540912166268,HOSPITAL NIVEL I DE PANAMBI DR SANTIAGO TEVELEZ,54,54091,Oberá,PANAMBI,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL N° 5 - KILOMETRO 15 S/N,,,sin dato,,,
+10540912166268,HOSPITAL NIVEL I DE PANAMBI DR SANTIAGO TEVELEZ,54,54091,Oberá,PANAMBI,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL N° 5 - KILOMETRO 15 S/N,-27.72203,-54.91483,aproximada,,punto agregado,"Georef (IGN), localidad 54091090 Panambí: su centroide"
 10540982164481,HOSPITAL DE CORPUS CHRISTI- NIVEL I,54,54098,San Ignacio,CORPUS,Provincial,ESCIG,Bajo riesgo con internación simple,AV. CURUPAYTI - Manzana 69,-27.13097,-55.51221,precisa,,,
 10540982164482,HOSPITAL DE GOBERNADOR ROCA - NIVEL I - LUIS ROLANDELLI,54,54098,San Ignacio,GOBERNADOR ROCA,Provincial,ESCIG,Bajo riesgo con internación simple,RIVADAVIA 864,-27.18399,-55.46577,precisa,,,
 10540982164483,HOSPITAL DE JARDIN AMERICA TODOYOSKI KAMADA - NIVEL III,54,54098,San Ignacio,JARDIN AMERICA,Provincial,ESCIG,Alto riesgo con terapia intensiva,FRAY BONIFACIO ORTIZ Y RUTA 7,-27.03848,-55.22961,precisa,,,
@@ -815,11 +815,11 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10580352167031,HTAL DR HORACIO HELLER,58,58035,Confluencia,NEUQUEN,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,GODOY Y LIGHUÉN QUIMEY S/N,-38.9376,-68.11591,precisa,,,
 10580352167033,HTAL PROV NEUQUEN - DR EDUARDO CASTRO RENDON,58,58035,Confluencia,NEUQUEN,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,BUENOS AIRES 451,-38.95023,-68.05692,precisa,,,
 10580352167035,HTAL CUTRAL CO-PLAZA HUINCUL,58,58035,Confluencia,CUTRAL CO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,SCHREIBER S/N,-38.93758,-69.21265,precisa,,,
-10580352169131,SERVICIO OFTALMOLOGIA EDUARDO CASTRO RENDON,58,58035,Confluencia,NEUQUEN,Provincial,ESCIG,Alto riesgo con terapia intensiva,calle Buenos Aires N° 451 de la ciudad de Neuquén,,,sin dato,,,
+10580352169131,SERVICIO OFTALMOLOGIA EDUARDO CASTRO RENDON,58,58035,Confluencia,NEUQUEN,Provincial,ESCIG,Alto riesgo con terapia intensiva,calle Buenos Aires N° 451 de la ciudad de Neuquén,-38.94989,-68.05763,mejorada,,punto agregado,"Georef (IGN), dirección BUENOS AIRES 451, Neuquén, Confluencia"
 10580422167029,HTAL TRICAO MALAL,58,58042,Chos Malal,TRICAO MALAL,Provincial,ESCIG,Bajo riesgo con internación simple,VOLCAN TROMEN S/N,-37.04558,-70.32493,precisa,,,
 10580422167034,HTAL CHOS MALAL - DR GREGORIO ALVAREZ,58,58042,Chos Malal,CHOS MALAL,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,AVENIDA ESTANISLAO FLORES 650,-37.38141,-70.2738,precisa,,,
 10580492167018,HTAL JUNIN DE LOS ANDES,58,58049,Huiliches,JUNIN DE LOS ANDES,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA ANTARTIDA ARGENTINA 155,-39.94887,-71.0774,precisa,,,
-10580562168665,HTAL SAN MARTIN DE LOS ANDES - DR RAMON CARRILLO (NUEVO),58,58056,Lácar,SAN MARTIN DE LOS ANDES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Pasaje del Pueblo 247,,,sin dato,,,
+10580562168665,HTAL SAN MARTIN DE LOS ANDES - DR RAMON CARRILLO (NUEVO),58,58056,Lácar,SAN MARTIN DE LOS ANDES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Pasaje del Pueblo 247,-40.15694,-71.35271,aproximada,,punto agregado,"Georef (IGN), localidad 58056010 San Martín de los Andes: su centroide"
 10580632167022,HTAL LONCOPUE - DR JOSE CUEVAS,58,58063,Loncopué,LONCOPUE,Provincial,ESCIG,Bajo riesgo con internación simple,AV. SAN MARTÍN S/N,-38.07073,-70.61555,precisa,,,
 10580702167030,HTAL VILLA LA ANGOSTURA - DR OSCAR ARRAIZ,58,58070,Los Lagos,VILLA LA ANGOSTURA,Provincial,ESCIG,Bajo riesgo con internación simple,NAHUEL HUAPI 1107,-40.77123,-71.65045,precisa,,,
 10580772167011,HTAL ANDACOLLO - DR ANTONIO GORGNI,58,58077,Minas,ANDACOLLO,Provincial,ESCIG,Bajo riesgo con internación simple,GOBERNADOR FELIPE SAPAG S/N,-37.17889,-70.67149,precisa,,,
@@ -936,28 +936,28 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10701052177018,HOSPITAL DR. VENTURA LLOVERAS,70,70105,Sarmiento,VILLA MEDIA AGUA,Provincial,ESCIG,Bajo riesgo con internación simple,9 DE JULIO ENTRE URUGUAY Y ÁNGEL DE ROJAS - VILLA MEDIA AGUA,-31.98486,-68.42695,precisa,,,
 10701052177022,HOSPITAL LOS BERROS,70,70105,Sarmiento,LOS BERROS,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL 319 S/Nº,-31.95285,-68.6538,precisa,,,
 10701192177012,HOSPITAL DR. ALEJANDRO ALBARRACIN,70,70119,Valle Fértil,VILLA SAN AGUSTIN,Provincial,ESCIG,Bajo riesgo con internación simple,GRAL ACHA Y 25 DE MAYO S/Nº,-30.6294,-67.4654,precisa,,,
-10740072180010,HOSPITAL CANDELARIA,74,74007,Ayacucho,CANDELARIA,Provincial,ESCIG,Bajo riesgo con internación simple,RIVADAVIA 100,-32.59926,-66.12508,precisa,,,
+10740072180010,HOSPITAL CANDELARIA,74,74007,Ayacucho,CANDELARIA,Provincial,ESCIG,Bajo riesgo con internación simple,RIVADAVIA 100,-32.06127,-65.82482,aproximada,,punto,"Georef (IGN), localidad 74007010 Candelaria: su centroide"
 10740072180014,HOSPITAL JUAN KLIPSONS DE LUJAN,74,74007,Ayacucho,LUJAN,Provincial,ESCIG,Bajo riesgo con internación simple,MITRE S/N Y PRINGLES,-32.37184,-65.95093,precisa,,,
 10740072180020,HOSPITAL QUINES,74,74007,Ayacucho,QUINES,Provincial,ESCIG,Bajo riesgo con internación simple,VALVERDE DEL FRESNO,-32.234,-65.8136,precisa,,,
 10740072180021,HOSPITAL SAN FRANCISCO,74,74007,Ayacucho,SAN FRANCISCO DEL MONTE DE ORO,Provincial,ESCIG,Bajo riesgo con internación simple,CORONEL COCHA S/N Y SAN MARTIN,-32.61856,-66.1322,precisa,,,
 10740142180026,HOSPITAL VILLA GENERAL ROCA,74,74014,Belgrano,VILLA GENERAL ROCA,Provincial,ESCIG,Bajo riesgo con internación simple,PRINGLES S/N CASI PEDERNERA 0,-32.66712,-66.45767,precisa,,,
 10740212180016,HOSPITAL LA TOMA,74,74021,Coronel Pringles,LA TOMA,Provincial,ESCIG,Bajo riesgo con internación simple,HIPOLITO IRIGOYEN Y CHACABUCO 0,-33.06047,-65.61996,precisa,,,
-10740212181000,HOSPITAL DR. RENE FAVALORO (EL TRAPICHE),74,74021,Coronel Pringles,EL TRAPICHE,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA 39 KM 3,,,sin dato,,,
+10740212181000,HOSPITAL DR. RENE FAVALORO (EL TRAPICHE),74,74021,Coronel Pringles,EL TRAPICHE,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA 39 KM 3,-33.10924,-66.06307,aproximada,,punto agregado,"Georef (IGN), localidad 74021020 El Trapiche: su centroide"
 10740282180011,HOSPITAL REGIONAL CONCARAN DR. JOSE VELASCO,74,74028,Chacabuco,CONCARAN,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,JUAN M. DE ROSAS S/N,-32.5607,-65.23956,precisa,,,
 10740282180018,HOSPITAL NASCHEL,74,74028,Chacabuco,NASCHEL,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO Y LAFINUR 0,-32.91533,-65.36041,precisa,0.2,,
 10740282180024,HOSPITAL TILISARAO,74,74028,Chacabuco,TILISARAO,Provincial,ESCIG,Bajo riesgo con internación simple,JUAN M. DE ROSAS S/N,-32.73083,-65.29364,precisa,,,
-10740352180015,HOSPITAL JUSTO DARACT,74,74035,General Pedernera,JUSTO DARACT,Provincial,ESCIG,Bajo riesgo con internación simple,PRINGLES 157,-33.68972,-65.46409,precisa,,,
+10740352180015,HOSPITAL JUSTO DARACT,74,74035,General Pedernera,JUSTO DARACT,Provincial,ESCIG,Bajo riesgo con internación simple,PRINGLES 157,-33.86337,-65.17806,aproximada,,punto,"Georef (IGN), localidad 74035030 Justo Daract: su centroide"
 10740352180027,HOSPITAL JUAN DOMINGO PERON,74,74035,General Pedernera,VILLA MERCEDES,Provincial,ESCIG,Alto riesgo con terapia intensiva,MAIPU 450,-33.67682,-65.45368,precisa,,,
-10740352181045,HOSPITAL VICEINTENDENTA VERONICA BAILONE,74,74035,General Pedernera,VILLA MERCEDES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Urquiza N° 74,,,sin dato,,,
+10740352181045,HOSPITAL VICEINTENDENTA VERONICA BAILONE,74,74035,General Pedernera,VILLA MERCEDES,Provincial,ESCIG,Alto riesgo con terapia intensiva,Urquiza N° 74,-33.67447,-65.4622,aproximada,,punto agregado,"Georef (IGN), localidad 74035070 Villa Mercedes: su centroide"
 10740422180007,HOSPITAL ANCHORENA,74,74042,Gobernador Dupuy,ANCHORENA,Provincial,ESCIG,Bajo riesgo con internación simple,4TO. CENSO NACIONAL S/N Y GOB. ALRICH,-35.67849,-65.42496,precisa,,,
 10740422180008,HOSPITAL ARIZONA,74,74042,Gobernador Dupuy,ARIZONA,Provincial,ESCIG,Bajo riesgo con internación simple,PEDERNERA ENTRE SANTA MARINA Y NUEVE DE JULIO,-35.72143,-65.32471,precisa,,,
 10740422180009,HOSPITAL BUENA ESPERANZA,74,74042,Gobernador Dupuy,BUENA ESPERANZA,Provincial,ESCIG,Bajo riesgo con internación simple,PEDERNERA 1300 E/ SAN MARTIN Y JUAN CLARK 0,-34.75558,-65.25158,precisa,,,
 10740422180013,HOSPITAL MONI HAYMOFF DE FORTUNA,74,74042,Gobernador Dupuy,FORTUNA,Provincial,ESCIG,Bajo riesgo con internación simple,Belgrano S/N,-35.12159,-65.36179,precisa,,,
 10740422180025,HOSPITAL UNION,74,74042,Gobernador Dupuy,UNION,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA A DASSA 510,-35.1536,-65.93582,precisa,,,
-10740422180948,HOSPITAL PAULINA BUSSETTI DE MISA - NUEVA GALIA,74,74042,Gobernador Dupuy,NUEVA GALIA,Provincial,ESCIG,Bajo riesgo con internación simple,ACCESO RUTA 55,,,sin dato,,,
+10740422180948,HOSPITAL PAULINA BUSSETTI DE MISA - NUEVA GALIA,74,74042,Gobernador Dupuy,NUEVA GALIA,Provincial,ESCIG,Bajo riesgo con internación simple,ACCESO RUTA 55,-35.11518,-65.25873,aproximada,,punto agregado,"Georef (IGN), localidad 74042130 Nueva Galia: su centroide"
 10740492180012,HOSPITAL DE SANTA ROSA,74,74049,Junín,SANTA ROSA DEL CONLARA,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA 23 Y 9 DE JULIO,-32.33356,-65.20103,precisa,,,
 10740492180017,HOSPITAL MERLO,74,74049,Junín,MERLO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,JUANA AZURDUY S/N E/ PTE. PERON Y BAJADA DEL SOL,-32.35792,-65.05829,precisa,,,
-10740492180907,HOSPITAL MADRE CATALINA RODRIGUEZ,74,74049,Junín,MERLO,Provincial,ESCIG,Alto riesgo con terapia intensiva,RUTA 1 ESQUINA BOULEVARD LOS CEIBOS,,,sin dato,,,
+10740492180907,HOSPITAL MADRE CATALINA RODRIGUEZ,74,74049,Junín,MERLO,Provincial,ESCIG,Alto riesgo con terapia intensiva,RUTA 1 ESQUINA BOULEVARD LOS CEIBOS,-32.34264,-65.01373,aproximada,,punto agregado,"Georef (IGN), localidad 74049060 Merlo: su centroide"
 10740562180022,HOSPITAL PEDIATRICO,74,74056,Juan Martín de Pueyrredón,SAN LUIS,Provincial,ESCIEP,Alto riesgo con terapia intensiva,HEROES DE MALVINAS 110,-33.29604,-66.32461,precisa,,,
 10740562180279,HOSPITAL DR.JUAN GREGORIO VIVAS JUANA KOSLAY,74,74056,Juan Martín de Pueyrredón,EL CHORRILLO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA PTE PERON Y ROSENDO HERNANDEZ,-33.26907,-66.23204,precisa,,,
 10740562181040,HOSPITAL CENTRAL RAMON CARRILLO,74,74056,Juan Martín de Pueyrredón,EL CHORRILLO,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Avenida Serranías Puntanas Km 782,-33.30579,-66.28177,precisa,,,
@@ -988,7 +988,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820072184175,SAMCO DE LAS PAREJAS - DR JUAN M VALDANO,82,82007,Belgrano,LAS PAREJAS,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Calle 6 N° 1072,-32.68256,-61.52964,precisa,,,
 10820072184176,SAMCO DE LAS ROSAS,82,82007,Belgrano,LAS ROSAS,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Paso de los Andes 419,-32.48038,-61.58156,precisa,,,
 10820072184186,SAMCO DE MONTES DE OCA,82,82007,Belgrano,MONTES DE OCA,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 543,-32.56658,-61.76752,precisa,,,
-10820072184208,SAMCO DE TORTUGAS,82,82007,Belgrano,TORTUGAS,Provincial,ESCIG,Bajo riesgo con internación simple,SARMIENTO 252,-32.483,-61.57804,precisa,,,
+10820072184208,SAMCO DE TORTUGAS,82,82007,Belgrano,TORTUGAS,Provincial,ESCIG,Bajo riesgo con internación simple,SARMIENTO 252,-32.74644,-61.81806,mejorada,,punto,"Georef (IGN), dirección AV SARMIENTO 252, Tortugas, Belgrano"
 10820142184095,HOSPITAL SAN CARLOS DE CASILDA,82,82014,Caseros,CASILDA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Boulevard 9 de julio 2351,-33.04939,-61.16604,precisa,,,
 10820142184125,SAMCO DE ARTEAGA - DR. ADOLFO MARIO VITTORI,82,82014,Caseros,ARTEAGA,Provincial,ESCIG,Bajo riesgo con internación simple,Belgrano 387,-33.09003,-61.79166,precisa,,,
 10820142184126,SAMCO DE BERABEVU - DR. JUAN BASILIO BIANCO,82,82014,Caseros,BERAVEBU,Provincial,ESCIG,Bajo riesgo con internación simple,Dr. Eduardo Garavelli 215,-33.34189,-61.86157,precisa,,,
@@ -1002,7 +1002,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820212184091,HOSPITAL DE RAFAELA DR. JAIME FERRE,82,82021,Castellanos,RAFAELA,Provincial,ESCIG,Alto riesgo con terapia intensiva,"Entre calles Frondizi, 25 de Mayo, AV. Pte Perón y BV. Lehmann",-31.24422,-61.5007,precisa,,,
 10820212184135,SAMCO DE SUNCHALES - DR AMILCAR GOROSITO,82,82021,Castellanos,SUNCHALES,Provincial,ESCIG,Bajo riesgo con internación simple,Avenida Belgrano 332,-30.94198,-61.56154,precisa,,,
 10820212184167,SAMCO HUMBERTO PRIMO,82,82021,Castellanos,HUMBERTO PRIMO,Provincial,ESCIG,Bajo riesgo con internación simple,San Martin 844,-30.86458,-61.35109,precisa,,,
-10820212184199,SAMCO SAN VICENTE,82,82021,Castellanos,SAN VICENTE,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO 565,-31.25453,-61.48579,precisa,,,
+10820212184199,SAMCO SAN VICENTE,82,82021,Castellanos,SAN VICENTE,Provincial,ESCIG,Bajo riesgo con internación simple,BELGRANO 565,-31.69928,-61.56093,mejorada,,punto,"Georef (IGN), dirección BELGRANO 565, San Vicente, Castellanos"
 10820212184202,SAMCO SANTA CLARA DE SAGUIER,82,82021,Castellanos,SANTA CLARA DE SAGUIER,Provincial,ESCIG,Bajo riesgo con internación simple,Esteban Echeverria 58,-31.33503,-61.82582,precisa,,,
 10820212288785,CLINICA COMUNAL SANTA JUANA,82,82021,Castellanos,MARIA JUANA,Municipal,ESCIG,Bajo riesgo con internación simple,9 DE JULIO Nº 278,-31.67751,-61.75213,precisa,,,
 10820282184072,SAMCO DE VILLA CONSTITUCION - DR. JUAN E. MILICH,82,82028,Constitución,VILLA CONSTITUCION,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Bolívar 1600,-33.23401,-60.33076,precisa,,,
@@ -1014,10 +1014,10 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820352184132,SAMCO DR. ELADIO ANTONUCCI,82,82035,Garay,COLONIA MASCIAS,Provincial,ESCIG,Bajo riesgo con internación simple,Ruta 1 Km 123,-30.79921,-60.01651,precisa,,,
 10820352184164,HOSPITAL DE HELVECIA,82,82035,Garay,HELVECIA,Provincial,ESCIG,Bajo riesgo con internación simple,Vélez Sársfield 830,-31.10005,-60.09143,precisa,,,
 10820352184203,SAMCO SANTA ROSA DE CALCHINES,82,82035,Garay,SANTA ROSA DE CALCHINES,Provincial,ESCIG,Bajo riesgo con internación simple,Dr D Jorge 420 (ex Córdoba),-31.41603,-60.33309,precisa,,,
-10820422184087,SAMCO MIGUEL RUEDA DE SANTA ISABEL,82,82042,General López,SANTA ISABEL,Provincial,ESCIG,Bajo riesgo con internación simple,MISIONES 1349,-33.4466,-61.47407,precisa,,,
+10820422184087,SAMCO MIGUEL RUEDA DE SANTA ISABEL,82,82042,General López,SANTA ISABEL,Provincial,ESCIG,Bajo riesgo con internación simple,MISIONES 1349,-33.88735,-61.68706,mejorada,,punto,"Georef (IGN), dirección MISIONES 1349, Santa Isabel, General López"
 10820422184093,SAMCO DE VILLA CAÑAS,82,82042,General López,VILLA CAÑAS,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Avda. 59 nº 750,-34.00269,-61.61169,precisa,,,
 10820422184099,SAMCO DE TEODELINA - TEOFILO PUENTES,82,82042,General López,TEODELINA,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 44,-34.18918,-61.53105,precisa,,,
-10820422184139,SAMCO DE ELORTONDO,82,82042,General López,ELORTONDO,Provincial,ESCIG,Bajo riesgo con internación simple,San Martín 156,-33.75058,-61.96174,precisa,,,
+10820422184139,SAMCO DE ELORTONDO,82,82042,General López,ELORTONDO,Provincial,ESCIG,Bajo riesgo con internación simple,San Martín 156,-33.6972,-61.6055,mejorada,,punto,"Georef (IGN), dirección SAN MARTIN 156, Elortondo, General López"
 10820422184155,HOSPITAL DR. ALEJANDRO GUTIERREZ DE VENADO TUERTO,82,82042,General López,VENADO TUERTO,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Santa Fe 1311 (Lat -33.73617 Long -61.96298),-33.75184,-61.95006,precisa,,,
 10820422184160,HOSPITAL GRAL. SAN MARTIN DE FIRMAT,82,82042,General López,FIRMAT,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Avenida Santa Fe 1860,-33.45492,-61.48861,precisa,,,
 10820422184166,SAMCO DE HUGHES,82,82042,General López,HUGHES,Provincial,ESCIG,Bajo riesgo con internación simple,Rivadavia y Laprida,-33.8004,-61.33325,precisa,,,
@@ -1029,7 +1029,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820422184214,SAMCO DE WHEELWRIGHT,82,82042,General López,WHEELWRIGHT,Provincial,ESCIG,Bajo riesgo con internación simple,Hermenegildo Vila y San Martín,-33.79423,-61.2132,precisa,,,
 10820492184081,NUEVO HOSPITAL CENTRAL OLGA STUCKY DE RIZZI DE RECONQUISTA,82,82049,General Obligado,RECONQUISTA,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Boulevard Hipólito Yrigoyen 2051,-29.15702,-59.65791,precisa,,,
 10820492184130,SAMCO DE VILLA GUILLERMINA - CARLOS HARTENECK,82,82049,General Obligado,VILLA GUILLERMINA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Estanislao López 500,-28.2434,-59.45291,precisa,,,
-10820492184136,SAMCO DE VILLA ANA - DR. BARTOLOME B. PARMA,82,82049,General Obligado,VILLA ANA,Provincial,ESCIG,Bajo riesgo con internación simple,25 de Mayo s/n,-28.84135,-59.635,precisa,,,
+10820492184136,SAMCO DE VILLA ANA - DR. BARTOLOME B. PARMA,82,82049,General Obligado,VILLA ANA,Provincial,ESCIG,Bajo riesgo con internación simple,25 de Mayo s/n,-28.49266,-59.61333,aproximada,,punto,"Georef (IGN), localidad 82049210 Villa Ana: su centroide"
 10820492184143,SAMCO DE MALABRIGO,82,82049,General Obligado,MALABRIGO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,2 DE JULIO 864,-29.34145,-59.9675,precisa,,,
 10820492184148,SAMCO DE VILLA OCAMPO - DR ESTEBAN GALMARINI,82,82049,General Obligado,VILLA OCAMPO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,DOCTOR FARRAN 2129,-28.49072,-59.35047,precisa,,,
 10820492184157,SAMCO DE FLORENCIA DR. JUAN FACUNDO GIL,82,82049,General Obligado,FLORENCIA,Provincial,ESCIG,Bajo riesgo con internación simple,Estanislao López 651,-28.0457,-59.21936,precisa,,,
@@ -1054,14 +1054,14 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820772184178,SAMCO DE LOGROÑO,82,82077,9 de Julio,LOGROÑO,Provincial,ESCIG,Bajo riesgo con internación simple,Buenos Aires S/N,-29.50147,-61.69688,precisa,,,
 10820772184209,SAMCO TOSTADO DR. ALFREDO LUIS ROSETANI,82,82077,9 de Julio,TOSTADO,Provincial,ESCIG,Bajo riesgo con internación simple,Vuelta de Obligado y Ruta 2,-29.23276,-61.77135,precisa,,,
 10820772184213,SAMCO DE VILLA MINETTI,82,82077,9 de Julio,VILLA MINETTI,Provincial,ESCIG,Bajo riesgo con internación simple,Solitario Montoto 748,-28.62288,-61.62699,precisa,,,
-10820842184074,SAMCO DE VILLA GOBERNADOR GALVEZ - DR. ANSELMO PEDRO GAMEN,82,82084,Rosario,VILLA GOBERNADOR GALVEZ,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,BALCARCE 1355,-32.95095,-60.65365,precisa,,,
+10820842184074,SAMCO DE VILLA GOBERNADOR GALVEZ - DR. ANSELMO PEDRO GAMEN,82,82084,Rosario,VILLA GOBERNADOR GALVEZ,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,BALCARCE 1355,-33.02341,-60.6312,mejorada,,punto,"Georef (IGN), dirección BALCARCE 1355, Villa Gobernador Gálvez, Rosario"
 10820842184083,HOSPITAL ESCUELA EVA PERON DE GRANADERO BAIGORRIA,82,82084,Rosario,GRANADERO BAIGORRIA,Provincial,ESCIG,Alto riesgo con terapia intensiva,Av. San martín 1645,-32.86552,-60.69739,precisa,,,
 10820842184089,HOSPITAL PROVINCIAL DE ROSARIO,82,82084,Rosario,ROSARIO,Provincial,ESCIG,Alto riesgo con terapia intensiva,Leandro Alem 1450,-32.95621,-60.6304,precisa,,,
 10820842184090,HOSPITAL PROVINCIAL DEL CENTENARIO - URQUIZA 3101,82,82084,Rosario,ROSARIO,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Urquiza 3101,-32.93806,-60.66475,precisa,,,
 10820842184094,SAMCO DE ALVAREZ,82,82084,Rosario,ALVAREZ,Provincial,ESCIG,Bajo riesgo con internación simple,Salta 880,-33.13216,-60.80544,precisa,,,
 10820842184149,SAMCO ACEBAL - HOSPITAL MARIA SAA PEREYRA,82,82084,Rosario,ACEBAL,Provincial,ESCIG,Bajo riesgo con internación simple,Aristóbulo del Valle 303 (esquina Mitre),-33.24093,-60.83528,precisa,,,
 10820842184161,SAMCO GENERAL SAN MARTIN - ARROYO SECO,82,82084,Rosario,ARROYO SECO,Provincial,ESCIG,Bajo riesgo con internación simple,J. Salk y Ruta 21,-33.16055,-60.50995,precisa,,,
-10820842184210,SAMCO VILLA AMELIA,82,82084,Rosario,VILLA AMELIA,Provincial,ESCIG,Bajo riesgo con internación simple,Mitre 180,-32.939,-60.63769,precisa,,,
+10820842184210,SAMCO VILLA AMELIA,82,82084,Rosario,VILLA AMELIA,Provincial,ESCIG,Bajo riesgo con internación simple,Mitre 180,-33.17582,-60.66446,mejorada,,punto,"Georef (IGN), dirección MITRE 180, Villa Amelia, Rosario"
 10820842284077,HOSPITAL DE EMERGENCIAS DR. CLEMENTE ALVAREZ,82,82084,Rosario,ROSARIO,Municipal,ESCIG,Alto riesgo con terapia intensiva,Av Pellegrini 3205,-32.95237,-60.66993,precisa,,,
 10820842284078,HOSPITAL DR. JUAN BAUTISTA ALBERDI,82,82084,Rosario,ROSARIO,Municipal,ESCIG,Bajo riesgo con internación simple,Av Puccio 575,-32.89459,-60.69061,precisa,,,
 10820842284080,HOSPITAL DR. ROQUE SAENZ PEÑA,82,82084,Rosario,ROSARIO,Municipal,ESCIG,Bajo riesgo con internación simple,LAPRIDA FRANCISCO NARCISO 5381,-32.99936,-60.64689,precisa,,,
@@ -1077,8 +1077,8 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10820982184194,HOSPITAL DR. GUILLERMO RAWSON DE SAN JAVIER,82,82098,San Javier,SAN JAVIER,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Avda. Teófilo Madrejón 1320,-30.58353,-59.93408,precisa,,,
 10821052184000,SAMCO DE BARRANCAS,82,82105,San Jerónimo,BARRANCAS,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Dr Agote 132,-32.23168,-60.98305,precisa,,,
 10821052184002,SAMCO DE SAN GENARO JAIME JARUPKIN,82,82105,San Jerónimo,SAN GENARO,Provincial,ESCIG,Bajo riesgo con internación simple,Dr. Ricardo Balbin 1697,-32.37365,-61.35861,precisa,,,
-10821052184084,SAMCO DE MACIEL - DR FEDERICO MEROI,82,82105,San Jerónimo,MACIEL,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 84,-32.03478,-61.21705,precisa,,,
-10821052184133,SAMCO DE CORONDA - ANA MARIA LIGUORI,82,82105,San Jerónimo,CORONDA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Bv oroño 1172,-32.02369,-61.21518,precisa,,,
+10821052184084,SAMCO DE MACIEL - DR FEDERICO MEROI,82,82105,San Jerónimo,MACIEL,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 84,-32.45684,-60.89246,aproximada,,punto,"Georef (IGN), localidad 82105190 Maciel: su centroide"
+10821052184133,SAMCO DE CORONDA - ANA MARIA LIGUORI,82,82105,San Jerónimo,CORONDA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Bv oroño 1172,-31.96625,-60.92339,mejorada,,punto,"Georef (IGN), dirección BV ORONO 1172, Coronda, San Jerónimo"
 10821052184134,SAMCO DE DIAZ,82,82105,San Jerónimo,DIAZ,Provincial,ESCIG,Bajo riesgo con internación simple,Sunchales 384,-32.37434,-61.09303,precisa,,,
 10821052184141,SAMCO DE GALVEZ - HOSPITAL ALFREDO BAETTI,82,82105,San Jerónimo,GALVEZ,Provincial,ESCIG,Bajo riesgo con internación simple,Bartolome Mitre 1551,-32.03253,-61.21616,precisa,,,
 10821122184147,SAMCO DE VERA Y PINTADO,82,82112,San Justo,VERA Y PINTADO,Provincial,ESCIG,Bajo riesgo con internación simple,Tucuman s n (-30.14626 -60.33929),-30.14342,-60.34069,precisa,,,
@@ -1088,7 +1088,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10821192184137,SAMCO DE CAPITAN BERMUDEZ - DR. REYNALDO BARRIONUEVO,82,82119,San Lorenzo,CAPITAN BERMUDEZ,Provincial,ESCIG,Bajo riesgo con internación simple,Remedios De Escalada 136,-32.8196,-60.71796,precisa,,,
 10821192184159,SAMCO DE FRAY LUIS BELTRAN,82,82119,San Lorenzo,FRAY LUIS BELTRAN,Provincial,ESCIG,Bajo riesgo con internación simple,Pte. Perón 501,-32.79369,-60.72825,precisa,,,
 10821192184163,HOSPITAL DE SAN LORENZO - GRANADEROS A CABALLO,82,82119,San Lorenzo,SAN LORENZO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,RICCHIERI 347,-32.74899,-60.73011,precisa,,,
-10821192184189,SAMCO DE ROLDAN,82,82119,San Lorenzo,ROLDAN,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 900,-32.73144,-60.73683,precisa,,,
+10821192184189,SAMCO DE ROLDAN,82,82119,San Lorenzo,ROLDAN,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 900,-32.90105,-60.91044,mejorada,,punto,"Georef (IGN), dirección BV SARMIENTO 900, Roldán, San Lorenzo"
 10821262184076,SAMCO DE CARLOS PELLEGRINI - DR. JULIO CORTES BELASCUEN,82,82126,San Martín,CARLOS PELLEGRINI,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,San Martín 721,-32.04744,-61.78466,mejorada,,punto,"Georef (IGN), dirección SAN MARTIN 721, Carlos Pellegrini, San Martín"
 10821262184129,SAMCO DE CAÑADA ROSQUIN DR RAMON CARRILLO,82,82126,San Martín,CAÑADA ROSQUIN,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 150,-32.04969,-61.59624,precisa,,,
 10821262184138,SAMCO DE EL TREBOL,82,82126,San Martín,EL TREBOL,Provincial,ESCIG,Alto riesgo con terapia intensiva,DORREGO 549,-32.19045,-61.70592,precisa,,,
@@ -1109,7 +1109,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10860072192061,HOSPITAL ZONAL PINTO,86,86007,Aguirre,VILLA GENERAL MITRE,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Av. Sarmiento 553,-29.13995,-62.65152,precisa,,,
 10860142192025,HOSPITAL DE TRANSITO SACHAYOJ,86,86014,Alberdi,SACHAYOJ,Provincial,ESCIG,Bajo riesgo con internación simple,SACHAYOJ - DPTO ALBERDI,-26.67606,-61.81405,precisa,,,
 10860142192027,HOSPITAL DE TRANSITO SANTOS LUGARES,86,86014,Alberdi,SANTOS LUGARES,Provincial,ESCIG,Bajo riesgo con internación simple,Calle Publica S/N - Santos Lugares - DPTO. ALBERDI,-26.69397,-63.55594,precisa,,,
-10860142192051,HOSPITAL ZONAL CAMPO GALLO,86,86014,Alberdi,CAMPO GALLO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,LAVALLE,-26.34433,-62.50654,precisa,,,
+10860142192051,HOSPITAL ZONAL CAMPO GALLO,86,86014,Alberdi,CAMPO GALLO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,LAVALLE,-26.58395,-62.84705,aproximada,,punto,"Georef (IGN), localidad 86014010 Campo Gallo: su centroide"
 10860212192017,HOSPITAL DE TRANSITO DE MEDELLIN,86,86021,Atamisqui,MEDELLIN,Provincial,ESCIG,Bajo riesgo con internación simple,MEDELLIN - DPTO ATAMISQUI- Calle publica s/n.-,-28.65212,-63.7839,precisa,,,
 10860212192046,HOSPITAL DISTRITAL VILLA ATAMISQUI,86,86021,Atamisqui,VILLA ATAMISQUI,Provincial,ESCIG,Bajo riesgo con internación simple,VILLA ATAMISQUI - DPTO. ATAMISQUI,-28.49691,-63.81884,precisa,,,
 10860282192016,HOSPITAL DE TRANSITO COLONIA DORA,86,86028,Avellaneda,COLONIA DORA,Provincial,ESCIG,Bajo riesgo con internación simple,"MITRE 198, ESQUINA VARSOVIA",-28.59876,-62.94675,precisa,,,
@@ -1119,7 +1119,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10860422192034,HOSPITAL DISTRITAL BANDERA DR. ELISEO OGALLAR,86,86042,Belgrano,BANDERA,Provincial,ESCIG,Bajo riesgo con internación simple,Rivadavia Sur B La Plata,-28.88573,-62.26282,precisa,,,
 10860492192048,HOSPITAL REGIONAL DR. RAMON CARRILLO,86,86049,Capital,SANTIAGO DEL ESTERO,Provincial,ESCIG,Alto riesgo con terapia intensiva,Avenida Belgrano Sur 2273,-27.80505,-64.25032,precisa,,,
 10860492192059,HOSPITAL INDEPENDENCIA,86,86049,Capital,SANTIAGO DEL ESTERO,Provincial,ESCIG,Alto riesgo con terapia intensiva,Avenida Belgrano Norte 660,-27.77816,-64.27115,precisa,,,
-10860492193490,CENTRO DE SALUD MAMA ANTULA,86,86049,Capital,SANTIAGO DEL ESTERO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Colectora (circunvalacion) y Rene Favaloro B° Saint Germen,,,sin dato,,,
+10860492193490,CENTRO DE SALUD MAMA ANTULA,86,86049,Capital,SANTIAGO DEL ESTERO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Colectora (circunvalacion) y Rene Favaloro B° Saint Germen,-27.78768,-64.25967,aproximada,,punto agregado,"Georef (IGN), localidad 86049110 Santiago del Estero: su centroide"
 10860562192023,HOSPITAL DE TRANSITO DE LOS PIRPINTOS,86,86056,Copo,LOS PIRPINTOS,Provincial,ESCIG,Bajo riesgo con internación simple,Avda. Cornelio Saavedra s/n y Juan Jose Castelli B Centro,-26.13282,-62.06395,mejorada,,punto,"Georef (IGN), esquina CORNELIO SAAVEDRA y JUAN JOSE CASTELLI, Los Pirpintos, Copo"
 10860562192026,HOSPITAL DE TRANSITO SAN JOSE DEL BOQUERON,86,86056,Copo,SAN JOSE DEL BOQUERON,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL Nº 5,-26.12821,-63.70423,precisa,,,
 10860562192041,HOSPITAL DISTRITAL PAMPA DE LOS GUANACOS,86,86056,Copo,PAMPA DE LOS GUANACOS,Provincial,ESCIG,Bajo riesgo con internación simple,MAIPU 251,-26.23344,-61.83958,precisa,0.1,,
@@ -1131,7 +1131,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 10860702192032,HOSPITAL DISTRITAL BANDERA BAJADA,86,86070,Figueroa,BANDERA BAJADA,Provincial,ESCIG,Bajo riesgo con internación simple,BANDERA BAJADA - DPTO. FIGUEROA,-27.23232,-63.51744,precisa,,,
 10860772192040,HOSPITAL DISTRITAL LOS JURIES,86,86077,General Taboada,LOS JURIES,Provincial,ESCIG,Bajo riesgo con internación simple,AV. BELGRANO S/N,-28.46549,-62.1096,precisa,,,
 10860772192050,HOSPITAL ZONAL AÑATUYA MONSEÑOR JORGE GOTTAU,86,86077,General Taboada,AÑATUYA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,José Ingenieros 106,-28.46816,-62.83966,precisa,,,
-10860842193424,HOSPITAL DE TRANSITO DE LAVALLE,86,86084,Guasayán,LAVALLE,Provincial,ESCIG,Bajo riesgo con internación simple,9 de julio S/N,-27.95733,-65.16362,precisa,,,
+10860842193424,HOSPITAL DE TRANSITO DE LAVALLE,86,86084,Guasayán,LAVALLE,Provincial,ESCIG,Bajo riesgo con internación simple,9 de julio S/N,-28.19451,-65.10767,aproximada,,punto,"Georef (IGN), localidad 86084010 Lavalle: su centroide"
 10860912192035,HOSPITAL DISTRITAL SAN PEDRO DE GUASAYAN DR. OCTAVIO CARABAJAL,86,86084,Guasayán,SAN PEDRO,Provincial,ESCIG,Bajo riesgo con internación simple,9 DE JULIO 233 - ENTRE CATAMARCA Y MAIPU - DEPARTAMENTO CHOYA,-27.95333,-65.16002,precisa,,,
 10860912192037,HOSPITAL DISTRITAL EL BOBADAL,86,86091,Jiménez,EL BOBADAL,Provincial,ESCIG,Bajo riesgo con internación simple,EL BOBADAL DEPARTAMENTO JIMENEZ,-26.71557,-64.39956,precisa,,,
 10860912192042,HOSPITAL DISTRITAL POZO HONDO,86,86091,Jiménez,POZO HONDO,Provincial,ESCIG,Bajo riesgo con internación simple,CALLE FRANCISCO PESCE,-27.16269,-64.48639,precisa,,,
@@ -1205,7 +1205,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 11140142131338,HOSPITAL PEDIATRICO DEL NIÑO JESUS,14,14014,Capital,CORDOBA,Provincial,ESCIEP,Alto riesgo con terapia intensiva,AVENIDA CASTRO BARROS 650,-31.39926,-64.19781,precisa,,,
 11140142231337,HOSPITAL MUNICIPAL INFANTIL,14,14014,Capital,CORDOBA,Municipal,ESCIEP,Alto riesgo con terapia intensiva especializada,JUAN A. LAVALLEJA 3050,-31.37995,-64.18248,precisa,,,
 11180212139076,HOSPITAL PEDIATRICO JUAN PABLO II,18,18021,Capital,CORRIENTES,Provincial,ESCIEP,Alto riesgo con terapia intensiva especializada,AVENIDA ARTIGAS 1435,-27.47592,-58.81859,precisa,,,
-11180702140447,HOSPITAL PEDIATRICO ANGEL DE LA GUARDA,18,18070,Goya,GOYA,Provincial,ESCIEP,Mediano riesgo con internación con cuidados especiales,Avenida Tomás Mazzanti N° 550,,,sin dato,,,
+11180702140447,HOSPITAL PEDIATRICO ANGEL DE LA GUARDA,18,18070,Goya,GOYA,Provincial,ESCIEP,Mediano riesgo con internación con cuidados especiales,Avenida Tomás Mazzanti N° 550,-29.13598,-59.24695,mejorada,,punto agregado,"Georef (IGN), dirección AV TOMAS MAZZANTI 550, Goya, Goya"
 11221402126091,HOSPITAL PEDIATRICO DR. AVELINO LORENZO CASTELAN,22,22140,San Fernando,RESISTENCIA,Provincial,ESCIEP,Alto riesgo con terapia intensiva,AVENIDA VELEZ SARFIELD 150,-27.45685,-58.97773,precisa,,,
 11380212150041,HOSPITAL MATERNO INFANTIL DR HECTOR QUINTANA,38,38021,Dr. Manuel Belgrano,SAN SALVADOR DE JUJUY,Provincial,ESCIEM,Alto riesgo con terapia intensiva,José Hernández 624,-24.18148,-65.31475,precisa,,,
 11500212157057,MICRO HOSPITAL MIGUEL DE ANDREA.-,50,50021,Godoy Cruz,GODOY CRUZ,Provincial,ESCIEP,Bajo riesgo con internación simple,ARMANI 1800,-32.91588,-68.86532,precisa,,,
@@ -1242,14 +1242,14 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 12260772129049,HOSPITAL ZONAL TRELEW CENTRO MATERNO INFANTIL,26,26077,Rawson,TRELEW,Provincial,ESCIEM,Mediano riesgo con internación con cuidados especiales,San Martín 696,-43.25568,-65.31504,precisa,,,
 12300842142117,HOSPITAL MATERNO INFANTIL SAN ROQUE,30,30084,Paraná,PARANA,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,La Paz 435,-31.7304,-60.52135,precisa,,,
 12340142147065,HOSPITAL DE LA MADRE Y EL NIÑO,34,34014,Formosa,FORMOSA,Provincial,ESCIEM,Alto riesgo con terapia intensiva,CORDOBA 1450,-26.19318,-58.17512,precisa,,,
-12340142148033,HOSPITAL DE LA MADRE Y LA MUJER,34,34014,Formosa,FORMOSA,Provincial,ESCIEM,Alto riesgo con terapia intensiva,Obispo Pacifico Scozzina 2500,,,sin dato,,,
+12340142148033,HOSPITAL DE LA MADRE Y LA MUJER,34,34014,Formosa,FORMOSA,Provincial,ESCIEM,Alto riesgo con terapia intensiva,Obispo Pacifico Scozzina 2500,-26.18501,-58.1749,aproximada,,punto agregado,"Georef (IGN), localidad 34014020 Formosa: su centroide"
 12460142955303,HOSPITAL DE LA MADRE Y EL NIÑO (LA RIOJA) - CAPITAL,46,46014,Capital,LA RIOJA,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,CALLE 1 DE MARZO,-29.43139,-66.8425,precisa,,,
 12540282165203,HOSPITAL MATERNO NEONATAL NIVEL III,54,54028,Capital,POSADAS (MUNICIPIO DE POSADAS),Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,Av. Marconi 3464,-27.38373,-55.89118,precisa,,,
 12660282173081,HOSPITAL PUBLICO MATERNO INFANTIL,66,66028,Capital,SALTA,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,AV SARMIENTO Y GRAL ARENALES,-24.77236,-65.41522,precisa,,,
-12740352181097,MATERNIDAD PROVINCIAL CARLOS ALBERTO LUCO,74,74035,General Pedernera,VILLA MERCEDES,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,GARCIA LORCA 816,,,sin dato,,,
+12740352181097,MATERNIDAD PROVINCIAL CARLOS ALBERTO LUCO,74,74035,General Pedernera,VILLA MERCEDES,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,GARCIA LORCA 816,-33.67447,-65.4622,aproximada,,punto agregado,"Georef (IGN), localidad 74035070 Villa Mercedes: su centroide"
 12740562180352,MATERNIDAD PROVINCIAL DOCTORA TERESITA BAIGORRIA,74,74056,Juan Martín de Pueyrredón,SAN LUIS,Provincial,ESCIEM,Alto riesgo con terapia intensiva,Autopista 25 de Mayo y Camino del Portezuelo S/N,-33.24705,-66.28878,precisa,,,
 12820632184274,HOSPITAL JOSE BERNARDO ITURRASPE,82,82063,La Capital,SANTA FE,Provincial,ESCIG,Alto riesgo con terapia intensiva especializada,Beruti 5650,-31.63298,-60.71584,precisa,,,
-12820842284276,MATERNIDAD MARTIN,82,82084,Rosario,ROSARIO,Municipal,ESCIEM,Alto riesgo con terapia intensiva especializada,MORENO 960,-33.15508,-60.51647,precisa,,,
+12820842284276,MATERNIDAD MARTIN,82,82084,Rosario,ROSARIO,Municipal,ESCIEM,Alto riesgo con terapia intensiva especializada,MORENO 960,-32.94623,-60.6511,mejorada,,punto,"Georef (IGN), dirección MORENO 960, Rosario, Rosario"
 12900842196063,INSTITUTO DE MATERNIDAD Y GINECOLOGIA NUESTRA SEÑORA DE LAS MERCEDES,90,90084,Capital,SAN MIGUEL DE TUCUMAN,Provincial,ESCIEM,Alto riesgo con terapia intensiva,AVENIDA MATE DE LUNA 1550,-26.82772,-65.221,precisa,,,
 13020012015268,HOSPITAL NACIONAL EN RED ESPECIALIZADO EN SALUD MENTAL Y ADICCIONES - LICENCIADA LAURA BONAPARTE,02,02028,Comuna 4,PARQUE PATRICIOS,Nacional,ESCIESM,Bajo riesgo con internación simple,Combate de los Pozos 2133,-34.633,-58.39138,precisa,,,
 13020012215279,HOSPITAL DE EMERGENCIAS PSIQUIATRICAS TORCUATO DE ALVEAR (M),02,02105,Comuna 15,PATERNAL,Municipal,ESCIESM,Alto riesgo con terapia intensiva,Avenida Warnes 2630,-34.59742,-58.47556,precisa,,,
@@ -1269,8 +1269,8 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 13067002200617,HOSPITAL LOCAL ESPECIALIZADO EN PSIQUIATRIA,06,06700,Saavedra,PIGUE,Municipal,ESCIESM,Mediano riesgo con internación con cuidados especiales,MONSEÑOR DURBAN 950,-37.60372,-62.39631,precisa,,,
 13100492124591,CENTRO INTEGRAL DE SALUD (CIS) - DIRECCION DE ATENCION INTEGRAL DE ADICCIONES,10,10049,Capital,CAPITAL,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,Av. Virgen del Valle norte 2049,-28.43787,-65.78863,precisa,,,
 13140142131360,HOSPITAL NEUROPSIQUIATRICO PROVINCIAL,14,14014,Capital,CORDOBA,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,LEON MORRA 160,-31.41898,-64.17066,precisa,,,
-13140142135258,CENTRO PSICO ASISTENCIAL,14,14014,Capital,CORDOBA,Provincial,ESCIESM,Bajo riesgo con internación simple,Pasaje Cullen S/N,,,sin dato,,,
-13140142135259,INSTITUTO PROVINCIAL DE ALCOHOLISMO Y DROGADICCION,14,14014,Capital,CORDOBA,Provincial,ESCIESM,Bajo riesgo con internación simple,Bv.Alvear de Arenales 191,,,sin dato,,,
+13140142135258,CENTRO PSICO ASISTENCIAL,14,14014,Capital,CORDOBA,Provincial,ESCIESM,Bajo riesgo con internación simple,Pasaje Cullen S/N,-31.4168,-64.18361,aproximada,,punto agregado,"Georef (IGN), localidad 14014010 Córdoba: su centroide"
+13140142135259,INSTITUTO PROVINCIAL DE ALCOHOLISMO Y DROGADICCION,14,14014,Capital,CORDOBA,Provincial,ESCIESM,Bajo riesgo con internación simple,Bv.Alvear de Arenales 191,-31.42026,-64.17099,mejorada,,punto agregado,"Georef (IGN), dirección AV GRL ALVAREZ DE ARENALES 191, Córdoba, Capital"
 13140912131359,HOSPITAL COLONIA SANTA MARIA,14,14091,Punilla,SANTA MARIA DE PUNILLA,Provincial,ESCIESM,Bajo riesgo con internación simple,RUTA 38 CALLE PUBLICA S/N,-31.27564,-64.46363,aproximada,,punto,"Georef (IGN), localidad 14091210 Santa María de Punilla: su centroide"
 13141612131358,HOSPITAL COLONIA DR. EMILIO VIDAL ABAL,14,14161,Tercero Arriba,OLIVA,Provincial,ESCIESM,Bajo riesgo con internación simple,RUTA NACIONAL Nº 9 KM 608,-32.0616,-63.55361,precisa,,,
 13180212139080,HOSPITAL DE SALUD MENTAL SAN FRANCISCO DE ASIS,18,18021,Capital,CORRIENTES,Provincial,ESCIESM,Bajo riesgo con internación simple,VELEZ SARSFIELD 99,-27.45992,-58.81909,precisa,,,
@@ -1279,14 +1279,14 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 13300212142127,HOSPITAL COLONIA DE SALUD MENTAL,30,30021,Diamante,DIAMANTE,Provincial,ESCIESM,Bajo riesgo con internación simple,Echague y Gral. Noailles,-32.05848,-60.63756,precisa,,,
 13300352142126,HOSPITAL COLONIA DR. RAUL CAMINOS,30,30035,Federal,FEDERAL,Provincial,ESCIESM,Bajo riesgo con internación simple,RUTA PROVINCIAL Nº5,-30.95451,-58.74519,precisa,,,
 13300842142128,HOSPITAL ESCUELA DE SALUD MENTAL,30,30084,Paraná,PARANA,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,AMBROSETTI Y RONDEAU,-31.72415,-60.49767,precisa,,,
-13340142148031,I.A.P.A. RESIDENCIA TERAPEUTICA EVITA,34,34014,Formosa,FORMOSA,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,BARRIO VILLA DEL CARMEN - CALLE VIRGINIA PAEZ Y 3RA,,,sin dato,,,
+13340142148031,I.A.P.A. RESIDENCIA TERAPEUTICA EVITA,34,34014,Formosa,FORMOSA,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,BARRIO VILLA DEL CARMEN - CALLE VIRGINIA PAEZ Y 3RA,-26.18501,-58.1749,aproximada,,punto agregado,"Georef (IGN), localidad 34014020 Formosa: su centroide"
 13380212150042,HOSPITAL PSIQUIATRICO DR. NESTOR SEQUEIROS,38,38021,Dr. Manuel Belgrano,SAN SALVADOR DE JUJUY,Provincial,ESCIESM,Bajo riesgo con internación simple,Ecuador 53,-24.19319,-65.30394,precisa,,,
 13500072157060,HOSPITAL CARLOS PEREYRA.-,50,50007,Capital,4A. SECCION,Provincial,ESCIESM,Bajo riesgo con internación simple,ITUZAINGÓ 2835,-32.87063,-68.82915,precisa,,,
 13500282157061,HOSPITAL EL SAUCE.-,50,50028,Guaymallén,EL SAUCE,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,ALFONSO XIII S/N,-32.86301,-68.7448,precisa,,,
 13500562162196,CASA DE CONVIVENCIA.-,50,50056,Lavalle,COSTA DE ARAUJO,Provincial,ESCIESM,Bajo riesgo con internación simple,M. MORENO S/N,-32.76154,-68.39689,precisa,,,
 13500982162201,CENTRO INTEGRAL DE SALUD MENTAL Y CONSUMOS PROBLEMATICOS.-,50,50098,San Martín,PALMIRA,Provincial,ESCIESM,Bajo riesgo con internación simple,SOBERANÍA NACIONAL S/N,-33.0506,-68.56504,precisa,,,
 13540282164503,HOSPITAL DE REHABILITACION EN SALUD MENTAL - DR. RAMON CARRILLO,54,54028,Capital,POSADAS (MUNICIPIO DE POSADAS),Provincial,ESCIESM,Bajo riesgo con internación simple,AV QUARANTA RUTA 12 Sin Numero,-27.39867,-55.95207,precisa,,,
-13540282166259,CENTRO PROVINCIAL DE ASISTENCIA INTEGRAL PARA CONTROL DE ADICCIONES,54,54028,Capital,POSADAS,Provincial,ESCIESM,Bajo riesgo con internación simple,AV. Quaranta entre calle 151 B y 151,,,sin dato,,,
+13540282166259,CENTRO PROVINCIAL DE ASISTENCIA INTEGRAL PARA CONTROL DE ADICCIONES,54,54028,Capital,POSADAS,Provincial,ESCIESM,Bajo riesgo con internación simple,AV. Quaranta entre calle 151 B y 151,-27.36643,-55.89398,aproximada,,punto agregado,"Georef (IGN), localidad 54028030 Posadas: su centroide"
 13540282966186,UNIDAD DE SALUD PARA INIMPUTABLES,54,54028,Capital,POSADAS,Mixta,ESCIESM,Bajo riesgo con internación simple,CHACRA 257- PREDIO HOSPITAL BALIÑA,-27.39734,-55.95207,precisa,,,
 13660282173082,CEDIT CENTRO INTEGRAL PROVINCIAL SANITARIO,66,66028,Capital,SALTA,Provincial,ESCIESM,Bajo riesgo con internación simple,ANICETO LA TORRE 1100 - SALTA CAPITAL,-24.77246,-65.41714,precisa,,,
 13660282173084,HOSPITAL DR. MIGUEL RAGONE,66,66028,Capital,SALTA,Provincial,ESCIESM,Bajo riesgo con internación simple,GENERAL RICHIERI S/Nº,-24.80041,-65.39559,precisa,,,
@@ -1298,7 +1298,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 13820842184285,CENTRO REGIONAL DE SALUD MENTAL DR. AGUDO AVILA,82,82084,Rosario,ROSARIO,Provincial,ESCIESM,Bajo riesgo con internación simple,SUIPACHA 667,-32.93997,-60.6635,precisa,,,
 13820842284283,CENTRO DE SALUD GERONTOCOMIO MUNICIPAL,82,82084,Rosario,ROSARIO,Municipal,ESCIESM,Bajo riesgo con internación simple,GRANDOLI 3450,-32.88708,-60.72954,precisa,,,
 13860492192084,CENTRO PROVINCIAL DE ABORDAJE INTEGRAL DE SALUD MENTAL DE SANTIAGO DEL ESTERO,86,86035,Banda,EL POLEAR,Provincial,ESCIESM,Mediano riesgo con internación con cuidados especiales,El Polear,-27.77032,-64.23116,precisa,,,
-13860492993528,CENTRO DE REHABILITACION DE ADICCIONES SANTIAGO DEL ESTERO,86,86049,Capital,SANTIAGO DEL ESTERO,Mixta,ESCIESM,Bajo riesgo con internación simple,Av. Belgrano Sur N° 5300,,,sin dato,,,
+13860492993528,CENTRO DE REHABILITACION DE ADICCIONES SANTIAGO DEL ESTERO,86,86049,Capital,SANTIAGO DEL ESTERO,Mixta,ESCIESM,Bajo riesgo con internación simple,Av. Belgrano Sur N° 5300,-27.78768,-64.25967,aproximada,,punto agregado,"Georef (IGN), localidad 86049110 Santiago del Estero: su centroide"
 13900072196064,CENTRO RESIDENCIAL DE REHABILITACION Y REINSERCION SOCIAL LAS MORITAS,90,90007,Burruyacú,EL TIMBÓ VIEJO,Provincial,ESCIESM,Bajo riesgo con internación simple,RUTA 305 305 KM 11 (A 300 MTS DE CAMINO DE TIERRA),-26.66115,-65.12981,aproximada,,punto,"Georef (IGN), asentamiento 90007A85 Timbó Viejo: su centroide"
 13900842196067,HOSPITAL COLONIA DR. JUAN M. OBARRIO,90,90084,Capital,SAN MIGUEL DE TUCUMAN,Provincial,ESCIESM,Bajo riesgo con internación simple,CALLE SAN MIGUEL1850,-26.80324,-65.21868,precisa,,,
 13900842196068,HOSPITAL DE CLINICAS NUESTRA SEÑORA DEL CARMEN,90,90084,Capital,SAN MIGUEL DE TUCUMAN,Provincial,ESCIESM,Bajo riesgo con internación simple,MUÑECAS 2550,-26.79604,-65.19815,precisa,,,
@@ -1353,7 +1353,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 14180212139082,INSTITUTO DE CARDIOLOGIA JUANA FRANCISCA CABRAL,18,18021,Capital,CORRIENTES,Provincial,ESCIE,Alto riesgo con terapia intensiva especializada,CORDOBA 1334,-27.47259,-58.83507,precisa,,,
 14180212139564,HOSPITAL PRESIDENTE RAUL ALFONSIN,18,18021,Capital,RIACHUELO,Provincial,ESCIE,Bajo riesgo con internación simple,RUTA 12 Km 1020 B° SANTA MAGDALENA ESTE - RIACHUELO,-27.58072,-58.74252,precisa,,,
 14301132142131,CENTRO DE REHABILITACION DE VILLAGUAY,30,30113,Villaguay,VILLAGUAY,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,San Martín nº 1867,-31.85252,-59.02721,precisa,,,
-14340212148039,I.A.P.A. RESIDENCIA TERAPEUTICA DR. EDUARDO MACEDO,34,34021,Laishi,TATANE,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,Ruta Nacional 11,,,sin dato,,,
+14340212148039,I.A.P.A. RESIDENCIA TERAPEUTICA DR. EDUARDO MACEDO,34,34021,Laishi,TATANE,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,Ruta Nacional 11,-26.39815,-58.35734,aproximada,,punto agregado,"Georef (IGN), localidad 34021050 Tatané: su centroide"
 14380142150455,HOSPITAL DR. VICENTE ARROYABE,38,38014,El Carmen,PERICO,Provincial,ESCIE,Bajo riesgo con internación simple,CORONEL ARIAS RUTA 45,-24.40583,-65.15243,precisa,,,
 14460282155050,HOSPITAL ZONAL DR. EDUARDO S. NEIRA - VILLA UNION,46,46028,General Felipe Varela,VILLA UNION,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,ARENALES S/N°,-29.32446,-68.22728,precisa,,,
 14500072161528,HOGAR DE PROTECCION INTEGRAL PARA MUJERES VICTIMAS DE VIOLENCIA DE GENERO.-,50,50007,Capital,3A. SECCION,Provincial,ESCIE,Bajo riesgo con internación simple,BUENOS AIRES 504,-32.88756,-68.83348,precisa,,,
@@ -1370,7 +1370,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 14860492192088,HOSPITAL OFTALMOLOGICO DR. ENRIQUE DEMARIA,86,86049,Capital,SANTIAGO DEL ESTERO,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,AV BELGRANO SUR 1520,-27.79965,-64.25293,precisa,,,
 14900772196037,CENTRO DE TRATAMIENTO Y REHABILITACION INTEGRAL DE LAS ADICCIONES,90,90077,Río Chico,AGUILARES,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,ALBERDI 151,-27.42305,-65.6167,precisa,,,
 14900842198686,HOSPITAL DE DIA PTE. NESTOR KIRCHNER,90,90084,Capital,SAN MIGUEL DE TUCUMAN,Provincial,ESCIE,Mediano riesgo con internación con cuidados especiales,Mendoza 128,-26.82946,-65.19853,precisa,,,
-14940142195007,CENTRO DE ATENCION PROBLEMATICAS DE CONSUMO USHUAIA,94,94015,Ushuaia,USHUAIA,Provincial,ESCIE,Bajo riesgo con internación simple,CONCEJAL RUBINOS DEL RIO 153,-54.6854,-68.31396,precisa,,,
+14940142195007,CENTRO DE ATENCION PROBLEMATICAS DE CONSUMO USHUAIA,94,94015,Ushuaia,USHUAIA,Provincial,ESCIE,Bajo riesgo con internación simple,CONCEJAL RUBINOS DEL RIO 153,-54.81834,-68.33489,mejorada,,punto,"Georef (IGN), dirección CONCEJAL C RUBINOS DEL RIO 153, Ushuaia, Ushuaia"
 15020042219051,HOGAR DR. GUILLERMO RAWSON,02,02028,Comuna 4,BARRACAS,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,AV. AMANCIO ALCORTA 1401,-34.63275,-58.38337,precisa,,,
 15020152219048,HOGAR SAN MARTIN,02,02105,Comuna 15,AGRONOMIA,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,WARNES 2650,-34.59704,-58.47572,precisa,,,
 15060212218690,HOGAR GERIATRICO MUNICIPAL DE MECHITA,06,06021,Alberti,ALBERTI,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,AVENIDA QUINTANA ESQUINA 12 DE OCTUBRE,-35.06749,-60.40343,precisa,,,
@@ -1392,15 +1392,15 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 15066722119784,HOSPITAL GERIATRICO PARA CRONICOS CARDENAL EDUARDO F. PIRONIO,06,06672,Rauch,RAUCH,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,Irigoyen y Otaño N° 801,-36.77318,-59.10092,precisa,,,
 15067002207004,HOGAR DE ANCIANOS ARROYO CORTO,06,06700,Saavedra,ARROYO CORTO,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,Diputado Chiparra 250,-37.5135,-62.31525,precisa,,,
 15068402221443,HOGAR GERIATRICO SANTA TERESITA,06,06840,Tres de Febrero,SAENZ PEÑA,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,rodriguez peña 1105,-34.59612,-58.54022,precisa,,,
-15101052124889,ESTABLECIMIENTO GERIATRICO HOGAR DE ANCIANO,10,10105,Tinogasta,TINOGASTA,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,PTE PERON Y PUEYRREDON S/N TINOGASTA,,,sin dato,,,
+15101052124889,ESTABLECIMIENTO GERIATRICO HOGAR DE ANCIANO,10,10105,Tinogasta,TINOGASTA,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,PTE PERON Y PUEYRREDON S/N TINOGASTA,-28.06556,-67.56437,aproximada,,punto agregado,"Georef (IGN), localidad 10105180 Tinogasta: su centroide"
 15141192233275,HOGAR DE DIA Y NOCHE DE LA MEDALLA MILAGROSA,14,14119,Río Segundo,CALCHIN,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,GENERAL PAZ 788,-31.66917,-63.19939,precisa,,,
-15141822233668,HOGAR GERIATRICO ASILO DE ANCIANOS,14,14182,Unión,LABORDE,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,Castiñeiras s/n,-33.20483,-62.73183,precisa,,,
+15141822233668,HOGAR GERIATRICO ASILO DE ANCIANOS,14,14182,Unión,LABORDE,Municipal,ESCIETE,Mediano riesgo con internación con cuidados especiales,Castiñeiras s/n,-33.15484,-62.85748,aproximada,,punto,"Georef (IGN), localidad 14182150 Laborde: su centroide"
 15180212139083,HOSPITAL GERIATRICO DE AGUDOS JUANA FRANCISCA CABRAL,18,18021,Capital,CORRIENTES,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,BELGRANO 1353,-27.47204,-58.83445,precisa,,,
-15300082144385,HOGAR DE ABUELOS,30,30008,Colón,COLON,Provincial,ESCIETE,Bajo riesgo con internación simple,Ruta N° 135 Km 5 1/2,,,sin dato,,,
+15300082144385,HOGAR DE ABUELOS,30,30008,Colón,COLON,Provincial,ESCIETE,Bajo riesgo con internación simple,Ruta N° 135 Km 5 1/2,-32.22505,-58.14227,aproximada,,punto agregado,"Georef (IGN), localidad 30008020 Colón: su centroide"
 15500072158633,HOGAR SANTA MARTA.-,50,50007,Capital,5A. SECCION,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,BOULOGNE SUR MER 361,-32.8962,-68.86287,precisa,,,
 15500492157076,HOSPITAL HECTOR E. GAILHAC.-,50,50049,Las Heras,EL ALGARROBAL,Provincial,ESCIE,Bajo riesgo con internación simple,ARISTOBULO DEL VALLE 1359,-32.84267,-68.773,precisa,,,
 15501052157075,HOSPITAL EVA PERON.-,50,50105,San Rafael,JAIME PRATS,Provincial,ESCIE,Bajo riesgo con internación simple,REPÚBLICA S/N,-34.90854,-67.81545,precisa,,,
-15940072195840,RESIDENCIA DEL ADULTO MAYOR,94,94008,Río Grande,RIO GRANDE,Provincial,ESCIETE,Bajo riesgo con internación simple,GENERAL MOSCONI Nº 725,,,sin dato,,,
+15940072195840,RESIDENCIA DEL ADULTO MAYOR,94,94008,Río Grande,RIO GRANDE,Provincial,ESCIETE,Bajo riesgo con internación simple,GENERAL MOSCONI Nº 725,-53.78633,-67.69633,aproximada,,punto agregado,"Georef (IGN), localidad 94008010 Río Grande: su centroide"
 50020012517474,INSTITUTO ALBERTO C. TAQUINI DE INVESTIGACIONES EN MEDICINA TRASLACIONAL (IATIMET),02,02014,Comuna 2,RECOLETA,Universitario público,ESCIG,Bajo riesgo con internación simple,Marcelo T. de Alvear 2270,-34.59697,-58.39954,precisa,,,
 50020082218914,HOSPITAL CECILIA GRIERSON - CENTRO DE SALUD INTEGRAL,02,02056,Comuna 8,VILLA SOLDATI,Municipal,ESCIG,Alto riesgo con terapia intensiva,Avenida General Fernández de la Cruz 4402,-34.67372,-58.45914,precisa,,,
 50060282118886,UPA 5,06,06028,Almirante Brown,LONGCHAMPS,Provincial,ESCIG,Alto riesgo con terapia intensiva,Av.de Aviacinn e/Boulogne Sur Mer y Dhiel,-34.8572,-58.38781,precisa,,,
@@ -1424,7 +1424,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 50100982124200,ESTABLECIMIENTO SANITARIO DISTRITAL HOSPITAL LOS ALTOS,10,10098,Santa Rosa,LOS ALTOS,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA NAC. 64,-28.04532,-65.50873,precisa,,,
 50100982124206,HOSPITAL DISTRITAL BAÑADO DE OVANTA,10,10098,Santa Rosa,BAÑADO DE OVANTA,Provincial,ESCIG,Bajo riesgo con internación simple,RUTA PROVINCIAL N° 30 ESQ SAN MARTÍN,-28.09682,-65.31166,precisa,,,
 50101122124070,HOSPITAL DE VILLA DOLORES DR. DERMIDIO HERRERA,10,10112,Valle Viejo,VILLA DOLORES,Provincial,ESCIG,Bajo riesgo con internación simple,calle Carmen Barros,-28.44166,-65.71328,precisa,,,
-50140142237018,HOSPITAL PRONTA ATENCION SAN JORGE,14,14014,Capital,CORDOBA,Municipal,ESCIG,Bajo riesgo con internación simple,Av. Ramón Bautista Mestre 5850 (Sur),,,sin dato,,,
+50140142237018,HOSPITAL PRONTA ATENCION SAN JORGE,14,14014,Capital,CORDOBA,Municipal,ESCIG,Bajo riesgo con internación simple,Av. Ramón Bautista Mestre 5850 (Sur),-31.4168,-64.18361,aproximada,,punto agregado,"Georef (IGN), localidad 14014010 Córdoba: su centroide"
 50140212232547,HOSPITAL ILLIA,14,14021,Colón,LA CALERA,Provincial,ESCIG,Bajo riesgo con internación simple,República de Bolivia s/n B°25 de Mayo,-31.34579,-64.33849,aproximada,,punto,"Georef (IGN), localidad 14021150 La Calera: su centroide"
 50140352232377,HOSPITAL MUNICIPAL DR. LUIS MARIO MARINI,14,14035,General Roca,ITALO,Municipal,ESCIG,Bajo riesgo con internación simple,Coronel Nelson s/n,-34.78265,-63.76602,precisa,,,
 50140422232357,HOSPITAL MUNICIPAL DR. ALFREDO GARCIA,14,14042,General San Martín,ARROYO CABRAL,Municipal,ESCIG,Bajo riesgo con internación simple,Dr. José María Parola 708,-32.49203,-63.39824,precisa,,,
@@ -1436,7 +1436,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 50141612232104,HOSPITAL MUNICIPAL EVA PERON,14,14161,Tercero Arriba,VILLA ASCASUBI,Municipal,ESCIG,Bajo riesgo con internación simple,Avenida Belgrano 109,-32.16312,-63.88962,precisa,,,
 50180842139145,HOSPITAL SAN ANTONIO,18,18084,Ituzaingó,SAN ANTONIO,Provincial,ESCIG,Bajo riesgo con internación simple,Calle 10 entre 12 y 7,-27.56794,-56.78902,precisa,,,
 50180912139143,HOSPITAL DR. ROSEMBAUM,18,18091,Lavalle,LAVALLE,Provincial,ESCIG,Bajo riesgo con internación simple,JULIO A ROCA S/Nº,-29.02916,-59.1758,precisa,,,
-50181052940291,MARIANO I LOZA,18,18105,Mercedes,MARIANO I. LOZA,Mixta,ESCIG,Bajo riesgo con internación simple,SAN JUAN S/N,-29.16775,-58.07866,precisa,,,
+50181052940291,MARIANO I LOZA,18,18105,Mercedes,MARIANO I. LOZA,Mixta,ESCIG,Bajo riesgo con internación simple,SAN JUAN S/N,-29.37687,-58.19223,aproximada,,punto,"Georef (IGN), localidad 18105020 Mariano I. Loza: su centroide"
 50300702142223,CENTRO PEDIATRICO SANTA ELENA,30,30070,La Paz,SANTA ELENA,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,AVENIDA PRESIDENTE PERON 675,-30.947,-59.78791,precisa,,,
 50340142147135,HOSPITAL DE DIA DEL BARRIO 2 DE ABRIL DR. ADOLFO LIPPMAN,34,34014,Formosa,FORMOSA,Provincial,ESCIG,Bajo riesgo con internación simple,Avda. Italia 2025 y Trinidad González,-26.17235,-58.19486,precisa,,,
 50380142150311,HOSPITAL SAN ISIDRO LABRADOR (22),38,38014,El Carmen,MONTERRICO  (MONTERRICO),Provincial,ESCIG,Bajo riesgo con internación simple,CALLES LAS MARAVILLAS S/N° - BARRIO SAN CAYETANO,-24.44248,-65.15906,precisa,,,
@@ -1447,7 +1447,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 50500492157384,HOSPITAL RAMON CARRILLO.-,50,50049,Las Heras,EL RESGUARDO,Provincial,ESCIEM,Alto riesgo con terapia intensiva especializada,MARTÍN FIERRO 1724,-32.85207,-68.82235,precisa,,,
 50540422164203,HOSPITAL DE NIVEL 1 ZONA OESTE RAMON GARDES - ELDORADO-,54,54042,Eldorado,ELDORADO,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA SAN MARTÍN KM 3,-26.40731,-54.66396,precisa,,,
 50580142167057,HTAL AÑELO,58,58014,Añelo,AÑELO,Provincial,ESCIG,Bajo riesgo con internación simple,"calle 19 y calle 1, Añelo, Neuquen",-38.35392,-68.78041,precisa,,,
-50620142170292,HOSPITAL AREA PROGRAMA POMONA,62,62014,Avellaneda,POMONA,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 118,-39.1885,-65.95261,precisa,,,
+50620142170292,HOSPITAL AREA PROGRAMA POMONA,62,62014,Avellaneda,POMONA,Provincial,ESCIG,Bajo riesgo con internación simple,Sarmiento 118,-39.48705,-65.6108,aproximada,,punto,"Georef (IGN), localidad 62014090 Pomona: su centroide"
 50620352170225,HOSPITAL AREA PROGRAMA EL CUY,62,62035,El Cuy,EL CUY,Provincial,ESCIG,Bajo riesgo con internación simple,RIO NEGRO S/N° ENTRE LAS FLORES Y SARMIENTO,-39.92682,-68.34471,precisa,,,
 50620422170224,HOSPITAL AREA PROGRAMA CHICHINALES,62,62042,General Roca,CHICHINALES,Provincial,ESCIG,Bajo riesgo con internación simple,EL FORTIN Y PROCERES ARGENTINOS,-39.11517,-66.94307,precisa,,,
 50660282173254,PROGRAMA PUENTE,66,66028,Capital,SALTA,Provincial,ESCIESM,Bajo riesgo con internación simple,Aniceto La Torre 1150,-24.77245,-65.41672,precisa,,,
@@ -1463,7 +1463,7 @@ refes_id,nombre,codigo_indec,codigo_dep,departamento,localidad,dependencia,tipol
 50820912185373,SAMCO DE SAN GUILLERMO,82,82091,San Cristóbal,SAN GUILLERMO,Provincial,ESCIG,Mediano riesgo con internación con cuidados especiales,Sarmiento 744,-30.35859,-61.91667,precisa,,,
 50821052185368,SAMCO DE PUEBLO IRIGOYEN - DR ROBERTO ABRAMOR,82,82105,San Jerónimo,PUEBLO IRIGOYEN,Provincial,ESCIETE,Mediano riesgo con internación con cuidados especiales,BELGRANO 450,-32.03298,-61.22211,precisa,,,
 50900142196463,POLICLINICA BANDA RIO SALI,90,90014,Cruz Alta,BANDA DEL RIO SALI,Municipal,ESCIG,Bajo riesgo con internación simple,DIAGONAL PAZ Y 9 DE JULIO AL 300,-26.83866,-65.16163,precisa,,,
-50940072195023,CENTRO ASISTENCIAL TOLHUIN,94,94008,Río Grande,TOLHUIN,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA DE LOS SHELKNAM 243,-53.80159,-67.66286,precisa,,,
+50940072195023,CENTRO ASISTENCIAL TOLHUIN,94,94011,Tolhuin,TOLHUIN,Provincial,ESCIG,Bajo riesgo con internación simple,AVENIDA DE LOS SHELKNAM 243,-54.51144,-67.19517,aproximada,,punto,"Georef (IGN), localidad 94011020 Tolhuin: su centroide"
 50940072195790,HOSPITAL MODULAR TOLHUIN,94,94011,Tolhuin,TOLHUIN,Provincial,ESCIG,Bajo riesgo con internación simple,LOS ÑIRES149,-54.50725,-67.19206,precisa,,departamento,"Georef (IGN), asentamiento 94011020 Tolhuin, en el departamento 94011, a 0,5 km del punto"
 52061052225061,HOGAR Y CENTRO DE DIA ALEGRIAS (MUNI),06,06105,Bolívar,SAN CARLOS DE BOLIVAR,Municipal,ESCIE,Bajo riesgo con internación simple,Rufino Viera 298,-36.22583,-61.10111,precisa,,,
 53540282165716,CENTRO ASISTENCIAL POSADAS,54,54028,Capital,POSADAS (MUNICIPIO DE POSADAS),Provincial,ESCIESM,Bajo riesgo con internación simple,Comandante Rosales 1648,-27.39478,-55.89702,precisa,,,

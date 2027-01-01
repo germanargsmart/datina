@@ -381,6 +381,8 @@ def controlar_deptos(t, deptos):
 #   domicilio en la calle (mejorada).
 # - "departamento": el punto está bien y el departamento anotado no: un lugar con el nombre del domicilio o de la localidad está donde cae.
 # - "sin_confirmar": ninguna fuente oficial confirma el punto ni el departamento. No se dibuja en el mapa, sigue contando en su departamento.
+#   Desde el 1 de enero de 2027 sirve también para un hospital sin punto en la fuente (lat_origen vacía: queda como "punto agregado") y puede
+#   llevar además el departamento (codigo_dep), cuando la fuente lo anota en uno viejo.
 # Una corrección se aplica solo si la fuente sigue diciendo lo mismo que cuando se revisó (el mismo punto, a menos de 100 metros, y el mismo
 # departamento). Si la fuente cambió, no se aplica y queda en control.json para volver a revisarla: no frena, porque el REFES cambia todos los días.
 CORRECCIONES = SALIDA / "correcciones.csv"
@@ -399,7 +401,9 @@ def leer_correcciones(ruta=CORRECCIONES):
     p = c[c.accion == "punto"]
     if p[["lat", "lon"]].isna().any().any() or not set(p.precision) <= {"aproximada", "mejorada"}:
         frenar("correcciones.csv: una corrección de punto sin punto o sin precisión")
-    d = c[c.accion == "departamento"]
+    if (c.lat_origen.isna() != c.lon_origen.isna()).any() or (c.lat_origen.isna() & (c.accion != "punto")).any():
+        frenar("correcciones.csv: sin el punto de la fuente, solo se puede agregar un punto")
+    d = c[(c.accion == "departamento") | ((c.accion == "punto") & c.codigo_dep.notna())]
     if not d.codigo_dep.fillna("").str.fullmatch(r"\d{5}").all():
         frenar("correcciones.csv: una corrección de departamento sin código de cinco cifras")
     return c
@@ -417,17 +421,21 @@ def aplicar_correcciones(t, c, tipo, clave):
             continue
         i = fila[r.id]
         o = t.loc[i]
-        if o.codigo_dep != r.codigo_dep_origen or pd.isna(o.lat) or km(o.lat, o.lon, r.lat_origen, r.lon_origen) > MISMO_PUNTO_KM:
+        falta = pd.isna(r.lat_origen)                        # la fuente no daba el punto: se aplica mientras siga sin darlo
+        igual = pd.isna(o.lat) if falta else pd.notna(o.lat) and km(o.lat, o.lon, r.lat_origen, r.lon_origen) <= MISMO_PUNTO_KM
+        if o.codigo_dep != r.codigo_dep_origen or not igual:
             res["la_fuente_cambio"].append(r.id)
             continue
         if r.accion == "punto":
             t.loc[i, ["lat", "lon"]] = [r.lat, r.lon]
             t.loc[i, "ubicacion"] = r.precision
+            if isinstance(r.codigo_dep, str) and r.codigo_dep:
+                t.loc[i, "codigo_dep"] = r.codigo_dep
         elif r.accion == "departamento":
             t.loc[i, "codigo_dep"] = r.codigo_dep
         else:
             t.loc[i, "ubicacion"] = "sin confirmar"
-        t.loc[i, ["correccion", "correccion_fuente"]] = [ACCIONES[r.accion], r.fuente]
+        t.loc[i, ["correccion", "correccion_fuente"]] = ["punto agregado" if falta else ACCIONES[r.accion], r.fuente]
         res["aplicadas"][r.accion] = res["aplicadas"].get(r.accion, 0) + 1
     for k in ("no_encontradas", "la_fuente_cambio"):
         if res[k]:

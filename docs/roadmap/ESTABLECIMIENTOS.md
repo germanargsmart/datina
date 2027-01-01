@@ -210,6 +210,30 @@ Las otras 179 quedan como estaban: se dibujan donde dice la fuente y cuentan en 
 
 Cómo se aplicó: el Mapa Educativo corta la conexión desde la sesión en la nube y el armado completo no se pudo correr. `establecimientos.py --solo-correcciones` aplica las correcciones nuevas a lo ya escrito, baja solo los departamentos de Georef para volver a medir y recalcula las distancias a los hospitales. Después va `correr_02_con_fecha.py`, como con `--solo-distancias`.
 
+### Los hospitales, todos contra su localidad (1 de enero de 2027)
+
+Pedido del autor ("Corregir datos primero"), después de que la investigación de `docs/aula/` encontrara que al hospital de San Martín de los Andes le faltaba la ubicación. El control de antes solo veía los puntos fuera de su departamento. Esta vez se comparó el punto de cada hospital con la localidad que declara, buscada en Georef. En CABA no se hizo, porque ahí la localidad es la misma ciudad.
+
+Resultado: **84 correcciones**, todas en `correcciones.csv` con su registro de Georef.
+
+- **43 puntos corregidos.** Varios estaban en otro pueblo, donde hay una calle con el mismo nombre: el SAMCO de San Vicente (Belgrano 565) figuraba en Rafaela y el de Tortugas (Sarmiento 252), en Las Rosas. Van a su domicilio si Georef lo encuentra dentro de la localidad (`mejorada`) y, si no, al centro de la localidad (`aproximada`).
+- **41 puntos agregados.** El registro no los daba. Siguen la misma regla y quedan como "punto agregado": la ficha del hospital lo dice. Si el registro empieza a dar el punto, la corrección no se aplica más y queda en `control.json`.
+- El Centro Asistencial Tolhuin pasa además a su departamento: el registro lo anota en Río Grande.
+
+Qué cambia: la mediana de las escuelas rurales al hospital más cercano pasa de 15,2 a 14,8 km en el país, y a una terapia intensiva, de 51,2 a 50,4. En Neuquén, a una terapia intensiva, de 185,5 a 150,6, y en San Luis, de 61,2 a 52,0. Un punto en el centro de la localidad puede errar por unas cuadras o, en una ciudad grande, por unos kilómetros.
+
+**Quedan sin corregir, porque Georef no alcanza para decidir:**
+
+| Hospital | Por qué |
+|---|---|
+| Centro Modular Sanitario Paso San Francisco (10101052125013, Catamarca) | Sin punto. Declara Fiambalá, pero su domicilio dice Las Grutas, a unos 100 km, cerca del paso. Es el único que sigue fuera del mapa por falta de punto |
+| Distrital Dr. Carlos Kirchner (10100352224614, Catamarca) | Declara La Ciénaga de Arriba y el punto cae cerca de Hualfín, a 35 km. Las dos están sobre la ruta 40 |
+| Municipal Santa Rita (La Paz) (10141682231232, Córdoba) | Declara La Paz, departamento Totoral, y el punto cae en Villa del Totoral, a 31 km |
+| Centro de Salud Guadalcázar (10340352147309, Formosa) | El punto cae a 15 km del Guadalcázar de Georef |
+| Colonia Delicia (ex Mado) (10540422164507, Misiones) | El punto cae a 17 km de la Colonia Delicia de Georef, que puede ser otro paraje |
+
+Estos cinco son buenos candidatos para que los confirme alguien del lugar. Los demás puntos lejos de su localidad se revisaron y están bien: el nombre o el domicilio del hospital dicen el pueblo donde cae (Roberts, Casbas, Garré, Mechita). Un error de menos de 8 km, dentro de una ciudad o entre dos vecinas, no se detecta con este control.
+
 ## Cómo sigue (un PR por fase)
 
 **Fase 2. El mapa en la página de cada provincia (hecha el 9 de noviembre de 2026, aprobada por el autor con capturas).** Ver "Fase 2: cómo está armada".

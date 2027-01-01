@@ -113,7 +113,8 @@ const TP = textosDe("provincia", {
     if (r.u === "c") return `Sin ubicación confirmada: la fuente ${la} pone lejos de su departamento y ninguna fuente oficial confirma dónde está. No se dibuja en el mapa.`;
     if (r.u === "n") return "La fuente no da su ubicación. No se dibuja en el mapa.";
     const partes = [];
-    if (r.cor === "p") partes.push(`Ubicación corregida por Datina: la fuente ${la} ponía lejos de su departamento, y se usó ${r.u === "m" ? "su domicilio" : "el centro de su localidad"} según Georef (IGN).`);
+    if (r.cor === "p") partes.push(`Ubicación corregida por Datina: la fuente ${la} ponía en otro lugar, y se usó ${r.u === "m" ? "su domicilio" : "el centro de su localidad"} según Georef (IGN).`);
+    else if (r.cor === "a") partes.push(`Ubicación agregada por Datina: la fuente no la daba, y se usó ${r.u === "m" ? "su domicilio" : "el centro de su localidad"} según Georef (IGN).`);
     else if (r.u === "m") partes.push("Ubicación tomada de su domicilio con Georef (IGN): la fuente daba solo el centro de su localidad.");
     else if (r.u === "a") partes.push("Ubicación aproximada: la fuente da el centro de su localidad, no el edificio.");
     if (r.cor === "d") partes.push(`Departamento corregido por Datina: la fuente ${la} anota en otro, pero el lugar está en ${dep} según Georef (IGN).`);
@@ -143,7 +144,7 @@ const TP = textosDe("provincia", {
     `tener dos y una puede dar los dos niveles. Hospitales: los establecimientos públicos con internación del Registro Federal de Establecimientos de Salud ` +
     `(Ministerio de Salud${refes ? `, ${refes}` : ""}), sin las residencias para personas mayores. En ${n}, ` +
     `${TP.pl(aprox, "escuela tiene", "escuelas tienen")} ubicación aproximada (el centro de su localidad)` +
-    (corr.length ? `, Datina corrigió a mano ${TP.lista(corr.map(([k, v]) => k === "p" ? TP.pl(v, "ubicación", "ubicaciones") : TP.pl(v, "departamento", "departamentos")))} con Georef (IGN)` : "") +
+    (corr.length ? `, Datina corrigió o completó a mano ${TP.lista(corr.map(([k, v]) => k === "p" ? TP.pl(v, "ubicación", "ubicaciones") : TP.pl(v, "departamento", "departamentos")))} con Georef (IGN)` : "") +
     (sinConf ? ` y ${sinConf === 1 ? "una no se dibuja" : `${n0(sinConf)} no se dibujan`} porque ninguna fuente oficial confirma dónde ${sinConf === 1 ? "está" : "están"}` : "") +
     `. Mapa de fondo: Instituto Geográfico Nacional. Imagen satelital: Esri, Maxar y Earthstar Geographics. `,
   descargar: n => `Descargar la tabla de ${n} (CSV)`,
@@ -502,7 +503,7 @@ function estArmar() {
   // la nota: qué se cuenta, de dónde sale y qué se corrigió en esta provincia
   const todas = EST.filas, caja = $("prov-establecimientos"), de = t => todas.filter(r => r.t === t);
   const aprox = de("e").filter(r => r.u === "a").length, sinConf = todas.filter(r => r.u === "c").length;
-  const corr = [["p", todas.filter(r => r.cor === "p").length], ["d", todas.filter(r => r.cor === "d").length]].filter(c => c[1]);
+  const corr = [["p", todas.filter(r => r.cor === "p" || r.cor === "a").length], ["d", todas.filter(r => r.cor === "d").length]].filter(c => c[1]);
   $("est-nota").innerHTML = TP.estNota(nombre, estMes(caja.dataset.padron), estMes(caja.dataset.refes), aprox, corr, sinConf) +
     `<a class="enlace" href="${RAIZ}datos/establecimientos/${EST.prov}.csv" download>${esc(TP.descargar(nombre))}</a>`;
 }
