@@ -1,20 +1,23 @@
 EN.articulo("a-nombres-provincias", () => { const {nom, lista} = EN;
 const quien = (n, s) => `${n} (${s === "F" ? "girl" : "boy"})`, lugares = (F, k) => lista(F.map(f => `${nom(f.territorio)} (${f[k]})`)), con = r => `${r.mostrar} (${n0(r.cantidad)})`;
 const jur = n => n === 1 ? "jurisdiction" : "jurisdictions", rango = t => `${t.n} ${t.ini === t.fin ? `in ${t.ini}` : `from ${t.ini} through ${t.fin}`}`;
+const sexo = s => s === "F" ? "girls" : "boys";
+const txEmpates = E => E.length ? ` ${E.map(e => `In ${nom(e.territorio)}, ${lista(e.nombres)} tied for first among ${sexo(e.s)}, with ${n0(e.cantidad)} registrations each.`).join(" ")} Ties are not counted toward any name's total.` : "";
 const nenas = d => `<b>${d.territorio}</b><br>${n0(d.cantidad)} registrations`;
 return {
 fuentes: "RENAPER (National Registry of Persons), most frequent names by province. The Ministry of Health's statistics office (DEIS), births",
 fichas: ["baby names"],
 csv: ["Download CSV of the names", "Download CSV of the nationwide names by year"],
-oraciones: ({cu, filas, nF, nM, distintos, dF, dM, sumF, sumM, rep, unaSola, todas, nCods, tF, tM, nA, ganaF, ganaM, otrosF, otrosM, siguen}) => ({
+oraciones: ({cu, filas, empates, nF, nM, distintos, dF, dM, sumF, sumM, rep, unaSola, todas, nCods, tF, tM, nA, ganaF, ganaM, otrosF, otrosM, siguen}) => ({
 respuesta: `${cu.varon} for boys and ${cu.nena} for girls, nationwide in ${cu.nom_anio}.`,
-bajada: `But it varies from one province to another: ${cu.varon} is the most popular boys' name in ${nM} of the ${filas.length} jurisdictions, and ${cu.nena} is the most popular girls' name in ${nF}. Across the ${filas.length}, ` +
-`${distintos} different names come first.`,
+bajada: `But it varies from one province to another: ${cu.varon} is the most popular boys' name in ${nM} of the ${filas.length} jurisdictions, and ${cu.nena} is the most popular girls' name in ${nF}. In all, ` +
+`${distintos} different names come first across the ${filas.length}.${txEmpates(empates)}`,
 contexto: "Naming a child is a very personal decision, but names follow fashions: they become popular because of a well-known family, a character, an athlete or the sound of an era, and then they fade. Looking at the names chosen in each " +
 "province shows what the whole country shares and what changes from place to place. And following the same names year by year shows which fashions last and which pass quickly. Since 2015, the Civil and Commercial Code has allowed up to " +
 "three given names and accepted Indigenous and Latin American names, but not outlandish ones, surnames used as given names or the same first name as a living sibling.",
 medimos: ["The National Registry of Persons (RENAPER) publishes the names most often registered for babies in each province every year. Datina uses the 10 most frequent for each sex in each province in the latest year published, and the top 10 " +
-`nationwide in each year since ${cu.nom_ini}. The registry publishes the names without accent marks: they are shown here with the accent they almost always carry. Each name is counted in the province the registry reports.`],
+`nationwide in each year since ${cu.nom_ini}. The registry publishes the names without accent marks: they are shown here with the accent they almost always carry. Each name is counted in the province the registry reports. ` +
+"If two names tie for first in a jurisdiction, that first place is not counted toward either name's total."],
 sintesis: [`${cu.varon} and ${cu.nena} were the names most often registered nationwide in ${cu.nom_anio}.`,
 `${cu.varon} came first in ${nM} ${jur(nM)} and ${cu.nena} in ${nF}.`,
 `Across the ${filas.length} jurisdictions, ${distintos} different names come first.`,
@@ -22,7 +25,7 @@ sintesis: [`${cu.varon} and ${cu.nena} were the names most often registered nati
 tM.length === 1 ? `${tM[0].n} was the top boys' name in all ${nA} years since ${cu.nom_ini}, while ${tF.length} different girls' names came first.` :
 `Since ${cu.nom_ini}, the top name has changed ${tM.length - 1} ${tM.length === 2 ? "time" : "times"} for boys and ${tF.length - 1} for girls.`],
 lim: ["These are the given names registered with RENAPER each year: they count how many times each name was chosen, not how many people alive today have it.",
-"In small provinces, a few registrations are enough to change which name comes first: two names can be nearly tied.",
+"In small provinces, a few registrations are enough to change which name comes first: two names can be tied or nearly tied.",
 "Names spelled in two ways are counted separately, as two different names.",
 "Names outside the top 10 in a given year have no data for that year: in the year-by-year chart, the line breaks.",
 "RENAPER registrations and the births in the vital statistics are different records and do not have to match.",
@@ -32,12 +35,14 @@ notas: [`Names: RENAPER, the ten names most often registered for each sex in eac
 secciones: [
 {preg: "What is the most popular name in each province?", tit: `${cu.varon} is the most popular boys' name in ${nM} of the ${filas.length} jurisdictions`,
 pie: `Latest year published: ${cu.nom_anio}. In alphabetical order.`,
-txt: [`In ${cu.nom_anio}, ${cu.varon} was the name most often registered for boys in ${nM} ${jur(nM)} and ${cu.nena} for girls in ${nF}. For girls, ${ganaF} different names come first in at least one ` +
-`jurisdiction, compared with ${ganaM} for boys. The jurisdictions where another girls' name comes first are ${lugares(otrosF, "nena")}.` +
-(nM < filas.length ? ` Among boys, ${cu.varon} does not come first in ${lugares(otrosM, "varon")}.` : "")]},
+txt: [`In ${cu.nom_anio}, ${cu.varon} was the name most often registered for boys in ${nM} ${jur(nM)} and ${cu.nena} for girls in ${nF}.${txEmpates(empates)} ` +
+(ganaF === ganaM ? `The number of names that come first in at least one jurisdiction is the same for girls and boys: ${ganaF} each.` :
+`For ${ganaF > ganaM ? "girls" : "boys"}, ${Math.max(ganaF, ganaM)} different names come first in at least one jurisdiction, compared with ${Math.min(ganaF, ganaM)} for ${ganaF > ganaM ? "boys" : "girls"}.`) +
+(otrosF.length ? ` Another girls' name comes first in ${lugares(otrosF, "nena")}.` : "") +
+(otrosM.length ? ` Among boys, another name comes first in ${lugares(otrosM, "varon")}.` : "")]},
 {preg: "In how many jurisdictions does each name come first?",
 tit: `Across the ${filas.length} jurisdictions, ${distintos} different names come first`,
-pie: `Number of jurisdictions where each name was the one most often registered in ${cu.nom_anio}.`,
+pie: `Number of jurisdictions where each name was the one most often registered in ${cu.nom_anio}.${empates.length ? ` Ties for first place are not counted: ${lista(empates.map(e => `${nom(e.territorio)}, among ${sexo(e.s)}`))}.` : ""}`,
 txt: [`In ${cu.nom_ini}, the first year in the series, the names most often registered nationwide were ${cu.nena0} for girls and ${cu.varon0} for boys.` + (cu.lionel_anio ? ` In ${cu.lionel_anio}, after Argentina, led by Lionel Messi, won the 2022 World Cup, ${n0(cu.lionel_max)} babies ` +
 `were registered with the name Lionel, ${(t => t === "2" ? "twice" : `${t} times`)(veces(cu.lionel_max, cu.lionel_prev))} as many as the year before.` : "")]},
 {preg: "What are the 10 most popular names for girls?",
@@ -65,7 +70,7 @@ txt: [(todas.length ? `${lista(todas.map(r => r.nombre))} ${todas.length === 1 ?
 ],
 }),
 rot: {
-"nombres-tabla": {lugar: nom, encabezado: "the most popular name in each province"},
+"nombres-tabla": {lugar: nom, encabezado: "the most popular name in each province", celda: p => lista(p) + (p.length > 1 ? " (tie)" : "")},
 "nombres-ganan": {nombre: quien, tip: d => `<b>${d.territorio}</b><br>Most popular in ${d.n} ${jur(d.n)}`},
 "nombres-nenas": {tip: nenas},
 "nombres-varones": {tip: nenas},
