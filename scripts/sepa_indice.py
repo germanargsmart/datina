@@ -181,11 +181,15 @@ def prepara(captura):
         raise SystemExit("sepa_categorias.csv no tiene productos con código de barras")
     q.sql("create table reg (cod varchar, z varchar, reg varchar)")
     q.executemany("insert into reg values (?, ?, ?)", [(c, "", r) for c, r in REGION.items()] + [("06", "gba", "GBA"), ("06", "resto", "Pampeana")])
-    q.sql(f"""create table sem as select date_trunc('week', f)::date s, co, ba, cod, z, reg, pr, c, ean, avg(lp) lp, max(n) n, count(*) dias from (
+    # la descripción de cada producto en cada cadena, para reconocer el mismo artículo cargado con muchos códigos
+    q.sql(f"""create table des as select id_comercio co, id_producto pr, min(strip_accents(upper(trim(coalesce(descripcion, ''))))) de
+        from read_parquet('{captura}/productos_*.parquet') group by all""")
+    q.sql(f"""create table sem as select date_trunc('week', f)::date s, co, ba, cod, z, reg, pr, c, ean, any_value(de) de, avg(lp) lp, max(n) n, count(*) dias from (
         select strptime(regexp_extract(filename, 'precios_([0-9-]+)', 1), '%Y-%m-%d')::date f, p.id_comercio co, p.id_bandera ba, r.cod, r.z, r.reg,
-               p.id_producto pr, p.es_ean ean, c.c, ln(precio_lista) lp, sucursales n
+               p.id_producto pr, p.es_ean ean, c.c, d.de, ln(precio_lista) lp, sucursales n
         from read_parquet('{captura}/precios_*.parquet', filename = true) p
         join cat c on c.pr = p.id_producto and c.k = (case when p.es_ean then '' else p.id_comercio end)
+        join des d on d.co = p.id_comercio and d.pr = p.id_producto
         join reg r on r.cod = p.codigo_indec and r.z = coalesce(p.zona, '')
         where precio_lista > 0) group by all""")
     return q
@@ -193,11 +197,15 @@ def prepara(captura):
 
 def variacion(q, lugar, antes, ahora, filtro="true"):
     """La variación de cada clase entre dos grupos de semanas. Mismo producto, misma cadena y mismo lugar en los dos: media geométrica de las relaciones
-    de precio (Jevons) en cada cadena, y entre cadenas el promedio por cantidad de sucursales."""
+    de precio (Jevons) en cada cadena, y entre cadenas el promedio por cantidad de sucursales.
+
+    Los códigos con la misma descripción y los mismos precios en una cadena cuentan una sola vez: en diciembre de 2026 una cadena tenía la misma cubeta de
+    arándanos con unos cien códigos, y ella sola movía las frutas del Noroeste 12%."""
     lista = lambda s: "(" + ", ".join(f"date '{x}'" for x in s) + ")"
-    return q.sql(f"""with x as (select {lugar} lugar, co, ba, cod, z, pr, c, max(n) n, avg(lp) filter (s in {lista(antes)}) a, avg(lp) filter (s in {lista(ahora)}) b
+    return q.sql(f"""with x as (select {lugar} lugar, co, ba, cod, z, pr, c, any_value(de) de, max(n) n, avg(lp) filter (s in {lista(antes)}) a, avg(lp) filter (s in {lista(ahora)}) b
         from sem where s in {lista([*antes, *ahora])} and {filtro} group by all having a is not null and b is not null and abs(b - a) < {TOPE}),
-      k as (select lugar, c, co, ba, cod, z, avg(b - a) r, count(*) p, max(n) n from x group by all having p >= {MIN_PRODUCTOS})
+      u as (select lugar, c, co, ba, cod, z, de, avg(a) a, avg(b) b, max(n) n from x group by lugar, c, co, ba, cod, z, de, round(a, 3), round(b, 3)),
+      k as (select lugar, c, co, ba, cod, z, avg(b - a) r, count(*) p, max(n) n from u group by all having p >= {MIN_PRODUCTOS})
       select lugar, c, sum(r * n) / sum(n) r, sum(p)::int p, count(distinct co)::int cadenas from k group by all order by all""").df()
 
 
@@ -222,7 +230,9 @@ def indice(q, w):
     # Buenos Aires junta el Gran Buenos Aires y el resto: su peso es el de Pampeana, donde está el resto de la provincia
     for tipo, lugar, region in [("region", "reg", lambda l: l), ("jurisdiccion", "cod", de_prov)]:
         nivel = collections.defaultdict(lambda: 100.0)
-        cad = q.sql(f"select {lugar} l, min(c) from (select {lugar}, s, count(distinct co) c from sem group by all) group by 1").fetchall()
+        # las cadenas se cuentan en las semanas enteras: una semana a medio guardar puede no tener todavía a una
+        enteras = "(" + ", ".join(f"date '{s}'" for s in ss) + ")"
+        cad = q.sql(f"select {lugar} l, min(c) from (select {lugar}, s, count(distinct co) c from sem where s in {enteras} group by all) group by 1").fetchall()
         sirve = {l for l, c in cad if c >= MIN_CADENAS}
         for i, s in enumerate(ss):
             if i:

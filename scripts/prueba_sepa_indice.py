@@ -44,6 +44,10 @@ with tempfile.TemporaryDirectory() as t:
                     continue
                 v = 100 * (10 if k == 6 and seg else 1 + sube * seg)
                 pr += [(co, "1", c, z, f"77{k}", True, v, n) for c, z in lugares]
+        # el mismo pan con 30 códigos en la cadena 1, que sube 50%: cuenta como uno solo
+        for k in range(30):
+            de.append(("1", f"88{k}", True, "PAN REPETIDO"))
+            pr += [("1", "1", c, z, f"88{k}", True, 200 * (1 + .5 * seg), 1) for c, z in lugares]
         for k in range(8):
             de.append(("1", f"5{k}", False, f"ASADO {k} X KG"))
             pr += [("1", "1", c, z, f"5{k}", False, 1000 * (1 + .1 * seg), 1) for c, z in lugares]
@@ -57,14 +61,14 @@ with tempfile.TemporaryDirectory() as t:
     si.CATEGORIAS, si.INDICE, si.MIN_CADENAS = t / "cat.csv", t / "ind.csv", 2
     si.categorias(t.as_posix())
     cat = list(csv.DictReader(open(t / "cat.csv", encoding="utf-8")))
-    ver("el código de barras va una sola vez, sin cadena, y el propio con la suya", len(cat) == 16 and {c["id_comercio"] for c in cat} == {"", "1"})
+    ver("el código de barras va una sola vez, sin cadena, y el propio con la suya", len(cat) == 46 and {c["id_comercio"] for c in cat} == {"", "1"})
     q = si.prepara(t.as_posix())
     ss = si.semanas(q)
     ver("dos semanas enteras", [str(s) for s in ss] == ["2026-12-07", "2026-12-14"])
     v = si.variacion(q, "reg", ss[:1], ss[1:]).set_index(["lugar", "c"])
-    pan = np.exp((np.log(1.02) + 3 * np.log(1.04)) / 4)
-    ver("el pan: cada cadena con el peso de sus sucursales, sin el que falta ni el error", abs(np.exp(v.r["GBA", "01.1.1"]) - pan) < 1e-9)
-    ver("seis panes por cadena y lugar", v.p["Pampeana", "01.1.1"] == 12 and v.p["GBA", "01.1.1"] == 24)
+    pan = np.exp(((6 * np.log(1.02) + np.log(1.5)) / 7 + 3 * np.log(1.04)) / 4)
+    ver("el pan: cada cadena con el peso de sus sucursales, sin el que falta ni el error, y el repetido una sola vez", abs(np.exp(v.r["GBA", "01.1.1"]) - pan) < 1e-9)
+    ver("siete panes en la cadena 1 y seis en la 2, por lugar", v.p["Pampeana", "01.1.1"] == 13 and v.p["GBA", "01.1.1"] == 26)
     ver("la carne, 10%", abs(np.exp(v.r["GBA", "01.1.2"]) - 1.1) < 1e-9)
     w = {r: pd.Series({c: (.5 if c in ("01.1.1", "01.1.2") else 0) for c in si.CLASES}) for r in ("GBA", "Pampeana")}
     si.indice(q, w)
