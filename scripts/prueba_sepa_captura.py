@@ -227,6 +227,33 @@ with tempfile.TemporaryDirectory() as tmp:
     codigo = sc.main(["--sin-georef", "--salida", str(otra6), "--zip", str(t / "viernes.zip")])
     control(codigo == 0 and (otra6 / "precios_2026-11-27.parquet").exists(), "sin referencia, un solo día no tiene con qué compararse")
 
+# la corrida de la computadora (scripts/sepa_local.py): con el portal caído sube igual lo ya guardado y termina con 1, y con GitHub sin
+# contestar no sube nada (1 de enero de 2027)
+import sepa_local as sl  # noqa: E402
+with tempfile.TemporaryDirectory() as tl:
+    tl = pathlib.Path(tl)
+    (tl / "captura").mkdir()
+    for f in ("2026-12-01", "2026-12-02"):
+        (tl / "captura" / f"cobertura_{f}.json").write_text("{}", encoding="utf-8")
+    de_verdad, subidos = (sl.en_github, sl.subir, sl.sc.main), []
+
+
+    def caido(*_):
+        raise OSError("el portal no responde")
+
+
+    try:
+        sl.en_github, sl.sc.main = lambda: ({"2026-12-01"}, {"sepa-2026-W49"}), caido
+        sl.subir = lambda fecha, *_: subidos.append(fecha) or "sepa-2026-W49"
+        codigo = sl.main(["--carpeta", str(tl)])
+        control(codigo == 1 and subidos == ["2026-12-02"], "con el portal caído se sube igual el día guardado que falta")
+        subidos.clear()
+        sl.en_github, sl.sc.main = caido, lambda *_: 0
+        codigo = sl.main(["--carpeta", str(tl)])
+        control(codigo == 1 and not subidos, "sin saber qué hay en GitHub no se sube nada, y la corrida termina con 1")
+    finally:
+        sl.en_github, sl.subir, sl.sc.main = de_verdad
+
 # el código de cada provincia: 24 distintos, los del INDEC
 INDEC = {"02", "06", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86",
          "90", "94"}
