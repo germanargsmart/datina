@@ -117,6 +117,9 @@ scripts/*_historia.py, censo_2022_*.py, banderas.py, iconos_isometricos.py, geom
                                programas que se corren una sola vez o una vez por año y guardan en datos/manual/
 scripts/aula_cuadernillo.py    desde el 1 de enero de 2027, el cuadernillo para la escuela secundaria (docs/aula/cuadernillo/), en PDF, con los datos de un departamento. Se corre a
                                mano y no publica nada en sitio/: docs/aula/reports/Resolver problemas con datos.md
+scripts/aula_laboratorio.py    desde el 1 de enero de 2027, el prototipo del laboratorio de problemas (docs/aula/laboratorio/): 77 problemas, dos propios de cada jurisdicción, que
+                               cualquiera trabaja en siete pasos. No está en el sitio. La prueba es scripts/prueba_aula_laboratorio.mjs: docs/aula/laboratorio/LABORATORIO.md.
+                               scripts/aula_mesa.py arma las hojas en papel de la mesa de pruebas (docs/aula/mesa/)
 datos/manual/                  datos armados a mano o una sola vez, explicadores.json, distorsiones.json, banderas, íconos
 pobreza/                       consultor de pobreza aparte (Observable Framework, DuckDB, Parquet): ver pobreza/README.md
 functions/                     consultas con IA: la función de Cloudflare Pages /api/consulta, con dos motores ("consulta_ia_motor"): el gratis,

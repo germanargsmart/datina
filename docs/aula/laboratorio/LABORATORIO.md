@@ -1,0 +1,79 @@
+# El laboratorio de problemas
+
+Una página en la que cualquiera elige un problema de su lugar, averigua por qué pasa, prueba una idea que puede fallar y deja una ficha para que otro la siga. Sirve sola, sin docente, y también con un curso. Es un prototipo del 1 de enero de 2027: no está en el sitio y nadie la usó todavía.
+
+- La página, privada del autor: https://claude.ai/artifact/2ubbzEL65pRqJyczgm6pS9. Para actualizarla se vuelve a subir `laboratorio.html` a ese mismo enlace.
+- La guía completa del proyecto, también privada: https://claude.ai/artifact/J64uiutq8rPLuq5XxMarki. Ahí están el método, la clase, el plan, los riesgos y las decisiones pendientes. Este documento explica solo cómo está hecho.
+- La investigación de la que sale: `docs/aula/reports/` y `docs/aula/laboratorio-opciones.html`.
+
+## Qué pidió el autor
+
+1. Una interfaz en la página "para que cualquiera que entre pueda usarla", y además la guía para descargar.
+2. No solo hospitales: "una herramienta mucho más amplia", con lugar para muchos problemas.
+3. Problemas "del siglo XXI y más locales".
+4. "Hay problemas nativos de cada provincia y/o núcleo urbano, tener una perspectiva muy generalista también creo que hace pecar de parroquialismo". Por eso la página empieza por los dos problemas propios de la provincia elegida, y no por una lista igual para todo el país.
+
+## Cómo se arma
+
+`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, una sola página que se abre sin servidor. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en medio minuto: las 24 jurisdicciones, las cuatro puertas, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles.
+
+| Archivo | Qué tiene |
+|---|---|
+| `problemas.json` | Los 48 problemas propios, dos por jurisdicción |
+| `temas.js` | Los otros 29 y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
+| `siglo.json` | El dato y la fuente de cinco problemas de este siglo que no salen de una tabla de Datina |
+| `motor.js` | Las pantallas, las cuatro pruebas, la ficha y lo que pasa al tocar |
+| `laboratorio.css` | Los estilos, de día y de noche |
+| `laboratorio.html` | La página armada, con los datos del 1 de enero de 2027. No se edita a mano |
+
+Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Ni la actualización mensual ni la prueba de cada PR arman esta página, porque todavía no está en el sitio. Cuando pase, se suman las dos cosas.
+
+Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
+
+## Los problemas
+
+| Puerta | Cuántos | De dónde sale el dato |
+|---|---|---|
+| De acá | 48 | Un documento puntual o un censo, con su año y su enlace |
+| De este siglo | 11 | Cuatro con dato por provincia y siete con uno de todo el país |
+| En toda la provincia | 12 | Las tablas de Datina, para comparar las 24 |
+| Del barrio o la escuela | 6 | Ninguna base: lo mide quien lo trabaja |
+
+### Cómo se escribe uno propio
+
+Uno de los dos es de la provincia o de una región de ella, y el otro, de una ciudad, un pueblo o un barrio. El programa no arma la página si a uno le falta algo. Lo que tiene que cumplir:
+
+- **Un hecho puntual**, con año y lugar, leído en el documento que se cita y no en el resumen de un buscador. Un diario vale solo si cita a un organismo, y se dice.
+- **Que sea de ahí.** No un problema general con el nombre cambiado. `tam` dice en qué otro lugar del país pasa algo parecido y en qué se distingue.
+- **Ocho causas posibles**, dos por cada pregunta. Ninguna es la falta de la solución: "falta un hospital" no es una causa, "no hay médicos que quieran quedarse" sí.
+- **Tres ideas chicas**, que una escuela o un barrio puedan probar, y algo para medir ahí, sin plata y sin riesgo.
+- **Neutralidad en lo que está en disputa** (minería, agua entre provincias, tierras): las voces y las causas incluyen miradas opuestas de buena fe.
+- **Respeto.** Se describe lo que pasa, no a la gente. Los pueblos indígenas van por su nombre y en presente.
+- **Nada** de suicidio, homicidios, narcotráfico ni abuso, y nada que mande a chicos a una orilla, una ruta, una obra o un incendio.
+
+### Qué se comprobó y qué no
+
+Los números de los 48 están en la fuente que cita cada uno. 30 los encontró un programa en el documento, nueve salen de tablas de Datina y nueve se leyeron a mano. No se leyó entero cada documento. Las causas, las preguntas, las ideas y la comparación con otro lugar las escribimos nosotros y no tienen una fuente detrás. La página lo dice al lado de las causas y de la comparación.
+
+**Nadie de cada lugar los leyó.** Se buscaron en documentos, desde lejos. Antes de que salgan en el sitio, una persona de cada provincia tiene que decir si el problema es ese, si está bien contado y cuál falta.
+
+Para mirar primero:
+
+- **El plomo de Abra Pampa** (`p38b`) es el más delicado: el dato es de 2006 y habla de la sangre de chicos de la ciudad. Falta que el autor decida si queda.
+- **Datos viejos**: Santa Fe (`p82b`, 2003), Santa Rosa (`p42b`, 2009), el Pilcomayo (`p66a`, 2009), el Reconquista (`p06a`, 2014), los pozos de La Rioja (`p46a`, 2015) y el río nuevo de San Luis (`p74a`, 2016). Cada texto dice su año.
+- **La fuente es un medio que cita a un organismo** en seis: `p10a`, `p14a`, `p34b`, `p46b`, `p50a` y `p58a`.
+- **Cambian rápido**: el cierre del paso de Clorinda (`p34b`, diciembre de 2026) y el pronóstico de nieve de Mendoza (`p50a`).
+
+Las vacunas quedaron afuera: algunas provincias figuran con más de 100% de cobertura y confunde si no se explica.
+
+## La mesa de pruebas
+
+`docs/aula/mesa/` tiene el prototipo anterior, solo con el hospital y solo con Jujuy, que en el laboratorio es una de las cuatro pruebas: `mesa-de-pruebas.html`, en pantalla, y `mesa-de-pruebas-en-papel.pdf`, cinco hojas A4 con una guía docente, que arma `python scripts/aula_mesa.py`. La mesa pregunta antes a quién ayudar. El laboratorio todavía no.
+
+## Qué falta
+
+1. Que una persona de cada provincia lea sus dos problemas.
+2. Que cinco o seis personas, chicos y adultos, lo usen sin ayuda.
+3. La guía y las hojas para bajar de cualquier problema, e imprimir la ficha.
+4. Decidir cómo se llama: `laboratorio.html` ya existe en el sitio y es una galería de piezas.
+5. Para pasarlo al sitio: la barra, el pie y los estilos de Datina, el inglés, las pruebas de cada PR y los datos de cada mes.
