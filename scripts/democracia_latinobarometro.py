@@ -31,6 +31,10 @@ pais_mismas_oleadas, provincias, casos_sin_region.
 - Una región puede no tener casos en todas las oleadas de su período: pais_mismas_oleadas es el país en las oleadas de esa región,
   con el mismo peso de cada oleada. Es la cifra contra la que se compara la región.
 
+democracia_latinobarometro_paises.csv (21 de diciembre de 2026, la vista Países de Mapa de creencias): los católicos y los que no contestan en
+los ocho países de la primera oleada, en la primera y en la última con microdatos (OLEADAS_PAISES): anio, codigo, territorio, indicador,
+porcentaje, casos, casos_territorio. Se arma sola con --solo-paises, sin volver a leer las otras oleadas.
+
 Los microdatos no se suben al repositorio ni al sitio (decisión del autor del 28 de noviembre de 2026, docs/roadmap/DEMOCRACIA_RELIGION.md):
 quedan en la carpeta de --fuentes, fuera del repositorio. Lo que sale de acá son agregados.
 
@@ -52,6 +56,7 @@ MANUAL = RAIZ / "datos" / "manual"
 SALIDA = MANUAL / "democracia_latinobarometro.csv"
 SALIDA_REGIONES = MANUAL / "democracia_latinobarometro_regiones.csv"
 SALIDA_ZONAS = MANUAL / "democracia_latinobarometro_zonas.csv"
+SALIDA_PAISES = MANUAL / "democracia_latinobarometro_paises.csv"
 LUGARES = MANUAL / "democracia_latinobarometro_lugares.csv"
 CORRECCIONES = MANUAL / "democracia_latinobarometro_correcciones.csv"
 PUBLICADAS = MANUAL / "democracia_encuestas.csv"
@@ -59,6 +64,9 @@ OLEADAS = [1995, 1996, 1997, 1998, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 200
            2018, 2020, 2023, 2024]
 PREGUNTAS = {"A_001_001": "apoyo_democracia", "A_003_031": "satisfaccion_democracia", "S_700": "religion", "H_002_101": "confianza_iglesia"}
 ARGENTINA = 32
+# los países de la primera oleada, con el código que usa la encuesta (ISO 3166-1): el control mira que sean esos y no otros
+PAISES = {32: "Argentina", 76: "Brasil", 152: "Chile", 484: "México", 600: "Paraguay", 604: "Perú", 858: "Uruguay", 862: "Venezuela"}
+OLEADAS_PAISES = [OLEADAS[0], OLEADAS[-1]]
 # diferencia máxima aceptada contra lo publicado, en puntos. Las que pasan de 1 van con su motivo
 TOLERANCIA = 1.0
 DIFERENCIAS = {
@@ -188,6 +196,40 @@ def leer_oleada(carpeta: Path, anio: int, diccionario):
     return datos, archivo.name
 
 
+def por_pais(carpeta, anio, diccionario):
+    """Los católicos y los que no contestan su religión en los países de PAISES, con el ponderador de la oleada."""
+    dtas = sorted(carpeta.glob(f"lb{anio}/*.dta"))
+    archivo = ([d for d in dtas if re.search(r"esp", d.name, re.I)] or [d for d in dtas if not re.search(r"eng", d.name, re.I)])[0]
+    with pd.read_stata(archivo, iterator=True) as lector:
+        cols = {norm(c): c for c in lector.variable_labels()}
+    pais, religion = cols[norm(diccionario["X_001"][anio])], cols[norm(diccionario["S_700"][anio])]
+    peso = next(cols[c] for c in ("wt", "pondera") if c in cols)
+    numeros = pd.read_stata(archivo, columns=[pais, peso], convert_categoricals=False)
+    datos = pd.DataFrame({"pais": numeros[pais], "peso": numeros[peso].astype("float64")})
+    datos["respuesta"] = pd.read_stata(archivo, columns=[religion])[religion].astype(str).map(limpiar)
+    if anio == OLEADAS[0] and set(datos.pais) != set(PAISES):
+        sys.exit(f"{anio}: los países de la oleada no son los de PAISES")
+    filas = []
+    for codigo, nombre in PAISES.items():
+        g = datos[datos.pais == codigo]
+        clases = g.respuesta.map(clase_religion)
+        if clases.isna().any():
+            sys.exit(f"{anio} {nombre}: respuestas de religión sin grupo en clase_religion: {sorted(set(g.respuesta[clases.isna()]))}")
+        for indicador, clase in (("catolicos", "catolica"), ("no_contesta", "no_contesta")):
+            si = clases == clase
+            filas.append([anio, codigo, nombre, indicador, round(100 * g.peso[si].sum() / g.peso.sum(), 4), int(si.sum()), len(g)])
+    return filas
+
+
+def escribir_paises(carpeta, diccionario):
+    filas = [f for a in OLEADAS_PAISES for f in por_pais(carpeta, a, diccionario)]
+    with open(SALIDA_PAISES, "w", newline="\n", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["anio", "codigo", "territorio", "indicador", "porcentaje", "casos", "casos_territorio"])
+        w.writerows(filas)
+    print(f"{SALIDA_PAISES.name}: {len(filas)} filas, {len(PAISES)} países en {OLEADAS_PAISES}")
+
+
 def porcentajes(datos, anio):
     filas = []
     for ind in PREGUNTAS.values():
@@ -290,7 +332,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--fuentes", required=True, type=Path)
-    carpeta = ap.parse_args().fuentes.resolve()
+    ap.add_argument("--solo-paises", action="store_true", help="solo la tabla por país")
+    opciones = ap.parse_args()
+    carpeta = opciones.fuentes.resolve()
     if carpeta == RAIZ or RAIZ in carpeta.parents:
         sys.exit("Los microdatos van fuera del repositorio")
     dic = pd.read_excel(carpeta / "diccionario.xlsx", header=0)
@@ -299,6 +343,9 @@ def main():
     for clave in list(PREGUNTAS) + ["X_001", "X_004"]:
         fila = dic[dic.iloc[:, 0] == clave].iloc[0]
         diccionario[clave] = {a: fila[f"LAT{a}"] for a in OLEADAS if isinstance(fila[f"LAT{a}"], str)}
+    if opciones.solo_paises:
+        escribir_paises(carpeta, diccionario)
+        return
     lugares, correcciones = leer_tablas()
 
     filas, problemas, oleadas, usadas = [], [], {}, set()
@@ -345,6 +392,7 @@ def main():
         w.writerow(ENCABEZADO_REGIONES)
         w.writerows(zonales)
     print(f"{SALIDA_ZONAS.name}: {len(zonales)} filas, en las cuatro zonas de Pew")
+    escribir_paises(carpeta, diccionario)
     for s in sin_cifra_zonas:
         print(f"  zonas, sin cifra, menos de {MINIMO} casos: {s}")
     for s in sin_cifra:

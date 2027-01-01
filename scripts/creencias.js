@@ -7,7 +7,8 @@
    democrática: las reglas de las dos herramientas están al comienzo de ese archivo). Lee datos/mapa_creencias.json (scripts/democracia_sitio.py)
    y datos/departamentos.topo.json. Dibuja con D3 y topojson-client, sin otra biblioteca. Pew tiene dos series: "Pew" son las encuestas de
    primavera (Global Attitudes) y "Pew (religión)" sus encuestas de religión, con otra pregunta y otra muestra: van en líneas distintas, la
-   segunda con rombos, porque tienen el mismo color. */
+   segunda con rombos, porque tienen el mismo color. Desde el 21 de diciembre de 2026 (pedido del autor), la vista Países: los católicos en los
+   ocho países de la primera oleada de Latinobarómetro, de esa oleada a la última medición. */
 (() => {
   "use strict";
   // todos los textos de la herramienta (desde el 29 de diciembre de 2026, por el inglés): el código de abajo no escribe ninguno
@@ -58,6 +59,36 @@
     cuadro: (v, donde) => `<b>${v}</b> de 4: ${donde}`,
     plano: (a, v, donde, banda, exp) => `${a}: ${v}, ${donde}${banda ? ` (${banda})` : ""}.${exp ? ` ${exp}.` : ""}`,
     aclaracion: (texto, mayoria) => `${texto}.${mayoria ? ' La mayoría de los expertos contesta "plenamente".' : ""} Contestan pocos: un solo cambio de respuesta mueve mucho el valor.`,
+    // la vista Países: los rótulos de sus mediciones son anios (con microdatos) e informe (la del informe, sin margen)
+    kPaisAr: inf => `Católicos en la Argentina, ${inf}`,
+    kPaisProm: (n, inf) => `Promedio de los ${n} países, ${inf}`,
+    kPaisDif: (dif, a) => `${dif} frente a ${a}`,
+    kPaisMas: "La mayor caída",
+    kPaisMenos: "La menor caída",
+    kPaisQuien: (l, n) => `${l}, entre estos ${n} países`,
+    titPai: "¿Cuánto cambió la proporción de católicos en cada país?",
+    subPai: (a, inf, n) => `Porcentaje que se declara católico, ${a} a ${inf}, en los ${n} países que Latinobarómetro encuestó en su primera oleada`,
+    ariaPai: (a, inf) => `Católicos por país, ${a} a ${inf}`,
+    promedio: "Promedio",
+    promedioDe: n => `Promedio de los ${n} países`,
+    margenDe: m => `, margen de ${m}`,
+    sinMargen: ", sin margen",
+    planoPai: x => `${x.nombre}: ${x.ini} en ${x.a0}${x.m0}, ${x.medio} en ${x.a1}${x.m1}, y ${x.fin} en ${x.inf}. ${x.dif} de punta a punta.`,
+    desdePai: (dif, a) => `${dif} desde ${a}`,
+    notaInforme: inf => `La medición de ${inf} es la cifra redondeada del informe de Latinobarómetro: todavía no hay microdatos, y no tiene margen.`,
+    salto: (t, dif) => `${t} (${dif})`,
+    notaSaltos: (a, inf, l) => `Entre ${a} y ${inf} hay cambios grandes en poco tiempo: ${l}. Son muestras distintas, y una diferencia así puede venir de la encuesta y no solo de lo que cree la gente. Lo que se compara es el recorrido completo.`,
+    notaCallan: (t, a, v) => `En ${t}, en ${a}, el ${v} no contestó su religión: la cifra de católicos de ese año puede quedar baja.`,
+    ladoPai: "Evangélicos y sin religión",
+    ladoPaiSub: inf => `Porcentaje de cada país en ${inf}, en el mismo orden que el gráfico`,
+    ladoPaiFila: (ev, sin) => `${ev} evangélicos, ${sin} sin religión`,
+    ladoPaiNota: "Celeste: evangélicos. Gris: sin religión, que suma ninguna, ateos y agnósticos. El resto son católicos, otras religiones y los que no contestan.",
+    frasePai: x => `En ${x.a0}, el ${x.ar0} se declaraba católico en la Argentina, contra el ${x.pr0} en el promedio de los ${x.n} países. En ${x.inf}, el ${x.ar}, contra el ${x.pr}. ` +
+      `El porcentaje de católicos bajó en ${x.bajan === x.n ? `los ${x.n} países` : `${x.bajan} de los ${x.n} países`}. Entre ellos, ${x.varios ? "las mayores caídas son las" : "la mayor caída es la"} de ${x.mas}, de ${x.caida}. ` +
+      "Las cifras dicen cuánto cambió, no por qué.",
+    ayudaPai: "Pasá el mouse por un país, o tocalo, para ver sus cifras. Con el teclado, Tab recorre los países.",
+    captionPai: inf => `Católicos por país, y evangélicos y sin religión en ${inf}`,
+    columnasPai: (anios, inf) => ["País", ...anios.map(a => `Católicos, ${a}`), `Católicos, ${inf}`, `Cambio desde ${anios[0]}`, `Evangélicos, ${inf}`, `Sin religión, ${inf}`],
     // el costado
     ladoLib: "Qué contestaron los expertos",
     ladoLibSub: "Promedio de sus respuestas, de 0 a 4, sin el modelo de V-Dem, y cuántos contestaron. Los tramos más recientes",
@@ -112,7 +143,7 @@
   const falla = () => { raiz.setAttribute("aria-busy", "false"); $("mc-falla").hidden = false; $("mc-estado").textContent = ""; };
   if (!H || !window.DatinaEncuestas) { falla(); return; }
   const {TX, dato, RAIZ} = H;
-  const {esc, dec, decTabla, pct, puntos, masMenos, masMenosCelda, lista, periodo, sinDato, ultimo, mayus, bajar, formasDe, kpi, grafico, detalle, lineaVdem, zonasDe, mapaZonas, listaZonas, notaZonas,
+  const {esc, dec, decTabla, pct, puntos, masMenos, masMenosCelda, lista, periodo, sinDato, ultimo, mayus, bajar, formasDe, kpi, cartel, grafico, detalle, lineaVdem, zonasDe, mapaZonas, listaZonas, notaZonas,
     tablaRegiones, notasHtml} = window.DatinaEncuestas;
   const SERIES = ["Latinobarómetro", "LAPOP", "Pew", "Pew (religión)", "CONICET"];
   const FUENTES = ["Latinobarómetro", "LAPOP", "Pew", "CONICET"];
@@ -125,7 +156,7 @@
   let D, formas = null;
   const E = {vista: "encuestas", ind: "catolicos", fuente: "Latinobarómetro", periodo: "", tabla: false};
   const q = new URLSearchParams(location.search);
-  if (q.get("vista") === "libertad") E.vista = "libertad";
+  if (["paises", "libertad"].includes(q.get("vista"))) E.vista = q.get("vista");
   if (IND.some(x => x[0] === q.get("pregunta"))) E.ind = q.get("pregunta");
   if (FUENTES.includes(q.get("encuesta"))) E.fuente = q.get("encuesta");
 
@@ -169,13 +200,13 @@
       if (b.dataset.vista === E.vista) b.parentNode.style.setProperty("--i", i);
     });
     raiz.dataset.vista = E.vista;
-    $("mc-ind-caja").hidden = E.vista === "libertad";
+    $("mc-ind-caja").hidden = E.vista !== "encuestas";
     $("mc-ind").innerHTML = IND.map(([k, n]) => `<option value="${k}"${k === E.ind ? " selected" : ""}>${esc(n)}</option>`).join("");
   }
   function enlace() {
     const u = new URL(location.href);
     u.searchParams.delete("vista"); u.searchParams.delete("pregunta"); u.searchParams.delete("encuesta");
-    if (E.vista === "libertad") u.searchParams.set("vista", "libertad");
+    if (E.vista !== "encuestas") u.searchParams.set("vista", E.vista);
     else {
       if (E.ind !== IND[0][0]) u.searchParams.set("pregunta", E.ind);
       if (D && E.fuente !== fuentesZona(E.ind)[0]) u.searchParams.set("encuesta", E.fuente);
@@ -192,6 +223,14 @@
         D.restricciones.map(r => kpi(`${dato("Pew")}, ${r[1]}`, dec(r[2], 1), TX.kPew(esc(pewNombre(r)), pewEtq(r)))).join("");
       return;
     }
+    if (E.vista === "paises") {
+      const {anios, informe} = D.paises, p = paises(), ar = p.find(x => x.t === "Argentina"), pr = promedio(), {mas, menos} = extremos();
+      $("mc-kpis").innerHTML = kpi(TX.kPaisAr(informe), pct(ar.fin), TX.kPaisDif(masMenos(ar.dif), anios[0])) +
+        kpi(TX.kPaisProm(p.length, informe), pct(pr.fin), TX.kPaisDif(masMenos(pr.dif), anios[0])) +
+        kpi(TX.kPaisMas, masMenos(mas[0].dif), TX.kPaisQuien(lista(mas.map(x => dato(x.t))), p.length)) +
+        kpi(TX.kPaisMenos, masMenos(menos[0].dif), TX.kPaisQuien(lista(menos.map(x => dato(x.t))), p.length));
+      return;
+    }
     const ss = seriesDe(E.ind), top = [...ss].sort((a, b) => ultimo(serie(b, E.ind)).a - ultimo(serie(a, E.ind)).a || SERIES.indexOf(a) - SERIES.indexOf(b)).slice(0, 3);
     const faltan = FUENTES.filter(f => !ss.some(s => fuenteDe(s) === f));
     $("mc-kpis").innerHTML = top.map(s => {
@@ -201,6 +240,20 @@
       kpi(TX.kMediciones, String(ss.reduce((n, s) => n + serie(s, E.ind).length, 0)),
         TX.kMedicionesSub(ss.length, Math.min(...ss.map(s => serie(s, E.ind)[0].a))));
   }
+
+  // ---- los países: la primera oleada (ini), la última con microdatos (medio) y la medición del informe (fin)
+  const paises = () => D.paises.paises.map(([t, ban, olas, [fin, evan, sin]]) => ({t, ban, olas, ini: olas[0][0], medio: ultimo(olas)[0], fin, evan, sin, dif: fin - olas[0][0]}));
+  function promedio() {
+    const p = paises(), m = k => p.reduce((s, x) => s + x[k], 0) / p.length;
+    return {prom: true, ini: m("ini"), medio: m("medio"), fin: m("fin"), evan: m("evan"), sin: m("sin"), dif: m("fin") - m("ini")};
+  }
+  // los empates se miran con el redondeo que se muestra
+  function extremos() {
+    const p = paises(), r = x => Math.round(x.dif), v = p.map(r), a = Math.min(...v), b = Math.max(...v);
+    return {mas: p.filter(x => r(x) === a), menos: p.filter(x => r(x) === b)};
+  }
+  const filasPaises = () => [...paises(), promedio()].sort((a, b) => b.fin - a.fin);
+  const nombrePais = p => p.prom ? TX.promedio : dato(p.t);
 
   // ---- el gráfico
   const graf = $("mc-graf"), notaPunto = $("mc-nota-punto");
@@ -214,6 +267,47 @@
       forma: s === "Pew (religión)" ? "rombo" : "", guiones: s === "CONICET"}; });
     grafico(graf, items, mostrar);
     $("mc-detalle").innerHTML = detalle(items);
+  }
+  // una fila por país, de más a menos católicos en la última medición: la línea va de la primera a la última y la raya corta es la del medio
+  function graficoPaises() {
+    const {anios, informe} = D.paises, l = filasPaises(), W = graf.clientWidth || 600, chico = W < 520, alto = 40, m = {l: chico ? 104 : 132, r: chico ? 38 : 48, t: 8, b: 28};
+    const h = m.t + l.length * alto + m.b, x = d3.scaleLinear([20, 100], [m.l, W - m.r]);
+    $("mc-graf-tit").textContent = TX.titPai;
+    $("mc-graf-sub").textContent = TX.subPai(anios[0], informe, l.length - 1);
+    graf.innerHTML = `<p class="sd-ley mc-ley" aria-hidden="true"><span><i class="mc-l-ini"></i>${anios[0]}</span><span><i class="mc-l-medio"></i>${ultimo(anios)}</span><span><i class="mc-l-fin"></i>${informe}</span></p>`;
+    const svg = d3.select(graf).append("svg").attr("viewBox", `0 0 ${W} ${h}`).attr("role", "group").attr("aria-label", TX.ariaPai(anios[0], informe));
+    d3.range(20, 101, 20).forEach(v => {
+      svg.append("line").attr("class", "sd-reja").attr("x1", x(v)).attr("x2", x(v)).attr("y1", m.t).attr("y2", h - m.b);
+      svg.append("text").attr("class", "sd-eje").attr("x", x(v)).attr("y", h - 8).attr("text-anchor", "middle").text(v + "%");
+    });
+    const margen = o => o ? TX.margenDe(puntos(o[1])) : "";
+    const apagar = () => { svg.selectAll(".mc-pais").classed("activo", false); cartel(graf, ""); mostrar(""); };
+    l.forEach((p, i) => {
+      const y = m.t + i * alto + alto / 2, nombre = p.prom ? TX.promedioDe(l.length - 1) : dato(p.t), o = p.olas || [];
+      const plano = TX.planoPai({nombre, ini: pct(p.ini), a0: anios[0], m0: margen(o[0]), medio: pct(p.medio), a1: ultimo(anios), m1: margen(o[1]), fin: pct(p.fin), inf: informe, dif: masMenos(p.dif)});
+      const html = `<strong>${esc(nombre)}</strong><span>${anios[0]}: <b>${pct(p.ini)}</b>${margen(o[0])}</span><span>${ultimo(anios)}: <b>${pct(p.medio)}</b>${margen(o[1])}</span>` +
+        `<span>${informe}: <b>${pct(p.fin)}</b>${p.prom ? "" : TX.sinMargen}</span><span>${TX.desdePai(masMenos(p.dif), anios[0])}</span>`;
+      const g = svg.append("g").attr("class", `mc-pais${p.t === "Argentina" ? " ar" : p.prom ? " prom" : ""}`).attr("tabindex", 0).attr("role", "img").attr("aria-label", plano);
+      g.append("rect").attr("class", "mc-fila").attr("x", 0).attr("y", y - alto / 2 + 1).attr("width", W).attr("height", alto - 2).attr("rx", 6);
+      if (p.ban) g.append("image").attr("href", `${RAIZ}img/paises/${p.ban}.svg`).attr("x", 4).attr("y", y - 9).attr("width", 18).attr("height", 18);
+      g.append("text").attr("class", "mc-nom").attr("x", p.ban ? 28 : 4).attr("y", y + 5).text(nombrePais(p));
+      g.append("line").attr("class", "mc-tramo").attr("x1", x(p.ini)).attr("x2", x(p.fin)).attr("y1", y).attr("y2", y);
+      g.append("line").attr("class", "mc-medio").attr("x1", x(p.medio)).attr("x2", x(p.medio)).attr("y1", y - 7).attr("y2", y + 7);
+      g.append("circle").attr("class", "mc-ini").attr("cx", x(p.ini)).attr("cy", y).attr("r", 5);
+      g.append("circle").attr("class", "mc-fin").attr("cx", x(p.fin)).attr("cy", y).attr("r", 7);
+      // la cifra final, a la izquierda del punto. Si la raya del medio cae ahí, a la izquierda de la raya
+      const hueco = x(p.fin) - x(p.medio), xf = Math.min(x(p.fin) - 12, hueco > 0 && hueco < 48 ? x(p.medio) - 6 : Infinity);
+      g.append("text").attr("class", "mc-cifra").attr("x", xf).attr("y", y + 5).attr("text-anchor", "end").text(pct(p.fin));
+      g.append("text").attr("class", "mc-cifra-ini").attr("x", x(p.ini) + 10).attr("y", y + 5).text(pct(p.ini));
+      const decir = () => { apagar(); g.classed("activo", true); cartel(graf, html, x((p.ini + p.fin) / 2), y); mostrar(plano); };
+      g.on("pointerenter pointerdown focus", decir).on("pointerleave", () => { if (document.activeElement !== g.node()) apagar(); }).on("blur", apagar);
+    });
+    // las diferencias grandes entre las dos últimas mediciones, de la mayor a la menor, y una oleada en la que muchos no contestan
+    const saltos = paises().map(p => ({t: dato(p.t), d: p.fin - p.medio})).filter(p => Math.round(Math.abs(p.d)) >= 8).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const callan = paises().filter(p => ultimo(p.olas)[3] >= 10), pre = pregunta("Latinobarómetro", "catolicos");
+    $("mc-detalle").innerHTML = detalle([{f: "Latinobarómetro", nombre: "Latinobarómetro", s: [], q: pre[2], base: pre[3]}], [TX.notaInforme(informe),
+      ...(saltos.length ? [TX.notaSaltos(ultimo(anios), informe, lista(saltos.map(p => TX.salto(p.t, masMenos(p.d)))))] : []),
+      ...callan.map(p => TX.notaCallan(dato(p.t), ultimo(anios), pct(ultimo(p.olas)[3])))]);
   }
   function graficoLibertad() {
     const s = vdem("v2clrelig_osp"), W = graf.clientWidth || 600, chico = W < 520, h = chico ? 260 : 320, m = {l: chico ? 78 : 92, r: 46, t: 14, b: 30};
@@ -260,6 +354,16 @@
       $("mc-nota-lado").textContent = TX.ladoLibNota;
       return;
     }
+    if (E.vista === "paises") {
+      $("mc-lado-tit").textContent = TX.ladoPai;
+      $("mc-lado-sub").textContent = TX.ladoPaiSub(D.paises.informe);
+      $("mc-fuentes").innerHTML = ""; $("mc-fuentes").hidden = true; $("mc-mapa").innerHTML = ""; $("mc-per-caja").hidden = true;
+      $("mc-zonas").innerHTML = filasPaises().map(p => `<li><span class="rt-b-n">${nombrePais(p)}</span><span></span>
+        <span class="sd-doble sd-simple" aria-hidden="true"><i class="sube" style="left:0;width:${p.evan}%"></i><i class="baja" style="left:calc(${p.evan}% + 2px);width:${p.sin}%"></i></span>
+        <small>${TX.ladoPaiFila(pct(p.evan), pct(p.sin))}</small></li>`).join("");
+      $("mc-nota-lado").textContent = TX.ladoPaiNota;
+      return;
+    }
     const fs = fuentesZona(E.ind);
     const caja = $("mc-fuentes");
     if (!fs.length) {
@@ -289,7 +393,8 @@
   // ---- abajo: las seis regiones de Latinobarómetro y las del CEIL-CONICET, o las cinco respuestas de V-Dem
   function abajo() {
     const card = $("mc-reg").closest("section");
-    card.hidden = false;
+    card.hidden = E.vista === "paises";
+    if (card.hidden) { $("mc-reg").innerHTML = ""; return; }
     if (E.vista === "libertad") {
       // la escala de la pregunta (pedido del autor del 29 de noviembre de 2026: la lista de antes estaba "desbalanceada"): una regla de 0 a 4
       // con la Argentina marcada, y debajo las cinco respuestas, cada una con lo que dice el codebook. Las dos que rodean el valor, resaltadas
@@ -336,6 +441,10 @@
       const igual = otras.filter(s => dir && cambio(s) === dir), contra = otras.filter(s => dir && cambio(s) === -dir), dentro = otras.filter(s => cambio(s) === 0);
       const nombres = l => lista(l.map(dato));
       f = TX.frase({base: dato(base), ind: E.ind, v: pct(u.v), a: u.a, v0: pct(p0.v), a0: p0.a, dir, igual: nombres(igual), contra: nombres(contra), dentro: nombres(dentro)});
+    } else if (E.vista === "paises") {
+      const {anios, informe} = D.paises, p = paises(), ar = p.find(x => x.t === "Argentina"), pr = promedio(), {mas} = extremos();
+      f = TX.frasePai({a0: anios[0], inf: informe, n: p.length, ar0: pct(ar.ini), ar: pct(ar.fin), pr0: pct(pr.ini), pr: pct(pr.fin), bajan: p.filter(x => Math.round(x.dif) < 0).length,
+        varios: mas.length > 1, mas: lista(mas.map(x => dato(x.t))), caida: puntos(mas[0].dif)});
     } else {
       const s = ultimo(vdem("v2clrelig_osp")), r = D.restricciones;
       // Pew mide otra cosa, las restricciones: su categoría va una vez si es la misma en los dos índices
@@ -345,7 +454,7 @@
           etqs.length === 1 ? TX.fraseNivel(r.length, etqs[0]) : "") : "");
     }
     $("mc-frase").innerHTML = `<p>${esc(f)}</p>`;
-    $("mc-ayuda").textContent = E.vista === "libertad" ? TX.ayudaLib : TX.ayuda;
+    $("mc-ayuda").textContent = ({paises: TX.ayudaPai, libertad: TX.ayudaLib})[E.vista] || TX.ayuda;
     $("mc-notas").innerHTML = notasHtml(D.notas);
   }
 
@@ -359,6 +468,12 @@
         [...vdem("v2clrelig_osp")].reverse().map(r => { const a = me.find(z => z[0] === r[0]), b = nr.find(z => z[0] === r[0]); return `<tr><th scope="row">${r[0]}</th><td>${dec(r[1], 3)}</td><td>${r[2] != null ? TX.de_a(dec(r[2], 3), dec(r[3], 3)) : ""}</td><td>${a ? dec(a[1], 2) : ""}</td><td>${b ? b[1] : ""}</td></tr>`; }).join("") + "</tbody>";
       return;
     }
+    if (E.vista === "paises") {
+      const {anios, informe} = D.paises, mg = o => o ? ` (±${dec(o[1], 1)})` : "";
+      t.innerHTML = `<caption>${TX.captionPai(informe)}</caption>${cabeza(TX.columnasPai(anios, informe))}` +
+        filasPaises().map(p => `<tr><th scope="row">${nombrePais(p)}</th><td>${pct(p.ini)}${mg(p.olas && p.olas[0])}</td><td>${pct(p.medio)}${mg(p.olas && p.olas[1])}</td><td>${pct(p.fin)}</td><td>${masMenosCelda(p.dif)}</td><td>${pct(p.evan)}</td><td>${pct(p.sin)}</td></tr>`).join("") + "</tbody>";
+      return;
+    }
     const filas = seriesDe(E.ind).flatMap(s => serie(s, E.ind).map(r => ({s, ...r})));
     t.innerHTML = `<caption>${esc(TX.caption(nombreInd()))}</caption>${cabeza(TX.columnas)}` +
       filas.map(r => `<tr><th scope="row">${dato(r.s)}</th><td>${r.a}</td><td>${decTabla(r.v)}%</td><td>${r.m ? "±" + dec(r.m, 1) : ""}</td><td>${esc(r.nota ? dato(r.nota) : "")}</td></tr>`).join("") + "</tbody>";
@@ -367,7 +482,7 @@
   function pintar() {
     controles(); tarjetas();
     mostrar("");
-    if (window.d3) { E.vista === "encuestas" ? graficoEncuestas() : graficoLibertad(); } else { graf.innerHTML = `<p class="sd-sin-panel">${TX.sinD3}</p>`; $("mc-detalle").innerHTML = ""; }
+    if (window.d3) { ({encuestas: graficoEncuestas, paises: graficoPaises, libertad: graficoLibertad})[E.vista](); } else { graf.innerHTML = `<p class="sd-sin-panel">${TX.sinD3}</p>`; $("mc-detalle").innerHTML = ""; }
     costado(); abajo(); textos(); tabla(); enlace();
   }
   raiz.addEventListener("click", ev => {

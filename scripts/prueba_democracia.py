@@ -13,6 +13,8 @@
 - Las tablas de Mapa de creencias que arma scripts/democracia_sitio.py (desde el 29 de noviembre de 2026): cada serie con su pregunta,
   sin filas repetidas, Latinobarómetro 2020 hueco solo en religión y con su nota, las cifras del informe 2024 de Latinobarómetro, todas
   las respuestas de religión con su grupo, las seis regiones del CONICET y la libertad de religión de V-Dem en la escala de 0 a 4.
+- La vista Países de Mapa de creencias (desde el 21 de diciembre de 2026): los ocho países, la Argentina igual que en su propia tabla, y la primera
+  oleada a menos de un punto de lo que publica el informe de religión de Latinobarómetro (p. 10).
 
 Uso: python scripts/prueba_democracia.py (termina con 1 y dice qué falla).
 """
@@ -273,6 +275,31 @@ def controlar_creencias(enc, lb, conicet, libertad):
     return problemas
 
 
+# los católicos de la primera oleada en el informe de religión de Latinobarómetro (2026), p. 10
+INFORME_PRIMERA = {"Argentina": 87, "Brasil": 78, "Chile": 74, "México": 77, "Paraguay": 93, "Perú": 90, "Uruguay": 60, "Venezuela": 88}
+
+
+def controlar_paises(d, lb):
+    """La vista Países (democracia_sitio.creencias_paises) contra el informe y contra la tabla de la Argentina."""
+    import democracia_latinobarometro as dlb
+    problemas = []
+    if sorted(p[0] for p in d["paises"]) != sorted(INFORME_PRIMERA):
+        return ["Países de Mapa de creencias: no son los ocho de la primera oleada"]
+    for t, _, olas, inf in d["paises"]:
+        if abs(olas[0][0] - INFORME_PRIMERA[t]) > 1:
+            problemas.append(f"Países de Mapa de creencias, {t}: la primera oleada da {olas[0][0]} y el informe publica {INFORME_PRIMERA[t]}")
+        if not all(0 < o[0] < 100 and o[1] > 0 and o[2] >= 500 for o in olas):
+            problemas.append(f"Países de Mapa de creencias, {t}: un porcentaje, un margen o los casos fuera de lugar")
+        if not 0 < sum(inf) <= 101:
+            problemas.append(f"Países de Mapa de creencias, {t}: las tres respuestas del informe suman {sum(inf)}")
+        if t == "Argentina":
+            for a, o in zip(d["anios"], olas):
+                v = sum(float(r["porcentaje"]) for r in lb if r["indicador"] == "religion" and int(r["anio"]) == a and dlb.es_catolico(r["respuesta"]))
+                if abs(v - o[0]) > 0.05:
+                    problemas.append(f"Países de Mapa de creencias: la Argentina de {a} da {o[0]} y en su tabla {v:.2f}")
+    return problemas
+
+
 def leer(nombre):
     with open(MANUAL / nombre, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -296,6 +323,12 @@ def main():
     t = ds.creencias_tablas()
     cr = (t["mapa_creencias_encuestas"], leer("democracia_latinobarometro.csv"), t["mapa_creencias_conicet"], t["mapa_creencias_libertad"])
     problemas += controlar_creencias(*cr)
+    pa = ds.creencias_paises()
+    problemas += controlar_paises(pa, cr[1])
+    # y tiene que marcar un país que falta y una cifra corrida
+    corrida = dict(pa, paises=[[t, b, [[o[0] - 5, *o[1:]] for o in olas], inf] for t, b, olas, inf in pa["paises"]])
+    if not controlar_paises(dict(pa, paises=pa["paises"][1:]), cr[1]) or len(controlar_paises(corrida, cr[1])) < 10:
+        problemas.append("el control de Países no marca un país que falta ni una cifra corrida")
     # el control de Mapa de creencias tiene que marcar un hueco sin nota, una respuesta de religión sin grupo y una región del CONICET que falta
     enc = [dict(r, nota="") if r["en_duda"] else r for r in cr[0]]
     lb = cr[1] + [dict(cr[1][0], indicador="religion", respuesta="Espiritista")]
