@@ -496,9 +496,9 @@ return {
 ...(() => { const cu = R.curiosidades; return {
 "f-nombres": [cu.nena, `and ${cu.varon} were the most popular baby names in ${cu.nom_anio}`, `for girls and ${cu.varon} for boys, nationwide`],
 "f-carne": [`${n1(cu.carne_v)} kg`, `of beef per resident in ${cu.carne_anio}. In ${cu.carne_ini}, it was ${n1(cu.carne_ini_v)} kg`,
-`a year in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
-"f-vino": [n0(cu.vino_v), `million liters of wine were sold in Argentina in ${cu.vino_anio}`,
-`million liters in ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}`],
+`of beef per resident in ${cu.carne_anio}, compared with ${n1(cu.carne_ini_v)} kg in ${cu.carne_ini}`],
+"f-vino": [`${n1(cu.vh)} liters`, `of wine per resident were shipped for sale in Argentina in ${cu.vino_anio}. In ${cu.vh_max_anio}, the peak of the series, the figure was ${n1(cu.vh_max)}`,
+`per resident in ${cu.vino_anio}, compared with ${n1(cu.vh_max)} in ${cu.vh_max_anio}, the peak of the series`],
 "f-yerba": [n1(CY.razon), `kilograms of yerba mate, the leaves brewed to make a drink called mate, were consumed for every kilogram of coffee in ${CY.anio}`, `kilograms of yerba mate for every kilogram of coffee, in ${CY.anio}`],
 "f-origen-cafe-yerba": [`${CY.misiones}%`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`, `of the yerba mate leaf harvested in ${CY.hoja_anio} came from Misiones Province`],
 "f-yerba-exportacion": [n1(CY.exp), `million kilograms of yerba mate were exported in ${CY.anio}`, `million kilograms exported in ${CY.anio}`],
@@ -763,7 +763,7 @@ EN.anotar("SERIE_CIFRA", () => ({
 "f-pesca": "Fish and shellfish landed per year, metric tons",
 "f-clima": "Difference between the mean annual temperature and the 1991–2020 average, °C",
 "f-carne": "Beef per resident, kilograms a year",
-"f-vino": "Wine sold in Argentina, million liters a year",
+"f-vino": "Wine sold in Argentina, liters per resident a year",
 "f-yerba": "Yerba mate per person, kilograms a year",
 "f-yerba-exportacion": "Yerba mate exports, million kilograms a year",
 }));

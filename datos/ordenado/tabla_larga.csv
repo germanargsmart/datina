@@ -11918,6 +11918,132 @@ AGLO,31 aglomerados urbanos,1S2026,pobreza_0_17_31_aglomerados,45.2,% de persona
 00,Argentina,2023,yerba_mate_salida_de_molino,285.3006,millones de kg,"Ministerio de Economía, SSPMI"
 00,Argentina,2024,yerba_mate_salida_de_molino,258.7897,millones de kg,"Ministerio de Economía, SSPMI"
 00,Argentina,2025,yerba_mate_salida_de_molino,266.888,millones de kg,"Ministerio de Economía, SSPMI"
+00,Argentina,1991,consumo_carne_aviar_por_habitante,11.9,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1992,consumo_carne_aviar_por_habitante,17.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1993,consumo_carne_aviar_por_habitante,21.0,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1994,consumo_carne_aviar_por_habitante,21.2,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1995,consumo_carne_aviar_por_habitante,21.9,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1996,consumo_carne_aviar_por_habitante,21.2,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1997,consumo_carne_aviar_por_habitante,22.2,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1998,consumo_carne_aviar_por_habitante,25.4,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1999,consumo_carne_aviar_por_habitante,26.1,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2000,consumo_carne_aviar_por_habitante,26.6,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2001,consumo_carne_aviar_por_habitante,25.7,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2002,consumo_carne_aviar_por_habitante,17.6,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2003,consumo_carne_aviar_por_habitante,18.42,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2004,consumo_carne_aviar_por_habitante,21.55,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2005,consumo_carne_aviar_por_habitante,24.22,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2006,consumo_carne_aviar_por_habitante,27.76,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2007,consumo_carne_aviar_por_habitante,28.92,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2008,consumo_carne_aviar_por_habitante,31.47,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2009,consumo_carne_aviar_por_habitante,33.38,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2010,consumo_carne_aviar_por_habitante,34.85,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2011,consumo_carne_aviar_por_habitante,39.04,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2012,consumo_carne_aviar_por_habitante,40.22,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2013,consumo_carne_aviar_por_habitante,39.55,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2014,consumo_carne_aviar_por_habitante,40.51,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2015,consumo_carne_aviar_por_habitante,45.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2016,consumo_carne_aviar_por_habitante,43.5,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2017,consumo_carne_aviar_por_habitante,45.0,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2018,consumo_carne_aviar_por_habitante,44.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2019,consumo_carne_aviar_por_habitante,46.1,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2020,consumo_carne_aviar_por_habitante,46.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2021,consumo_carne_aviar_por_habitante,46.3,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2022,consumo_carne_aviar_por_habitante,46.3,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2023,consumo_carne_aviar_por_habitante,46.5,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2024,consumo_carne_aviar_por_habitante,46.25,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2025,consumo_carne_aviar_por_habitante,47.66,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1998,consumo_carne_porcina_por_habitante,7.2,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1999,consumo_carne_porcina_por_habitante,7.85,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2000,consumo_carne_porcina_por_habitante,7.83,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2001,consumo_carne_porcina_por_habitante,7.34,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2002,consumo_carne_porcina_por_habitante,4.98,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2003,consumo_carne_porcina_por_habitante,5.33,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2004,consumo_carne_porcina_por_habitante,5.75,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2005,consumo_carne_porcina_por_habitante,6.22,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2006,consumo_carne_porcina_por_habitante,7.37,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2007,consumo_carne_porcina_por_habitante,7.94,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2008,consumo_carne_porcina_por_habitante,7.62,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2009,consumo_carne_porcina_por_habitante,7.96,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2010,consumo_carne_porcina_por_habitante,8.06,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2011,consumo_carne_porcina_por_habitante,8.64,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2012,consumo_carne_porcina_por_habitante,8.56,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2013,consumo_carne_porcina_por_habitante,10.4,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2014,consumo_carne_porcina_por_habitante,10.65,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2015,consumo_carne_porcina_por_habitante,11.43,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2016,consumo_carne_porcina_por_habitante,12.3,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2017,consumo_carne_porcina_por_habitante,13.5,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2018,consumo_carne_porcina_por_habitante,14.1,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2019,consumo_carne_porcina_por_habitante,14.2,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2020,consumo_carne_porcina_por_habitante,14.3,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2021,consumo_carne_porcina_por_habitante,15.9,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2022,consumo_carne_porcina_por_habitante,16.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2023,consumo_carne_porcina_por_habitante,16.8,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2024,consumo_carne_porcina_por_habitante,17.42,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,2025,consumo_carne_porcina_por_habitante,18.89,kilos por habitante por año,"Secretaría de Agricultura, Ganadería y Pesca"
+00,Argentina,1963,vino_por_habitante,82.9,litros por habitante por año,INV e INDEC
+00,Argentina,1964,vino_por_habitante,86.8,litros por habitante por año,INV e INDEC
+00,Argentina,1965,vino_por_habitante,85.8,litros por habitante por año,INV e INDEC
+00,Argentina,1966,vino_por_habitante,80.2,litros por habitante por año,INV e INDEC
+00,Argentina,1967,vino_por_habitante,82.8,litros por habitante por año,INV e INDEC
+00,Argentina,1968,vino_por_habitante,87.5,litros por habitante por año,INV e INDEC
+00,Argentina,1969,vino_por_habitante,88.5,litros por habitante por año,INV e INDEC
+00,Argentina,1970,vino_por_habitante,91.8,litros por habitante por año,INV e INDEC
+00,Argentina,1971,vino_por_habitante,85.3,litros por habitante por año,INV e INDEC
+00,Argentina,1972,vino_por_habitante,79.7,litros por habitante por año,INV e INDEC
+00,Argentina,1973,vino_por_habitante,72.5,litros por habitante por año,INV e INDEC
+00,Argentina,1974,vino_por_habitante,77.2,litros por habitante por año,INV e INDEC
+00,Argentina,1975,vino_por_habitante,83.7,litros por habitante por año,INV e INDEC
+00,Argentina,1976,vino_por_habitante,84.8,litros por habitante por año,INV e INDEC
+00,Argentina,1977,vino_por_habitante,88.5,litros por habitante por año,INV e INDEC
+00,Argentina,1978,vino_por_habitante,81.6,litros por habitante por año,INV e INDEC
+00,Argentina,1979,vino_por_habitante,76.3,litros por habitante por año,INV e INDEC
+00,Argentina,1980,vino_por_habitante,76.3,litros por habitante por año,INV e INDEC
+00,Argentina,1981,vino_por_habitante,74.7,litros por habitante por año,INV e INDEC
+00,Argentina,1982,vino_por_habitante,73.6,litros por habitante por año,INV e INDEC
+00,Argentina,1983,vino_por_habitante,71.1,litros por habitante por año,INV e INDEC
+00,Argentina,1984,vino_por_habitante,66.3,litros por habitante por año,INV e INDEC
+00,Argentina,1985,vino_por_habitante,60.1,litros por habitante por año,INV e INDEC
+00,Argentina,1986,vino_por_habitante,59.2,litros por habitante por año,INV e INDEC
+00,Argentina,1987,vino_por_habitante,58.1,litros por habitante por año,INV e INDEC
+00,Argentina,1988,vino_por_habitante,55.9,litros por habitante por año,INV e INDEC
+00,Argentina,1989,vino_por_habitante,53.7,litros por habitante por año,INV e INDEC
+00,Argentina,1990,vino_por_habitante,54.2,litros por habitante por año,INV e INDEC
+00,Argentina,1991,vino_por_habitante,51.7234,litros por habitante por año,INV e INDEC
+00,Argentina,1992,vino_por_habitante,48.379,litros por habitante por año,INV e INDEC
+00,Argentina,1993,vino_por_habitante,42.9233,litros por habitante por año,INV e INDEC
+00,Argentina,1994,vino_por_habitante,41.2759,litros por habitante por año,INV e INDEC
+00,Argentina,1995,vino_por_habitante,38.7928,litros por habitante por año,INV e INDEC
+00,Argentina,1996,vino_por_habitante,38.4759,litros por habitante por año,INV e INDEC
+00,Argentina,1997,vino_por_habitante,37.7356,litros por habitante por año,INV e INDEC
+00,Argentina,1998,vino_por_habitante,35.9062,litros por habitante por año,INV e INDEC
+00,Argentina,1999,vino_por_habitante,35.1882,litros por habitante por año,INV e INDEC
+00,Argentina,2000,vino_por_habitante,33.9585,litros por habitante por año,INV e INDEC
+00,Argentina,2001,vino_por_habitante,32.3942,litros por habitante por año,INV e INDEC
+00,Argentina,2002,vino_por_habitante,31.956,litros por habitante por año,INV e INDEC
+00,Argentina,2003,vino_por_habitante,32.5812,litros por habitante por año,INV e INDEC
+00,Argentina,2004,vino_por_habitante,29.0707,litros por habitante por año,INV e INDEC
+00,Argentina,2005,vino_por_habitante,28.4318,litros por habitante por año,INV e INDEC
+00,Argentina,2006,vino_por_habitante,28.4931,litros por habitante por año,INV e INDEC
+00,Argentina,2007,vino_por_habitante,28.3715,litros por habitante por año,INV e INDEC
+00,Argentina,2008,vino_por_habitante,26.8638,litros por habitante por año,INV e INDEC
+00,Argentina,2009,vino_por_habitante,25.7691,litros por habitante por año,INV e INDEC
+00,Argentina,2010,vino_por_habitante,23.9114,litros por habitante por año,INV e INDEC
+00,Argentina,2011,vino_por_habitante,23.7739,litros por habitante por año,INV e INDEC
+00,Argentina,2012,vino_por_habitante,24.0837,litros por habitante por año,INV e INDEC
+00,Argentina,2013,vino_por_habitante,24.5285,litros por habitante por año,INV e INDEC
+00,Argentina,2014,vino_por_habitante,23.2907,litros por habitante por año,INV e INDEC
+00,Argentina,2015,vino_por_habitante,23.8086,litros por habitante por año,INV e INDEC
+00,Argentina,2016,vino_por_habitante,21.602,litros por habitante por año,INV e INDEC
+00,Argentina,2017,vino_por_habitante,20.2635,litros por habitante por año,INV e INDEC
+00,Argentina,2018,vino_por_habitante,18.8698,litros por habitante por año,INV e INDEC
+00,Argentina,2019,vino_por_habitante,19.6993,litros por habitante por año,INV e INDEC
+00,Argentina,2020,vino_por_habitante,20.7808,litros por habitante por año,INV e INDEC
+00,Argentina,2021,vino_por_habitante,18.2955,litros por habitante por año,INV e INDEC
+00,Argentina,2022,vino_por_habitante,17.9387,litros por habitante por año,INV e INDEC
+00,Argentina,2023,vino_por_habitante,16.7753,litros por habitante por año,INV e INDEC
+00,Argentina,2024,vino_por_habitante,16.5508,litros por habitante por año,INV e INDEC
+00,Argentina,2025,vino_por_habitante,16.0831,litros por habitante por año,INV e INDEC
 00,Argentina,2005,consumo_yerba_por_habitante,6.2165,kilos por habitante por año,"Ministerio de Economía, SSPMI, e INDEC"
 00,Argentina,2006,consumo_yerba_por_habitante,5.8854,kilos por habitante por año,"Ministerio de Economía, SSPMI, e INDEC"
 00,Argentina,2007,consumo_yerba_por_habitante,5.9887,kilos por habitante por año,"Ministerio de Economía, SSPMI, e INDEC"

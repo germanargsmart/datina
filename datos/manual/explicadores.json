@@ -4504,19 +4504,24 @@
     ]
    },
    {
-    "titulo": "Consumo de carne por habitante",
-    "texto": "El Ministerio de Economía publica el consumo de carne vacuna por habitante entre sus indicadores sectoriales, con datos de la Secretaría de Agricultura, Ganadería y Pesca. La misma serie trae la faena, la producción, el stock de ganado y el peso promedio de la res. Es un promedio nacional en kilos por persona por año: no distingue entre provincias ni entre hogares, y no surge de preguntarle a la gente qué come.",
+    "titulo": "Consumo aparente de carne por habitante",
+    "texto": "Las tres series miden el consumo aparente: lo que se produce, más lo que se importa, menos lo que se exporta, dividido por la población que estima el INDEC. La carne vacuna sale de los indicadores sectoriales del Ministerio de Economía, con datos de la Secretaría de Agricultura, Ganadería y Pesca. La aviar (pollo) y la porcina (cerdo) las publica esa Secretaría en su informe anual de consumo por habitante, con datos provisorios que puede corregir. Es un promedio nacional en kilos por persona por año: no distingue entre provincias ni entre hogares, y no surge de preguntarle a la gente qué come.",
     "fuentes": [
      {
       "nombre": "Ministerio de Economía, indicadores sectoriales, cárnica vacuna (columna fuente: MAGYP)",
       "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_carnica-vacuna.csv",
+      "cita": null
+     },
+     {
+      "nombre": "Secretaría de Agricultura, Ganadería y Pesca, Consumo per cápita de carnes",
+      "url": "https://www.argentina.gob.ar/sites/default/files/anual_2025_consumo_per_capita_carnes_vf.pdf",
       "cita": null
      }
     ]
    },
    {
     "titulo": "Vino: despachos al mercado interno",
-    "texto": "El Instituto Nacional de Vitivinicultura (INV) lo creó la Ley 14.878, sancionada el 23 de octubre de 1959, para promover y controlar técnicamente la producción, la industria y el comercio del vino. Las plantas de fraccionamiento le declaran todos los meses lo que fraccionan y despachan al mercado interno. Esos despachos, medidos en hectolitros, son la salida de vino de las bodegas hacia el comercio. Muestran cuánto vino llega a la venta, no cuánto se toma en las casas.",
+    "texto": "El Instituto Nacional de Vitivinicultura (INV) lo creó la Ley 14.878, sancionada el 23 de octubre de 1959, para promover y controlar técnicamente la producción, la industria y el comercio del vino. Las plantas de fraccionamiento le declaran todos los meses lo que fraccionan y despachan al mercado interno. Esos despachos, medidos en hectolitros, son la salida de vino de las bodegas hacia el comercio. Muestran cuánto vino llega a la venta, no cuánto se toma en las casas. Divididos por la población que estima el INDEC dan los litros por habitante, que el INV publica desde 1963.",
     "fuentes": [
      {
       "nombre": "Ley 14.878, artículo 2",
@@ -4527,6 +4532,11 @@
       "nombre": "Resolución INV 2/2020, artículo 9",
       "url": "https://www.argentina.gob.ar/normativa/nacional/norma-334223/texto",
       "cita": "para declarar el fraccionamiento y despacho de los productos mediante soporte contable, tanto para el mercado interno"
+     },
+     {
+      "nombre": "INV, Consumo per cápita de vinos",
+      "url": "https://www.argentina.gob.ar/sites/default/files/2018/10/consumo_per_capita_1963-2024.pdf",
+      "cita": null
      }
     ]
    },

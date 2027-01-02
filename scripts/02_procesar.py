@@ -2013,6 +2013,43 @@ for tabla_, col, var, uni in [(carne, "kg_por_habitante", "consumo_carne_vacuna_
     d = tabla_[["anio", col]].rename(columns={"anio": "periodo", col: "valor"})
     d["codigo_indec"], d["territorio"] = "00", "Argentina"
     agregar(d, var, uni, "Ministerio de Economia, SSPMI")
+# Carnes y vino por habitante (2 de enero de 2027, pedido del autor): el pollo y el cerdo por habitante, de la Secretaría de Agricultura, Ganadería y
+# Pesca, al lado de la carne vacuna del SSPMI, y el vino por habitante. De dónde sale cada cifra, los controles y cómo se suma un año:
+# docs/roadmap/CONSUMO_CARNES_VINO.md
+cca_doc = pd.read_csv(RAIZ / "datos" / "manual" / "consumo_carnes.csv")
+consumo_carnes = carne.rename(columns={"kg_por_habitante": "vacuna_kg"})[["anio", "vacuna_kg"]].merge(
+    cca_doc[["anio", "aviar_kg", "porcina_kg"]], on="anio", how="left")
+# la misma Secretaría publica también la vacuna: si se aparta más de 3% de la del SSPMI, las series dejaron de medir lo mismo y no se pueden sumar
+cca_ctrl = consumo_carnes.merge(cca_doc[["anio", "vacuna_kg"]].dropna(), on="anio", suffixes=("", "_doc"))
+cca_dif = (cca_ctrl.vacuna_kg / cca_ctrl.vacuna_kg_doc - 1).abs()
+assert len(cca_ctrl) >= 10 and cca_dif.max() < 0.03, f"la carne vacuna del SSPMI y la de Agricultura difieren {cca_dif.max():.1%}: revisar consumo_carnes.csv"
+consumo_carnes["total_kg"] = consumo_carnes.vacuna_kg + consumo_carnes.aviar_kg + consumo_carnes.porcina_kg  # solo los años con las tres
+consumo_carnes = consumo_carnes.round(4)
+cca_u = consumo_carnes.dropna().iloc[-1]   # el último año con las tres carnes: la vacuna puede cerrar un año antes que las otras
+cca_0 = consumo_carnes.dropna(subset=["aviar_kg"]).iloc[0]
+cca_t0 = consumo_carnes.dropna().iloc[0]
+cca_mas = consumo_carnes[consumo_carnes.aviar_kg > consumo_carnes.vacuna_kg]
+# el vino por habitante: hasta el año anterior al primero de los despachos, el que publica el INV. Desde ahí, los despachos divididos por la población
+# del INDEC de cada año (_dmp, base Censo 2001, 2010 y 2022, como en f-yerba)
+vph_inv = pd.read_csv(RAIZ / "datos" / "manual" / "inv_vino_por_habitante.csv")
+vph_pob = _dmp.groupby("anio").pob.sum()
+vph_des = vino[["anio", "hl", "millones_litros"]].assign(litros_por_habitante=lambda d: d.hl * 100 / d.anio.map(vph_pob))
+assert vph_des.litros_por_habitante.notna().all(), "falta la población de algún año del vino"
+vino_habitante = pd.concat([vph_inv[vph_inv.anio < vph_des.anio.min()], vph_des], ignore_index=True)[["anio", "litros_por_habitante", "hl", "millones_litros"]]
+vino_habitante["litros_por_habitante"] = vino_habitante.litros_por_habitante.round(4)
+# desde 2014 el cálculo tiene que dar lo que publica el INV (antes usó otra población: la nota dice cuánto se aparta)
+vph_ctrl = vph_des.merge(vph_inv, on="anio", suffixes=("", "_inv"))
+vph_ctrl["dif"] = (vph_ctrl.litros_por_habitante / vph_ctrl.litros_por_habitante_inv - 1) * 100
+assert vph_ctrl[vph_ctrl.anio >= 2014].dif.abs().max() < 2, "el vino por habitante se aparta del que publica el INV: revisar la población"
+vph_peor = vph_ctrl.loc[vph_ctrl.dif.abs().idxmax()]
+vph_max = vino_habitante.loc[vino_habitante.litros_por_habitante.idxmax()]
+for cca_t, cca_c, cca_v, cca_un, cca_f in [
+        (consumo_carnes, "aviar_kg", "consumo_carne_aviar_por_habitante", "kg por habitante por anio", "Secretaría de Agricultura, Ganadería y Pesca"),
+        (consumo_carnes, "porcina_kg", "consumo_carne_porcina_por_habitante", "kg por habitante por anio", "Secretaría de Agricultura, Ganadería y Pesca"),
+        (vino_habitante, "litros_por_habitante", "vino_por_habitante", "litros por habitante por anio", "INV e INDEC")]:
+    d = cca_t[["anio", cca_c]].rename(columns={"anio": "periodo", cca_c: "valor"}).dropna()
+    d["codigo_indec"], d["territorio"] = "00", "Argentina"
+    agregar(d, cca_v, cca_un, cca_f)
 
 # Mate y café (pedido del autor del 29 de diciembre de 2026): cuánto se consume de cada uno, de dónde viene, cuánta yerba se exporta y la comparación
 # con Uruguay. La salida de molino y la hoja verde salen de la planilla de la yerba, y el comercio exterior, de datos/manual/comercio_cafe_yerba.csv
@@ -10871,7 +10908,8 @@ tablas = {
     "visitas_por_parque": visitas_parque,
     **({"precio_consumo": precio_consumo} if precio_consumo is not None else {}),
     "carne_vacuna": carne.round(1),
-    "vino_mercado_interno": vino,
+    "consumo_carnes": consumo_carnes,
+    "vino_mercado_interno": vino_habitante,
     "yerba_molino": yerba,
     "cafe_yerba": cafe_yerba, "origen_yerba_cafe": origen_yerba_cafe, "yerba_exportacion": yerba_exportacion,
     "yerba_exportacion_destinos": yerba_exportacion_destinos[["pais", "anio", "millones_kg", "pct"]], "yerba_paises": yerba_paises,
@@ -11456,6 +11494,13 @@ resumen = {
         "vino_ini": int(vino.anio.iloc[0]), "vino_ini_v": round(float(vino.millones_litros.iloc[0])), "vino_anio": ANIO_V,
         "vino_v": round(float(vino.millones_litros.iloc[-1])), "vino_caida": r1((vino.millones_litros.iloc[-1] / vino.millones_litros.iloc[0] - 1) * 100),
         "vino_mza": r1(mza_pct),
+        # las tres carnes (el último año con las tres) y el vino por habitante (2 de enero de 2027)
+        "ca_anio": int(cca_u.anio), "ca_vacuna": r1(cca_u.vacuna_kg), "ca_pollo": r1(cca_u.aviar_kg), "ca_cerdo": r1(cca_u.porcina_kg),
+        "ca_total": r1(cca_u.total_kg), "ca_t_ini": int(cca_t0.anio), "ca_ini": int(cca_0.anio), "ca_ini_vacuna": r1(cca_0.vacuna_kg), "ca_ini_pollo": r1(cca_0.aviar_kg),
+        "ca_pollo_mas": int(cca_mas.anio.iloc[0]) if len(cca_mas) else None,
+        "vh_ini": int(vino_habitante.anio.iloc[0]), "vh": r1(vino_habitante.litros_por_habitante.iloc[-1]), "vh_ini_v": r1(vino_habitante.litros_por_habitante.iloc[0]),
+        "vh_max_anio": int(vph_max.anio), "vh_max": r1(vph_max.litros_por_habitante),
+        "vh_inv_fin": int(vph_des.anio.min()) - 1, "vh_peor_anio": int(vph_peor.anio), "vh_peor": r1(vph_peor.dif),
         "gl_total": int(glaciares.glaciares.sum()), "gl_n": int(len(glaciares)), "gl_ing_anio": GL_ING.get(int(glaciares.glaciares.sum())),
         "gl_top": glaciares.sort_values("glaciares").iloc[-1].territorio, "gl_top_v": int(glaciares.glaciares.max()),
         "gl_2": glaciares.sort_values("glaciares").iloc[-2].territorio, "gl_2_v": int(glaciares.sort_values("glaciares").iloc[-2].glaciares),

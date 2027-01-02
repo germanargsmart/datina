@@ -400,6 +400,17 @@
    ]
   },
   {
+   "id": "org:inv",
+   "nombre": "Instituto Nacional de Vitivinicultura",
+   "sigla": "INV",
+   "depende": "Ministerio de Economía",
+   "url": "https://www.argentina.gob.ar/inv",
+   "alias": [
+    "INV",
+    "Instituto Nacional de Vitivinicultura"
+   ]
+  },
+  {
    "id": "org:jus-poder-judicial",
    "nombre": "Dirección Nacional de Relaciones con el Poder Judicial",
    "sigla": "Ministerio de Justicia",
@@ -3830,6 +3841,30 @@
     "contiene": "\"cnrt_trenes_interurbanos.csv\": (["
    },
    "url": "https://www.argentina.gob.ar/transporte/cnrt/estadisticas-ferroviarias"
+  },
+  {
+   "id": "ds:manual/consumo_carnes.csv",
+   "nombre": "Consumo aparente de carne aviar y porcina por habitante, por año",
+   "fuente": "org:agricultura",
+   "ruta": "datos/manual/consumo_carnes.csv",
+   "armado": "2027-01-02",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"consumo_carnes.csv\""
+   },
+   "url": "https://www.argentina.gob.ar/sites/default/files/anual_2025_consumo_per_capita_carnes_vf.pdf"
+  },
+  {
+   "id": "ds:manual/inv_vino_por_habitante.csv",
+   "nombre": "Consumo de vino por habitante, por año, desde 1963",
+   "fuente": "org:inv",
+   "ruta": "datos/manual/inv_vino_por_habitante.csv",
+   "armado": "2027-01-02",
+   "evidencia": {
+    "archivo": "scripts/02_procesar.py",
+    "contiene": "RAIZ / \"datos\" / \"manual\" / \"inv_vino_por_habitante.csv\""
+   },
+   "url": "https://www.argentina.gob.ar/sites/default/files/2018/10/consumo_per_capita_1963-2024.pdf"
   },
   {
    "id": "ds:manual/comercio_cafe_yerba.csv",
@@ -8477,6 +8512,9 @@
    "de": "ds:sspmi_carne_vacuna.csv",
    "a": "f-carne",
    "tabla": "carne_vacuna",
+   "otras_tablas": [
+    "consumo_carnes"
+   ],
    "evidencia": [
     {
      "archivo": "scripts/02_procesar.py",
@@ -8485,6 +8523,26 @@
     {
      "archivo": "scripts/02_procesar.py",
      "contiene": "\"carne_vacuna\": carne.round(1),"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"consumo_carnes\": consumo_carnes,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/consumo_carnes.csv",
+   "a": "f-carne",
+   "tabla": "consumo_carnes",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"consumo_carnes.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"consumo_carnes\": consumo_carnes,"
     }
    ]
   },
@@ -8500,7 +8558,55 @@
     },
     {
      "archivo": "scripts/02_procesar.py",
-     "contiene": "\"vino_mercado_interno\": vino,"
+     "contiene": "\"vino_mercado_interno\": vino_habitante,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:manual/inv_vino_por_habitante.csv",
+   "a": "f-vino",
+   "tabla": "vino_mercado_interno",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"inv_vino_por_habitante.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "\"vino_mercado_interno\": vino_habitante,"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_poblacion_edad_1979_2021.csv",
+   "a": "f-vino",
+   "tabla": "vino_mercado_interno",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "RAIZ / \"datos\" / \"manual\" / \"indec_poblacion_edad_1979_2021.csv\""
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "vph_pob = _dmp.groupby(\"anio\").pob.sum()"
+    }
+   ]
+  },
+  {
+   "tipo": "alimenta",
+   "de": "ds:indec_proyecciones_provincias.csv",
+   "a": "f-vino",
+   "tabla": "vino_mercado_interno",
+   "evidencia": [
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "_dmp22 = (proy[proy.anio >= 2022]"
+    },
+    {
+     "archivo": "scripts/02_procesar.py",
+     "contiene": "vph_pob = _dmp.groupby(\"anio\").pob.sum()"
     }
    ]
   },
@@ -11438,7 +11544,9 @@
   },
   "f-carne": {
    "variables": [
-    "consumo_carne_vacuna_por_habitante"
+    "consumo_carne_vacuna_por_habitante",
+    "consumo_carne_aviar_por_habitante",
+    "consumo_carne_porcina_por_habitante"
    ]
   },
   "f-centrales": {
@@ -11806,6 +11914,7 @@
   },
   "f-vino": {
    "variables": [
+    "vino_por_habitante",
     "vino_mercado_interno"
    ]
   },

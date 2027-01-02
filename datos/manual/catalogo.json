@@ -5,7 +5,9 @@
   "empresas_provincias": "Cada empresa se cuenta una sola vez, en la provincia donde declara más personal, así que las provincias suman el total del país.",
   "empresas_tamano_sector": "Una empresa con personal en varias provincias cuenta en cada una, y el país suma las provincias. La fuente separa Buenos Aires en Gran Buenos Aires y resto de la provincia, y una empresa con personal en las dos partes cuenta dos veces: las cantidades de Buenos Aires son un máximo.",
   "cafe_yerba": "La yerba es lo que despachan los molinos al mercado interno y el café, lo importado menos lo exportado, con las preparaciones a base de café. No es exactamente lo que se toma: una parte puede quedar guardada de un año al otro.",
-  "yerba_paises": "Los países no se miden igual (columna como_se_mide) y algunos no tienen los tres años (columna anios). De Brasil y Paraguay no hay un total oficial: no es un ranking mundial."
+  "yerba_paises": "Los países no se miden igual (columna como_se_mide) y algunos no tienen los tres años (columna anios). De Brasil y Paraguay no hay un total oficial: no es un ranking mundial.",
+  "consumo_carnes": "Consumo aparente: producción más importación menos exportación, dividido por la población. La carne aviar es la de pollo. Las cifras de la aviar y la porcina anteriores a 2015 se leyeron de los gráficos de la fuente, con hasta una décima de diferencia. La vacuna sale de otra publicación: el total puede diferir algo del que publica la Secretaría de Agricultura.",
+  "vino_mercado_interno": "Los despachos son la salida de vino de las bodegas hacia el comercio, no lo que se toma en las casas. Los litros por habitante son los que publica el INV hasta el año anterior al primero con despachos en esta tabla. Desde ahí, los despachos divididos por la población del INDEC de cada año."
  },
  "tablas": {
   "actividad_anual": {

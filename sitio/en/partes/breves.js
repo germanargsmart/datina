@@ -31,7 +31,10 @@ return `From ${enteros(au.ytd)}, registries across the country recorded ${pct(Ma
 },
 carne: () => {
 const cu = R.curiosidades;
-return `From January through ${per(cu.carne_ytd_hasta)}, beef consumption ran at an annual rate of ${n1(cu.carne_ytd)} kilograms per resident` +
+return `In ${cu.ca_anio}, with ${n1(cu.ca_pollo)} kilograms of chicken and ${n1(cu.ca_cerdo)} of pork added to beef, consumption of the three meats came to ${n1(cu.ca_total)} kilograms per resident. ` +
+(cu.ca_pollo_mas ? `Chicken overtook beef for the first time in ${cu.ca_pollo_mas}. `
+: `Beef is still ahead of chicken, but the gap went from ${n1(cu.ca_ini_vacuna - cu.ca_ini_pollo)} kilograms in ${cu.ca_ini} to ${n1(cu.ca_vacuna - cu.ca_pollo)} in ${cu.ca_anio}. `) +
+`From January through ${per(cu.carne_ytd_hasta)}, beef consumption ran at an annual rate of ${n1(cu.carne_ytd)} kilograms per resident` +
 `${cu.carne_min_serie ? ", below the average for any full year in the series" : ""}. In ${per(cu.asado_hasta)}, a kilogram of asado (beef ribs) cost as much as ` +
 `${n1(cu.asado)} kilograms of chicken in Greater Buenos Aires. In ${cu.asado_ini_anio}, it cost as much as ${n1(cu.asado_ini)} kilograms.`;
 },

@@ -28583,14 +28583,86 @@
    "como_citar": "Datina (año de la consulta). ¿Qué nombres se eligen más para los bebés? Con datos de Registro Nacional de las Personas (RENAPER), nombres propios frecuentes. https://datina.com.ar/curiosidades#f-nombres. Consultado el día de la consulta."
   },
   {
+   "tabla": "consumo_carnes",
+   "csv": "https://datina.com.ar/datos/consumo_carnes.csv",
+   "metadatos": "https://datina.com.ar/datos/consumo_carnes.metadata.json",
+   "titulo": "¿Cuánta carne come cada habitante?",
+   "descripcion": "Consumo aparente de carne vacuna, pollo y cerdo por habitante, en kilos por año, 1990 a 2025",
+   "seccion": "Curiosidades",
+   "ficha": "https://datina.com.ar/curiosidades#f-carne",
+   "fuente": "Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI).",
+   "organismos": [
+    "SAGyP (Secretaría de Agricultura, Ganadería y Pesca)",
+    "SSPMI (Subsecretaría de Programación Microeconómica)"
+   ],
+   "actualizacion": "Se actualiza cada mes.",
+   "cobertura": "Sin desglose territorial",
+   "periodo": "1990 a 2025",
+   "anio_desde": 1990,
+   "anio_hasta": 2025,
+   "filas": 36,
+   "columnas": [
+    {
+     "nombre": "anio",
+     "tipo": "Año",
+     "valores": "1990 a 2025"
+    },
+    {
+     "nombre": "vacuna_kg",
+     "tipo": "Número",
+     "valores": "47,81 a 77,47"
+    },
+    {
+     "nombre": "aviar_kg",
+     "tipo": "Número",
+     "valores": "11,9 a 47,66 (1 celda vacía)"
+    },
+    {
+     "nombre": "porcina_kg",
+     "tipo": "Número",
+     "valores": "4,98 a 18,89 (8 celdas vacías)"
+    },
+    {
+     "nombre": "total_kg",
+     "tipo": "Número",
+     "valores": "80,66 a 116,48 (8 celdas vacías)"
+    }
+   ],
+   "unidades": [],
+   "como_se_calcula": "Consumo aparente: producción más importación menos exportación, dividido por la población. La carne aviar es la de pollo. Las cifras de la aviar y la porcina anteriores a 2015 se leyeron de los gráficos de la fuente, con hasta una décima de diferencia. La vacuna sale de otra publicación: el total puede diferir algo del que publica la Secretaría de Agricultura.",
+   "origen": [
+    {
+     "archivo": "datos/crudo/sspmi_carne_vacuna.csv",
+     "nombre": "Indicadores de la cadena de carne vacuna",
+     "organismo": "SSPMI",
+     "descargado": "2026-11-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+     "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_carnica-vacuna.csv"
+    },
+    {
+     "archivo": "datos/manual/consumo_carnes.csv",
+     "nombre": "Consumo aparente de carne aviar y porcina por habitante, por año",
+     "organismo": "SAGyP",
+     "armado": "2027-01-02",
+     "url": "https://www.argentina.gob.ar/sites/default/files/anual_2025_consumo_per_capita_carnes_vf.pdf"
+    }
+   ],
+   "sensible": false,
+   "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "uso_libre": true,
+   "como_citar": "Datina (año de la consulta). ¿Cuánta carne come cada habitante? Con datos de Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI). https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta."
+  },
+  {
    "tabla": "carne_vacuna",
    "csv": "https://datina.com.ar/datos/carne_vacuna.csv",
    "metadatos": "https://datina.com.ar/datos/carne_vacuna.metadata.json",
-   "titulo": "¿Cuánta carne vacuna come cada habitante?",
-   "descripcion": "Consumo de carne vacuna por habitante, en kilos por año, 1990 a 2025",
+   "titulo": "¿Cuánta carne come cada habitante?",
+   "descripcion": "Consumo aparente de carne vacuna, pollo y cerdo por habitante, en kilos por año, 1990 a 2025",
    "seccion": "Curiosidades",
    "ficha": "https://datina.com.ar/curiosidades#f-carne",
-   "fuente": "Ministerio de Economía, indicadores sectoriales (SSPMI), con datos del Ministerio de Agricultura.",
+   "fuente": "Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI).",
    "organismos": [
     "SSPMI (Subsecretaría de Programación Microeconómica)"
    ],
@@ -28629,45 +28701,52 @@
    "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Cuánta carne vacuna come cada habitante? Con datos de Ministerio de Economía, indicadores sectoriales (SSPMI), con datos del Ministerio de Agricultura. https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta."
+   "como_citar": "Datina (año de la consulta). ¿Cuánta carne come cada habitante? Con datos de Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI). https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta."
   },
   {
    "tabla": "vino_mercado_interno",
    "csv": "https://datina.com.ar/datos/vino_mercado_interno.csv",
    "metadatos": "https://datina.com.ar/datos/vino_mercado_interno.metadata.json",
    "titulo": "¿Cuánto vino se vende en el país?",
-   "descripcion": "Vino despachado para la venta en el país, en millones de litros por año, 1991 a 2025",
+   "descripcion": "Vino despachado para la venta en el país, en litros por habitante, 1963 a 2025, y en millones de litros por año, 1991 a 2025",
    "seccion": "Curiosidades",
    "ficha": "https://datina.com.ar/curiosidades#f-vino",
-   "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura.",
+   "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura (INV), e INV y población del INDEC para el vino por habitante.",
    "organismos": [
+    "INDEC (Instituto Nacional de Estadística y Censos)",
+    "INV (Instituto Nacional de Vitivinicultura)",
     "SSPMI (Subsecretaría de Programación Microeconómica)"
    ],
    "actualizacion": "Se actualiza cada mes.",
    "cobertura": "Sin desglose territorial",
-   "periodo": "1991 a 2025",
-   "anio_desde": 1991,
+   "periodo": "1963 a 2025",
+   "anio_desde": 1963,
    "anio_hasta": 2025,
-   "filas": 35,
+   "filas": 63,
    "columnas": [
     {
      "nombre": "anio",
      "tipo": "Año",
-     "valores": "1991 a 2025"
+     "valores": "1963 a 2025"
+    },
+    {
+     "nombre": "litros_por_habitante",
+     "tipo": "Número",
+     "valores": "16,08 a 91,8"
     },
     {
      "nombre": "hl",
      "tipo": "Número",
-     "valores": "7.460.504 a 17.083.505"
+     "valores": "7.460.504 a 17.083.505 (28 celdas vacías)"
     },
     {
      "nombre": "millones_litros",
      "tipo": "Número",
-     "valores": "746,05 a 1.708,35"
+     "valores": "746,05 a 1.708,35 (28 celdas vacías)"
     }
    ],
    "unidades": [],
-   "como_se_calcula": "",
+   "como_se_calcula": "Los despachos son la salida de vino de las bodegas hacia el comercio, no lo que se toma en las casas. Los litros por habitante son los que publica el INV hasta el año anterior al primero con despachos en esta tabla. Desde ahí, los despachos divididos por la población del INDEC de cada año.",
    "origen": [
     {
      "archivo": "datos/crudo/sspmi_vitivinicultura.csv",
@@ -28677,13 +28756,35 @@
      "ultimo_intento": "2026-12-23",
      "estado": "error: <urlopen error [Errno 110] Connection timed out>",
      "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_vitivinicultura.csv"
+    },
+    {
+     "archivo": "datos/manual/inv_vino_por_habitante.csv",
+     "nombre": "Consumo de vino por habitante, por año, desde 1963",
+     "organismo": "INV",
+     "armado": "2027-01-02",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2018/10/consumo_per_capita_1963-2024.pdf"
+    },
+    {
+     "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+     "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+     "organismo": "INDEC",
+     "armado": "2026-12-07"
+    },
+    {
+     "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+     "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+     "organismo": "INDEC",
+     "descargado": "2026-12-23",
+     "ultimo_intento": "2026-12-23",
+     "estado": "ok",
+     "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
     }
    ],
    "sensible": false,
    "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
    "uso_libre": true,
-   "como_citar": "Datina (año de la consulta). ¿Cuánto vino se vende en el país? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura. https://datina.com.ar/curiosidades#f-vino. Consultado el día de la consulta."
+   "como_citar": "Datina (año de la consulta). ¿Cuánto vino se vende en el país? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura (INV), e INV y población del INDEC para el vino por habitante. https://datina.com.ar/curiosidades#f-vino. Consultado el día de la consulta."
   },
   {
    "tabla": "precio_consumo",
