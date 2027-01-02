@@ -1,0 +1,3572 @@
+[
+ {
+  "id": "p02a",
+  "p": "02",
+  "amb": "provincia",
+  "lugar": "CABA",
+  "n": "Viviendas donde no vive nadie",
+  "q": "¿Por qué hay viviendas sin personas en una ciudad donde tanta gente busca alquilar?",
+  "hecho": "En CABA, el 13,8% de las viviendas particulares no tenía personas el día del Censo 2022: 223.096 de 1.614.354. En la Comuna 2 (Recoleta) era el 22,8% y en la Comuna 8 (Villa Soldati, Villa Riachuelo y Villa Lugano), el 5,1%.",
+  "cifra": "13,8%",
+  "fu": "INDEC, Censo 2022, en la tabla por departamento de Datina (porcentajes calculados con esa tabla)",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "Cuántas están vacías todo el año: el censo mira un solo día",
+   "Cuántas se alquilan por día a turistas",
+   "Quiénes son sus dueños ni por qué las tienen así",
+   "Si el número subió o bajó desde 2022"
+  ],
+  "voz": [
+   "Una familia que busca alquilar y no consigue",
+   "Una persona que tiene un departamento sin alquilar",
+   "La encargada de un edificio con varios departamentos sin gente"
+  ],
+  "pre": [
+   "¿Qué tuviste que juntar para poder alquilar, y qué fue lo más difícil?",
+   "¿Qué te hizo decidir dejar el departamento sin alquilar?",
+   "¿Cómo cambió el edificio en los últimos diez años?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay departamentos que se usan como oficina o consultorio"
+   ],
+   [
+    0,
+    "Muchos departamentos nuevos son de uno o dos ambientes"
+   ],
+   [
+    1,
+    "El centro perdió vecinos y ganó oficinas"
+   ],
+   [
+    1,
+    "Comprar un departamento es una forma de ahorrar"
+   ],
+   [
+    2,
+    "Quien alquila y quien es dueño desconfían uno del otro"
+   ],
+   [
+    2,
+    "Los avisos piden garantías que muchas familias no tienen"
+   ],
+   [
+    3,
+    "Una sucesión puede dejar un departamento años sin uso"
+   ],
+   [
+    3,
+    "Arreglar uno viejo para alquilarlo cuesta caro"
+   ]
+  ],
+  "id3": [
+   "Una cartelera en la escuela con avisos de alquiler revisados y sus requisitos explicados",
+   "Una mesa mensual donde alguien que sabe ayude a leer un contrato de alquiler",
+   "Un acuerdo modelo entre inquilinos y dueños del barrio, con garantías que se puedan cumplir"
+  ],
+  "med": {
+   "que": "Personas de la escuela que saben qué garantías se aceptan para alquilar y qué tiene que decir el contrato",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En los balnearios de la costa bonaerense también hay muchas viviendas sin personas, pero ahí la mayoría son casas de veraneo."
+ },
+ {
+  "id": "p02b",
+  "p": "02",
+  "amb": "ciudad",
+  "lugar": "Villa 21-24, Barracas, sur de CABA",
+  "n": "Vivir junto al Riachuelo",
+  "q": "¿Por qué hay familias que viven sobre la orilla del Riachuelo, y qué cambia para ellas si se mudan?",
+  "hecho": "De los 354 hogares entrevistados en 2017 en la orilla del Riachuelo de la Villa 21-24, en Barracas, el 62,1% tenía el desagüe del baño conectado a la red pública y el 55% estaba construido sobre terreno rellenado.",
+  "cifra": "62,1%",
+  "fu": "ACUMAR, Informe final de la evaluación de salud ambiental del Camino de Sirga de la Villa 21-24, 2018",
+  "url": "https://www.acumar.gob.ar/wp-content/uploads/2016/12/Informe-Final-Camino-de-Sirga-21-24-CABA.pdf",
+  "no": [
+   "Cómo viven hoy esas familias: la encuesta es de 2017",
+   "Cuántas ya se mudaron ni cómo les fue",
+   "Cómo es el resto del barrio, lejos de la orilla",
+   "Qué prefiere cada familia: quedarse o mudarse"
+  ],
+  "voz": [
+   "Una vecina que se mudó de la orilla a un departamento",
+   "Un vecino que tiene su taller o su negocio en el barrio y no quiere irse",
+   "Una trabajadora del centro de salud del barrio"
+  ],
+  "pre": [
+   "¿Qué ganaste y qué perdiste con la mudanza?",
+   "¿Qué tendría que tener el lugar nuevo para que tu trabajo siga?",
+   "¿Qué cambió en las consultas de la gente después de las mudanzas?"
+  ],
+  "ca": [
+   [
+    0,
+    "Parte del suelo es relleno y no se sabe bien qué tiene"
+   ],
+   [
+    0,
+    "Hay zonas bajas que se inundan cuando llueve mucho"
+   ],
+   [
+    1,
+    "El barrio queda cerca del trabajo, la escuela y el hospital"
+   ],
+   [
+    1,
+    "Las fábricas y los barrios crecieron juntos sobre el río"
+   ],
+   [
+    2,
+    "El agua baja de otros municipios, no solo de CABA"
+   ],
+   [
+    2,
+    "Mudarse corta redes de vecinos, clientes y cuidados"
+   ],
+   [
+    3,
+    "Nación, provincia y CABA tienen que ponerse de acuerdo"
+   ],
+   [
+    3,
+    "Las obras tardan y las familias cambian mientras esperan"
+   ]
+  ],
+  "id3": [
+   "Un mapa dibujado por vecinos con los servicios, negocios y lugares que no quieren perder",
+   "Un día fijo por mes con alguien que responda dudas de la mudanza en la escuela o el comedor",
+   "Un acuerdo para que cada familia conozca su lugar nuevo y a sus vecinos antes de mudarse"
+  ],
+  "med": {
+   "que": "Personas del barrio que saben a quién preguntarle por una mudanza y qué día atiende",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En otras ciudades también hay barrios a la orilla de ríos y arroyos, pero acá hay un fallo de la Corte Suprema que ordena sanear la cuenca.",
+  "cui": "Hablar del barrio con respeto y por su nombre. No ir a la orilla del río. Nadie tiene que contar su situación de vivienda si no quiere."
+ },
+ {
+  "id": "p06a",
+  "p": "06",
+  "amb": "provincia",
+  "lugar": "Cuenca del río Reconquista, conurbano",
+  "n": "El río Reconquista y sus arroyos",
+  "q": "¿Por qué un arroyo del Reconquista termina recibiendo lo que tira todo un barrio?",
+  "hecho": "En la cuenca del río Reconquista, de 18 municipios y más de 4,6 millones de habitantes, el 24% de la población tenía sus líquidos cloacales recolectados y tratados, según un documento de 2014.",
+  "cifra": "24%",
+  "fu": "Banco Interamericano de Desarrollo, propuesta de préstamo AR-L1121, 2014",
+  "url": "https://farn.org.ar/wp-content/uploads/2020/06/Programa_de_Saneamiento_Ambiental_de_la_Cuenca_del_R%C3%ADo_Reconquista-38866412.pdf",
+  "no": [
+   "Cuánto es hoy: el documento es de 2014",
+   "Cuánto aportan las industrias y cuánto las casas",
+   "Qué diferencia hay entre un municipio y otro",
+   "Cómo está el agua en el arroyo de tu barrio"
+  ],
+  "voz": [
+   "Una vecina que vive cerca de un arroyo desde hace treinta años",
+   "Un trabajador de una fábrica o un taller de la zona",
+   "Una cooperativista que limpia los márgenes"
+  ],
+  "pre": [
+   "¿Cómo era el arroyo cuando llegaste al barrio?",
+   "¿Qué hacen en tu trabajo con lo que sobra, y qué lo haría más fácil?",
+   "¿Qué es lo que más sacan y de dónde creés que viene?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay casas con pozo ciego cerca de la napa"
+   ],
+   [
+    0,
+    "Hay basurales a cielo abierto junto a los arroyos"
+   ],
+   [
+    1,
+    "Los barrios crecieron más rápido que las redes"
+   ],
+   [
+    1,
+    "El terreno es llano y el agua corre despacio"
+   ],
+   [
+    2,
+    "Lo que se tira río arriba lo recibe el vecino de abajo"
+   ],
+   [
+    2,
+    "Viviendas, talleres y fábricas comparten el mismo desagüe"
+   ],
+   [
+    3,
+    "Cada municipio decide sobre su tramo"
+   ],
+   [
+    3,
+    "Conectarse a la red también tiene un costo para la casa"
+   ]
+  ],
+  "id3": [
+   "Un punto de la escuela para juntar aceite usado y que no vaya al desagüe",
+   "Una recorrida mensual de la cooperativa para llevarse lo que el camión común no lleva",
+   "Un acuerdo con los negocios de la cuadra sobre qué día y dónde se saca cada residuo"
+  ],
+  "med": {
+   "que": "Casas del curso que guardan el aceite usado en vez de tirarlo a la pileta",
+   "u": "casas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En el Riachuelo pasa algo parecido, pero esa cuenca incluye a CABA y tiene un fallo de la Corte Suprema, y la del Reconquista es toda bonaerense.",
+  "cui": "No acercarse al agua ni a los márgenes. Todo se mide en la casa y en la escuela."
+ },
+ {
+  "id": "p06b",
+  "p": "06",
+  "amb": "ciudad",
+  "lugar": "Bahía Blanca",
+  "n": "La lluvia que baja hacia Bahía Blanca",
+  "q": "¿Por qué una misma lluvia inunda unas cuadras de Bahía Blanca y otras no?",
+  "hecho": "El 7 de marzo de 2025 la estación de Bahía Blanca del Servicio Meteorológico Nacional registró 290 milímetros de lluvia en 12 horas. Hasta entonces, el récord de ese mes era de unos 108 milímetros.",
+  "cifra": "290 milímetros",
+  "fu": "UBA y CONICET, estudio del evento extremo de marzo de 2025 con datos del SMN, 2025",
+  "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/193378/Documento_completo.pdf?sequence=1",
+  "no": [
+   "Hasta dónde llegó el agua en cada barrio",
+   "Cuánto llovió en las sierras y el campo de alrededor",
+   "Cada cuánto puede volver a pasar",
+   "Cuánto habría cambiado con otras obras"
+  ],
+  "voz": [
+   "Una vecina a la que le entró agua en la casa",
+   "Un productor de la zona de donde viene el agua",
+   "Una bombera voluntaria o alguien de Defensa Civil"
+  ],
+  "pre": [
+   "¿Por dónde entró el agua y qué te hubiera servido saber antes?",
+   "¿Qué pasa en tu campo cuando llueve mucho en poco tiempo?",
+   "¿Qué avisos funcionaron y cuáles no llegaron?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad está abajo y las sierras, arriba"
+   ],
+   [
+    0,
+    "Las calles y los techos no dejan pasar el agua al suelo"
+   ],
+   [
+    1,
+    "El arroyo Napostá cruza la ciudad y en parte va entubado"
+   ],
+   [
+    1,
+    "Hay barrios nuevos en zonas bajas"
+   ],
+   [
+    2,
+    "El agua del campo llega horas después que la lluvia"
+   ],
+   [
+    2,
+    "El aviso llega por el teléfono, y sin luz se pierde"
+   ],
+   [
+    3,
+    "Las obras grandes llevan años y cambian los gobiernos"
+   ],
+   [
+    3,
+    "Lo que se aprende en una emergencia se olvida rápido"
+   ]
+  ],
+  "id3": [
+   "Un pluviómetro casero en la escuela, con su registro a la vista",
+   "Un grupo de vecinos que avise casa por casa a quien vive solo",
+   "Un plan de la cuadra: quién avisa, adónde se va y qué se lleva"
+  ],
+  "med": {
+   "que": "Casas del curso que tienen escrito y a la vista adónde ir y a quién avisar si entra agua",
+   "u": "casas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En La Plata también hubo una inundación repentina muy grande, pero es una ciudad llana, sin sierras cerca de donde baje el agua.",
+  "cui": "Puede haber en el curso quien perdió a alguien o algo en la inundación. Nadie tiene que contarlo. No acercarse a canales ni arroyos."
+ },
+ {
+  "id": "p10a",
+  "p": "10",
+  "amb": "provincia",
+  "lugar": "Puna de Catamarca",
+  "n": "La fibra de la vicuña",
+  "q": "¿Por qué no es lo mismo para la Puna vender la fibra de vicuña suelta que hilada o tejida?",
+  "hecho": "En la temporada 2021, Catamarca juntó unos 1.966,6 kilos de fibra de vicuña en 20 esquilas de animales silvestres, que después se sueltan. En la misma temporada, Jujuy juntó 784 kilos.",
+  "cifra": "1.966,6 kilos",
+  "fu": "Secretaría de Medio Ambiente de Catamarca, citada por el diario El Ancasti, 19 de enero de 2022",
+  "url": "https://www.elancasti.com.ar/edicion-impresa/catamarca-la-principal-productora-fibra-vicuna-n488585",
+  "no": [
+   "Cuánto cobró cada familia",
+   "Cuánta fibra se hiló en la provincia y cuánta se vendió sin hilar",
+   "Cuántas vicuñas hay hoy",
+   "Cuánta fibra sale de la caza prohibida"
+  ],
+  "voz": [
+   "Una hilandera de Laguna Blanca",
+   "Un vecino que participa del chaku, la captura con soga y corral",
+   "Un biólogo que estudia las vicuñas"
+  ],
+  "pre": [
+   "¿Cómo se reparte el trabajo en un día de chaku?",
+   "¿Cuántas horas lleva hilar lo que da una sola vicuña?",
+   "¿Cómo deciden si la fibra se vende así o se teje acá?"
+  ],
+  "ca": [
+   [
+    0,
+    "La vicuña es silvestre y está protegida"
+   ],
+   [
+    0,
+    "Cada animal da muy poca fibra"
+   ],
+   [
+    1,
+    "Hilar a mano lleva muchísimas horas"
+   ],
+   [
+    1,
+    "La caza prohibida compite con la fibra legal"
+   ],
+   [
+    2,
+    "Los compradores grandes están fuera de la Puna"
+   ],
+   [
+    2,
+    "Para vender hace falta un certificado de origen"
+   ],
+   [
+    3,
+    "Comunidades y empresas privadas hacen esquilas distintas"
+   ],
+   [
+    3,
+    "Una tejedora sola no llega a pedidos grandes"
+   ]
+  ],
+  "id3": [
+   "Una etiqueta que cuente quién hiló, con qué fibra y cuántas horas",
+   "Un taller de hilado en la escuela con una hilandera de la zona, pago",
+   "Un acuerdo del grupo sobre cómo calcular un precio que cuente las horas"
+  ],
+  "med": {
+   "que": "Prendas o muestras de la escuela que dicen de dónde es la fibra y cuántas horas de trabajo llevó",
+   "u": "prendas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En la Puna de Jujuy también se hacen chakus, aunque en Catamarca se junta más fibra y hay una tradición fuerte de tejerla en Belén y Laguna Blanca.",
+  "cui": "No te acerques a las vicuñas ni a una esquila sin las personas a cargo. Las hilanderas enseñan un oficio: pagales el taller y nombralas."
+ },
+ {
+  "id": "p10b",
+  "p": "10",
+  "amb": "ciudad",
+  "lugar": "Antofagasta de la Sierra, Catamarca",
+  "n": "Un pueblo de la Puna que crece rápido",
+  "q": "¿Por qué a un pueblo de la altura le cuesta crecer al ritmo en que llega la gente?",
+  "hecho": "El departamento Antofagasta de la Sierra pasó de 1.436 habitantes en 2010 a 2.022 en 2022. Creció 40,8%.",
+  "cifra": "40,8%",
+  "fu": "Datina, con datos de INDEC, Censos 2010 y 2022, resultados definitivos",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "Cuántos de los nuevos vecinos llegaron de afuera y cuántos nacieron ahí",
+   "Cuántos viven en la villa y cuántos en los parajes",
+   "Cuánto de ese cambio se debe a la minería o al turismo",
+   "Quiénes duermen en campamentos y no se cuentan como vecinos"
+  ],
+  "voz": [
+   "Una criadora de llamas que vive ahí desde siempre",
+   "Un trabajador que llegó por la minería",
+   "La dueña de un hospedaje del pueblo"
+  ],
+  "pre": [
+   "¿Qué se puede hacer hoy en el pueblo que antes no se podía?",
+   "¿Qué servicio se nota primero cuando llega más gente?",
+   "¿Qué te gustaría que no cambie?"
+  ],
+  "ca": [
+   [
+    0,
+    "La villa es chica y está rodeada de desierto"
+   ],
+   [
+    0,
+    "El agua y la leña son escasas"
+   ],
+   [
+    1,
+    "Llegan trabajos nuevos de minería y turismo"
+   ],
+   [
+    1,
+    "Algunos jóvenes que se habían ido vuelven"
+   ],
+   [
+    2,
+    "La capital provincial queda a muchas horas de ruta"
+   ],
+   [
+    2,
+    "Cada material de obra viaja cientos de kilómetros"
+   ],
+   [
+    3,
+    "Los servicios se planean con la población de antes"
+   ],
+   [
+    3,
+    "El trabajo de la mina sube y baja con los precios"
+   ]
+  ],
+  "id3": [
+   "Un mapa del pueblo en la escuela con lo que se usa todos los días",
+   "Una lista compartida de viajes y encargos a Belén y a la capital",
+   "Una reunión por trimestre entre vecinos viejos y nuevos, con un tema fijo"
+  ],
+  "med": {
+   "que": "Encargos o trámites que se resuelven con la lista compartida, sin otro viaje",
+   "u": "encargos",
+   "mejor": "sube"
+  },
+  "tam": "Añelo, en Neuquén, también crece por lo que hay bajo la tierra, pero Antofagasta está a más altura, mucho más lejos de una ciudad y es mucho más chica.",
+  "cui": "Minería, turismo y cría de llamas se discuten en el pueblo. Escuchá las tres miradas."
+ },
+ {
+  "id": "p14a",
+  "p": "14",
+  "amb": "provincia",
+  "lugar": "Sierras de Córdoba",
+  "n": "El fuego en las sierras",
+  "q": "¿Por qué un año se quema mucho más que otro en las sierras de Córdoba?",
+  "hecho": "Entre enero y octubre de 2025 se quemaron unas 17.545 hectáreas en la provincia de Córdoba, en 489 incendios. En 2024 habían sido 102.337 hectáreas.",
+  "cifra": "17.545 hectáreas",
+  "fu": "La Voz de San Justo, sobre el informe anual del Ministerio de Seguridad de Córdoba, 2025",
+  "url": "https://www.lavozdesanjusto.com.ar/cordoba-el-fuego-consumio-este-ano-84-mil-hectareas-menos-que-en-2024",
+  "no": [
+   "Cuánto de la baja fue por la lluvia y cuánto por la prevención",
+   "Cómo empezó cada incendio",
+   "Cuánto era monte nativo, pastizal o campo",
+   "Cuánto tarda en recuperarse lo quemado"
+  ],
+  "voz": [
+   "Una bombera voluntaria de un pueblo serrano",
+   "Un productor que cría vacas en las sierras",
+   "Una vecina que se mudó hace poco a un barrio junto al monte"
+  ],
+  "pre": [
+   "¿Qué encontrás siempre cuando llegás a un incendio?",
+   "¿Cómo manejás el pasto seco en invierno y qué te lo complica?",
+   "¿Qué sabías del fuego antes de venir a vivir acá?"
+  ],
+  "ca": [
+   [
+    0,
+    "A fin del invierno el pasto está seco y hay viento"
+   ],
+   [
+    0,
+    "Las laderas empinadas hacen correr el fuego"
+   ],
+   [
+    1,
+    "Cada vez hay más casas pegadas al monte"
+   ],
+   [
+    1,
+    "Hay quien usa el fuego para renovar el pasto"
+   ],
+   [
+    2,
+    "Los bomberos son voluntarios y dejan su trabajo para ir"
+   ],
+   [
+    2,
+    "El fuego pasa de un campo a otro y cruza municipios"
+   ],
+   [
+    3,
+    "Hay poca agua para apagar justo en la época seca"
+   ],
+   [
+    3,
+    "Después de un año con lluvia, la prevención se descuida"
+   ]
+  ],
+  "id3": [
+   "Un cartel en la escuela con el riesgo de fuego del día, cambiado por el curso",
+   "Una charla del cuartel en la escuela antes de la época seca",
+   "Un acuerdo del barrio: nada de quemar hojas ni basura, y qué día se las llevan"
+  ],
+  "med": {
+   "que": "Casas del curso con hojas, ramas o leña seca apoyadas contra la pared",
+   "u": "casas",
+   "mejor": "baja",
+   "parte": 1
+  },
+  "tam": "En el noroeste de Chubut también hay grandes incendios, pero ahí la época de más riesgo es el verano y en Córdoba, el fin del invierno y la primavera.",
+  "cui": "Ninguna actividad con fuego ni salidas a zonas quemadas."
+ },
+ {
+  "id": "p14b",
+  "p": "14",
+  "amb": "ciudad",
+  "lugar": "Villa Carlos Paz",
+  "n": "El lago que se pone verde",
+  "q": "¿Por qué el lago San Roque se pone verde, y quiénes tienen que ver con eso?",
+  "hecho": "En noviembre de 2026 el INA encontró floraciones de algas o cianobacterias en 3 de las 5 imágenes satelitales del lago San Roque que se podían usar. En su medición del 24 de ese mes calificó como crítica la condición del centro del lago.",
+  "cifra": "3 de las 5",
+  "fu": "Instituto Nacional del Agua (INA-CIRSA), informe mensual 11-26 del embalse San Roque, 2026",
+  "url": "https://ina.gob.ar/archivos/layca/INA-CIRSA-IMSR%2011-26.pdf",
+  "no": [
+   "Qué parte de los nutrientes viene de cada localidad",
+   "Si el agua de la canilla de Córdoba se ve afectada",
+   "Cuántas casas de Carlos Paz no tienen cloacas",
+   "Cómo estuvo el lago el resto del año"
+  ],
+  "voz": [
+   "Un trabajador de un hotel o una cabaña frente al lago",
+   "Una investigadora que toma muestras del agua",
+   "Un vecino de un pueblo de río arriba, en Punilla"
+  ],
+  "pre": [
+   "¿Qué te preguntan los turistas cuando el lago está verde?",
+   "¿Qué cambia de un mes a otro en las muestras?",
+   "¿Adónde va el agua de tu casa después de usarla?"
+  ],
+  "ca": [
+   [
+    0,
+    "El lago recibe nutrientes que alimentan a las algas"
+   ],
+   [
+    0,
+    "El agua está quieta y en verano se calienta"
+   ],
+   [
+    1,
+    "En verano llegan muchos turistas a la misma orilla"
+   ],
+   [
+    1,
+    "La ciudad creció antes que sus cloacas"
+   ],
+   [
+    2,
+    "Los ríos traen lo de otras localidades de la cuenca"
+   ],
+   [
+    2,
+    "El lago es agua para beber, paseo y trabajo a la vez"
+   ],
+   [
+    3,
+    "Municipios, provincia y prestadoras reparten tareas"
+   ],
+   [
+    3,
+    "Lo acumulado en el fondo sigue alimentando a las algas"
+   ]
+  ],
+  "id3": [
+   "Un cartel en la escuela que traduzca cada informe mensual del lago a palabras simples",
+   "Un aviso semanal del estado del lago para hoteles, clubes y familias",
+   "Un acuerdo de los hoteles y las casas para usar detergente sin fosfatos"
+  ],
+  "med": {
+   "que": "Casas y negocios cercanos que usan un detergente que dice no tener fosfatos",
+   "u": "casas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En el embalse de Río Hondo, en Santiago del Estero, también hay algas, pero recibe ríos que bajan de Tucumán, y acá toda la cuenca es cordobesa.",
+  "cui": "No tocar el agua ni juntar muestras cuando hay algas: pueden irritar la piel o ser tóxicas."
+ },
+ {
+  "id": "p18a",
+  "p": "18",
+  "amb": "provincia",
+  "lugar": "Esteros y malezales de Corrientes",
+  "n": "Cuando se queman los esteros",
+  "q": "¿Por qué en Corrientes puede arder hasta un estero, que es un lugar de agua?",
+  "hecho": "Hasta el 16 de febrero de 2022 se habían quemado 785.238 hectáreas de Corrientes, el 9% de la provincia. De esas, 245.110 eran esteros y otros bañados.",
+  "cifra": "785.238 hectáreas",
+  "fu": "INTA, Estación Experimental Corrientes, Evolución de las áreas quemadas según coberturas vegetales, febrero de 2022",
+  "url": "https://bichosdecampo.com/wp-content/uploads/2022/02/Evolucion-del-area-quemada-en-Corrientes-segun-agrosistemas-16-2022.pdf",
+  "no": [
+   "Cómo empezó cada fuego",
+   "Cuánto más se quemó después de esa fecha",
+   "Cuánto tardó en volver la vegetación",
+   "Qué perdió cada productor, cada vecino y cada especie"
+  ],
+  "voz": [
+   "Una bombera voluntaria de un pueblo cercano a los esteros",
+   "Un ganadero que usa quemas controladas para renovar el pasto",
+   "Un guía de naturaleza que vive de las visitas al Iberá"
+  ],
+  "pre": [
+   "¿Cómo te das cuenta de que un año viene peligroso?",
+   "¿Para qué se usa el fuego en el campo y qué cuidados pide?",
+   "¿Qué hizo falta en 2022 que hoy podría estar listo?"
+  ],
+  "ca": [
+   [
+    0,
+    "Con meses sin lluvia, el estero baja y el pasto se seca"
+   ],
+   [
+    0,
+    "Hay mucho pasto seco acumulado"
+   ],
+   [
+    1,
+    "Se usa el fuego para renovar las pasturas"
+   ],
+   [
+    1,
+    "El calor y el viento del verano aceleran las llamas"
+   ],
+   [
+    2,
+    "El fuego pasa del pastizal al estero y al monte plantado"
+   ],
+   [
+    2,
+    "Un campo depende de lo que haga el vecino"
+   ],
+   [
+    3,
+    "Los lugares quemados son de difícil acceso"
+   ],
+   [
+    3,
+    "El permiso de quema no siempre llega a tiempo"
+   ]
+  ],
+  "id3": [
+   "Un tablero en la escuela con el índice de peligro de fuego de cada día",
+   "Una charla de los bomberos voluntarios en cada escuela rural",
+   "Un acuerdo entre vecinos para avisar antes de quemar y no hacerlo en días de riesgo"
+  ],
+  "med": {
+   "que": "Personas de la escuela o de la casa que saben cuál es el peligro de fuego de hoy y a qué número avisar",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En las sierras de Córdoba también hay fuegos en los años secos, pero ahí corren por laderas y cerca de las casas.",
+  "cui": "Nunca se prende fuego para probar ni se va a una zona quemada. Todo se trabaja con datos, mapas y entrevistas."
+ },
+ {
+  "id": "p18b",
+  "p": "18",
+  "amb": "ciudad",
+  "lugar": "Ciudad de Corrientes",
+  "n": "Cruzar el puente a Resistencia",
+  "q": "¿Por qué cruzar el puente General Belgrano puede llevar una hora?",
+  "hecho": "En 2019 pasaron en promedio 20.128 vehículos por día por el puente General Belgrano, que une Corrientes con Resistencia. Cruzarlo demoraba habitualmente 60 minutos, según el resumen oficial del proyecto de un segundo puente.",
+  "cifra": "60 minutos",
+  "fu": "Argentina.gob.ar, Conexión física entre las ciudades de Resistencia y Corrientes, resumen ejecutivo, con datos de 2019",
+  "url": "https://argentina.gob.ar/sites/default/files/resumen_ejecutivo_2.pdf",
+  "no": [
+   "Cuánto se tarda hoy y a qué hora es peor",
+   "Cuántas personas viajan en cada vehículo",
+   "Cuántos cruzan por trabajo, estudio o salud",
+   "Qué parte son camiones de paso"
+  ],
+  "voz": [
+   "Una estudiante que vive en Corrientes y cursa en Resistencia",
+   "Un chofer de colectivo que hace el cruce todos los días",
+   "Un camionero que pasa por el puente camino a otra provincia"
+  ],
+  "pre": [
+   "¿A qué hora salís para llegar a tiempo y qué dejás de hacer por eso?",
+   "¿Qué pasa en tu día cuando hay un choque en el puente?",
+   "¿Qué te haría cruzar en otro horario o de otra manera?"
+  ],
+  "ca": [
+   [
+    0,
+    "Es un solo puente, con un carril por mano y sin banquinas"
+   ],
+   [
+    0,
+    "La bajada desemboca en el centro de Corrientes"
+   ],
+   [
+    1,
+    "Mucha gente vive en una capital y trabaja en la otra"
+   ],
+   [
+    1,
+    "El río Paraná separa dos ciudades que funcionan juntas"
+   ],
+   [
+    2,
+    "Un auto roto frena a todos los que vienen atrás"
+   ],
+   [
+    2,
+    "Las entradas a escuelas y oficinas coinciden"
+   ],
+   [
+    3,
+    "Cada orilla tiene su provincia y su municipio"
+   ],
+   [
+    3,
+    "Una obra grande depende de fondos que no son locales"
+   ]
+  ],
+  "id3": [
+   "Un tablero en la escuela con la demora del puente a cada hora",
+   "Un sistema de viajes compartidos entre familias que cruzan",
+   "Un horario de entrada corrido para quienes vienen de la otra orilla"
+  ],
+  "med": {
+   "que": "Minutos que tarda en llegar a la escuela quien cruza el puente, o quien viene de más lejos",
+   "u": "minutos",
+   "mejor": "baja"
+  },
+  "tam": "Entre Neuquén y Cipolletti también se cruza un río y un límite provincial todos los días, aunque el río es más angosto y hay más de un puente.",
+  "cui": "Los tiempos se anotan viajando como pasajero. Nadie va al puente a contar autos."
+ },
+ {
+  "id": "p22a",
+  "p": "22",
+  "amb": "provincia",
+  "lugar": "El Impenetrable, Chaco",
+  "n": "Juntar agua en El Impenetrable",
+  "q": "¿Por qué en El Impenetrable cuesta tener agua en la casa todo el año?",
+  "hecho": "En 2022, en el departamento Almirante Brown, que abarca parte de El Impenetrable, 47,7 de cada 100 viviendas ocupadas tenían agua por cañería adentro. En toda la provincia del Chaco eran 74,8.",
+  "cifra": "47,7 de cada 100",
+  "fu": "INDEC, Censo 2022, Indicadores de las condiciones habitacionales, resultados provisionales, mayo de 2023",
+  "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/cnphv2022_condiciones_habitacionales_05_23A5A5DCDF38.pdf",
+  "no": [
+   "De dónde sacan el agua las casas sin cañería",
+   "Si el agua que se junta es buena para tomar",
+   "Cuántos meses dura lleno un aljibe",
+   "Quién de la familia va a buscar el agua y cuánto tarda"
+  ],
+  "voz": [
+   "Una mujer wichí o qom que administra el agua de su casa",
+   "El chofer de un camión cisterna de un municipio de la zona",
+   "Una criadora criolla que reparte el agua entre la casa y los animales"
+  ],
+  "pre": [
+   "¿Cómo te arreglás con el agua cuando pasan meses sin llover?",
+   "¿Qué usos van primero y cuáles esperan cuando queda poca?",
+   "¿Qué obra o arreglo de estos años te sirvió más, y por qué?"
+  ],
+  "ca": [
+   [
+    0,
+    "Llueve mucho en verano y casi nada en invierno"
+   ],
+   [
+    0,
+    "El agua de muchos pozos es salada o tiene arsénico"
+   ],
+   [
+    1,
+    "Las casas están lejos unas de otras"
+   ],
+   [
+    1,
+    "Los caminos de tierra se cortan cuando llueve"
+   ],
+   [
+    2,
+    "El techo, la canaleta y el aljibe dependen uno del otro"
+   ],
+   [
+    2,
+    "El camión reparte según el estado del camino"
+   ],
+   [
+    3,
+    "Nadie tiene a cargo el arreglo de canaletas y bombas"
+   ],
+   [
+    3,
+    "Se hace la obra sin preguntar cómo se usa el agua"
+   ]
+  ],
+  "id3": [
+   "Una canaleta con filtro y un tanque tapado en un techo de la escuela",
+   "Una visita por mes para revisar canaletas, tapas y bombas del paraje",
+   "Un acuerdo de la escuela sobre qué agua va a cada uso en los meses secos"
+  ],
+  "med": {
+   "que": "Litros de agua buena para tomar que se usan en la escuela para otra cosa, medidos con una botella",
+   "u": "litros",
+   "mejor": "baja"
+  },
+  "tam": "En el este de Salta y el oeste de Formosa también se junta lluvia en aljibes, pero ahí pesan más los ríos que cambian de cauce.",
+  "cui": "El agua juntada en la prueba no se toma sin que la controle alguien de salud o del servicio de agua."
+ },
+ {
+  "id": "p22b",
+  "p": "22",
+  "amb": "ciudad",
+  "lugar": "Resistencia, Chaco",
+  "n": "Las lagunas de Resistencia",
+  "q": "¿Por qué en Resistencia cuesta tanto convivir con las lagunas que quedaron dentro de la ciudad?",
+  "hecho": "El Área Metropolitana del Gran Resistencia tiene 83 lagunas, que son meandros de la cuenca del río Negro, según un informe de 2019 citado en una tesis de la Universidad Nacional del Nordeste de 2021.",
+  "cifra": "83 lagunas",
+  "fu": "Universidad Nacional del Nordeste, Facultad de Ingeniería, tesis sobre la laguna Los Lirios, 2021",
+  "url": "https://repositorio.unne.edu.ar/bitstreams/5b73d565-0e2f-4082-8a4d-f857b142791b/download",
+  "no": [
+   "Cuántas había al principio, porque los autores no se ponen de acuerdo",
+   "Cuántas se achicaron con rellenos",
+   "Cómo está el agua de cada una",
+   "Cuánta lluvia puede guardar cada laguna"
+  ],
+  "voz": [
+   "Una vecina que vive hace décadas al borde de una laguna",
+   "Un trabajador municipal que limpia desagües y bombas",
+   "Una familia que rellenó su terreno para poder construir"
+  ],
+  "pre": [
+   "¿Cómo era esta laguna cuando llegaste al barrio?",
+   "¿Qué pasa en tu cuadra después de una lluvia fuerte?",
+   "¿Qué te haría cuidar la laguna, y qué te la vuelve una molestia?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad creció sobre el valle bajo del río Negro"
+   ],
+   [
+    0,
+    "Las lagunas reciben la lluvia de las calles vecinas"
+   ],
+   [
+    1,
+    "El suelo cerca del centro es caro y escaso"
+   ],
+   [
+    1,
+    "Muchas casas le dan la espalda a la laguna"
+   ],
+   [
+    2,
+    "Lo que se tira en la calle termina en la laguna"
+   ],
+   [
+    2,
+    "Si una laguna se achica, el agua busca otra calle"
+   ],
+   [
+    3,
+    "Hay normas, pero se aplican cuando ya se rellenó"
+   ],
+   [
+    3,
+    "No está claro a quién avisar cuando alguien rellena"
+   ]
+  ],
+  "id3": [
+   "Un cartel con el nombre, la historia y el dibujo de la laguna más cercana",
+   "Un recorrido mensual de la escuela con quien cuida la laguna",
+   "Un acuerdo de la cuadra sobre qué día y dónde se saca la basura"
+  ],
+  "med": {
+   "que": "Residuos en la vereda y el cordón de la escuela, que la lluvia llevaría al desagüe",
+   "u": "residuos",
+   "mejor": "baja"
+  },
+  "tam": "En Santa Rosa, La Pampa, una laguna recibe la lluvia de la ciudad, pero es una sola y está en una zona mucho más seca.",
+  "cui": "No hace falta ir a la orilla: se mira desde la vereda o en un mapa, siempre con una persona adulta."
+ },
+ {
+  "id": "p26a",
+  "p": "26",
+  "amb": "provincia",
+  "lugar": "Meseta central de Chubut",
+  "n": "Pueblos de la meseta que se achican",
+  "q": "¿Por qué hay gente joven que se va de los pueblos de la meseta?",
+  "hecho": "En el departamento Gastre vivían 1.427 personas en 2010 y 1.195 en 2022, 16,3% menos. En los mismos años la población de toda la provincia creció. Son datos de los censos del INDEC.",
+  "cifra": "16,3% menos",
+  "fu": "INDEC, Censos 2010 y 2022, en Datina, Migración interna",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "A dónde se fue cada persona y si piensa volver",
+   "Cuánto de la baja se debe a mudanzas y cuánto a que nacen menos chicos",
+   "Si los dos censos contaron igual, porque en 2010 se contó dónde durmió cada uno",
+   "Qué quieren para su pueblo quienes se quedaron"
+  ],
+  "voz": [
+   "Una criadora de ovejas o chivas de una comunidad mapuche o tehuelche",
+   "Un joven que se fue a estudiar a Trelew, Esquel o Comodoro Rivadavia",
+   "La persona que atiende la escuela o el puesto de salud del pueblo"
+  ],
+  "pre": [
+   "¿Qué tendría que haber acá para que elijas quedarte o volver?",
+   "¿Cómo cambió el trabajo en el campo desde que eras chico o chica?",
+   "¿Qué se escucha en el pueblo a favor y en contra de la minería?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay trabajo en la oveja y en el Estado, y poco más"
+   ],
+   [
+    0,
+    "Las distancias son largas y muchos caminos, de ripio"
+   ],
+   [
+    1,
+    "La sequía y la ceniza volcánica achicaron majadas"
+   ],
+   [
+    1,
+    "El precio de la lana se decide lejos y cambia mucho"
+   ],
+   [
+    2,
+    "Para seguir estudiando hay que mudarse"
+   ],
+   [
+    2,
+    "Cuando se va una familia, la escuela y el almacén se achican"
+   ],
+   [
+    3,
+    "Hay posturas opuestas sobre la minería y cuesta conversarlas"
+   ],
+   [
+    3,
+    "Las decisiones se toman en la costa, donde vive la mayoría"
+   ]
+  ],
+  "id3": [
+   "Un tablero en la escuela con oficios y saberes del pueblo, con nombre y horario para aprender",
+   "Un encuentro por videollamada con quienes se fueron a estudiar",
+   "Un día fijo por mes en que los trámites y los talleres lleguen juntos al pueblo"
+  ],
+  "med": {
+   "que": "Personas del curso que pueden nombrar tres oficios del pueblo y quién los enseña",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En la Línea Sur de Río Negro y en el oeste de La Pampa también hay pueblos chicos y muy separados, pero cada uno tiene otra producción y otros caminos.",
+  "cui": "La minería divide opiniones en muchas familias. Se escuchan todas las posturas y no se vota."
+ },
+ {
+  "id": "p26b",
+  "p": "26",
+  "amb": "ciudad",
+  "lugar": "Comodoro Rivadavia",
+  "n": "El agua que viene del lago Musters",
+  "q": "¿Por qué en Comodoro Rivadavia hay barrios que se quedan sin agua?",
+  "hecho": "En octubre de 2021 el lago Musters, de donde sale el agua que se potabiliza para Comodoro Rivadavia, estaba 0,88 metros por debajo del nivel histórico de ese mes.",
+  "cifra": "0,88 metros",
+  "fu": "Comité de Cuenca del Río Chubut, informe Emergencia Hídrica 2021-2022, en el sitio del CENPAT-CONICET",
+  "url": "https://cenpat.conicet.gov.ar/wp-content/uploads/sites/91/2022/03/Informe_Emergencia_Hidrica_Web1.pdf",
+  "no": [
+   "Cómo está el lago hoy",
+   "Cuántos cortes se deben al lago y cuántos a roturas del acueducto",
+   "Cuánta agua usan las casas, el riego y las industrias",
+   "Qué barrios se quedan sin agua primero"
+  ],
+  "voz": [
+   "Una vecina de un barrio alto que junta agua en un tanque",
+   "Un operario de la cooperativa que mantiene el acueducto",
+   "Un productor de Sarmiento que riega con el agua que llega al lago"
+  ],
+  "pre": [
+   "¿Cómo organizás el día cuando avisan que hay corte?",
+   "¿Qué es lo que más rompe o frena el sistema?",
+   "¿Cómo te parece que habría que repartir el agua en un año seco?"
+  ],
+  "ca": [
+   [
+    0,
+    "El lago está lejos y el agua llega por un acueducto largo"
+   ],
+   [
+    0,
+    "El río que alimenta el lago trae menos agua que antes"
+   ],
+   [
+    1,
+    "El clima es seco y el viento evapora agua del lago"
+   ],
+   [
+    1,
+    "La ciudad crece sobre lomas y el agua sube con bombas"
+   ],
+   [
+    2,
+    "Una rotura en el caño deja sin agua a varias localidades"
+   ],
+   [
+    2,
+    "Casas, chacras e industrias usan la misma cuenca"
+   ],
+   [
+    3,
+    "Los barrios se enteran tarde de cuánto va a durar el corte"
+   ],
+   [
+    3,
+    "Arreglar caños enterrados cuesta mucho y no se ve"
+   ]
+  ],
+  "id3": [
+   "Un sistema para juntar y reusar el agua con que se lavan frutas y manos en la escuela",
+   "Un aviso por mensaje, hecho por el curso, con el cronograma oficial de cortes",
+   "Un acuerdo de la escuela sobre qué usos del agua se suspenden en un día de corte"
+  ],
+  "med": {
+   "que": "Vasos de agua que junta en diez minutos una canilla que gotea",
+   "u": "vasos",
+   "mejor": "baja"
+  },
+  "tam": "En Puerto Madryn y en Caleta Olivia también llega el agua desde lejos, pero cada ciudad depende de otra fuente o de otro tramo del sistema."
+ },
+ {
+  "id": "p30a",
+  "p": "30",
+  "amb": "provincia",
+  "lugar": "Islas del Delta, Entre Ríos",
+  "n": "El fuego en las islas entrerrianas",
+  "q": "¿Por qué se queman las islas entrerrianas del Paraná, si están rodeadas de agua?",
+  "hecho": "Entre enero y septiembre de 2020 se quemaron 283.059 hectáreas de las islas y el Delta de Entre Ríos, el 16% de la parte entrerriana de la zona estudiada.",
+  "cifra": "283.059 hectáreas",
+  "fu": "Ministerio de Ambiente de la Nación, Informe de superficies afectadas por incendios en el Delta, noviembre de 2020",
+  "url": "https://www.argentina.gob.ar/sites/default/files/2020/12/informe_superficies_afectadas_por_incencios_2020_piecas-dp_final.pdf",
+  "no": [
+   "Quién o qué empezó cada fuego",
+   "Cuánto se quemó en los años siguientes",
+   "Cuánto humo llegó a cada ciudad",
+   "Cómo estaba cada lugar antes del fuego y cómo está ahora"
+  ],
+  "voz": [
+   "Una isleña que vive de la pesca o de las abejas",
+   "Un productor que lleva vacas a la isla",
+   "Una vecina de Victoria que respiró el humo"
+  ],
+  "pre": [
+   "¿Cómo cambió la isla desde que la conocés?",
+   "¿Para qué se usó siempre el fuego en la isla y qué es distinto ahora?",
+   "¿Qué acuerdo aceptarías para que no vuelva a pasar?"
+  ],
+  "ca": [
+   [
+    0,
+    "Con el río muy bajo, las lagunas y los arroyos se secan"
+   ],
+   [
+    0,
+    "Hay mucho pasto y junco seco"
+   ],
+   [
+    1,
+    "En la isla conviven pesca, vacas, abejas y turismo"
+   ],
+   [
+    1,
+    "Las islas son de una provincia y el humo llega a otra"
+   ],
+   [
+    2,
+    "El agua que sube y baja corta el paso del fuego"
+   ],
+   [
+    2,
+    "Un fuego chico se extiende si nadie lo ve a tiempo"
+   ],
+   [
+    3,
+    "Tres provincias y la Nación comparten el cuidado del Delta"
+   ],
+   [
+    3,
+    "Llegar a una isla lleva horas y una lancha"
+   ]
+  ],
+  "id3": [
+   "Un tablero en la escuela con la altura del río y el peligro de fuego del día",
+   "Un grupo de mensajes entre isleños, escuelas y bomberos para avisar",
+   "Un acuerdo sobre cuándo no se quema, según la altura del río"
+  ],
+  "med": {
+   "que": "Personas de la escuela o de la casa que saben la altura del río de hoy y qué riesgo trae si está muy bajo",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En los esteros de Corrientes también arde un lugar de agua, pero allá manda la lluvia y en las islas manda la altura del Paraná.",
+  "cui": "Se trabaja con datos, mapas y entrevistas. Nadie va a la isla ni prende fuego para probar."
+ },
+ {
+  "id": "p30b",
+  "p": "30",
+  "amb": "ciudad",
+  "lugar": "Concordia, Entre Ríos",
+  "n": "Las crecidas del Uruguay en Concordia",
+  "q": "¿Por qué en Concordia hay familias que tienen que dejar su casa cada vez que crece el río Uruguay?",
+  "hecho": "El 24 de enero de 2019 el río Uruguay marcó 13,80 metros en el puerto de Concordia. El nivel de evacuación en ese puerto era de 12,50 metros.",
+  "cifra": "13,80 metros",
+  "fu": "Comisión Administradora del Río Uruguay, Informe crecida río Uruguay, 24 de enero de 2019",
+  "url": "https://caru.org.uy/web/wp-content/uploads/2019/01/Informe-24-Enero-2019.pdf",
+  "no": [
+   "Cuántas familias salieron de su casa esa vez",
+   "Cuántos días estuvieron afuera",
+   "Con cuántas horas de aviso contaron",
+   "Cada cuántos años el río llega a esa altura"
+  ],
+  "voz": [
+   "Una vecina de la costanera que se evacuó más de una vez",
+   "Un trabajador de Defensa Civil que recorre los barrios",
+   "Una técnica que sigue los niveles en la represa de Salto Grande"
+  ],
+  "pre": [
+   "¿Cómo te enterás de que el río viene creciendo y qué hacés primero?",
+   "¿Por qué se elige volver después de una crecida?",
+   "¿Qué es lo más difícil de explicar cuando se avisa una crecida?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay barrios en la parte baja, cerca del río"
+   ],
+   [
+    0,
+    "Las lluvias en Brasil hacen crecer el río aguas abajo"
+   ],
+   [
+    1,
+    "Vivir cerca del río da pesca, trabajo y vecinos conocidos"
+   ],
+   [
+    1,
+    "Los terrenos altos son más caros"
+   ],
+   [
+    2,
+    "La represa regula el agua, pero no puede guardarla toda"
+   ],
+   [
+    2,
+    "Lo que se abre aguas arriba se siente horas después"
+   ],
+   [
+    3,
+    "El aviso viene en metros y cuesta pasarlo a la propia casa"
+   ],
+   [
+    3,
+    "Mudarse sin trabajo ni escuela cerca no alcanza"
+   ]
+  ],
+  "id3": [
+   "Un cartel en la escuela que diga qué calles moja el río a cada altura, con datos oficiales",
+   "Un mensaje diario de la escuela con la altura del río en época de crecida",
+   "Un acuerdo sobre dónde siguen las clases de quienes se evacúan"
+  ],
+  "med": {
+   "que": "Familias del curso que saben qué harían y adónde irían si hubiera que salir de la casa",
+   "u": "familias",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Santa Fe también se vive pendiente del río, pero hay terraplenes que rodean la ciudad y en Concordia pesa más lo que pasa en la represa.",
+  "cui": "Puede haber compañeros que se evacuaron. Cuentan solo si quieren. Nadie va a la orilla a medir."
+ },
+ {
+  "id": "p34a",
+  "p": "34",
+  "amb": "provincia",
+  "lugar": "Ramón Lista, oeste de Formosa",
+  "n": "Wichí y castellano en la escuela",
+  "q": "¿Por qué a una escuela del oeste de Formosa le cuesta enseñar en las dos lenguas de sus chicos?",
+  "hecho": "En el departamento Ramón Lista, 12.533 de sus 17.678 habitantes se reconocían indígenas o descendientes en 2022. En todo el país, el 73,4% de la población wichí habla o entiende su lengua.",
+  "cifra": "12.533 de sus 17.678",
+  "fu": "INDEC, Censo 2022, Población indígena o descendiente de pueblos indígenas u originarios, resultados definitivos",
+  "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_poblacion_indigena.pdf",
+  "no": [
+   "Cuántas personas hablan wichí en Ramón Lista",
+   "Cuántas lo hablan, porque el censo junta hablar con entender",
+   "Cuántas horas de clase hay en cada lengua",
+   "Si los chicos leen y escriben en wichí o solo lo hablan"
+  ],
+  "voz": [
+   "Un maestro wichí que trabaja en pareja con otra docente",
+   "Una docente que llegó de otra ciudad y no habla wichí",
+   "Una abuela wichí que les habla en su lengua a sus nietos"
+  ],
+  "pre": [
+   "¿En qué momentos de la escuela se usa cada lengua?",
+   "¿Qué se pierde cuando algo se explica solo en castellano?",
+   "¿Qué querés que tus hijos o nietos aprendan en cada lengua?"
+  ],
+  "ca": [
+   [
+    0,
+    "Muchos chicos llegan a la escuela hablando wichí"
+   ],
+   [
+    0,
+    "Hay pocos textos de ciencias o matemática en wichí"
+   ],
+   [
+    1,
+    "El secundario y los trámites están casi todos en castellano"
+   ],
+   [
+    1,
+    "El wichí cambia de una zona a otra"
+   ],
+   [
+    2,
+    "Dos docentes tienen que planear juntos la misma clase"
+   ],
+   [
+    2,
+    "Las familias no siempre quieren lo mismo de la escuela"
+   ],
+   [
+    3,
+    "Los docentes de afuera rotan antes de aprender la lengua"
+   ],
+   [
+    3,
+    "Las pruebas se toman en castellano"
+   ]
+  ],
+  "id3": [
+   "Un glosario ilustrado de ciencias en wichí y castellano, hecho por el curso",
+   "Una hora por semana en que una persona mayor cuenta algo en wichí",
+   "Un acuerdo para que cada consigna se explique en las dos lenguas"
+  ],
+  "med": {
+   "que": "Consignas de clase que se explican en las dos lenguas, o con una palabra de otra lengua si en tu escuela se habla una sola",
+   "u": "consignas",
+   "mejor": "sube"
+  },
+  "tam": "En Misiones, las escuelas de comunidades mbya trabajan en guaraní y castellano, con la diferencia de que otra forma del guaraní se oye también en la calle y en la frontera.",
+  "cui": "El glosario se hace con hablantes y con permiso de la comunidad. Las personas deciden qué se comparte."
+ },
+ {
+  "id": "p34b",
+  "p": "34",
+  "amb": "ciudad",
+  "lugar": "Clorinda, Formosa",
+  "n": "Vivir con la frontera en Clorinda",
+  "q": "¿Por qué un cambio en el paso de la frontera le cambia el día a tanta gente en Clorinda?",
+  "hecho": "El 21 de diciembre de 2026 una inundación cerró el paso entre Clorinda y Puerto José Falcón. En la semana del 21 al 27 de diciembre de 2025 se habían contado ahí 56.716 entradas y salidas. En la misma semana de 2026 no hubo ninguna.",
+  "cifra": "56.716 entradas y salidas",
+  "fu": "Dirección Nacional de Migraciones del Paraguay, citada por Prensa Mercosur, 29 de diciembre de 2026",
+  "url": "https://prensamercosur.org/2026/12/29/paraguay-medicion-del-impacto-en-la-movilidad-entre-paraguay-y-argentina-tras-cierre-del-paso-fronterizo-puerto-falcon-clorinda-por-inundaciones/",
+  "no": [
+   "Cuántas personas son: quien va y vuelve cuenta dos veces",
+   "Para qué cruzan: trabajo, compras, familia, salud o estudio",
+   "Cuántos días al año se cierra cada paso",
+   "Cuánto vende un comercio de Clorinda según el precio de cada lado"
+  ],
+  "voz": [
+   "Una vendedora que cruza con mercadería para vivir",
+   "Un comerciante de Clorinda que compite con los precios de enfrente",
+   "Una agente que controla documentos en el paso"
+  ],
+  "pre": [
+   "¿Cómo es tu día cuando el paso está cerrado o demorado?",
+   "¿Qué cosas conseguís de un lado que del otro no?",
+   "¿Qué cambiarías del control sin que deje de controlar?"
+  ],
+  "ca": [
+   [
+    0,
+    "Clorinda y Nanawa están a un río angosto de distancia"
+   ],
+   [
+    0,
+    "Hay familias con parientes de los dos lados"
+   ],
+   [
+    1,
+    "Los precios cambian de lado según el valor de cada moneda"
+   ],
+   [
+    1,
+    "Las crecidas del río pueden cerrar un paso"
+   ],
+   [
+    2,
+    "Cuando se cierra un paso, la gente se junta en otro"
+   ],
+   [
+    2,
+    "El comercio, el flete y la comida dependen del cruce"
+   ],
+   [
+    3,
+    "Cada país pone sus propias reglas y horarios"
+   ],
+   [
+    3,
+    "Los cambios se avisan tarde o por lugares distintos"
+   ]
+  ],
+  "id3": [
+   "Un cartel en la escuela con horarios, documentos y estado del paso",
+   "Un grupo de mensajes de la escuela que avise cierres y demoras",
+   "Un acuerdo para no poner falta al que llega tarde por el paso"
+  ],
+  "med": {
+   "que": "Familias del curso que esta semana cambiaron un plan por un cierre o una demora del paso, en una encuesta sin nombres",
+   "u": "familias",
+   "mejor": "baja",
+   "parte": 1
+  },
+  "tam": "En La Quiaca y Villazón también se cruza caminando para comprar y trabajar, pero a gran altura y sin crecidas como las del Pilcomayo.",
+  "cui": "Puede haber familias afectadas por la inundación. Si las hay, primero se ayuda y el tema espera. La encuesta va sin nombres y sin preguntar por documentos ni por mercadería. No hace falta ir al paso."
+ },
+ {
+  "id": "p38a",
+  "p": "38",
+  "amb": "provincia",
+  "lugar": "Puna de Jujuy",
+  "n": "Litio y agua en la Puna",
+  "q": "¿Por qué cuesta ponerse de acuerdo sobre el litio y el agua en la Puna?",
+  "hecho": "En el departamento Susques, en la Puna de Jujuy, 11,6 de cada 100 personas ocupadas trabajaban en minas o canteras en 2022. Es el tercer porcentaje más alto entre los departamentos del país.",
+  "cifra": "11,6 de cada 100",
+  "fu": "INDEC, Censo 2022, en la tabla de viviendas por departamento de Datina",
+  "url": "https://datina.com.ar/catalogo#cat-vivienda_departamentos",
+  "no": [
+   "Cuánta agua usa cada proyecto",
+   "Cuántos de esos trabajos son del litio y cuántos de otros minerales",
+   "Qué opina cada comunidad",
+   "Si el agua de las vegas cambió en estos años"
+  ],
+  "voz": [
+   "Una pastora kolla o atacama que lleva sus llamas a una vega",
+   "Un vecino de Susques que trabaja en un proyecto de litio",
+   "Una técnica que mide el agua en los salares"
+  ],
+  "pre": [
+   "¿Cómo estaba el agua de este lugar cuando eras chico y cómo está hoy?",
+   "¿Qué cambió en el pueblo desde que hay trabajo en los salares?",
+   "¿Qué tendrías que saber para confiar en una medición de agua?"
+  ],
+  "ca": [
+   [
+    0,
+    "Llueve muy poco y el agua dulce es escasa"
+   ],
+   [
+    0,
+    "El litio está en agua salada, debajo de los salares"
+   ],
+   [
+    1,
+    "La cría de llamas depende de las vegas"
+   ],
+   [
+    1,
+    "Hay pocos empleos con sueldo fuera de la mina y el Estado"
+   ],
+   [
+    2,
+    "Los pueblos y los salares están lejos entre sí"
+   ],
+   [
+    2,
+    "Los informes de agua usan palabras difíciles"
+   ],
+   [
+    3,
+    "Empresas, Estado y comunidades miden cosas distintas"
+   ],
+   [
+    3,
+    "No hay acuerdo sobre cómo y cuándo consultar"
+   ]
+  ],
+  "id3": [
+   "Un cartel con el nivel del tanque de agua de la escuela, al día",
+   "Una charla donde alguien que mide agua explique un informe en palabras simples",
+   "Un acuerdo del curso sobre qué datos del agua se anotan, quién los anota y dónde se publican"
+  ],
+  "med": {
+   "que": "Litros de agua que usa la escuela por día, anotados del tanque o del medidor",
+   "u": "litros",
+   "mejor": "baja"
+  },
+  "tam": "También se discute en la Puna de Salta y de Catamarca, aunque en Jujuy el Estado provincial es socio de proyectos y hay comunidades que trabajan en ellos.",
+  "cui": "Es un tema en discusión. Escuchá miradas distintas antes de opinar y no presentes a una comunidad como si pensara toda igual."
+ },
+ {
+  "id": "p38b",
+  "p": "38",
+  "amb": "ciudad",
+  "lugar": "Abra Pampa, Jujuy",
+  "n": "El plomo que quedó en Abra Pampa",
+  "q": "¿Por qué el plomo sigue siendo un tema en Abra Pampa si la fundición ya cerró?",
+  "hecho": "En 2006, un grupo de la Universidad Nacional de Jujuy midió el plomo en la sangre de 234 chicos de 6 a 12 años de Abra Pampa. El 81% tenía más de 5 microgramos por decilitro.",
+  "cifra": "81%",
+  "fu": "Universidad de Texas, Centro Rapoport, informe de seguimiento sobre Abra Pampa, 2011, que cita el estudio de la Universidad Nacional de Jujuy",
+  "url": "https://law.utexas.edu/wp-content/uploads/sites/11/2015/04/2011-HRC-Argentina-AbraPampa-FollowUpReport-ES.pdf",
+  "no": [
+   "Cuánto plomo hay hoy en la sangre de los chicos",
+   "Qué parte de los residuos ya se retiró",
+   "Cómo está cada barrio",
+   "Qué le pasó después a cada uno de esos chicos"
+  ],
+  "voz": [
+   "Una vecina que vive cerca del predio de la ex fundición",
+   "Un extrabajador de la fundición",
+   "Una enfermera del hospital de Abra Pampa"
+  ],
+  "pre": [
+   "¿Qué recordás de la época en que la fundición funcionaba?",
+   "¿Qué se hizo para limpiar y qué sentís que quedó pendiente?",
+   "¿Cómo se habla hoy de este tema en tu familia?"
+  ],
+  "ca": [
+   [
+    0,
+    "El plomo no se degrada y puede quedar en el suelo"
+   ],
+   [
+    0,
+    "Parte de los residuos se usó o se dejó en la ciudad"
+   ],
+   [
+    1,
+    "El viento de la Puna levanta mucho polvo"
+   ],
+   [
+    1,
+    "Muchas calles y patios son de tierra"
+   ],
+   [
+    2,
+    "Los chicos juegan en el suelo y se tocan la boca"
+   ],
+   [
+    2,
+    "El polvo entra a la casa en el calzado"
+   ],
+   [
+    3,
+    "Los estudios no siempre vuelven a las familias"
+   ],
+   [
+    3,
+    "Los organismos dieron cantidades de residuos distintas"
+   ]
+  ],
+  "id3": [
+   "Un felpudo húmedo y un lugar para el calzado en la entrada del aula",
+   "Una visita de la enfermera para contar cómo se pide un control",
+   "Una regla de la escuela: manos lavadas antes de comer y piso con trapo húmedo, sin barrer en seco"
+  ],
+  "med": {
+   "que": "Personas del curso que se lavan las manos antes de comer, en el mismo recreo",
+   "u": "personas",
+   "mejor": "sube"
+  },
+  "tam": "En San Antonio Oeste, Río Negro, también quedaron restos de una vieja fundición de plomo, pero acá el predio está dentro de la ciudad y la gente convivió con él por décadas.",
+  "cui": "No juntes tierra ni entres al predio. Si alguien está preocupado por su salud, el lugar para preguntar es el hospital. No preguntes resultados médicos de nadie."
+ },
+ {
+  "id": "p42a",
+  "p": "42",
+  "amb": "provincia",
+  "lugar": "Oeste de La Pampa, Santa Isabel y Algarrobo del Águila",
+  "n": "El río Atuel en el oeste pampeano",
+  "q": "¿Por qué al oeste de La Pampa le cambió la vida según el agua que trae el Atuel?",
+  "hecho": "En julio de 2020 la Corte Suprema fijó como meta interina un caudal mínimo permanente de 3,2 metros cúbicos por segundo para el río Atuel en el límite entre La Pampa y Mendoza.",
+  "cifra": "3,2 metros cúbicos por segundo",
+  "fu": "Corte Suprema de Justicia de la Nación, sentencia en La Pampa contra Mendoza, 2020",
+  "url": "https://repositorio.mpd.gov.ar/jspui/bitstream/123456789/3940/1/La%20Pampa%20c%20Mendoza%20%28Causa%20N%c2%b0%20243%29.pdf",
+  "no": [
+   "Cuánta agua pasa hoy por ese punto",
+   "Si ese caudal alcanza para recuperar los bañados",
+   "Cuánta gente se fue del oeste por la falta de agua",
+   "Cuánta agua usan los cultivos de Mendoza"
+  ],
+  "voz": [
+   "Una puestera del oeste que cría chivas",
+   "Una regante de General Alvear, en Mendoza",
+   "Un docente de Santa Isabel o de Algarrobo del Águila"
+  ],
+  "pre": [
+   "¿Qué cambia en tu trabajo cuando el río viene con agua?",
+   "¿Cómo se reparte el agua en tu zona cuando falta?",
+   "¿Qué cuentan las familias mayores sobre el río?"
+  ],
+  "ca": [
+   [
+    0,
+    "Llueve poco y el pasto depende de cada lluvia"
+   ],
+   [
+    0,
+    "El agua subterránea es salada en muchos lugares"
+   ],
+   [
+    1,
+    "El río nace en la cordillera y se usa antes de llegar"
+   ],
+   [
+    1,
+    "Los oasis de Mendoza viven de regar con ese río"
+   ],
+   [
+    2,
+    "Dos provincias comparten un río y cada una lo mide"
+   ],
+   [
+    2,
+    "Las familias viven lejos unas de otras y del pueblo"
+   ],
+   [
+    3,
+    "El juicio lleva años y las obras hay que pagarlas juntas"
+   ],
+   [
+    3,
+    "No hay acuerdo sobre cuánta agua es suficiente"
+   ]
+  ],
+  "id3": [
+   "Un tanque con canaletas para juntar la lluvia del techo de la escuela",
+   "Un aviso por radio o teléfono que cuente cada semana cómo viene el río",
+   "Un intercambio de cartas entre una escuela del oeste pampeano y una de General Alvear"
+  ],
+  "med": {
+   "que": "Personas de la escuela que saben cómo viene el Atuel esta semana",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "El río Desaguadero también se corta en San Juan, Mendoza y San Luis, pero el Atuel tiene un fallo que fija cuánta agua tiene que pasar.",
+  "cui": "Es un tema en disputa entre provincias: escuchar las dos miradas. No ir al cauce."
+ },
+ {
+  "id": "p42b",
+  "p": "42",
+  "amb": "ciudad",
+  "lugar": "Santa Rosa",
+  "n": "Una ciudad que desagua en su laguna",
+  "q": "¿Por qué lo que pasa en las calles de Santa Rosa termina en la laguna Don Tomás?",
+  "hecho": "La laguna Don Tomás, de unas 135 hectáreas, es el principal lugar que recibe los desagües de lluvia de Santa Rosa. Un estudio de 2009 la encontró hipereutrófica, es decir, con un exceso muy alto de nutrientes.",
+  "cifra": "135 hectáreas",
+  "fu": "Universidad Nacional de La Pampa, revista Biología Acuática, 2009",
+  "url": "https://revistas.unlp.edu.ar/bacuatica/article/download/6613/6407/20993",
+  "no": [
+   "Cómo está el agua hoy: el estudio es de 2009",
+   "Cuánta lluvia puede recibir antes de desbordar",
+   "Qué barrios se inundan más",
+   "Cuánto viene de la calle y cuánto de las cloacas de antes"
+  ],
+  "voz": [
+   "Un vecino que vive en la zona baja, cerca de la laguna",
+   "Una persona que corre o pasea en el parque todos los días",
+   "Una trabajadora municipal de desagües"
+  ],
+  "pre": [
+   "¿Qué pasa en tu cuadra cuando llueve fuerte?",
+   "¿Qué cambió en la laguna desde que venís?",
+   "¿Qué encontrás cuando limpiás una boca de tormenta?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad está en un bajo y el agua no tiene río adonde ir"
+   ],
+   [
+    0,
+    "La laguna recibió cloacas tratadas hasta 1987"
+   ],
+   [
+    1,
+    "Hay más calles y techos, y menos suelo que absorba"
+   ],
+   [
+    1,
+    "Alternan años secos y años con mucha lluvia"
+   ],
+   [
+    2,
+    "Hojas y basura de la calle viajan por el desagüe"
+   ],
+   [
+    2,
+    "La laguna es parque y desagüe al mismo tiempo"
+   ],
+   [
+    3,
+    "Sacar agua de la laguna la lleva a otro bajo"
+   ],
+   [
+    3,
+    "En los años secos nadie se acuerda de los desagües"
+   ]
+  ],
+  "id3": [
+   "Un cantero hundido en la escuela que junte y absorba agua de lluvia",
+   "Un aviso del curso al municipio con las bocas de tormenta tapadas de la cuadra",
+   "Un acuerdo de la cuadra para barrer y embolsar las hojas antes de la lluvia"
+  ],
+  "med": {
+   "que": "Bolsas de hojas y basura juntadas en el patio y la vereda de la escuela, que irían al desagüe",
+   "u": "bolsas",
+   "mejor": "baja"
+  },
+  "tam": "En el noroeste bonaerense el agua tampoco tiene salida natural al mar, pero ahí las lagunas están en el campo y en Santa Rosa, junto al centro.",
+  "cui": "Mirar las bocas de tormenta desde la vereda, sin abrirlas ni bajar a la calle."
+ },
+ {
+  "id": "p46a",
+  "p": "46",
+  "amb": "provincia",
+  "lugar": "Valle Antinaco Los Colorados, La Rioja",
+  "n": "Los pozos que bajan en el valle",
+  "q": "¿Por qué los pozos del valle de Chilecito tienen que buscar el agua cada vez más abajo?",
+  "hecho": "En las colonias de Tilimuqui, Malligasta y Anguinán, cerca de Chilecito, el nivel del agua subterránea bajó hasta unos 25 metros entre 2005 y 2015 en la zona más afectada.",
+  "cifra": "25 metros",
+  "fu": "INTA Chilecito, trabajo presentado en el encuentro IFRH del Instituto Nacional del Agua, 2018",
+  "url": "https://www.ina.gob.ar/ifrh-2018/pdf/IFRH_2018_paper_20.pdf",
+  "no": [
+   "Cuánto bajó después de 2015",
+   "Cuánto baja en el resto del valle",
+   "Cuánta agua usa cada finca",
+   "Cuántos pozos hay sin declarar"
+  ],
+  "voz": [
+   "Un productor chico de vid o de olivo de Tilimuqui",
+   "La encargada de riego de una finca grande",
+   "Un técnico que mide los pozos"
+  ],
+  "pre": [
+   "¿A qué profundidad estaba el agua cuando se hizo tu pozo?",
+   "¿Cómo decidís cuándo y cuánto regar?",
+   "¿Qué te haría aceptar un límite para todos?"
+  ],
+  "ca": [
+   [
+    0,
+    "Llueve muy poco y los ríos traen poca agua"
+   ],
+   [
+    0,
+    "El agua subterránea se juntó durante miles de años"
+   ],
+   [
+    1,
+    "Vid, olivo y nogal dan trabajo a todo el valle"
+   ],
+   [
+    1,
+    "Hay más hectáreas y más pozos que hace veinte años"
+   ],
+   [
+    2,
+    "Todos los pozos sacan del mismo depósito"
+   ],
+   [
+    2,
+    "Chilecito también toma agua de pozos profundos"
+   ],
+   [
+    3,
+    "Lo que saca un vecino no se ve desde la otra finca"
+   ],
+   [
+    3,
+    "Cuanto más hondo el pozo, más cara la luz"
+   ]
+  ],
+  "id3": [
+   "Una huerta escolar con riego por goteo y otra parte con riego a manta, para comparar",
+   "Un técnico que pase una vez a mirar cómo riega cada vecino que lo pida",
+   "Un turno de riego de la escuela al atardecer, acordado y escrito"
+  ],
+  "med": {
+   "que": "Litros que lleva regar la huerta o las plantas de la escuela",
+   "u": "litros",
+   "mejor": "baja"
+  },
+  "tam": "En San Juan y Mendoza también bajan los pozos, pero ahí hay ríos de deshielo con diques grandes y este valle depende mucho más del agua de abajo.",
+  "cui": "No te acerques a pozos ni a bombas. Los datos de un pozo los da quien lo usa."
+ },
+ {
+  "id": "p46b",
+  "p": "46",
+  "amb": "ciudad",
+  "lugar": "Ciudad de La Rioja",
+  "n": "La siesta a más de 40 grados",
+  "q": "¿Por qué en la ciudad de La Rioja el calor decide a qué hora se puede hacer cada cosa?",
+  "hecho": "Entre el 10 y el 13 de enero de 2022, la temperatura máxima en la ciudad de La Rioja fue de 43,1 grados.",
+  "cifra": "43,1 grados",
+  "fu": "Unidiversidad, Universidad Nacional de Cuyo, con registros del Servicio Meteorológico Nacional, 14 de enero de 2022",
+  "url": "https://www.unidiversidad.com.ar/ola-de-calor-la-rioja-santiago-del-estero-y-san-juan-fueron-las-ciudades-mas-calientes-del-pais",
+  "no": [
+   "Cómo es un verano común",
+   "Cuánto calor hace adentro de cada casa o aula",
+   "Qué barrio es más caluroso",
+   "Cuántas personas se sintieron mal por el calor"
+  ],
+  "voz": [
+   "Una albañila o un albañil que trabaja al sol",
+   "Una preceptora de una escuela con turno tarde",
+   "Un abuelo que recuerda los veranos sin aire acondicionado"
+  ],
+  "pre": [
+   "¿Cómo organizás tu día cuando hace más de 40 grados?",
+   "¿Qué se hacía antes en tu casa para estar fresco?",
+   "¿Qué horario cambiarías y a quién le complicaría?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad está en un llano seco al pie de la sierra"
+   ],
+   [
+    0,
+    "Hay muchas horas de sol y pocas nubes"
+   ],
+   [
+    1,
+    "El cemento y las chapas guardan el calor"
+   ],
+   [
+    1,
+    "Los árboles necesitan riego para crecer"
+   ],
+   [
+    2,
+    "Cuando todos prenden el aire, la luz puede fallar"
+   ],
+   [
+    2,
+    "Quien trabaja de corrido no puede dormir la siesta"
+   ],
+   [
+    3,
+    "Los horarios nacionales no piensan en este clima"
+   ],
+   [
+    3,
+    "Cambiar un horario mueve los de toda la familia"
+   ]
+  ],
+  "id3": [
+   "Una cortina o media sombra en la ventana más soleada del aula",
+   "Un punto con agua fresca y sombra en la entrada de la escuela",
+   "Un horario de verano para educación física, antes de las 10 o después de las 19"
+  ],
+  "med": {
+   "que": "Grados que marca un termómetro en el aula, siempre a la misma hora",
+   "u": "grados",
+   "mejor": "baja"
+  },
+  "tam": "Santiago del Estero y Catamarca tienen veranos parecidos, pero La Rioja está pegada a la sierra y tiene mucha menos agua cerca para refrescarse.",
+  "cui": "Medí adentro o a la sombra. Con alerta por calor, no hagas actividades al sol."
+ },
+ {
+  "id": "p50a",
+  "p": "50",
+  "amb": "provincia",
+  "lugar": "Cuenca del río Mendoza, oasis norte",
+  "n": "Regar con la nieve de cada año",
+  "q": "¿Por qué en Mendoza cuesta saber cuánta agua va a haber para regar?",
+  "hecho": "El río Mendoza trajo 797 hectómetros cúbicos de agua en la temporada 2025-2026. Para la 2026-2027 se esperan 1.780, un 29% más que el promedio histórico.",
+  "cifra": "797 hectómetros cúbicos",
+  "fu": "El Sol, sobre el pronóstico del Departamento General de Irrigación de Mendoza, 2026",
+  "url": "https://www.elsol.com.ar/mendoza/irrigacion-pronostico-mas-agua-pero-advierte-un-dato-sobre-potrerillos/",
+  "no": [
+   "Cuánta de esa agua le toca a cada finca",
+   "Cuánta se pierde en los canales",
+   "Cómo vienen los otros ríos de Mendoza",
+   "Cómo van a ser los próximos diez años"
+  ],
+  "voz": [
+   "Una productora de una finca chica que riega por turno",
+   "Un tomero, que reparte el agua en los canales",
+   "Una vecina de una zona nueva sin riego cerca de la ciudad"
+  ],
+  "pre": [
+   "¿Qué hacés distinto en un año de poca agua?",
+   "¿Cómo decidís cuánto darle a cada uno cuando falta?",
+   "¿De dónde viene el agua que usás y cuándo te falta?"
+  ],
+  "ca": [
+   [
+    0,
+    "Llueve poco y el agua viene de la nieve de la cordillera"
+   ],
+   [
+    0,
+    "Una parte de los canales es de tierra y pierde agua"
+   ],
+   [
+    1,
+    "El mismo río riega fincas y da agua a la ciudad"
+   ],
+   [
+    1,
+    "Hay años con mucha nieve y años con casi nada"
+   ],
+   [
+    2,
+    "El agua pasa por muchas manos antes de llegar a la finca"
+   ],
+   [
+    2,
+    "Los de la cola del canal reciben después que los demás"
+   ],
+   [
+    3,
+    "Cambiar el sistema de riego cuesta más que una cosecha"
+   ],
+   [
+    3,
+    "El derecho al agua va con la tierra y es difícil moverlo"
+   ]
+  ],
+  "id3": [
+   "Un cantero de la escuela regado por goteo con botellas, al lado de otro regado a manto",
+   "Un aviso semanal por teléfono con el turno de riego y el agua que se espera",
+   "Un acuerdo entre vecinos de un mismo canal para cambiarse turnos"
+  ],
+  "med": {
+   "que": "Litros de agua que lleva un cantero de la escuela",
+   "u": "litros",
+   "mejor": "baja"
+  },
+  "tam": "En San Juan también se riega con agua de la cordillera, pero con otro río y con otras reglas para repartirla.",
+  "cui": "No acercarse a canales ni cauces: el agua corre rápido y los bordes resbalan."
+ },
+ {
+  "id": "p50b",
+  "p": "50",
+  "amb": "ciudad",
+  "lugar": "Gran Mendoza",
+  "n": "Árboles que viven de las acequias",
+  "q": "¿Por qué a unos árboles de la misma vereda les llega agua de la acequia y a otros no?",
+  "hecho": "El mapa del arbolado público del Área Metropolitana de Mendoza, presentado en 2023 con datos preliminares, incluye 5.404 kilómetros de acequias.",
+  "cifra": "5.404 kilómetros",
+  "fu": "Gobierno de Mendoza, Censo de Arbolado Público y aplicación Mi Árbol, 2023",
+  "url": "https://www.mendoza.gov.ar/prensa/unicipio-el-gobierno-presento-los-resultados-preliminares-del-censo-de-arbolado-publico-y-la-aplicacion-mi-arbol/",
+  "no": [
+   "Cuántas de esas acequias llevan agua y cuántos días",
+   "Cuántos árboles están secos o enfermos",
+   "Cómo se reparte la sombra entre barrios",
+   "Cuánta basura hay en las acequias"
+  ],
+  "voz": [
+   "Un trabajador municipal que limpia acequias",
+   "Una vecina con un árbol seco en la puerta",
+   "Un comerciante que tapó su acequia con un puente"
+  ],
+  "pre": [
+   "¿Qué sacás más seguido y en qué cuadras?",
+   "¿Qué pasó con tu árbol y a quién le avisaste?",
+   "¿Por qué hiciste el puente y qué necesitarías para que pase el agua?"
+  ],
+  "ca": [
+   [
+    0,
+    "Casi no llueve y el árbol depende del riego"
+   ],
+   [
+    0,
+    "Muchos árboles son viejos o de especies que piden mucha agua"
+   ],
+   [
+    1,
+    "Hay acequias tapadas por puentes y entradas de autos"
+   ],
+   [
+    1,
+    "Los barrios nuevos se hicieron con otras veredas"
+   ],
+   [
+    2,
+    "La vereda y las fincas riegan con el mismo río"
+   ],
+   [
+    2,
+    "Si se tapa una acequia, la cuadra siguiente queda seca"
+   ],
+   [
+    3,
+    "Muchos creen que al árbol lo cuida solo el municipio"
+   ],
+   [
+    3,
+    "La misma acequia lleva riego y el agua de las tormentas"
+   ]
+  ],
+  "id3": [
+   "Una rejilla simple que frene la basura en la acequia de la escuela, puesta con el municipio",
+   "Un grupo de la escuela que avise al municipio qué árboles están secos",
+   "Un acuerdo de la cuadra: cada casa cuida su tramo y su árbol"
+  ],
+  "med": {
+   "que": "Papeles y envases en el tramo de acequia seca frente a la escuela, contados desde la vereda",
+   "u": "papeles y envases",
+   "mejor": "baja"
+  },
+  "tam": "En la ciudad de San Juan también hay acequias y árboles en la vereda, pero la ciudad se reconstruyó con otro trazado después del terremoto de 1944.",
+  "cui": "Contar desde la vereda, con un adulto, sin meter las manos ni pisar la acequia."
+ },
+ {
+  "id": "p54a",
+  "p": "54",
+  "amb": "provincia",
+  "lugar": "Zona yerbatera de Misiones",
+  "n": "Los meses sin cosecha de yerba",
+  "q": "¿Por qué a muchas familias de Misiones que cosechan yerba se les corta el trabajo una parte del año?",
+  "hecho": "En julio de 2026 entraron a los secaderos 151,9 millones de kilos de hoja verde de yerba mate. En octubre del mismo año fueron 3,5 millones, sumando Misiones y Corrientes.",
+  "cifra": "151,9 millones de kilos",
+  "fu": "Instituto Nacional de la Yerba Mate, Informe del Sector Yerbatero, noviembre de 2026",
+  "url": "https://inym.org.ar/descargar.html?archivo=Njl3OWxEN0RmalRBUTJ0V0IrSWdZUT09",
+  "no": [
+   "Cuántas personas cosechan y cuántas están registradas",
+   "Cuánto cobra un tarefero por lo que junta",
+   "De qué vive cada familia en los meses de poca cosecha",
+   "Cuánto de la baja es por la planta y cuánto por precios o reglas"
+  ],
+  "voz": [
+   "Un tarefero, como se llama a quien cosecha la yerba",
+   "Una productora con pocas hectáreas de yerba",
+   "El encargado de un secadero que compra la hoja"
+  ],
+  "pre": [
+   "¿Cómo se organiza tu casa cuando se corta la cosecha?",
+   "¿Qué otros trabajos hay cerca en esos meses?",
+   "¿Qué cambiarías de la forma en que se contrata y se paga?"
+  ],
+  "ca": [
+   [
+    0,
+    "La planta brota en primavera y necesita descanso"
+   ],
+   [
+    0,
+    "La hoja se cosecha sobre todo en los meses fríos"
+   ],
+   [
+    1,
+    "El pago suele ser por kilo juntado"
+   ],
+   [
+    1,
+    "El precio de la hoja cambia de un año a otro"
+   ],
+   [
+    2,
+    "Secadero, productor y tarefero dependen del mismo precio"
+   ],
+   [
+    2,
+    "Si llueve no se cosecha y ese día no se cobra"
+   ],
+   [
+    3,
+    "Hay trabajo sin registrar, que no da acceso a beneficios"
+   ],
+   [
+    3,
+    "Cursos y trámites quedan lejos de los barrios tareferos"
+   ]
+  ],
+  "id3": [
+   "Un calendario de trabajos de la zona, mes por mes, pegado en la escuela y la salita",
+   "Un día por mes de ayuda con trámites y cursos en el barrio",
+   "Un acuerdo de la escuela para sostener a los chicos de familias que viajan a la cosecha"
+  ],
+  "med": {
+   "que": "Personas del curso que pueden nombrar tres trabajos de temporada de la zona y en qué meses hay",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Tucumán, la cosecha del limón y la zafra de la caña también se cortan una parte del año, pero muchas familias viajan después a cosechar a otras provincias.",
+  "cui": "No se pregunta a ningún compañero si su familia trabaja sin registrar ni cuánto gana."
+ },
+ {
+  "id": "p54b",
+  "p": "54",
+  "amb": "ciudad",
+  "lugar": "Posadas, Misiones",
+  "n": "El puente entre Posadas y Encarnación",
+  "q": "¿Por qué el puente que une Posadas con Encarnación es a la vez una oportunidad y un dolor de cabeza?",
+  "hecho": "En 2023 ingresaron al país por el puente entre Encarnación y Posadas 4.566.212 personas y 2.097.786 vehículos particulares. Una misma persona cuenta cada vez que entra.",
+  "cifra": "4.566.212 personas",
+  "fu": "Senasa, con datos de la Dirección Nacional de Migraciones, enero de 2024",
+  "url": "https://www.argentina.gob.ar/noticias/en-2023-el-puente-posadas-encarnacion-registro-el-mayor-transito-de-personas",
+  "no": [
+   "Cuántas personas distintas cruzan",
+   "Cuánto tarda cada una en la fila",
+   "Cuántas cruzan para trabajar, comprar, estudiar o ver a su familia",
+   "Cómo cambió con el control unificado que empezó en julio de 2025"
+  ],
+  "voz": [
+   "Una pasera paraguaya que vende en Posadas",
+   "Una comerciante del centro de Posadas",
+   "Un vecino que vive cerca del acceso al puente"
+  ],
+  "pre": [
+   "¿Cómo cambia tu semana según de qué lado conviene comprar?",
+   "¿Qué parte del cruce te lleva más tiempo?",
+   "¿Qué se perdería la ciudad si se cruzara menos?"
+  ],
+  "ca": [
+   [
+    0,
+    "Las dos ciudades están frente a frente"
+   ],
+   [
+    0,
+    "Hay un puente para autos, camiones, colectivos y tren"
+   ],
+   [
+    1,
+    "Los precios de un lado y del otro cambian seguido"
+   ],
+   [
+    1,
+    "Hay familias, estudios y trabajos en las dos orillas"
+   ],
+   [
+    2,
+    "La fila del puente llega a las calles de la ciudad"
+   ],
+   [
+    2,
+    "Lo que vende un comercio depende de la moneda vecina"
+   ],
+   [
+    3,
+    "El control tiene que ser rápido y cuidadoso a la vez"
+   ],
+   [
+    3,
+    "Las reglas para cruzar las fijan dos países"
+   ]
+  ],
+  "id3": [
+   "Un tablero en la escuela con la demora del puente y los horarios del tren",
+   "Una guía breve, en castellano y guaraní, con los documentos para cruzar",
+   "Un acuerdo de horarios para actividades entre escuelas de las dos orillas"
+  ],
+  "med": {
+   "que": "Personas de la escuela que saben cuánto se está tardando hoy en cruzar el puente",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Puerto Iguazú también se cruza todo el año, pero ahí pesa más el turismo de las cataratas que la compra de todos los días.",
+  "cui": "Se cuenta con etiquetas, no con preguntas sobre quién trajo cada cosa. No hace falta ir al puente."
+ },
+ {
+  "id": "p58a",
+  "p": "58",
+  "amb": "provincia",
+  "lugar": "Norte y centro de Neuquén",
+  "n": "Las huellas de arreo",
+  "q": "¿Por qué a los crianceros se les hace más difícil llegar a la veranada?",
+  "hecho": "En Neuquén hay 3.807 kilómetros de huellas de arreo, que usan 1.500 familias trashumantes para llevar sus animales entre la invernada y la veranada. Es el relevamiento que la provincia terminó en 2022.",
+  "cifra": "3.807 kilómetros",
+  "fu": "Gobierno del Neuquén, relevamiento de huellas de arreo, 2022, citado por Noticias NQN, 2024",
+  "url": "https://www.noticiasnqn.com.ar/noticias/2024/03/26/293806-controles-y-acompanamiento-en-la-bajada-de-veranada",
+  "no": [
+   "Qué tramos están cortados o angostados por un alambrado",
+   "Cuántas familias dejaron de hacer el arreo a pie y usan camión",
+   "Cuántos jóvenes quieren seguir con la crianza",
+   "Qué piensan los dueños de los campos por donde pasa la huella"
+  ],
+  "voz": [
+   "Una criancera o un criancero que hace la veranada",
+   "Una persona con un campo privado atravesado por una huella",
+   "Un camionero o una conductora que se cruza con los piños en la ruta"
+  ],
+  "pre": [
+   "¿Cómo fue tu último arreo, día por día?",
+   "¿Qué parte del camino cambió más desde que eras chico o chica?",
+   "¿Cómo se arreglan cuando los animales entran en un campo ajeno?"
+  ],
+  "ca": [
+   [
+    0,
+    "Los animales necesitan otros pastos en verano"
+   ],
+   [
+    0,
+    "El viaje dura días y hay pocos lugares con agua y reparo"
+   ],
+   [
+    1,
+    "Hay más campos alambrados, loteos y rutas que antes"
+   ],
+   [
+    1,
+    "Las sequías dejan menos pasto en la invernada"
+   ],
+   [
+    2,
+    "La huella y la ruta comparten tramos con autos y camiones"
+   ],
+   [
+    2,
+    "Las clases no siguen el calendario de la veranada"
+   ],
+   [
+    3,
+    "La huella cruza tierras fiscales y privadas con otras reglas"
+   ],
+   [
+    3,
+    "Muchas familias usan la tierra sin tener el título"
+   ]
+  ],
+  "id3": [
+   "Un cartel hecho en la escuela que avise a quien maneja que hay un arreo",
+   "Un cuaderno de tareas que viaje con los chicos que suben a la veranada",
+   "Un acuerdo con la radio local para avisar cada día por dónde va el arreo"
+  ],
+  "med": {
+   "que": "Personas de la escuela o del barrio que saben por dónde va hoy el arreo",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Malargüe, en el sur de Mendoza, también hay puesteros que suben a la veranada, pero Neuquén tiene una ley propia que protege las huellas.",
+  "cui": "Los arreos no se miden en la ruta ni en el camino. Se trabaja con relatos, mapas y avisos."
+ },
+ {
+  "id": "p58b",
+  "p": "58",
+  "amb": "ciudad",
+  "lugar": "Añelo",
+  "n": "Crecer al ritmo de Vaca Muerta",
+  "q": "¿Por qué en Añelo cuesta encontrar lugar para vivir y para estudiar?",
+  "hecho": "La población del departamento Añelo pasó de 10.786 personas en 2010 a 18.166 en 2022, 68,4% más. Son datos de los censos del INDEC e incluyen a San Patricio del Chañar y a los parajes.",
+  "cifra": "68,4% más",
+  "fu": "INDEC, Censos 2010 y 2022, en Datina, Migración interna",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "Cuántas personas trabajan ahí por turnos y viven en otra ciudad",
+   "Cuánto creció la localidad de Añelo sola, sin el resto del departamento",
+   "Cuántos vecinos llegaron después de 2022",
+   "Si quienes llegaron piensan quedarse"
+  ],
+  "voz": [
+   "Una vecina que vivía en Añelo antes de 2010",
+   "Un trabajador que llegó de otra provincia y hace turnos en los yacimientos",
+   "Una docente que recibe estudiantes nuevos durante el año"
+  ],
+  "pre": [
+   "¿Cómo era un día en el pueblo antes y cómo es ahora?",
+   "¿Qué te haría quedarte a vivir acá con tu familia?",
+   "¿Qué cosas mejoraron y cuáles se complicaron con el crecimiento?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay trabajo petrolero que atrae gente de todo el país"
+   ],
+   [
+    0,
+    "El suelo con servicios se ocupa más rápido de lo que se hace"
+   ],
+   [
+    1,
+    "Los sueldos petroleros empujan los precios de todo el pueblo"
+   ],
+   [
+    1,
+    "El camino a Neuquén capital se llena de camiones"
+   ],
+   [
+    2,
+    "Muchos trabajan por turnos y no llegan a conocer el barrio"
+   ],
+   [
+    2,
+    "Las obras se planean con un censo que envejece enseguida"
+   ],
+   [
+    3,
+    "Nadie sabe cuánto va a durar este ritmo de actividad"
+   ],
+   [
+    3,
+    "Municipio, provincia y empresas planifican por separado"
+   ]
+  ],
+  "id3": [
+   "Una cartelera de bienvenida con los datos útiles del pueblo, hecha por el curso",
+   "Un compañero guía para cada estudiante que llega con el año empezado",
+   "Un horario de uso compartido del patio o del salón de la escuela con el barrio"
+  ],
+  "med": {
+   "que": "Estudiantes que llegaron este año y tienen un compañero guía",
+   "u": "estudiantes",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Las Heras, en Santa Cruz, y en Rincón de los Sauces el petróleo también marcó el crecimiento, pero en otra época y con yacimientos convencionales.",
+  "cui": "No se pregunta a nadie cuánto gana ni su situación migratoria."
+ },
+ {
+  "id": "p62a",
+  "p": "62",
+  "amb": "provincia",
+  "lugar": "Alto Valle, Río Negro",
+  "n": "Menos chacareros en el Alto Valle",
+  "q": "¿Por qué hay familias que dejan la chacra de peras y manzanas?",
+  "hecho": "En 2025 había 1.427 productores de frutas en Río Negro y Neuquén. En 2016 eran 2.266. La cuenta incluye frutas de pepita, como la pera y la manzana, y de carozo.",
+  "cifra": "1.427 productores",
+  "fu": "SENASA, Anuario Estadístico 2025, Centro Regional Patagonia Norte, cuadro 4",
+  "url": "https://www.argentina.gob.ar/sites/default/files/anuario_estadistico_2025_crpn_senasa.pdf",
+  "no": [
+   "Qué hicieron con la tierra quienes dejaron de producir",
+   "Cuántos productores son solo del Alto Valle",
+   "Si se cosecha menos fruta, porque las chacras que siguen pueden rendir más",
+   "Cuánto recibe el chacarero por cada kilo que se vende en la verdulería"
+  ],
+  "voz": [
+   "Un chacarero o una chacarera con menos de 10 hectáreas",
+   "Una persona que trabaja en la cosecha o en un galpón de empaque",
+   "Alguien de la familia que heredó la chacra y decidió venderla o lotearla"
+  ],
+  "pre": [
+   "¿Cómo fue el año en que pensaste en dejar o en seguir?",
+   "¿Quién pone el precio de la fruta y cuándo te enterás?",
+   "¿Qué te gustaría que pase con estas tierras en veinte años?"
+  ],
+  "ca": [
+   [
+    0,
+    "Muchas chacras son chicas y sus plantas, viejas"
+   ],
+   [
+    0,
+    "La helada y el granizo pueden arruinar un año entero"
+   ],
+   [
+    1,
+    "Un loteo o un pozo pueden pagar más que la fruta"
+   ],
+   [
+    1,
+    "Las chacras sin cuidar dejan crecer plagas para las vecinas"
+   ],
+   [
+    2,
+    "El chacarero entrega la fruta antes de saber el precio"
+   ],
+   [
+    2,
+    "Entre la planta y la verdulería hay muchos pasos"
+   ],
+   [
+    3,
+    "Renovar los frutales tarda años en dar ganancia"
+   ],
+   [
+    3,
+    "Los hijos eligen otros trabajos y no hay quien siga"
+   ]
+  ],
+  "id3": [
+   "Un puesto de fruta de descarte sana en el recreo, comprada a una chacra cercana",
+   "Un día por mes en que un productor venda directo en la escuela",
+   "Un acuerdo del kiosco escolar para ofrecer siempre fruta del valle"
+  ],
+  "med": {
+   "que": "Frutas del valle que se comen en el recreo del curso",
+   "u": "frutas",
+   "mejor": "sube"
+  },
+  "tam": "En los viñedos chicos de Mendoza y en los citrus de Entre Ríos también quedan menos familias productoras, pero acá la tierra regada compite además con el gas y con la ciudad."
+ },
+ {
+  "id": "p62b",
+  "p": "62",
+  "amb": "ciudad",
+  "lugar": "San Carlos de Bariloche",
+  "n": "Alquilar en una ciudad turística",
+  "q": "¿Por qué a quien trabaja en Bariloche le cuesta encontrar un alquiler para todo el año?",
+  "hecho": "En 2022, 26 de cada 100 hogares del departamento Bariloche alquilaban la vivienda. En toda la provincia de Río Negro eran 24 de cada 100. Son datos del Censo 2022 del INDEC.",
+  "cifra": "26 de cada 100",
+  "fu": "INDEC, Censo 2022, en Datina, Departamentos",
+  "url": "https://datina.com.ar/departamentos#f-mapa",
+  "no": [
+   "Cuánto se paga de alquiler y qué parte del sueldo se va en eso",
+   "Cuántas viviendas se alquilan por día a turistas",
+   "Cuántas familias se mudaron porque no les renovaron el contrato",
+   "Cómo cambió la situación después de 2022"
+  ],
+  "voz": [
+   "Una persona que trabaja en un hotel o en la gastronomía y alquila",
+   "Un propietario que alquila por día en la temporada",
+   "Una enfermera o un docente que llegó de otra ciudad"
+  ],
+  "pre": [
+   "¿Cómo encontraste el lugar donde vivís y cuánto tardaste?",
+   "¿Qué te hace elegir entre alquilar por día o por año?",
+   "¿Qué regla te parecería justa para vos y para la otra parte?"
+  ],
+  "ca": [
+   [
+    0,
+    "Hay turistas en invierno y en verano, casi todo el año"
+   ],
+   [
+    0,
+    "El lago, la montaña y el parque limitan dónde construir"
+   ],
+   [
+    1,
+    "Alquilar por día puede dejar más que alquilar por año"
+   ],
+   [
+    1,
+    "El turismo trae trabajo y también gente que busca casa"
+   ],
+   [
+    2,
+    "Muchos trabajos son de temporada y sin recibo"
+   ],
+   [
+    2,
+    "Los barrios más baratos quedan lejos del trabajo"
+   ],
+   [
+    3,
+    "Dueños e inquilinos se tienen desconfianza"
+   ],
+   [
+    3,
+    "Cada parte mira una regla nueva como una pérdida"
+   ]
+  ],
+  "id3": [
+   "Una cartelera de la escuela con alquileres para todo el año, revisada por un adulto",
+   "Una charla abierta sobre qué mirar antes de firmar un contrato",
+   "Un acuerdo modelo, escrito con dueños e inquilinos, para no cortar el alquiler en temporada"
+  ],
+  "med": {
+   "que": "De los avisos de alquiler de un mismo día, los que sirven para vivir todo el año",
+   "u": "avisos",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En El Calafate, Ushuaia y Villa La Angostura también conviven turismo y alquiler, pero Bariloche es una ciudad mucho más grande y con varias temporadas.",
+  "cui": "Nadie tiene que contar cuánto paga su familia ni si debe el alquiler."
+ },
+ {
+  "id": "p66a",
+  "p": "66",
+  "amb": "provincia",
+  "lugar": "Santa Victoria Este, Chaco salteño",
+  "n": "El río Pilcomayo cambia de lugar",
+  "q": "¿Por qué es tan difícil vivir al lado del Pilcomayo sin que el río te sorprenda?",
+  "hecho": "En Misión La Paz, Salta, cada litro de agua del Pilcomayo llevó en promedio 21 gramos de sedimento en enero, febrero y marzo. Son mediciones de 1993 a 2009.",
+  "cifra": "21 gramos",
+  "fu": "Instituto Nacional del Agua, Estudios fluviales: el caso del río Pilcomayo, 2012",
+  "url": "https://repositorio.ina.gob.ar/bitstreams/f132ca7b-b3b7-4b66-b6ac-76b65ee6a0a9/download",
+  "no": [
+   "Cuánto sedimento trae el río hoy",
+   "Cuándo va a ser la próxima crecida",
+   "Qué familias tuvieron que mudarse",
+   "Cuánto pescado hay cada año"
+  ],
+  "voz": [
+   "Un pescador wichí de Misión La Paz",
+   "Una familia criolla que cría animales cerca del río",
+   "Una maestra de Santa Victoria Este"
+  ],
+  "pre": [
+   "¿Qué señales mirás para saber que el río va a crecer?",
+   "¿Cómo cambió el lugar por donde pasa el río desde que lo conocés?",
+   "¿Qué es lo primero que se hace en tu casa cuando llega un aviso?"
+  ],
+  "ca": [
+   [
+    0,
+    "El río baja de los Andes cargado de tierra"
+   ],
+   [
+    0,
+    "La llanura es muy plana y el agua se frena"
+   ],
+   [
+    1,
+    "La tierra que se deposita va tapando el cauce"
+   ],
+   [
+    1,
+    "Llueve casi todo en pocos meses"
+   ],
+   [
+    2,
+    "La crecida se forma lejos, del lado de Bolivia"
+   ],
+   [
+    2,
+    "Los caminos de tierra se cortan con el agua"
+   ],
+   [
+    3,
+    "El río es de tres países y hay que acordar las obras"
+   ],
+   [
+    3,
+    "Una defensa puede mandar el agua a otro paraje"
+   ]
+  ],
+  "id3": [
+   "Un frasco con agua y tierra en el aula para ver cuánto tarda en asentarse",
+   "Un aviso de crecida por radio o por audio, en wichí y en castellano",
+   "Un acuerdo de la escuela sobre quién avisa a quién y a qué hora cuando crece el río"
+  ],
+  "med": {
+   "que": "Familias del curso a las que les llega en el día un aviso de prueba",
+   "u": "familias",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "El Bermejo también arrastra mucho sedimento, pero llega hasta el río Paraguay, mientras que el Pilcomayo se tapa y se pierde en bañados.",
+  "cui": "No vayas a la orilla a medir ni a sacar fotos, menos en verano. El pueblo wichí conoce el río desde hace mucho: preguntá y citá ese saber con su nombre."
+ },
+ {
+  "id": "p66b",
+  "p": "66",
+  "amb": "ciudad",
+  "lugar": "San Antonio de los Cobres, Salta",
+  "n": "El arsénico del agua en la altura",
+  "q": "¿Por qué en San Antonio de los Cobres el agua clara puede no ser buena para tomar?",
+  "hecho": "El río San Antonio, en San Antonio de los Cobres, tiene cerca de 1 miligramo de arsénico por litro, según un manual del INTI de 2020. El máximo que fija el Código Alimentario Argentino para el agua de bebida es 0,01.",
+  "cifra": "1 miligramo",
+  "fu": "INTI, Modelo de intervención para el abatimiento de arsénico en aguas de consumo, 2020",
+  "url": "https://www.inti.gob.ar/assets/uploads/files/ingenieria-procesos-quimicos/cuadernillo-arsenico_quimica.pdf",
+  "no": [
+   "Cuánto arsénico tiene hoy el agua de la canilla",
+   "En qué año se midió el río",
+   "Qué toman las familias de los parajes",
+   "Cuántas personas se enfermaron por esa agua"
+  ],
+  "voz": [
+   "Un operario de la planta que trata el agua",
+   "Una vecina que vive en un paraje sin red",
+   "Un agente sanitario del hospital"
+  ],
+  "pre": [
+   "¿De dónde sale el agua que tomás y cómo lo sabés?",
+   "¿Qué te contaron tus abuelos sobre el agua de acá?",
+   "¿Qué es lo más difícil de mantener el agua segura en la altura?"
+  ],
+  "ca": [
+   [
+    0,
+    "El arsénico viene de las rocas volcánicas"
+   ],
+   [
+    0,
+    "Hay pocas fuentes de agua en la altura"
+   ],
+   [
+    1,
+    "El arsénico no tiene color, olor ni sabor"
+   ],
+   [
+    1,
+    "Las heladas rompen y tapan cañerías"
+   ],
+   [
+    2,
+    "Los repuestos y los técnicos vienen de lejos"
+   ],
+   [
+    2,
+    "Los parajes están separados por muchos kilómetros"
+   ],
+   [
+    3,
+    "Hervir el agua no saca el arsénico y pocos lo saben"
+   ],
+   [
+    3,
+    "Los análisis los lee poca gente"
+   ]
+  ],
+  "id3": [
+   "Un cartel en cada canilla de la escuela que diga si es para tomar o para lavar",
+   "Una visita de alguien de la planta para mostrar el último análisis",
+   "Un acuerdo para que el análisis se pegue en la cartelera cada vez que llega"
+  ],
+  "med": {
+   "que": "Canillas de la escuela que tienen escrito de dónde viene el agua y para qué sirve",
+   "u": "canillas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En la llanura del Chaco y en la región pampeana también hay arsénico, pero ahí suele venir de pozos y acá está además en un río de montaña.",
+  "cui": "No tomes ni juntes agua para probarla en casa. Un análisis de arsénico lo hace un laboratorio."
+ },
+ {
+  "id": "p70a",
+  "p": "70",
+  "amb": "provincia",
+  "lugar": "Valle del Tulum, San Juan",
+  "n": "Menos agua en el río San Juan",
+  "q": "¿Por qué a una chacra del Tulum no le alcanza el turno de riego?",
+  "hecho": "En la última década el caudal promedio del río San Juan fue 50% menor que su media histórica. Es lo que informó en marzo de 2026 el centro de investigación del agua de la Universidad Nacional de San Juan, con mediciones que empiezan en 1909.",
+  "cifra": "50% menor",
+  "fu": "CIGIAA, Universidad Nacional de San Juan, Sexto Informe Técnico de Coyuntura, 2026",
+  "url": "https://exactas.unsj.edu.ar/wp-content/uploads/2026/03/CIGIAA-Sexto-Informe-Tecnico-de-Coyuntura-1.pdf",
+  "no": [
+   "Cuánta agua va a traer el río el próximo año, que puede ser mucho más nevador",
+   "Cómo se reparte el agua entre el riego, las casas, la energía y las industrias",
+   "Qué fincas riegan con agua de pozo y cuáles solo con el canal",
+   "Cuánta agua se pierde entre el dique y cada planta"
+  ],
+  "voz": [
+   "Una productora de uva o de olivo que riega por turno",
+   "El tomero o la tomera que abre y cierra las compuertas",
+   "Una persona que trabaja en el área provincial del agua o en los diques"
+  ],
+  "pre": [
+   "¿Qué decidís regar primero cuando viene menos agua?",
+   "¿Cómo se arma el turno de riego y qué pasa cuando alguien no está conforme?",
+   "¿Qué cambió en el canal desde que empezaste a trabajar?"
+  ],
+  "ca": [
+   [
+    0,
+    "Nieva menos en la cordillera que alimenta el río"
+   ],
+   [
+    0,
+    "Muchos canales son de tierra y filtran agua"
+   ],
+   [
+    1,
+    "En el valle casi no llueve y todo cultivo necesita riego"
+   ],
+   [
+    1,
+    "El calor achica los glaciares y adelanta el deshielo"
+   ],
+   [
+    2,
+    "El agua se reparte por hectárea anotada, se cultive o no"
+   ],
+   [
+    2,
+    "Cuando baja el canal, se bombea más agua de pozo"
+   ],
+   [
+    3,
+    "Cada uso defiende su parte y cuesta acordar prioridades"
+   ],
+   [
+    3,
+    "Cambiar el riego cuesta más de lo que deja la finca"
+   ]
+  ],
+  "id3": [
+   "Un cantero con riego por goteo hecho con botellas, al lado de uno regado a manto",
+   "Una planilla compartida que avise en el barrio el día y la hora del turno",
+   "Un horario de riego de la huerta escolar antes de las 9 o después de las 19"
+  ],
+  "med": {
+   "que": "Litros de agua que lleva el cantero de la escuela, medidos con una jarra",
+   "u": "litros",
+   "mejor": "baja"
+  },
+  "tam": "En los oasis de Mendoza y de La Rioja también se riega con deshielo o con pozos, pero cada río tiene su cordillera, sus diques y sus reglas de reparto.",
+  "cui": "Se trabaja en la escuela o en la casa. Nadie se acerca a canales, compuertas ni diques."
+ },
+ {
+  "id": "p70b",
+  "p": "70",
+  "amb": "ciudad",
+  "lugar": "San Juan capital",
+  "n": "Una ciudad preparada para temblar",
+  "q": "¿Por qué en una misma cuadra unos saben qué hacer en un temblor y otros no?",
+  "hecho": "El terremoto del 15 de enero de 1944 en el Gran San Juan destruyó alrededor del 80% de las construcciones que había, según el INPRES, el instituto nacional de prevención sísmica.",
+  "cifra": "80%",
+  "fu": "INPRES, Historia del INPRES, documento en argentina.gob.ar, 2022",
+  "url": "https://argentina.gob.ar/sites/default/files/2022/11/historia_del_inpres.pdf",
+  "no": [
+   "Cómo resistirían hoy las casas, que se construyen con otras normas",
+   "Cuándo va a haber otro sismo fuerte, porque nadie puede predecirlo",
+   "Qué barrios tienen más casas de adobe o sin plano",
+   "Cuántas familias tienen un plan para encontrarse después de un temblor"
+  ],
+  "voz": [
+   "Una persona mayor que recuerde el sismo de 1977 o lo que le contaron del de 1944",
+   "Un albañil o una arquitecta que construye con norma antisísmica",
+   "La persona que organiza los simulacros en la escuela"
+  ],
+  "pre": [
+   "¿Qué hiciste en el último temblor fuerte y qué harías distinto?",
+   "¿Qué partes de una casa revisás primero y por qué?",
+   "¿Qué es lo que más cuesta que la gente se tome en serio?"
+  ],
+  "ca": [
+   [
+    0,
+    "La provincia está en la zona con más sismos del país"
+   ],
+   [
+    0,
+    "Quedan casas de adobe y ampliaciones hechas sin plano"
+   ],
+   [
+    1,
+    "Los temblores chicos son comunes y se les pierde el miedo"
+   ],
+   [
+    1,
+    "La familia pasa el día repartida entre trabajo y escuela"
+   ],
+   [
+    2,
+    "Lo que se aprende en el simulacro no siempre llega a la casa"
+   ],
+   [
+    2,
+    "Después de un sismo todos llaman a la vez y la red se satura"
+   ],
+   [
+    3,
+    "Reforzar una casa vieja es caro y se posterga"
+   ],
+   [
+    3,
+    "El último gran terremoto queda lejos para los más jóvenes"
+   ]
+  ],
+  "id3": [
+   "Una mochila de emergencia del aula, con linterna, agua, radio y una lista de contactos",
+   "Una visita de estudiantes a otros grados para practicar cómo cubrirse",
+   "Un acuerdo de cada familia sobre dónde encontrarse y a quién avisar fuera de la provincia"
+  ],
+  "med": {
+   "que": "Segundos que tarda el curso en cubrirse bajo los bancos desde el aviso, en una práctica por día",
+   "u": "segundos",
+   "mejor": "baja"
+  },
+  "tam": "En el Gran Mendoza también se construye y se practica pensando en los sismos, pero San Juan rehízo casi todo su centro después de un solo terremoto.",
+  "cui": "Hay chicos que se asustan con el tema. Se avisa antes de cada práctica y nadie está obligado a contar lo que vivió."
+ },
+ {
+  "id": "p74a",
+  "p": "74",
+  "amb": "provincia",
+  "lugar": "Cuenca de El Morro, San Luis",
+  "n": "Un río que no estaba en el mapa",
+  "q": "¿Por qué apareció un río nuevo en los campos de San Luis?",
+  "hecho": "Un cañón del Río Nuevo, en la cuenca de El Morro, medía 5 por 5 metros cuando un investigador lo vio en 2008. Al volver para filmar un documental, estrenado en 2016, medía 50 metros de ancho por 25 de profundidad y unos 30 kilómetros de largo.",
+  "cifra": "50 metros de ancho",
+  "fu": "CONICET, Informe especial Río Nuevo, 2017",
+  "url": "https://www.conicet.gov.ar/wp-content/uploads/01_Informe_Especial_2017_R%C3%ADo-Nuevo.pdf",
+  "no": [
+   "Cuánto mide hoy",
+   "Cuánto pesó la lluvia y cuánto el cambio de cultivos",
+   "Cuántos campos y caminos quedaron cortados",
+   "Si las medidas de estos años lo frenaron"
+  ],
+  "voz": [
+   "Una productora a la que el río le partió el campo",
+   "Un ingeniero agrónomo que asesora en la zona",
+   "Un vecino mayor que conoció el lugar sin río"
+  ],
+  "pre": [
+   "¿Cómo te diste cuenta de que algo estaba cambiando?",
+   "¿Qué se puede sembrar para que el suelo use más agua, y qué lo frena?",
+   "¿Por dónde se pasaba antes y por dónde ahora?"
+  ],
+  "ca": [
+   [
+    0,
+    "El suelo es fino y se desarma con el agua"
+   ],
+   [
+    0,
+    "El agua subterránea está cerca de la superficie"
+   ],
+   [
+    1,
+    "Hubo años con más lluvia que antes"
+   ],
+   [
+    1,
+    "Hay menos monte y pasturas, y más cultivos anuales"
+   ],
+   [
+    2,
+    "El agua que un campo no usa aparece en otro más abajo"
+   ],
+   [
+    2,
+    "La tierra que arrastra el río tapa caminos y puentes"
+   ],
+   [
+    3,
+    "Un cultivo que usa más agua puede dejar menos ganancia"
+   ],
+   [
+    3,
+    "Los dueños deciden solos y el agua corre por debajo de todos"
+   ]
+  ],
+  "id3": [
+   "Dos macetas en la escuela, una con pasto y otra con tierra sola, para ver cuánta agua deja pasar cada una",
+   "Una visita de un técnico para medir la napa en los pozos de las familias",
+   "Un acuerdo entre campos vecinos para sembrar algo en invierno y no dejar el suelo desnudo"
+  ],
+  "med": {
+   "que": "Vasos de agua que salen por abajo de una maceta con plantas, regada siempre con la misma cantidad",
+   "u": "vasos",
+   "mejor": "baja"
+  },
+  "tam": "En la llanura del sudeste de Córdoba la napa también subió, pero ahí el agua se queda sobre el campo y acá cava un cauce.",
+  "cui": "No acercarse a los bordes del río ni a las zanjas: se desmoronan."
+ },
+ {
+  "id": "p74b",
+  "p": "74",
+  "amb": "ciudad",
+  "lugar": "Villa de Merlo",
+  "n": "Merlo y los que llegan a vivir",
+  "q": "¿Por qué tanta gente se muda a Merlo, y qué cambia para quienes ya vivían ahí?",
+  "hecho": "El departamento Junín de San Luis, donde está Villa de Merlo, pasó de 28.933 habitantes en 2010 a 40.361 en 2022, un 39,5% más. De las personas de 5 años o más, el 12,7% vivía en otra provincia cinco años antes.",
+  "cifra": "39,5% más",
+  "fu": "INDEC, Censos 2010 y 2022, en la tabla por departamento de Datina (12,7% calculado con esa tabla)",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "Cuántos viven en Merlo solo: el dato es del departamento",
+   "Por qué se mudó cada familia",
+   "Cuántos llegaron y después se fueron",
+   "Si el agua, las escuelas y la salud crecieron igual"
+  ],
+  "voz": [
+   "Una familia que llegó hace poco de otra provincia",
+   "Una persona nacida en Merlo que busca terreno o alquiler",
+   "Un trabajador del servicio de agua"
+  ],
+  "pre": [
+   "¿Qué esperabas encontrar y qué encontraste?",
+   "¿Qué cambió para vos desde que llega más gente?",
+   "¿En qué época del año cuesta más dar agua, y por qué?"
+  ],
+  "ca": [
+   [
+    0,
+    "Las sierras, el clima y la calma atraen a quien llega"
+   ],
+   [
+    0,
+    "La temporada turística suma gente a la misma red de agua"
+   ],
+   [
+    1,
+    "El trabajo depende mucho del turismo"
+   ],
+   [
+    1,
+    "Los terrenos se venden a quienes ganan en otra parte"
+   ],
+   [
+    2,
+    "Cada barrio nuevo pide agua, calles y recolección"
+   ],
+   [
+    2,
+    "Los que llegan y los de siempre se cruzan poco"
+   ],
+   [
+    3,
+    "Se lotea más rápido de lo que se planifica"
+   ],
+   [
+    3,
+    "Cuidar el monte y dar lugar a más casas compiten"
+   ]
+  ],
+  "id3": [
+   "Un mapa de la escuela que muestre de dónde vino cada familia y qué sabe hacer",
+   "Una bienvenida mensual para familias nuevas, con lo que hay que saber del agua y del monte",
+   "Un acuerdo del barrio sobre en qué horario se riega y se llenan las piletas en verano"
+  ],
+  "med": {
+   "que": "Casas del curso que riegan o llenan la pileta en las horas de más calor",
+   "u": "casas",
+   "mejor": "baja",
+   "parte": 1
+  },
+  "tam": "En Bariloche también se radica mucha gente que llega de otras provincias, pero es una ciudad mucho más grande y con otro clima.",
+  "cui": "Nadie tiene que contar por qué se mudó su familia si no quiere."
+ },
+ {
+  "id": "p78a",
+  "p": "78",
+  "amb": "provincia",
+  "lugar": "Zona norte de Santa Cruz",
+  "n": "Yacimientos que dan menos petróleo",
+  "q": "¿Por qué preocupa el futuro del trabajo en el norte de Santa Cruz?",
+  "hecho": "Santa Cruz produjo 58.100 barriles de petróleo por día en promedio entre septiembre de 2025 y agosto de 2026. Diez años antes producía 109.500.",
+  "cifra": "58.100 barriles",
+  "fu": "Secretaría de Energía, producción por provincia (Capítulo IV), en Datina, Petróleo y gas",
+  "url": "https://datina.com.ar/petroleo#f-hidro-provincias",
+  "no": [
+   "Cuántas personas perdieron el trabajo o se mudaron",
+   "Qué parte de la baja es por el yacimiento y cuál por decisiones de inversión",
+   "Qué estado tienen los pozos que ya no producen",
+   "De qué van a vivir Las Heras, Pico Truncado o Caleta Olivia en diez años"
+  ],
+  "voz": [
+   "Un trabajador petrolero que fue trasladado o se quedó sin equipo",
+   "La dueña de un comercio de Las Heras o Pico Truncado",
+   "Una geóloga o un técnico que conoce los yacimientos viejos"
+  ],
+  "pre": [
+   "¿Cómo te enteraste de que la actividad iba a bajar?",
+   "¿Qué cambió en el barrio o en el negocio desde entonces?",
+   "¿En qué otra cosa se podría usar lo que la gente ya sabe hacer?"
+  ],
+  "ca": [
+   [
+    0,
+    "Los pozos llevan décadas y sacan cada vez más agua"
+   ],
+   [
+    0,
+    "Producir cada barril cuesta más que en un yacimiento nuevo"
+   ],
+   [
+    1,
+    "Parte de la inversión se fue a Vaca Muerta"
+   ],
+   [
+    1,
+    "El precio internacional decide si un pozo conviene"
+   ],
+   [
+    2,
+    "Cuando para un equipo, también paran talleres y comercios"
+   ],
+   [
+    2,
+    "Muchos oficios se aprendieron para una sola industria"
+   ],
+   [
+    3,
+    "No hay acuerdo sobre quién cuida los pozos viejos"
+   ],
+   [
+    3,
+    "Es difícil pensar en otra actividad mientras queda petróleo"
+   ]
+  ],
+  "id3": [
+   "Un mapa de oficios de las familias del curso, sin nombres, con lo que cada uno sirve para hacer",
+   "Un taller de un oficio dado por una persona que trabajó en el petróleo",
+   "Un acuerdo para que la escuela compre o arregle primero con talleres del pueblo"
+  ],
+  "med": {
+   "que": "Oficios distintos que se suman al mapa del curso",
+   "u": "oficios",
+   "mejor": "sube"
+  },
+  "tam": "En la zona de Comodoro Rivadavia y en Cutral Co también hay yacimientos maduros, pero cada lugar tiene otras actividades para apoyarse.",
+  "cui": "Puede haber familias del curso sin trabajo. Se habla del pueblo y no de casos personales."
+ },
+ {
+  "id": "p78b",
+  "p": "78",
+  "amb": "ciudad",
+  "lugar": "Río Turbio",
+  "n": "Una ciudad que nació de la mina",
+  "q": "¿Por qué cuesta tanto imaginar a Río Turbio sin la mina de carbón?",
+  "hecho": "Entre 2010 y 2020 la mina de Río Turbio nunca pasó de 105.000 toneladas de carbón depurado por año, la cifra de 2019. Su récord fue de 750.000 toneladas anuales, entre 1970 y 1980.",
+  "cifra": "105.000 toneladas",
+  "fu": "Facultad de Ingeniería, UNICEN, diagnóstico de Río Turbio para la Fundación Ambiente y Recursos Naturales, 2021",
+  "url": "https://farn.org.ar/wp-content/uploads/2022/01/Rio-Turbio-UNICEN-FINAL.pdf",
+  "no": [
+   "Cuánto carbón salió después de 2020",
+   "Cuántas familias viven hoy de la mina, en forma directa o indirecta",
+   "Cuánto costaría cerrar la mina o renovarla",
+   "Qué significa la mina para quienes trabajaron ahí"
+  ],
+  "voz": [
+   "Un minero o una minera en actividad",
+   "Una persona jubilada de la mina o de su familia",
+   "Una joven que piensa en otro trabajo, como el turismo o la nieve"
+  ],
+  "pre": [
+   "¿Qué te enseñó la mina que no se ve desde afuera?",
+   "¿Qué pasaría en tu cuadra si la mina cambia de tamaño?",
+   "¿Qué te gustaría que encuentre acá alguien que nace hoy?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad se armó alrededor de un solo empleador"
+   ],
+   [
+    0,
+    "Queda carbón bajo tierra y gente que sabe sacarlo"
+   ],
+   [
+    1,
+    "El gas reemplazó al carbón en casi todo el país"
+   ],
+   [
+    1,
+    "El puerto y los compradores quedan lejos"
+   ],
+   [
+    2,
+    "Comercios y servicios dependen del sueldo minero"
+   ],
+   [
+    2,
+    "Las decisiones sobre la mina se toman en Buenos Aires"
+   ],
+   [
+    3,
+    "Unos la ven como trabajo y soberanía, otros como gasto"
+   ],
+   [
+    3,
+    "Cada gobierno cambia el plan y nadie se anima a invertir"
+   ]
+  ],
+  "id3": [
+   "Una muestra de objetos y fotos de la mina prestados por las familias",
+   "Un recorrido contado por jubilados mineros, en la escuela o en el museo",
+   "Una mesa mensual donde mineros, comerciantes y jóvenes propongan una idea cada uno"
+  ],
+  "med": {
+   "que": "Relatos de la mina que el curso junta y guarda",
+   "u": "relatos",
+   "mejor": "sube"
+  },
+  "tam": "En Sierra Grande, en Río Negro, la ciudad también nació de una mina, pero ahí era de hierro y vivió un cierre.",
+  "cui": "La mina tiene una historia de accidentes y duelos. Se pregunta con cuidado y nadie visita galerías sin la institución a cargo."
+ },
+ {
+  "id": "p82a",
+  "p": "82",
+  "amb": "provincia",
+  "lugar": "Cordón de puertos del Gran Rosario",
+  "n": "Los camiones camino a los puertos",
+  "q": "¿Por qué en los pueblos del cordón de puertos del Gran Rosario la cosecha se siente en la calle?",
+  "hecho": "En el primer semestre de 2025 llegaron a los puertos y las plantas del Gran Rosario casi un millón de camiones con granos, un 8% más que en el mismo período de 2024.",
+  "cifra": "un millón de camiones",
+  "fu": "Bolsa de Comercio de Rosario, balance logístico del semestre, 25 de julio de 2025",
+  "url": "https://www.bcr.com.ar/es/print/pdf/node/111128",
+  "no": [
+   "Cuántos pasan por cada localidad y por qué calles",
+   "Cuántas horas espera cada chofer",
+   "Cuánto trabajo da el puerto a la gente de cada pueblo",
+   "Cuánto ruido, polvo o rotura de calles deja cada camión"
+  ],
+  "voz": [
+   "Una camionera que espera turno para descargar",
+   "Un vecino de San Lorenzo o Timbúes que vive sobre un acceso",
+   "Un trabajador de una terminal portuaria"
+  ],
+  "pre": [
+   "¿Cómo es un día tuyo en plena cosecha?",
+   "¿Qué le da el puerto a tu pueblo y qué le complica?",
+   "¿Qué cambiarías del recorrido, del turno o de la espera?"
+  ],
+  "ca": [
+   [
+    0,
+    "Las terminales están una al lado de la otra sobre el Paraná"
+   ],
+   [
+    0,
+    "La soja y el maíz se cosechan en pocas semanas"
+   ],
+   [
+    1,
+    "Los pueblos crecieron pegados a las plantas"
+   ],
+   [
+    1,
+    "Mucha gente de la zona trabaja en el puerto o el transporte"
+   ],
+   [
+    2,
+    "Una demora en una planta se vuelve fila en la ruta"
+   ],
+   [
+    2,
+    "El tren y la barcaza llevan una parte menor de la carga"
+   ],
+   [
+    3,
+    "Cada localidad decide sobre sus calles y no sobre la ruta"
+   ],
+   [
+    3,
+    "Una lluvia o un paro corre los turnos de todos"
+   ]
+  ],
+  "id3": [
+   "Un mapa en la escuela con los cruces y las veredas más seguras para llegar",
+   "Un aviso semanal a las escuelas con los días de más camiones",
+   "Un horario acordado en que los camiones no usen la calle de la escuela"
+  ],
+  "med": {
+   "que": "Veces que hay que frenar la clase o levantar la voz por el ruido de la calle, en una misma hora",
+   "u": "veces",
+   "mejor": "baja"
+  },
+  "tam": "En Bahía Blanca y en Quequén también llegan camiones con granos, pero a puertos de mar y no a una fila de terminales con pueblos en el medio.",
+  "cui": "Se cuenta desde el aula. Nadie va a la ruta ni a los accesos de los puertos."
+ },
+ {
+  "id": "p82b",
+  "p": "82",
+  "amb": "ciudad",
+  "lugar": "Ciudad de Santa Fe",
+  "n": "Vivir detrás de las defensas",
+  "q": "¿Por qué una ciudad rodeada de terraplenes tiene que seguir preparándose para el agua?",
+  "hecho": "A fines de abril de 2003 el río Salado entró a la ciudad de Santa Fe por un tramo abierto del terraplén oeste, que después retuvo el agua adentro. Se inundaron cerca de 130.000 personas, un tercio de la población.",
+  "cifra": "130.000 personas",
+  "fu": "Universidad Nacional del Litoral, revista Pampa 3, La inundación en la ciudad de Santa Fe, 2007",
+  "url": "https://bibliotecavirtual.unl.edu.ar/publicaciones/index.php/Pampa/article/download/3147/4654/7885",
+  "no": [
+   "Cómo están hoy los terraplenes y las bombas",
+   "Qué barrios se anegan ahora con una lluvia fuerte",
+   "Cuántas familias saben adónde ir si hay que salir",
+   "Cuánto costó la inundación a cada familia"
+  ],
+  "voz": [
+   "Una vecina del oeste de la ciudad que vivió 2003",
+   "Un operario que cuida las bombas y los desagües",
+   "Una docente que trabaja el tema con chicos que no habían nacido"
+  ],
+  "pre": [
+   "¿Qué te acordás de los avisos de aquellos días, o qué te contaron?",
+   "¿Qué hacés distinto desde entonces cuando llueve mucho?",
+   "¿Cómo se le explica a alguien joven para qué sirve el terraplén?"
+  ],
+  "ca": [
+   [
+    0,
+    "La ciudad está entre el río Salado y el sistema del Paraná"
+   ],
+   [
+    0,
+    "Hay barrios más bajos que el nivel del río crecido"
+   ],
+   [
+    1,
+    "Los barrios bajos crecieron junto a las defensas"
+   ],
+   [
+    1,
+    "Los más jóvenes no vivieron la inundación"
+   ],
+   [
+    2,
+    "El terraplén frena el río, pero también encierra la lluvia"
+   ],
+   [
+    2,
+    "El agua de adentro sale por desagües y bombas"
+   ],
+   [
+    3,
+    "Con años secos se afloja la costumbre de prepararse"
+   ],
+   [
+    3,
+    "La basura en los desagües frena el agua"
+   ]
+  ],
+  "id3": [
+   "Un cartel en cada aula con el punto de encuentro y los teléfonos oficiales",
+   "Una ronda anual en que vecinos que vivieron 2003 lo cuentan en la escuela",
+   "Un simulacro fijo por año, con fecha en el calendario escolar"
+  ],
+  "med": {
+   "que": "Personas de la escuela que saben cuál es el punto de encuentro de su barrio y a qué número llamar",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En Resistencia también hay defensas contra los ríos y el agua de lluvia queda adentro, pero ahí la reciben decenas de lagunas.",
+  "cui": "Hay familias que perdieron a alguien en 2003. Se escucha a quien quiere contar y no se insiste."
+ },
+ {
+  "id": "p86a",
+  "p": "86",
+  "amb": "provincia",
+  "lugar": "Departamentos del Salado y el Dulce",
+  "n": "El quichua que se habla en casa",
+  "q": "¿Por qué una lengua que se habla en tantas casas santiagueñas aparece poco en la escuela?",
+  "hecho": "Cerca de 160.000 personas hablan quichua santiagueño en unos 16 departamentos de Santiago del Estero. Es una estimación publicada en 2021, no un conteo de un censo.",
+  "cifra": "160.000 personas",
+  "fu": "Banegas, Universidad Nacional de Santiago del Estero, revista Puriq, 2021",
+  "url": "https://doi.org/10.37073/puriq.3.4.243",
+  "no": [
+   "Cuántos chicos la aprenden hoy en su casa",
+   "Cuántas escuelas la enseñan",
+   "Cuántos la entienden pero no la hablan",
+   "Cómo se hizo la estimación"
+  ],
+  "voz": [
+   "Una abuela de Salavina o de Figueroa que habla quichua",
+   "Un maestro que enseña quichua",
+   "Un chico que la entiende y no se anima a hablarla"
+  ],
+  "pre": [
+   "¿Con quién hablás quichua y con quién no?",
+   "¿Qué te decían en la escuela cuando la hablabas?",
+   "¿Qué palabra no se puede decir igual en castellano?"
+  ],
+  "ca": [
+   [
+    0,
+    "Se aprende en la casa y se escribe poco"
+   ],
+   [
+    0,
+    "Casi todos los que la hablan también hablan castellano"
+   ],
+   [
+    1,
+    "Durante mucho tiempo se la prohibió o se la retó"
+   ],
+   [
+    1,
+    "Muchas familias se mudaron a ciudades"
+   ],
+   [
+    2,
+    "La radio y la música la mantienen viva"
+   ],
+   [
+    2,
+    "Los hablantes viven en parajes alejados entre sí"
+   ],
+   [
+    3,
+    "Hay más de una manera de escribirla"
+   ],
+   [
+    3,
+    "Algunos padres creen que atrasa en la escuela"
+   ]
+  ],
+  "id3": [
+   "Carteles bilingües en las puertas de la escuela, revisados por hablantes",
+   "Una hora por semana con una abuela o un abuelo que cuente en quichua",
+   "Una regla: cada acto escolar tiene una parte en quichua dicha por alumnos"
+  ],
+  "med": {
+   "que": "Palabras en quichua que usa el curso en el día",
+   "u": "palabras",
+   "mejor": "sube"
+  },
+  "tam": "En Corrientes el guaraní también se aprende en la casa y es lengua oficial de la provincia, mientras que el quichua santiagueño lo habla mucha gente que no se reconoce indígena.",
+  "cui": "No corrijas ni pongas a prueba a quien la habla. Pedí permiso antes de grabar."
+ },
+ {
+  "id": "p86b",
+  "p": "86",
+  "amb": "ciudad",
+  "lugar": "Termas de Río Hondo, Santiago del Estero",
+  "n": "Una ciudad que vive del invierno",
+  "q": "¿Por qué en Termas de Río Hondo el trabajo cambia tanto entre el invierno y el verano?",
+  "hecho": "En julio de 2023 se ocuparon 50,1 de cada 100 habitaciones disponibles en los hoteles de Termas de Río Hondo. En diciembre del mismo año, 14,4.",
+  "cifra": "50,1 de cada 100",
+  "fu": "INDEC, Encuesta de ocupación hotelera, julio y diciembre de 2023",
+  "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eoh_02_244A8CB3A12E.pdf",
+  "no": [
+   "Qué pasa en los otros meses del año",
+   "Cuántas personas se quedan sin trabajo en verano",
+   "Cuánto se ocupan las casas y los departamentos que se alquilan",
+   "Cuánta agua termal usa cada hotel"
+  ],
+  "voz": [
+   "Una mucama que trabaja solo en temporada",
+   "El dueño de un hotel chico que cierra en verano",
+   "Un artesano o vendedor de la costanera"
+  ],
+  "pre": [
+   "¿De qué vivís en los meses sin turistas?",
+   "¿Qué hacés en invierno para llegar al verano?",
+   "¿Qué podría ofrecer la ciudad cuando hace calor?"
+  ],
+  "ca": [
+   [
+    0,
+    "El agua sale caliente y se busca más con frío"
+   ],
+   [
+    0,
+    "El verano santiagueño es muy caluroso"
+   ],
+   [
+    1,
+    "Casi toda la ciudad trabaja para el turismo"
+   ],
+   [
+    1,
+    "Muchos visitantes vienen por salud y son mayores"
+   ],
+   [
+    2,
+    "Hotel, taxi, feria y almacén suben y bajan juntos"
+   ],
+   [
+    2,
+    "Las carreras llenan la ciudad solo unos días"
+   ],
+   [
+    3,
+    "Abrir un hotel con pocos huéspedes da pérdida"
+   ],
+   [
+    3,
+    "El contrato de temporada termina todos los años"
+   ]
+  ],
+  "id3": [
+   "Un folleto hecho por el curso con cinco cosas para hacer en la ciudad en verano",
+   "Una feria de oficios en la escuela para quienes terminan la temporada",
+   "Un precio para vecinos en los meses flojos, acordado con una pileta o un museo"
+  ],
+  "med": {
+   "que": "Negocios abiertos en las cuadras de la escuela, siempre a la misma hora",
+   "u": "negocios",
+   "mejor": "sube"
+  },
+  "tam": "En la costa atlántica pasa al revés, con el verano lleno y el invierno vacío, y en Termas de Río Hondo la temporada depende del agua caliente y del frío."
+ },
+ {
+  "id": "p90a",
+  "p": "90",
+  "amb": "provincia",
+  "lugar": "Pedemonte de Tucumán",
+  "n": "El limón que se arranca",
+  "q": "¿Por qué en Tucumán se están sacando limoneros y otros cítricos?",
+  "hecho": "Tucumán tenía 42.317 hectáreas con cítricos en la campaña 2024. Eran 3.442 menos que en 2023, una baja de 7,5%.",
+  "cifra": "3.442 menos",
+  "fu": "INTA Famaillá, Superficie implantada con citrus en Tucumán, campaña 2024",
+  "url": "https://argentina.gob.ar/sites/default/files/2024/08/inta_citrus_campana2024_1_cris_0.pdf",
+  "no": [
+   "Cuántas personas dejaron de trabajar en la cosecha",
+   "Qué se plantó en esas hectáreas",
+   "Cuánta de esa superficie es solo limón",
+   "Qué precio recibió cada productor"
+  ],
+  "voz": [
+   "Una cosechera de Famaillá o de Burruyacú",
+   "Un productor chico que arrancó parte de su finca",
+   "Un empleado de una planta que hace jugo y aceite de limón"
+  ],
+  "pre": [
+   "¿Cómo es tu año de trabajo, mes por mes?",
+   "¿Qué tuviste en cuenta para dejar o seguir con el limón?",
+   "¿Qué pasa en tu barrio cuando la cosecha viene floja?"
+  ],
+  "ca": [
+   [
+    0,
+    "El limonero tarda años en dar y no se cambia rápido"
+   ],
+   [
+    0,
+    "La cosecha es a mano y dura pocos meses"
+   ],
+   [
+    1,
+    "Otros países también plantaron mucho limón"
+   ],
+   [
+    1,
+    "El precio se decide en mercados lejanos"
+   ],
+   [
+    2,
+    "Casi toda la fruta pasa por pocas fábricas"
+   ],
+   [
+    2,
+    "Muchas familias combinan el limón con otras cosechas"
+   ],
+   [
+    3,
+    "El costo de juntar la fruta a veces supera su precio"
+   ],
+   [
+    3,
+    "Cada parte de la cadena maneja información distinta"
+   ]
+  ],
+  "id3": [
+   "Un puesto escolar con productos hechos con limón de la zona",
+   "Un calendario en la escuela con los trabajos y cursos de cada mes, al día",
+   "Un acuerdo con el quiosco o el comedor para comprar limón a un productor cercano una vez por semana"
+  ],
+  "med": {
+   "que": "Limones de la zona que se usan por día en la escuela y en las casas del curso",
+   "u": "limones",
+   "mejor": "sube"
+  },
+  "tam": "En el Alto Valle de Río Negro también se arrancan frutales, pero allá son peras y manzanas y las chacras quedan muchas veces pegadas a las ciudades."
+ },
+ {
+  "id": "p90b",
+  "p": "90",
+  "amb": "ciudad",
+  "lugar": "Tafí del Valle, Tucumán",
+  "n": "Un valle con casas de vacaciones",
+  "q": "¿Por qué que haya muchas casas en Tafí del Valle no quiere decir que haya dónde vivir todo el año?",
+  "hecho": "En el departamento Tafí del Valle, 43,1 de cada 100 viviendas particulares eran de vacaciones o de fin de semana en 2022. Son 6.150 de 14.275.",
+  "cifra": "43,1 de cada 100",
+  "fu": "Datina, con datos de INDEC, Censo 2022, resultados definitivos",
+  "url": "https://datina.com.ar/migracion-interna",
+  "no": [
+   "Cuántas familias buscan casa y no encuentran",
+   "Cuánto cuesta un alquiler todo el año",
+   "Cuántas de esas casas están en la villa y cuántas en otros pueblos del departamento",
+   "De quién es la tierra"
+  ],
+  "voz": [
+   "Una joven del valle que quiere alquilar para vivir sola",
+   "Un vecino que cuida casas de veraneo y vive de eso",
+   "Una integrante de la comunidad diaguita del valle"
+  ],
+  "pre": [
+   "¿Cómo cambia tu día entre enero y junio?",
+   "¿Qué trabajos te dan las casas de veraneo y qué te complican?",
+   "¿Qué tendría que pasar para que los jóvenes puedan quedarse?"
+  ],
+  "ca": [
+   [
+    0,
+    "Es un valle fresco a poca distancia de una ciudad calurosa"
+   ],
+   [
+    0,
+    "El lugar plano para construir es limitado"
+   ],
+   [
+    1,
+    "El turismo da trabajo a muchas familias"
+   ],
+   [
+    1,
+    "Un alquiler de verano paga más que uno de todo el año"
+   ],
+   [
+    2,
+    "Agua, basura y calles se llenan en pocas semanas"
+   ],
+   [
+    2,
+    "Parte de los materiales sube por un camino de montaña"
+   ],
+   [
+    3,
+    "Hay reclamos sobre de quién es la tierra"
+   ],
+   [
+    3,
+    "Quien veranea y quien vive todo el año casi no se juntan"
+   ]
+  ],
+  "id3": [
+   "Una cartelera en la escuela con alquileres para todo el año",
+   "Una mañana de consultas sobre contratos de alquiler con alguien que sepa del tema",
+   "Un acuerdo entre vecinos y veraneantes sobre el agua y la basura en enero"
+  ],
+  "med": {
+   "que": "Avisos de alquiler para todo el año que hay en la cartelera",
+   "u": "avisos",
+   "mejor": "sube"
+  },
+  "tam": "En la costa bonaerense hay pueblos con más casas de vacaciones que de vecinos, pero en Tafí del Valle además viven comunidades diaguitas que reclaman tierras.",
+  "cui": "No señales casas ni dueños. Contá avisos publicados, no viviendas de la gente."
+ },
+ {
+  "id": "p94a",
+  "p": "94",
+  "amb": "provincia",
+  "lugar": "Isla Grande de Tierra del Fuego",
+  "n": "El castor y el bosque fueguino",
+  "q": "¿Por qué un animal traído hace décadas cambió los ríos y los bosques de la isla?",
+  "hecho": "En 2020 el CONICET informó que había contado 100.951 diques de castor del lado argentino del archipiélago de Tierra del Fuego, con imágenes satelitales. El castor se trajo de Canadá en 1946.",
+  "cifra": "100.951 diques",
+  "fu": "CONICET, CADIC, Castores: invasión sin fronteras, 2020",
+  "url": "https://www.conicet.gov.ar/castores-invasion-sin-fronteras/",
+  "no": [
+   "Cuántos castores hay, porque contar diques no es contar animales",
+   "Cuántos de esos diques siguen en uso",
+   "Cuánto bosque se perdió y cuánto puede volver a crecer",
+   "Qué piensa la gente de la isla sobre sacar a los castores"
+  ],
+  "voz": [
+   "Un guardaparque o una investigadora que trabaja con castores",
+   "Una estanciera con arroyos tapados por diques",
+   "Una guía de turismo que lleva visitantes a ver castoreras"
+  ],
+  "pre": [
+   "¿Cómo estaba ese arroyo antes de que llegara el castor?",
+   "¿Qué te parece bien y qué no de las formas de controlarlo?",
+   "¿Qué le contás a un turista que lo ve como un animal simpático?"
+  ],
+  "ca": [
+   [
+    0,
+    "El castor no tiene en la isla animales que lo cacen"
+   ],
+   [
+    0,
+    "Hay agua y madera de sobra para hacer diques"
+   ],
+   [
+    1,
+    "La lenga no rebrota como los árboles de Canadá"
+   ],
+   [
+    1,
+    "Se lo trajo para vender pieles y el negocio no funcionó"
+   ],
+   [
+    2,
+    "Los arroyos llevan al castor de una cuenca a otra"
+   ],
+   [
+    2,
+    "La isla es de dos países y el castor cruza la frontera"
+   ],
+   [
+    3,
+    "Algunos lo quieren como atractivo y otros, como plaga"
+   ],
+   [
+    3,
+    "Controlarlo exige trabajar años en lugares sin caminos"
+   ]
+  ],
+  "id3": [
+   "Una maqueta de arroyo con dique y sin dique, para ver qué se inunda",
+   "Una charla de estudiantes a visitantes o a otros grados sobre las especies traídas",
+   "Un acuerdo de la escuela para no soltar mascotas ni plantas de afuera en la naturaleza"
+  ],
+  "med": {
+   "que": "Personas que pueden explicar por qué el castor es un problema en la isla",
+   "u": "personas",
+   "mejor": "sube",
+   "parte": 1
+  },
+  "tam": "En la Mesopotamia pasa algo parecido con el jabalí y en el delta del Paraná con la ligustrina, pero el castor además cambia el curso del agua.",
+  "cui": "Hablar de controlar animales puede incomodar. Se escuchan las razones éticas y las ambientales."
+ },
+ {
+  "id": "p94b",
+  "p": "94",
+  "amb": "ciudad",
+  "lugar": "Río Grande",
+  "n": "Trabajar en la fábrica electrónica",
+  "q": "¿Por qué en Río Grande tantas familias están pendientes de lo que pase con las fábricas?",
+  "hecho": "En agosto de 2026 las fábricas electrónicas de Tierra del Fuego tenían 5.091 personas trabajando. Un año antes eran 7.718. El dato es de toda la provincia y es provisorio.",
+  "cifra": "5.091 personas",
+  "fu": "IPIEC, Personal activo en establecimientos industriales por rama, serie 2001 a 2026",
+  "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/10/14_3_01_Personal_industria_rama1.xlsx",
+  "no": [
+   "Cuántas de esas personas trabajan en Río Grande y cuántas en Ushuaia",
+   "Qué hicieron después quienes dejaron la fábrica",
+   "Cuántos comercios y servicios dependen de esos sueldos",
+   "Cuánto les cuesta a los demás argentinos el régimen que sostiene las fábricas"
+  ],
+  "voz": [
+   "Una operaria o un operario de una línea de montaje",
+   "La dueña de un comercio del barrio",
+   "Una persona que compra un celular en otra provincia y compara precios"
+  ],
+  "pre": [
+   "¿Cómo se vive en tu casa un mes con suspensiones?",
+   "¿Qué aprendiste en la fábrica que te serviría en otro trabajo?",
+   "¿Qué te parece justo para la isla y para quien compra lo que ahí se arma?"
+  ],
+  "ca": [
+   [
+    0,
+    "Las fábricas llegaron por una ley que les baja impuestos"
+   ],
+   [
+    0,
+    "Muchas familias vinieron del norte por ese trabajo"
+   ],
+   [
+    1,
+    "Las piezas vienen de Asia y el mercado está en el continente"
+   ],
+   [
+    1,
+    "Cuando la gente compra menos, se arma menos"
+   ],
+   [
+    2,
+    "Si bajan los impuestos a lo importado, cambia la cuenta"
+   ],
+   [
+    2,
+    "El barrio compra según cómo viene la fábrica"
+   ],
+   [
+    3,
+    "Unos ven empleo y presencia en el sur, otros ven un costo"
+   ],
+   [
+    3,
+    "Las reglas cambian y es difícil planear a largo plazo"
+   ]
+  ],
+  "id3": [
+   "Un banco de reparación en la escuela para arreglar aparatos en desuso",
+   "Un taller de electrónica básica dado por alguien que trabaja o trabajó en una fábrica",
+   "Un acuerdo con comercios del barrio para recibir y derivar aparatos que se pueden arreglar"
+  ],
+  "med": {
+   "que": "Aparatos en desuso, sin batería ni enchufe, que el curso identifica y manda a reparar",
+   "u": "aparatos",
+   "mejor": "sube"
+  },
+  "tam": "En ciudades de una sola industria, como Zárate o Campana, también se siente cada cambio, pero en Río Grande la fábrica depende de un régimen especial para la isla.",
+  "cui": "Hay familias que pasan por suspensiones o despidos. No se pregunta en clase quién trabaja en la fábrica. Los aparatos se abren solo con un docente."
+ }
+]

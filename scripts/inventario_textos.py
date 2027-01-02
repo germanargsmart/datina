@@ -563,7 +563,7 @@ def buscar(piezas, vol):
 # ---------- el inventario ----------
 GRUPO_DE_PAGINA = {}
 for g, pgs in {"G1": "poblacion migraciones salud educacion pobreza diagnostico", "G2": "trabajo economia empresas construccion gobierno externo turismo",
-               "G3": "politica seguridad corte-suprema laboratorio", "G4": "energia petroleo movilidad naturaleza curiosidades",
+               "G3": "politica seguridad corte-suprema dato-por-dato", "G4": "energia petroleo movilidad naturaleza curiosidades",
                "G6a": "provincia cruces indice departamentos", "G6b": "index nosotros contacto 404 emprendedores",
                "G6c": "catalogo relaciones consulta-ia pobreza/index pobreza/diccionario"}.items():
     for p in pgs.split():
@@ -745,7 +745,7 @@ TIPO_PAGINA = [("Portada", lambda r: r == "index.html"), ("Artículo", lambda r:
                ("Perfil provincial", lambda r: r.startswith("provincia.html")), ("Consultor de pobreza", lambda r: r.startswith("pobreza/")),
                ("Herramienta", lambda r: r.split("?")[0] in {"cruces.html", "indice.html", "departamentos.html", "diagnostico.html", "catalogo.html",
                                                               "relaciones.html", "consulta-ia.html"}),
-               ("Historia con datos", lambda r: r in {"laboratorio.html", "corte-suprema.html"}),
+               ("Historia con datos", lambda r: r in {"dato-por-dato.html", "corte-suprema.html"}),
                ("Página auxiliar", lambda r: r in {"nosotros.html", "contacto.html", "404.html", "emprendedores.html"}),
                ("Sección temática", lambda r: True)]
 

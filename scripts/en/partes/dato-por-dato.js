@@ -1,9 +1,9 @@
-// El Laboratorio en inglés (docs/roadmap/INGLES.md): lo que escribe datina.js en dos de sus piezas, los pozos y las 24 jurisdicciones año por año
+// Dato por dato en inglés (docs/roadmap/INGLES.md): lo que escribe datina.js en dos de sus piezas, los pozos y las 24 jurisdicciones año por año
 // (LAB_TX). La de la Corte Suprema está en partes/corte.js, que comparte con su página, y el mapa de los pozos, en comun.js, que comparte con
-// Petróleo y gas. El Laboratorio no tiene una parte castellana propia: la página pide este archivo por "partes_en" de textos.json.
+// Petróleo y gas. Dato por dato no tiene una parte castellana propia: la página pide este archivo por "partes_en" de textos.json.
 (() => {
 const {per, nom, val} = EN;
-EN.anotar("TXP:laboratorio", () => EN.textos("laboratorio", {
+EN.anotar("TXP:dato-por-dato", () => EN.textos("dato-por-dato", {
   cortes: c => [`Through ${c[0]}`, `${c[0] + 1}–${c[1]}`, `${c[1] + 1}–${c[2]}`, `${c[2] + 1}–${c[3]}`, `${c[3] + 1} and later`],
   nomProv: nom,
   nombre: m => val(m.nombre),

@@ -1,0 +1,354 @@
+{
+ "p02a": {
+  "lat": -34.59,
+  "lon": -58.385,
+  "km": 9,
+  "dia": "2025-12-03",
+  "pie": "El centro y el norte de la ciudad, con el puerto arriba a la derecha y la Reserva Ecológica abajo. Desde acá arriba no se distingue qué edificios tienen gente y cuáles no."
+ },
+ "p02b": {
+  "lat": -34.655,
+  "lon": -58.402,
+  "km": 7,
+  "dia": "2025-12-03",
+  "pie": "El Riachuelo separa la ciudad, arriba, del conurbano, abajo. La Villa 21-24 está sobre la orilla de arriba, al lado de la curva cerrada."
+ },
+ "p06a": {
+  "lat": -34.545,
+  "lon": -58.625,
+  "km": 11,
+  "dia": "2025-12-03",
+  "pie": "El río Reconquista, la línea oscura, rodea la mancha verde de Campo de Mayo. Todo lo gris es ciudad."
+ },
+ "p06b": {
+  "lat": -38.735,
+  "lon": -62.265,
+  "km": 20,
+  "dia": "2025-03-11",
+  "antes": "2025-01-30",
+  "pie": "Bahía Blanca antes de la lluvia y cuatro días después. Fijate en el agua marrón del estuario y en las manchas oscuras alrededor de la ciudad: es agua que todavía no se había ido."
+ },
+ "p10a": {
+  "lat": -26.62,
+  "lon": -66.95,
+  "km": 20,
+  "dia": "2026-04-19",
+  "luz": 99,
+  "pie": "La laguna Blanca, en verde claro, y arriba las vegas, manchas de pasto verde oscuro en medio del desierto."
+ },
+ "p10b": {
+  "lat": -26.075,
+  "lon": -67.415,
+  "km": 13,
+  "dia": "2021-05-15",
+  "pie": "El pueblo ocupa un rincón chico cerca del centro, junto al cauce. Abajo se ven la lava negra de un volcán y dos lagunas."
+ },
+ "p14a": {
+  "lat": -30.93,
+  "lon": -64.55,
+  "km": 24,
+  "dia": "2024-10-03",
+  "antes": "2024-09-03",
+  "pie": "Las sierras entre Capilla del Monte y La Cumbre en septiembre y en octubre de 2024. La mancha gris violeta de la segunda foto es lo que se quemó en el medio."
+ },
+ "p14b": {
+  "lat": -31.375,
+  "lon": -64.465,
+  "km": 11,
+  "dia": "2023-03-03",
+  "otra": "2024-03-22",
+  "pie": "El mismo lago en dos meses de marzo. Las vetas verdes de 2023 tienen el color que dejan las algas. Una foto sola no alcanza para saberlo: hay que tomar muestras."
+ },
+ "p18a": {
+  "lat": -28.05,
+  "lon": -57.35,
+  "km": 28,
+  "dia": "2022-02-27",
+  "antes": "2021-01-18",
+  "pie": "La misma zona de esteros cerca de Ituzaingó un verano antes y en febrero de 2022, después del fuego. Lo verde pasó a marrón y gris."
+ },
+ "p18b": {
+  "lat": -27.465,
+  "lon": -58.865,
+  "km": 10,
+  "dia": "2022-10-23",
+  "pie": "El puente General Belgrano es la línea fina que cruza el Paraná. A la derecha está la ciudad de Corrientes. Del otro lado sigue el camino a Resistencia, entre islas y bañados."
+ },
+ "p22a": {
+  "lat": -24.73,
+  "lon": -61.4,
+  "km": 16,
+  "dia": "2025-11-29",
+  "pie": "Wichí, en El Impenetrable, con sus caminos de tierra. Las líneas que serpentean son cauces viejos, casi todos secos en esta foto."
+ },
+ "p22b": {
+  "lat": -27.425,
+  "lon": -58.985,
+  "km": 10,
+  "dia": "2025-02-04",
+  "pie": "El río Negro da vueltas dentro de Resistencia. Las manchas verde brillante son lagunas, con casas hasta el borde."
+ },
+ "p26a": {
+  "lat": -42.265,
+  "lon": -69.225,
+  "km": 18,
+  "dia": "2024-03-07",
+  "pie": "Gastre es el punto gris del centro, donde se cruzan los caminos. En los 18 kilómetros de la foto no se ve otro pueblo."
+ },
+ "p26b": {
+  "lat": -45.47,
+  "lon": -68.98,
+  "km": 66,
+  "dia": "2021-10-09",
+  "antes": "2018-11-06",
+  "pie": "A la izquierda, el lago Musters, de donde sale el agua para Comodoro Rivadavia. A la derecha, el Colhué Huapi: en 2018 tenía agua y en 2021 era una planicie seca."
+ },
+ "p30a": {
+  "lat": -32.83,
+  "lon": -60.45,
+  "km": 24,
+  "dia": "2020-09-28",
+  "antes": "2019-09-24",
+  "pie": "Las islas frente a Victoria con un año de diferencia. En 2019 había lagunas con agua. En 2020 estaban casi todas secas, y arriba se ve el humo de un incendio."
+ },
+ "p30b": {
+  "lat": -31.41,
+  "lon": -58.01,
+  "km": 14,
+  "dia": "2019-01-24",
+  "otra": "2019-10-26",
+  "luz": 98.5,
+  "pie": "El río Uruguay el día del pico de la crecida y nueve meses después. A la izquierda del río está Concordia. Lo oscuro al lado de la ciudad es agua, y lo blanco, nubes."
+ },
+ "p34a": {
+  "lat": -23.15,
+  "lon": -62.02,
+  "km": 16,
+  "dia": "2025-12-04",
+  "pie": "El Potrillo y otras comunidades, unidas por caminos de tierra. Entre una y otra hay monte y varios kilómetros."
+ },
+ "p34b": {
+  "lat": -25.29,
+  "lon": -57.7,
+  "km": 15,
+  "dia": "2026-12-13",
+  "antes": "2026-10-02",
+  "pie": "A la izquierda Clorinda y a la derecha Asunción, separadas por el río Paraguay. En diciembre de 2026 el agua cubre la orilla, ocho días antes de que se cerrara el paso."
+ },
+ "p38a": {
+  "lat": -23.545,
+  "lon": -66.735,
+  "km": 14,
+  "dia": "2026-04-11",
+  "antes": "2018-02-20",
+  "luz": 99.5,
+  "pie": "Las piletas turquesa donde se evapora la salmuera para sacar litio, al borde del salar de Olaroz, en 2018 y en 2026."
+ },
+ "p38b": {
+  "lat": -22.725,
+  "lon": -65.7,
+  "km": 8,
+  "dia": "2023-04-20",
+  "pie": "Abra Pampa en medio de la Puna. La contaminación de un suelo no se ve desde arriba: hay que medirla."
+ },
+ "p42a": {
+  "lat": -36.22,
+  "lon": -66.93,
+  "km": 16,
+  "dia": "2025-12-17",
+  "pie": "Santa Isabel, donde se juntan dos rutas. Las manchas claras son suelo sin plantas, y lo verde crece en los bajos, donde queda algo de humedad."
+ },
+ "p42b": {
+  "lat": -36.62,
+  "lon": -64.305,
+  "km": 9,
+  "dia": "2025-11-14",
+  "pie": "La laguna Don Tomás, pegada a la ciudad. Gran parte del agua de lluvia que corre por esas calles termina ahí."
+ },
+ "p46a": {
+  "lat": -29.17,
+  "lon": -67.43,
+  "km": 16,
+  "dia": "2023-11-06",
+  "pie": "Chilecito a la izquierda y, del otro lado del cerro, los cultivos. Cada rectángulo verde es un campo regado en medio del desierto."
+ },
+ "p46b": {
+  "lat": -29.42,
+  "lon": -66.86,
+  "km": 12,
+  "dia": "2022-01-15",
+  "pie": "La ciudad de La Rioja el 15 de enero de 2022, dos días después de la ola de calor. Buscá cuánto verde hay entre las casas."
+ },
+ "p50a": {
+  "lat": -32.98,
+  "lon": -69.28,
+  "km": 30,
+  "dia": "2026-08-19",
+  "luz": 91,
+  "pie": "La nieve que queda arriba en agosto de 2026 es el agua de riego del verano. El lago de la derecha es el dique Potrerillos."
+ },
+ "p50b": {
+  "lat": -32.895,
+  "lon": -68.85,
+  "km": 9,
+  "dia": "2024-02-14",
+  "pie": "Mendoza desde arriba: las rayas oscuras de la cuadrícula son hileras de árboles. A la izquierda, el parque San Martín."
+ },
+ "p54a": {
+  "lat": -27.9,
+  "lon": -55.73,
+  "km": 12,
+  "dia": "2025-03-20",
+  "pie": "Apóstoles y sus chacras. Lo rojo es tierra sin cubrir y lo verde, cultivos y monte."
+ },
+ "p54b": {
+  "lat": -27.37,
+  "lon": -55.875,
+  "km": 13,
+  "dia": "2024-02-02",
+  "pie": "Posadas abajo a la izquierda y Encarnación, en Paraguay, enfrente. El puente es la línea finita que las une."
+ },
+ "p58a": {
+  "lat": -36.68,
+  "lon": -70.6,
+  "km": 20,
+  "dia": "2026-01-29",
+  "pie": "La zona de Aguas Calientes, al pie del Domuyo, en enero. Los puntos verdes son mallines, los pastos húmedos a los que suben los animales en verano."
+ },
+ "p58b": {
+  "lat": -38.345,
+  "lon": -68.79,
+  "km": 13,
+  "dia": "2026-02-15",
+  "antes": "2018-01-16",
+  "pie": "Añelo en 2018 y en 2026. Arriba, los rectángulos claros son los lugares donde se perforan los pozos. Abajo está el valle del río Neuquén."
+ },
+ "p62a": {
+  "lat": -39.02,
+  "lon": -67.72,
+  "km": 15,
+  "dia": "2026-02-20",
+  "pie": "Las chacras del Alto Valle, entre la meseta seca y el río Negro. Todo ese verde se riega."
+ },
+ "p62b": {
+  "lat": -41.135,
+  "lon": -71.32,
+  "km": 17,
+  "dia": "2024-12-25",
+  "pie": "Bariloche, apretada entre el lago Nahuel Huapi y los cerros."
+ },
+ "p66a": {
+  "lat": -22.375,
+  "lon": -62.5,
+  "km": 15,
+  "dia": "2026-09-23",
+  "antes": "2018-08-11",
+  "pie": "El Pilcomayo en Misión La Paz en 2018 y en 2026. Seguí una curva y fijate si quedó en el mismo lugar. Lo claro es la arena y el barro que trae el río."
+ },
+ "p66b": {
+  "lat": -24.22,
+  "lon": -66.32,
+  "km": 9,
+  "dia": "2021-03-16",
+  "pie": "San Antonio de los Cobres sigue la línea de su río, en medio de la Puna."
+ },
+ "p70a": {
+  "lat": -31.465,
+  "lon": -68.67,
+  "km": 16,
+  "dia": "2026-04-29",
+  "pie": "El dique de Ullum el 29 de abril de 2026. El borde claro alrededor del agua es fondo del lago que quedó al aire."
+ },
+ "p70b": {
+  "lat": -31.537,
+  "lon": -68.53,
+  "km": 9,
+  "dia": "2021-11-06",
+  "pie": "La ciudad de San Juan y el anillo de la avenida de Circunvalación."
+ },
+ "p74a": {
+  "lat": -33.42,
+  "lon": -65.44,
+  "km": 13,
+  "dia": "2026-01-11",
+  "pie": "El Río Nuevo es la línea verde y marrón que cruza en diagonal los campos cuadrados. No sigue los límites de los lotes."
+ },
+ "p74b": {
+  "lat": -32.345,
+  "lon": -65.0,
+  "km": 11,
+  "dia": "2025-10-03",
+  "pie": "Villa de Merlo contra la sierra de los Comechingones. Buscá hasta dónde suben las calles."
+ },
+ "p78a": {
+  "lat": -46.56,
+  "lon": -68.89,
+  "km": 15,
+  "dia": "2022-02-23",
+  "pie": "Las Heras y sus pozos: cada puntito claro de la mitad de abajo es el lugar de un pozo."
+ },
+ "p78b": {
+  "lat": -51.545,
+  "lon": -72.27,
+  "km": 14,
+  "dia": "2022-02-21",
+  "pie": "Río Turbio a la izquierda, 28 de Noviembre abajo a la derecha y, en el valle que las une, las manchas grises de la mina."
+ },
+ "p82a": {
+  "lat": -32.74,
+  "lon": -60.725,
+  "km": 12,
+  "dia": "2025-12-26",
+  "pie": "San Lorenzo y Puerto General San Martín sobre el Paraná. Del lado del río están los muelles y las plantas. Del otro, las rutas por donde llegan los camiones."
+ },
+ "p82b": {
+  "lat": -31.635,
+  "lon": -60.71,
+  "km": 15,
+  "dia": "2025-12-03",
+  "pie": "La ciudad de Santa Fe entre el río Salado, a la izquierda, y la laguna Setúbal, a la derecha. Tiene agua de los dos lados."
+ },
+ "p86a": {
+  "lat": -28.49,
+  "lon": -63.83,
+  "km": 14,
+  "dia": "2025-12-17",
+  "pie": "Villa Atamisqui y, arriba a la derecha, el río Dulce. Las manchas claras son suelo sin plantas."
+ },
+ "p86b": {
+  "lat": -27.505,
+  "lon": -64.885,
+  "km": 13,
+  "dia": "2025-11-27",
+  "pie": "El embalse de Río Hondo, la línea recta del dique y la ciudad a los dos lados del río Dulce."
+ },
+ "p90a": {
+  "lat": -26.705,
+  "lon": -65.265,
+  "km": 11,
+  "dia": "2025-08-11",
+  "pie": "Tafí Viejo al pie de la sierra de San Javier. Los cuadros verdes entre la ciudad y la montaña son quintas, muchas de cítricos."
+ },
+ "p90b": {
+  "lat": -26.875,
+  "lon": -65.7,
+  "km": 13,
+  "dia": "2023-10-02",
+  "pie": "Tafí del Valle, con las casas repartidas por las laderas y el dique La Angostura abajo."
+ },
+ "p94a": {
+  "lat": -54.73,
+  "lon": -67.85,
+  "km": 16,
+  "dia": "2020-02-08",
+  "luz": 99,
+  "pie": "El paso Garibaldi y los valles de al lado. Lo rojizo son turberas. Los diques de castor se cuentan con imágenes de mucho más detalle que esta."
+ },
+ "p94b": {
+  "lat": -53.79,
+  "lon": -67.72,
+  "km": 13,
+  "dia": "2021-02-27",
+  "pie": "Río Grande en la boca del río, frente al mar. Los techos grandes, pegados al río, son del parque industrial."
+ }
+}

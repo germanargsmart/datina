@@ -35,7 +35,7 @@ await p.tamano(1440, 900);
 // qué hacer con cada pedido: fallar (los que contienen un texto de FALLAR) o cambiar datina.js (CAMBIOS: [texto, reemplazo] o, para una parte
 // de datina.js, desde el 25 de noviembre de 2026, [texto, reemplazo, "partes/articulos.js"] o la de otra página)
 let FALLAR = [], CAMBIOS = [], CORTAR = [];
-await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}, {urlPattern: "*/portada-b.js*"}]});
+await p.send("Fetch.enable", {patterns: [{urlPattern: "*datina.js*"}, {urlPattern: "*/partes/*"}, {urlPattern: "*/lib/*"}, {urlPattern: "*/datos/*"}, {urlPattern: "*/encuestas.js*"}, {urlPattern: "*/portada-b.js*"}, {urlPattern: "*/laboratorio.js*"}]});
 p.on("Fetch.requestPaused", ev => {
   const u = ev.request.url;
   if (FALLAR.some(f => u.includes(f))) return p.send("Fetch.failRequest", {requestId: ev.requestId, errorReason: "Failed"});
@@ -323,6 +323,23 @@ FALLAR = ["/encuestas.js"];
 await p.ir(BASE + "salud-democratica.html", 1500);
 r = JSON.parse(await p.eval(SD)); caso("Salud democrática sin encuestas.js: aviso", r.falla && !r.kpis && r.ocupado === "false", JSON.stringify(r));
 FALLAR = [];
+
+// El laboratorio de problemas (2 de enero de 2027): la entrada viene escrita en la página. Sin sus datos o sin su código queda a la vista con el aviso, también en la
+// dirección de un problema, donde la entrada se guarda hasta que se dibuja ese problema. "Probar de nuevo" lo abre
+const LB = `JSON.stringify({aviso: document.getElementById("fallo").hidden ? "" : document.getElementById("fallo").querySelector("p").textContent, alto: document.getElementById("fallo").offsetHeight,
+  h1: document.getElementById("h1").textContent, visto: getComputedStyle(document.getElementById("app")).visibility, temas: document.querySelectorAll("#lab [data-p]").length})`;
+for (const [que, f] of [["sin sus datos", "datos/laboratorio.json"], ["sin su código", "/laboratorio.js"]]) {
+  FALLAR = [f];
+  for (const [donde, u] of [["la entrada", "laboratorio.html"], ["un problema", "laboratorio.html?problema=hospital-38"]]) {
+    await p.ir(BASE + u, 1500);
+    r = JSON.parse(await p.eval(LB)); caso(`Laboratorio ${que}, en ${donde}: la entrada queda a la vista con el aviso`,
+      /^No se pudieron cargar los datos del laboratorio/.test(sinNbsp(r.aviso)) && r.alto > 40 && sinNbsp(r.h1) === "¿Qué problema querés trabajar?" && r.visto === "visible" && r.temas > 20, JSON.stringify(r));
+  }
+  FALLAR = [];
+  await p.eval(`document.getElementById("reintenta").click()`); await espera(2000);
+  r = JSON.parse(await p.eval(LB)); caso(`Laboratorio ${que}: "Probar de nuevo" abre el problema`, !r.aviso && sinNbsp(r.h1) !== "¿Qué problema querés trabajar?" && r.visto === "visible", JSON.stringify(r));
+}
+await p.eval(`sessionStorage.clear(); localStorage.clear()`);
 
 // Mapa de creencias (29 de noviembre de 2026): lo mismo que Salud democrática
 const MC = `JSON.stringify({kpis: document.querySelectorAll("#mc-kpis .rt-kpi").length, zonas: document.querySelectorAll("#mc-zonas li").length,

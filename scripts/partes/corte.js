@@ -1,20 +1,20 @@
-// Parte de datina.js de la Corte Suprema (etapa 33), que usan dos páginas: laboratorio.html (la pieza lab-corte, quiénes estaban cada año)
+// Parte de datina.js de la Corte Suprema (etapa 33), que usan dos páginas: dato-por-dato.html (la pieza lab-corte, quiénes estaban cada año)
 // y corte-suprema.html (la nota #l-corte, con sus tres gráficos). Plan técnico, fase 5 (25 de noviembre de 2026): 03_construir_sitio.py la
 // publica en sitio/partes/corte.js, achicada como datina.js, y solo esas dos páginas la piden, antes de datina.js (PARTE_EN en 03). Acá
-// solo se anota: datina.js la corre con parte("corte") donde estaba este código, después de las trayectorias del Laboratorio, así que
+// solo se anota: datina.js la corre con parte("corte") donde estaba este código, después de las trayectorias de Dato por dato, así que
 // tiene a mano todo lo que datina.js definió antes. Era un solo tramo de datina.js, que va acá entero: los colores y nombres de los grupos,
 // la leyenda que resalta un grupo (con sus escuchadores de .co-btn en document), los tres dibujos (filasCorte, areasCorte y cuadradosCorte),
-// la pieza del Laboratorio (TX["lab-corte"] y DIB["lab-corte"]: la lupa no lee ese texto, que no es de una ficha) y la nota de la página
+// la pieza de Dato por dato (TX["lab-corte"] y DIB["lab-corte"]: la lupa no lee ese texto, que no es de una ficha) y la nota de la página
 // (notaCorte, con DIB["cs-tiempo"], DIB["cs-composicion"] y DIB["cs-presidentes"]). Usa mayus, que queda en datina.js después de la
 // llamada: solo la lee tipJuez, al pasar el mouse por un juez. Lo que se declara acá adentro queda para esta parte.
 window.DATINA_PARTES = window.DATINA_PARTES || {};
 window.DATINA_PARTES["corte"] = () => {
-/* ---------- La Corte Suprema (etapa 33): pieza del Laboratorio con página propia ----------
+/* ---------- La Corte Suprema (etapa 33): pieza de Dato por dato con página propia ----------
    Como "The Supreme Court has had 116 justices. Here's who put them there" de USAFacts: cuánto estuvo cada juez, quiénes estaban cada año
    y cuántos designó cada presidente, con el color del grupo del gobierno que designó a cada uno (la clasificación que aprobó el autor está
    en 02_procesar.py). Los textos salen del resumen (R.corte) y las tablas se bajan al dibujar. Describe quién designó a cada juez, no
    cómo votó */
-// todos los textos de la Corte, los de la pieza del Laboratorio y los de la nota: en inglés, scripts/en/partes/corte.js, uno solo para las dos
+// todos los textos de la Corte, los de la pieza de Dato por dato y los de la nota: en inglés, scripts/en/partes/corte.js, uno solo para las dos
 // páginas. Los nombres de jueces y presidentes salen de las tablas y son los mismos en los dos idiomas
 const L = textosDe("corte", {
   grupo: g => g.lab,
@@ -44,7 +44,7 @@ const L = textosDe("corte", {
   nVacantes: n => `${n} ${n === 1 ? "lugar vacante" : "lugares vacantes"}`,
   presidente: p => `<b>${p.presidente}</b>, desde ${p.inicio.slice(0, 4)}<br>${p.designados} ${p.designados === 1 ? "juez" : "jueces"}: ${listaY(p.jueces.map(j => j.nombre))}`,
   // la nota de la página
-  meta: "Laboratorio. Se actualiza con cada cambio en la Corte",
+  meta: "Dato por dato. Se actualiza con cada cambio en la Corte",
   titulo: "¿Qué gobierno designó a cada juez de la Corte Suprema?",
   hoyTiene: (n, ley) => `Hoy la Corte tiene ${n} jueces, de los ${ley} que fija la ley.`,
   // sin género ("llegó", "por designación de"): la frase sirve para cualquier integrante
@@ -324,7 +324,7 @@ function cuadradosCorte(el, cfg) {
   coGrupoInicial(el);
 }
 const coComposicion = (el, a) => areasCorte(el, {anim: a});
-// la pieza grande del Laboratorio: quiénes estaban cada año
+// la pieza grande de Dato por dato: quiénes estaban cada año
 TX["lab-corte"] = $t("lab-corte").textContent = `Desde ${CO.desde}, ${CO.personas} personas fueron jueces de la Corte Suprema, designadas por ${CO.presidentes} presidentes. ` +
   `Las franjas muestran cuántos jueces había al final de cada año, con el color del gobierno que designó a cada uno. Lo rayado son los lugares vacantes, hasta los jueces que fija la ley.`;
 if ($("lab-corte-ley")) $("lab-corte-ley").innerHTML = coLeyenda(CO_VAC);

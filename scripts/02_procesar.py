@@ -5572,7 +5572,7 @@ if (CRUDO / "utdt_expectativas.xls").exists():
     agregar(d, "inflacion_esperada_12m_mediana", "% para los doce meses siguientes", "Universidad Torcuato Di Tella, Centro de Investigación en Finanzas")
 
 # ---------- La Corte Suprema (etapa 33): quién designó a cada juez desde 1863 ----------
-# Pieza del Laboratorio (pedido del autor del 6 de octubre de 2026). Cuatro tablas armadas con un agente de investigación, cada fila con
+# Pieza de Dato por dato, que se llamó Laboratorio hasta el 2 de enero de 2027 (pedido del autor del 6 de octubre de 2026). Cuatro tablas armadas con un agente de investigación, cada fila con
 # sus fuentes (datos/manual/corte_jueces.csv, corte_no_asumieron.csv, corte_tamano.csv y presidentes_fuerza.csv): la nómina de jueces
 # históricos de la propia Corte (csjn.gov.ar, copia del Internet Archive de septiembre de 2024, porque la Corte la sacó de su sitio en
 # 2025) y sus biografías, los decretos del Boletín Oficial, las leyes de InfoLEG y Casa Rosada para los presidentes. Cada juez va con

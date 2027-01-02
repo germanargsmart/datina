@@ -24,7 +24,8 @@ const GUARDAR = process.argv.includes("--guardar"), NUEVAS = process.argv.includ
 const PAGINAS = readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "404.html"
   && (!f.startsWith("provincia-") || f === "provincia-neuquen.html") && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))
   && !readFileSync(join(SITIO, f), "utf8").includes('http-equiv="refresh"')).sort()
-  .concat(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html") && f !== "404.html").sort().map(f => "en/" + f) : []);
+  .concat(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html") && f !== "404.html"
+    && !readFileSync(join(SITIO, "en", f), "utf8").includes('http-equiv="refresh"')).sort().map(f => "en/" + f) : []);
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json", ".geojson": "application/json", ".csv": "text/csv; charset=utf-8",
   ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2"};
