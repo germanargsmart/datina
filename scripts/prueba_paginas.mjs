@@ -1134,13 +1134,13 @@ if (labMenu.temas !== 8 || labMenu.sinLugar.length || labMenu.sinTexto.length ||
   problemas.push(`trabajo.html: el menú Laboratorio no tiene sus ocho temas, su foto y sus tres enlaces, o alguno no llega (${JSON.stringify(labMenu)})`);
 await tecla("Escape");
 // con cinco partes y una provincia elegida, la barra entra en un renglón y el nombre de la provincia se lee entero (con cinco no quedaba lugar: la lupa pasa a
-// decir solo "Buscar"). Santiago del Estero es el nombre más largo
+// decir solo "Buscar"). El más largo es el de Santiago del Estero, que la barra escribe "Sgo. del Estero"
 for (const W of [1100, 1201, 1280, 1440]) {
   await q.tamano(W, 900); await q.ir(B + "trabajo.html?prov=86", 700);
-  const barra = JSON.parse(await q.eval(`(() => { const c = document.querySelector(".prov-chip"), l = document.querySelector(".lupa-btn"), n = [...c.querySelectorAll("*")].find(x => !x.children.length && /Santiago/.test(x.textContent)) || c;
+  const barra = JSON.parse(await q.eval(`(() => { const c = document.querySelector(".prov-chip"), l = document.querySelector(".lupa-btn"), n = [...c.querySelectorAll("*")].find(x => !x.children.length && /del Estero/.test(x.textContent)) || c;
     return JSON.stringify({alto: document.querySelector(".barra").offsetHeight, corre: document.documentElement.scrollWidth - document.documentElement.clientWidth, nombre: n.textContent.trim(), corta: n.scrollWidth - n.clientWidth, ancho: n.clientWidth,
       partes: new Set([...document.querySelectorAll(".barra .grupo-btn")].map(b => Math.round(b.getBoundingClientRect().top))).size, lupa: l.innerText.trim(), sale: Math.round(l.getBoundingClientRect().right - document.documentElement.clientWidth)}); })()`));
-  if (barra.alto > 80 || barra.corre > 0 || !/Santiago/.test(barra.nombre) || barra.corta > 1 || barra.ancho < 20 || barra.partes !== 1 || barra.sale > 0)
+  if (barra.alto > 80 || barra.corre > 0 || !/del Estero/.test(barra.nombre) || barra.corta > 1 || barra.ancho < 20 || barra.partes !== 1 || barra.sale > 0)
     problemas.push(`trabajo.html en ${W} píxeles con Santiago del Estero elegida: la barra no entra o corta el nombre (${JSON.stringify(barra)})`);
 }
 await q.eval(`localStorage.removeItem("prov")`);
