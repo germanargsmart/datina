@@ -130,7 +130,7 @@ plantilla = plantilla.replace("__V_SALUD_JS__", hashlib.sha1(JS_SALUD.encode("ut
 # Historia de los gobiernos (23 de diciembre de 2026): lo pide solo gobiernos.html
 JS_GOBIERNOS = (RAIZ / "scripts" / "gobiernos.js").read_text(encoding="utf-8")
 plantilla = plantilla.replace("__V_GOBIERNOS_JS__", hashlib.sha1(JS_GOBIERNOS.encode("utf-8")).hexdigest()[:10])
-# El laboratorio de problemas (2 de enero de 2027, docs/aula/laboratorio/LABORATORIO.md): su código, que es un solo archivo armado con los cuatro de
+# El laboratorio de problemas (2 de enero de 2027, docs/aula/laboratorio/LABORATORIO.md): su código, que es un solo archivo armado con los cinco de
 # scripts/laboratorio/, lo pide solo laboratorio.html. Los datos, las fotos y los controles, en scripts/laboratorio_sitio.py
 import laboratorio_sitio  # noqa: E402
 JS_LABORATORIO = laboratorio_sitio.codigo()

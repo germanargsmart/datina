@@ -33,10 +33,10 @@ const ic = (n) => `<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><pat
 const sel = (id, ops, v, vac = "", mas = "") =>
   `<span class="sel"><select id="${id}" autocomplete="off"${mas}>${vac ? `<option value="">${vac}</option>` : ""}${ops.map(([a, b]) => `<option value="${esc(a)}"${a === v ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>${ic("abajo")}</span>`;
 // un campo: la etiqueta arriba, la ayuda entre la etiqueta y el campo, y nunca un ejemplo adentro que desaparece al escribir
-const campo = (k, et, v, { ay = "", l = 0, m = "", n = l ? 120 : 500 } = {}) =>
+const campo = (k, et, v, { ay = "", l = 0, m = "", n = l ? 120 : 500, au = "off" } = {}) =>
   `<div class="campo"><label for="${k}">${et}</label>${ay ? `<p class="ay" id="ay-${k}">${ay}</p>` : ""}${
     l
-      ? `<input id="${k}" data-k="${k}" maxlength="${n}" value="${esc(v)}"${m ? ` inputmode="${m}"` : ""}${ay ? ` aria-describedby="ay-${k}"` : ""} autocomplete="off">`
+      ? `<input id="${k}" data-k="${k}" maxlength="${n}" value="${esc(v)}"${m ? ` inputmode="${m}"` : ""}${ay ? ` aria-describedby="ay-${k}"` : ""} autocomplete="${au}">`
       : `<textarea id="${k}" data-k="${k}" maxlength="${n}" rows="3"${ay ? ` aria-describedby="ay-${k}"` : ""}>${esc(v)}</textarea>`
   }</div>`;
 // lo que se abre y se cierra recuerda cómo quedó
@@ -59,8 +59,8 @@ const marca = (t, c) => esc(t).replace(esc(c), `<mark>${esc(c)}</mark>`),
   marcada = (p = S.pv, v = val(p)) => (v === undefined ? "" : T().frase(`<mark>${numero(v)}</mark>`, v, p));
 // ---------------------------------------------------------------- las imágenes: la foto del lugar, el mapa con el dato y el relieve
 // una foto de satélite de un lugar. En 11 son dos fechas del mismo lugar, que se comparan corriendo una línea
-const foto = () => {
-  const f = D.F[S.pr],
+const foto = (q = S.pr, donde = sitio(), id = "corre") => {
+  const f = D.F[q],
     par = f.antes || f.otra,
     [i, d] = f.antes
       ? [
@@ -72,10 +72,10 @@ const foto = () => {
           ["-2", f.otra],
         ],
     k = [1, 2, 5, 10].filter((x) => x <= f.km * 0.4).pop(),
-    im = (s, alt) => `<img src="${img(S.pr + s)}" width="1000" height="1000" alt="${alt}" decoding="async">`;
-  return `<figure${par ? ' class="par" style="--x:50"' : ""}><div class="cuad">${im(i[0], `Foto de satélite. ${esc(sitio())}`)}${
+    im = (s, alt) => `<img src="${img(q + s)}" width="1000" height="1000" alt="${alt}" decoding="async">`;
+  return `<figure${par ? ' class="par" style="--x:50"' : ""}><div class="cuad">${im(i[0], `Foto de satélite. ${esc(donde)}`)}${
     par
-      ? `${im(d[0], "")}<i>${ic("mover")}</i><input type="range" id="corre" min="0" max="100" value="50" data-r="1" aria-label="Comparar las dos fechas" aria-valuetext="${mitad(50, i[1], d[1])}">`
+      ? `${im(d[0], "")}<i>${ic("mover")}</i><input type="range" id="${id}" min="0" max="100" value="50" data-r="${q}" aria-label="Comparar las dos fechas" aria-valuetext="${mitad(50, i[1], d[1])}">`
       : ""
   }</div>${par ? `<p class="fechas"><b>${largo(i[1])}</b><b>${largo(d[1])}</b></p>` : ""}<figcaption><span class="esc" style="--k:${((100 * k) / f.km).toFixed(2)}%">${k} km</span><p>${esc(f.pie)}</p><p class="cred">Satélite Sentinel-2${par ? "" : `, ${largo(f.dia)}`}. Contiene datos modificados de Copernicus Sentinel (${[...new Set([i[1], d[1]].filter(Boolean).map((x) => x.slice(0, 4)))].join(" y ")}).</p></figcaption></figure>`;
 };
@@ -201,15 +201,17 @@ const entrada = () => {
       ).join(""),
     S.el ? `Relieve de ${lugar()}, con sus dos lugares marcados` : `Relieve de la Argentina, con los ${CUANTOS} lugares marcados`,
   )}</div><div id="cred" class="agua">${EOX}</div><div id="resto">${empezados()}${
-    S.el ? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}</section>` : muro()
+    S.el
+      ? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}<p class="fuente">¿Vivís en ${esc(lugar())} y algo no es así? ${avisanos(S.pv, "Avisanos")}.</p></section>`
+      : muro()
   }${indice()}<section class="mio"><div><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</div><div><h2>¿Lo vas a usar en clase?</h2><p>Abrí un problema y bajá su guía docente y siete hojas para cada equipo. Si el problema lo elige el curso, usá las hojas en blanco.</p>${papel("propio", "Bajar las hojas en blanco", "borde")}</div></section></div>${final()}</div>`;
 };
 // lo que conviene saber: qué pasa con lo escrito, la guía, de dónde salen los problemas y de quién son las fotos
 const DE_FOTOS = Object.values(D.F).flatMap((f) => [f.dia, f.antes, f.otra].filter(Boolean).map((x) => +x.slice(0, 4)));
 const final = () =>
-  `<div id="fin"><p>Sin registrarse. Lo que escribís queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
-    vacio(S) && !Object.keys(OT).length ? "" : `<p>${bt("borra", BO ? 2 : 1, BO ? "Sí, borrar todo" : "Borrar todo lo que escribí", "texto")}</p>`
-  }<p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${enlace("contacto", "avisanos")}.</p><p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
+  `<div id="fin"><p>Sin registrarse. Lo que escribís en un problema queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
+    vacio(S) && !Object.keys(OT).length && !Object.keys(LC).length ? "" : `<p>${bt("borra", BO ? 2 : 1, BO ? "Sí, borrar todo" : "Borrar todo lo que escribí", "texto")}</p>`
+  }${S.el ? "" : `<p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${avisanos("", "avisanos")}.</p>`}<p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
 let BO = 0;
 // ---------------------------------------------------------------- Ver
 // los lugares ordenados de menor a mayor, en una línea: el propio arriba, el país y el que se compara abajo
@@ -266,9 +268,10 @@ const conDato = () => {
       .join("")}</tbody></table>`,
   )}`;
 };
-// los propios de un lugar se buscaron desde lejos: quien vive ahí puede corregirlos
-const avisar = () =>
-  `<p class="fuente">Lo buscamos desde lejos, en documentos. ¿En tu lugar no es así? ${enlace(`contacto?ficha=f-laboratorio-${S.pr}&p=${encodeURIComponent(T().n)}`, "Avisanos")}</p>`;
+// los propios de un lugar se buscaron desde lejos: quien vive ahí puede corregirlos, en la lectura de su provincia. Es un enlace de verdad, que también se
+// puede copiar o abrir aparte
+const avisanos = (p, t) => `<a href="${dirLectura(p)}" data-a="leer" data-x="${p}">${t}</a>`;
+const avisar = () => `<p class="fuente">Lo buscamos desde lejos, en documentos. ¿En tu lugar no es así? ${avisanos(T().p, "Avisanos")}.</p>`;
 const enPapel = () => `<div class="papel">${papel(S.pr, BAJAR, "borde")}<p class="ay">8 carillas para imprimir: la guía docente y siete hojas para cada equipo.</p></div>`;
 const Ver = () => (S.sb ? pensar() : mirar() + enPapel());
 const mirar = () => {
@@ -684,6 +687,7 @@ const cabeza = () =>
         : [T().q, ""]
       : [PASOS[S.v][1], BAJADA[S.v]];
 const dib = () => {
+  if (LE !== null) return dibLectura();
   if (S.v < 0) enCasa();
   const f = document.activeElement?.id,
     paso = S.v >= 0,
@@ -738,8 +742,8 @@ const avisa = (t) => {
 const RU = ["ver", "escuchar", "desarmar", "elegir", "probar", "mover", "dejar"],
   ruta0 = () => (S.v === 0 && S.sb ? "averiguar" : RU[S.v]),
   cual = (s) => (s.ej ? "ejemplo" : s.pr + (TEMAS[s.pr].d && s.el ? "-" + s.pv : "")),
-  dire = () => location.pathname + (S.v < 0 ? "" : `?problema=${cual(S)}#${ruta0()}`),
-  aca = () => [new URLSearchParams(location.search).get("problema"), location.hash.slice(1)];
+  dire = () => (LE !== null ? location.pathname + dirLectura().slice(11) : location.pathname + (S.v < 0 ? "" : `?problema=${cual(S)}#${ruta0()}`)),
+  aca = () => [new URLSearchParams(location.search).get("problema"), location.hash.slice(1), new URLSearchParams(location.search).get("leer")];
 // nueva: una pantalla más para volver. Si no, es la misma con otra provincia
 const anota = (nueva) => {
   if (dire() !== location.pathname + location.search + location.hash) history[nueva ? "pushState" : "replaceState"]({ ...history.state }, "", dire());
@@ -768,14 +772,14 @@ const abre = (q, h) => {
 };
 const arriba = () => Math.round(lab.getBoundingClientRect().top + scrollY);
 const llega = () => {
-  const de = ["b-tema-" + S.pr, "b-sigue-" + clave(S), "h1"];
+  const de = LE !== null ? ["h1"] : ["b-tema-" + S.pr, "b-sigue-" + clave(S), "h1"];
   ED = "";
   AB.clear();
   dib();
-  const va = () => scrollTo(0, S.v < 0 ? YE : arriba());
+  const va = () => scrollTo(0, LE !== null ? 0 : S.v < 0 ? YE : arriba());
   va();
   requestAnimationFrame(va); // al volver con el botón del navegador, él mueve la página por su cuenta
-  if (S.v < 0) de.map($).find(Boolean)?.focus({ preventScroll: true });
+  if (S.v < 0 || LE !== null) de.map($).find(Boolean)?.focus({ preventScroll: true });
   else {
     $("h1")?.focus({ preventScroll: true });
     const n = $("pasos"),
@@ -804,15 +808,21 @@ const ir = (v, sb = 0) => {
   llega();
 };
 addEventListener("popstate", () => {
-  const [q, h] = aca();
+  const [q, h, l] = aca(),
+    leia = LE !== null;
+  if (l !== null) {
+    if (leia && LE === provDe(l)) return;
+    return leeDe(provDe(l), 1);
+  }
+  LE = null;
   if (!q) {
-    if (S.v < 0) return; // un tema de la entrada (#la-casa): va el navegador
+    if (S.v < 0) return leia ? llega() : 0; // un tema de la entrada (#la-casa): va el navegador
     if (S.ej) sale();
     S.v = -1;
     S.sb = 0;
     return llega();
   }
-  if (S.v >= 0 && q === cual(S) && (h === ruta0() || (h !== "averiguar" && !RU.includes(h)))) return;
+  if (!leia && S.v >= 0 && q === cual(S) && (h === ruta0() || (h !== "averiguar" && !RU.includes(h)))) return;
   if (S.v < 0) YE = scrollY;
   if (!abre(q, h)) S.v = -1;
   llega();
@@ -1097,6 +1107,8 @@ const A = {
     else {
       BO = LOC = 0;
       OT = {};
+      LC = {};
+      guardaLectura();
       S = Object.assign(nuevo(S.pr, S.pv), { el: S.el, mia: S.mia });
       try {
         localStorage.removeItem("lab2");
@@ -1106,6 +1118,37 @@ const A = {
     }
     dib();
     ($("b-borra-2") || $("h1")).focus({ preventScroll: true });
+  },
+  // la lectura de una provincia: lectura.js
+  leer: (x) => leeDe(x, 1),
+  corrige: (x) => {
+    const c = (leidas().co[x] ||= { si: 0, t: "" });
+    c.si = c.si ? 0 : 1; // deshacerlo no borra lo escrito: vuelve si se corrige otra vez
+    dib();
+    $((c.si ? "le-" : "b-corrige-") + x).focus();
+  },
+  // si conoce el lugar: tocar otra vez lo mismo lo saca
+  conoce: (x) => {
+    const k = x.slice(0, -2),
+      i = +x.slice(-1),
+      v = leidas().ve;
+    v[k] === i ? delete v[k] : (v[k] = i);
+    dib();
+  },
+  envia: enviaLectura,
+  copialo: () => {
+    $("d-mensaje").open = true;
+    copia(mensaje(), "Copiado. Pegalo en un correo o en un mensaje.", $("mensaje"));
+  },
+  pasala: () => copia(new URL(dirLectura(), location.href).href, "Copiado. Pegalo en un mensaje para alguien que viva ahí.", $("h1")),
+  acasa: () => {
+    const p = LE;
+    LE = null;
+    S.v = -1;
+    enProvincia(p);
+    YE = 0;
+    anota(1);
+    llega();
   },
   // la misma idea en otra provincia: queda lo pensado y se vuelve a probar
   seguir: () => {
@@ -1133,7 +1176,12 @@ const A = {
 // ---------------------------------------------------------------- lo que pasa al tocar y al escribir
 $("app").addEventListener("click", (e) => {
   const b = e.target.closest("[data-a]");
+  if (b?.matches("a")) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // se abre aparte
+    e.preventDefault();
+  }
   if (b) return A[b.dataset.a](b.dataset.x);
+  if (LE !== null) return;
   const p = e.target.closest("[data-p]");
   if (p) return provincia(p.dataset.p);
   const c = e.target.closest("[data-c]");
@@ -1163,7 +1211,8 @@ const provincia = (p) => {
 };
 // "Ver todo el país", al lado de la provincia elegida en la barra del sitio, también vale para la entrada
 $("chip-borrar")?.addEventListener("click", () => {
-  if (S.v < 0) provincia("");
+  if (LE !== null) enTodas();
+  else if (S.v < 0) provincia("");
   else S.mia = "";
 });
 const departamento = (x) => {
@@ -1189,13 +1238,14 @@ $("app").addEventListener("input", (e) => {
   const t = e.target;
   if (t.dataset.r) {
     const f = t.closest("figure"),
-      d = D.F[S.pr],
+      d = D.F[t.dataset.r],
       [a, b] = d.antes ? [d.antes, d.dia] : [d.dia, d.otra];
     f.style.setProperty("--x", t.value);
     return t.setAttribute("aria-valuetext", mitad(+t.value, a, b));
   }
   const k = t.dataset.k;
   if (!k) return;
+  if (LE !== null) return escribeLectura(t);
   ruta(k, t.value);
   guarda();
   if (k === "otra") return;
@@ -1219,6 +1269,11 @@ for (const ev of ["pointerup", "pointercancel"])
 $("app").addEventListener("change", (e) => {
   const t = e.target,
     v = t.value;
+  if (LE !== null) {
+    if (t.id === "pv") leeDe(v);
+    else if (MAL) luego();
+    return;
+  }
   if (t.id === "pv") {
     if (v || S.v < 0) provincia(v);
     return;
@@ -1270,7 +1325,7 @@ addEventListener("resize", () => {
 let PEND_R = 0;
 // ---------------------------------------------------------------- el arranque
 const arranca = () => {
-  const [q, h] = aca(),
+  const [q, h, l] = aca(),
     habia = carga(),
     // un enlace que manda otra persona abre el problema desde el principio, y lo propio, en la pantalla donde estaba
     mio = habia && [S, ...Object.values(OT)].some((s) => cual(s) === q);
@@ -1278,6 +1333,14 @@ const arranca = () => {
   S.sb = 0;
   if (!q && S.ej) sale();
   adopta();
+  LC = lee(pestana, "lab2-lee") || {};
+  // quien ya eligió su provincia en el sitio no la elige otra vez
+  if (l !== null) {
+    PASADO = 1;
+    leeDe(l ? provDe(l) : S.mia);
+    if (l && !LE) avisa("No encontramos esa provincia. Elegila de la lista.");
+    return;
+  }
   const no = q && !abre(q, mio ? h : "");
   // la entrada ya viene escrita en la página: si es la que corresponde, no se vuelve a dibujar
   const escrita = $("ent") && S.v < 0 && !S.el && vacio(S) && !Object.keys(OT).length && !LOC;

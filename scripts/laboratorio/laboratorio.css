@@ -726,6 +726,9 @@ html[data-lab~="paso"] #laboratorio > :is(.pildoras, .migas, .pasos) {
   color: var(--gris);
   font-size: 0.9375rem;
 }
+#lab .dos > p {
+  grid-column: 1 / -1;
+}
 #lab .sigue > div {
   display: grid;
   gap: 8px;
@@ -850,7 +853,8 @@ html[data-lab~="paso"] #laboratorio > :is(.pildoras, .migas, .pasos) {
 #lab .mio p {
   max-width: 52ch;
 }
-#lab .mio .borde {
+#lab .mio .borde,
+#lab .agua .borde {
   background: var(--bg);
 }
 /* lo que conviene saber antes de empezar: qué pasa con lo escrito, la guía y los créditos */
@@ -975,6 +979,151 @@ html[data-lab~="paso"] #laboratorio > :is(.pildoras, .migas, .pasos) {
   }
   #lab #fin {
     grid-area: 4 / 2;
+  }
+}
+/* ---------------------------------------------------------------- la lectura de una provincia (lectura.js): sus dos problemas en una sola pantalla, para que
+   quien vive ahí los corrija. Arriba va el encabezado de la entrada y debajo, cada problema con su foto. En una pantalla ancha, el relieve y las fotos quedan
+   en la misma columna */
+#lab .botones,
+#lab #donde .botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#lab a.lleno {
+  text-decoration: none;
+}
+#lab #leer {
+  grid-area: 4 / 1 / 5 / 3;
+  display: grid;
+  gap: 56px;
+  min-width: 0;
+  padding-bottom: 56px;
+}
+#lab #leer > section {
+  display: grid;
+  gap: 24px;
+}
+#lab .texto-l {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 0 var(--m);
+}
+#lab .texto-l h2 {
+  color: var(--azul);
+  font-size: clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  font-variation-settings:
+    "wdth" 55,
+    "opsz" 144;
+}
+#lab .texto-l h2 + .ay {
+  margin-top: 6px;
+}
+#lab .texto-l h3 {
+  padding: 28px 0 10px;
+}
+/* una frase y, a la derecha, con qué se corrige. La corregida se marca y abre su campo */
+#lab .frases li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid var(--linea);
+}
+#lab .frases li > p {
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+#lab .frases .dato-g {
+  grid-column: 1 / 3;
+  padding-bottom: 6px;
+  line-height: 1.32;
+}
+#lab .frases li:has(.dato-g) {
+  border-top: 0;
+}
+#lab .frases .campo {
+  grid-column: 1 / 3;
+  padding: 4px 0 10px;
+}
+#lab .frases .si {
+  margin: 0 -12px;
+  padding: 5px 12px;
+  border-color: transparent;
+  border-radius: var(--r);
+  background: var(--solsuave);
+}
+#lab .frases .si > :is(.texto, .fuente) {
+  color: var(--hondo);
+}
+#lab .texto-l details {
+  margin-top: 16px;
+}
+#lab .texto-l details > div {
+  gap: 0;
+}
+#lab .manda {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+}
+#lab #cuenta {
+  font-weight: 600;
+}
+#lab #mensaje {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 53.75em) {
+  #lab .lee::before {
+    grid-area: 1 / 1 / 3 / 3;
+  }
+  #lab .lee #atlas,
+  #lab .lee #cred {
+    grid-area: 1 / 1 / 3 / 2;
+    position: static;
+    height: auto;
+  }
+  #lab .lee #atlas {
+    align-content: center;
+    padding: 84px 32px 64px;
+  }
+  #lab .lee #atlas .mapa {
+    width: auto;
+    height: clamp(220px, 34dvh, 320px);
+  }
+  #lab .lee #donde {
+    align-content: start;
+    padding-bottom: 48px;
+  }
+  #lab .lee #leer {
+    grid-area: 3 / 1 / 4 / 3;
+    gap: 72px;
+  }
+  #lab #leer > section {
+    grid-template-columns: var(--mapa) minmax(0, 1fr);
+    gap: 0;
+  }
+  /* fija mientras se lee, debajo de la barra del sitio. En una ventana baja, la foto se achica para que entre también su epígrafe */
+  #lab .toma {
+    align-self: start;
+    position: sticky;
+    top: 72px;
+  }
+  #lab .toma .cuad {
+    max-height: calc(100dvh - 250px);
+  }
+  #lab .toma input::-webkit-slider-thumb {
+    height: calc(100dvh - 250px);
+  }
+  #lab .texto-l {
+    grid-column: 2;
+    max-width: 47.5rem;
+    padding-top: 40px;
   }
 }
 /* ---------------------------------------------------------------- los pasos: el marco */
@@ -1531,6 +1680,9 @@ html[data-lab~="ej"] {
   }
 }
 @media (min-width: 35em) {
+  #lab .ops.trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
   #lab .ops.par {
     grid-template-columns: 1fr 1fr;
   }
@@ -2211,8 +2363,12 @@ html[data-lab~="ej"] {
     position: static;
     height: auto;
   }
-  #lab.mira #foto {
+  #lab.mira #foto,
+  #lab .toma {
     max-width: 110mm;
+  }
+  #lab :is(.frases .texto, #cierre) {
+    display: none;
   }
   #lab #hoja {
     columns: 2;

@@ -118,10 +118,11 @@ scripts/*_historia.py, censo_2022_*.py, banderas.py, iconos_isometricos.py, geom
 scripts/aula_cuadernillo.py    desde el 1 de enero de 2027, el cuadernillo para la escuela secundaria (docs/aula/cuadernillo/), en PDF, con los datos de un departamento. Se corre a
                                mano y no publica nada en sitio/: docs/aula/reports/Resolver problemas con datos.md
 scripts/laboratorio_sitio.py   desde el 2 de enero de 2027, el laboratorio de problemas (laboratorio.html, la quinta pestaña de la barra): 77 problemas, dos propios de cada
-                               jurisdicción, que cualquiera trabaja en siete pasos. Su código, aparte de datina.js, está en scripts/laboratorio/ (03 junta los cuatro
+                               jurisdicción, que cualquiera trabaja en siete pasos. Su código, aparte de datina.js, está en scripts/laboratorio/ (03 junta los cinco
                                archivos en sitio/laboratorio.js) y sus problemas y fotos, en datos/manual/laboratorio/. 03 arma con cada actualización sus datos
                                (sitio/datos/laboratorio.json) y, con scripts/laboratorio_hojas.mjs, la guía docente y las hojas para imprimir de cada problema
-                               (sitio/hojas/, un PDF por problema). La prueba es scripts/prueba_laboratorio.mjs: docs/aula/laboratorio/LABORATORIO.md. El diseño, sus piezas
+                               (sitio/hojas/, un PDF por problema). Con laboratorio?leer=jujuy, quien vive en una provincia corrige sus dos problemas y lo manda por
+                               /api/contacto. La prueba es scripts/prueba_laboratorio.mjs: docs/aula/laboratorio/LABORATORIO.md. El diseño, sus piezas
                                y la accesibilidad: DISENO.md, en esa carpeta. Las fotos de satélite, scripts/laboratorio_fotos.py, a mano. La página que hasta ese
                                día se llamaba Laboratorio, la de los gráficos grandes, es Dato por dato (dato-por-dato.html)
 scripts/aula_mesa.py           las hojas en papel de la mesa de pruebas (docs/aula/mesa/), a mano

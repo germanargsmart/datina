@@ -28,6 +28,19 @@ enviados = [];
 [s] = await estado(pedido(bueno({mensaje: "La cifra no coincide con la fuente.", ficha: "f-salarios", pregunta: "¿Dónde se gana más?"})));
 ver(s === 200 && enviados[0].cuerpo.subject.includes("¿Dónde se gana más?") && enviados[0].cuerpo.text.startsWith("Sobre la ficha f-salarios"), "un aviso de error lleva la ficha y su pregunta");
 
+// la lectura de los dos problemas de una provincia, del laboratorio: su asunto, y sin llamarla ficha
+enviados = [];
+[s] = await estado(pedido(bueno({mensaje: "Lectura de los dos problemas de Jujuy, en Datina", ficha: "lectura-38", pregunta: "Jujuy"})));
+ver(s === 200 && enviados[0].cuerpo.subject === "Datina, lectura de Jujuy" && enviados[0].cuerpo.text.startsWith("Lectura de los dos problemas de Jujuy"),
+  "una lectura del laboratorio llega con su asunto y sin la línea de la ficha");
+
+// si el envío está configurado, sin mandar nada
+enviados = [];
+[s, j] = await estado(pedido(null, {metodo: "GET"}));
+ver(s === 200 && JSON.stringify(j) === '{"envia":true}' && !enviados.length, "GET dice que el envío está configurado, y nada más");
+[s, j] = await estado(pedido(null, {metodo: "GET"}), {RESEND_API_KEY: "re_prueba"});
+ver(s === 200 && JSON.stringify(j) === '{"envia":false}', "GET dice que falta configurarlo");
+
 // sin correo: se manda, avisando que no se puede responder
 enviados = [];
 [s] = await estado(pedido(bueno({correo: "", mensaje: "Sin correo pero con mensaje largo."})));
@@ -36,7 +49,7 @@ ver(s === 200 && !("reply_to" in enviados[0].cuerpo) && enviados[0].cuerpo.text.
 // lo que se rechaza
 enviados = [];
 const malos = [
-  ["método GET", pedido(null, {metodo: "GET"}), 405],
+  ["método PUT", pedido(null, {metodo: "PUT"}), 405],
   ["sin origen", pedido(bueno(), {origen: ""}), 403],
   ["origen ajeno", pedido(bueno(), {origen: "https://malo.example.com"}), 403],
   ["origen que termina igual", pedido(bueno(), {origen: "https://datina.com.ar.malo.example.com"}), 403],

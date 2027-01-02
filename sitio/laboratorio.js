@@ -1468,6 +1468,249 @@ ah: "También era que nadie sabía qué hacer.",
 est: "No alcanza para saber",
 fal: "Si el cartel se entiende en una urgencia de verdad, y cuánto tarda la ambulancia",
 };
+let LE = null,
+LC = {},
+ENVIA = -1,
+SALE = 0,
+FALLO = 0,
+LLEGO = 0,
+PASADO = 0;
+const ABIERTA = Date.now();
+const leidas = () => (LC[LE] ||= { co: {}, ve: {}, fal: "", cor: "" });
+const guardaLectura = () => {
+const hay = Object.values(LC).some((x) => x.fal || x.cor || Object.keys({ ...x.co, ...x.ve }).length);
+try {
+hay ? sessionStorage.setItem("lab2-lee", JSON.stringify(LC)) : sessionStorage.removeItem("lab2-lee");
+} catch {}
+};
+const provDe = (x) => PV.find((p) => p === x || ANCLA(D.P[p]) === ANCLA(x)) || "";
+const dirLectura = (p = LE) => "laboratorio?leer" + (p ? "=" + ANCLA(D.P[p]) : "");
+const dichos = (k) => {
+const t = TEMAS[k],
+con = (c, L) => L.map((x, i) => [c + i, x]);
+return [
+["El dato", [["h", t.hecho]]],
+[
+"Por qué pasa",
+con(
+"c",
+t.ca.map((c) => c[1]),
+),
+],
+["Con quién hablar", con("v", t.voz)],
+["Qué preguntar", con("p", t.pre)],
+["Qué probar", con("i", t.id3)],
+["Qué contar", [["m", t.med.que]]],
+["Dónde más pasa", [["o", t.tam]]],
+...(t.cui ? [["Qué cuidar", [["u", t.cui]]]] : []),
+];
+};
+const fila = (k, [c, x], dice = `<p>${esc(x)}</p>`) => {
+const i = `${k}-${c}`,
+y = leidas().co[i],
+t = y?.si ? "Deshacer" : "Corregir",
+cual = esc(x.replace(/^(.{50,70}) .+$/, "$1"));
+return `<li${y?.si ? ' class="si"' : ""}>${dice}${bt("corrige", i, t, "texto", ` aria-label="${t}: ${cual}"`)}${
+y?.si ? campo("le-" + i, `¿Qué cambiarías?<span class="sr"> ${cual}</span>`, y.t, { n: 400 }) : ""
+}</li>`;
+};
+const CONOCE = [
+["Vivo ahí", "Vive ahí."],
+["Lo conozco", "Conoce el lugar."],
+["No lo conozco", "No conoce el lugar."],
+];
+const frases = (k) => {
+const t = TEMAS[k],
+[dato, causas, ...resto] = dichos(k),
+lista = ([h, L]) => `<h3>${h}</h3><ul class="frases">${L.map((x) => fila(k, x)).join("")}</ul>`;
+return `<ul class="frases">${fila(k, dato[1][0], `<p class="dato-g">${marca(t.hecho, t.cifra)}</p>${fuente(t.fu, t.url)}`)}</ul>${lista(causas)}${det(
+"resto-" + k,
+"Ver el resto: con quién hablar, qué probar y qué contar",
+resto.map(lista).join(""),
+)}<h3>¿Conocés este lugar?</h3><div class="ops trio" role="group" aria-label="¿Conocés este lugar? ${esc(t.lugar)}">${CONOCE.map(([x], i) => bt("conoce", `${k}-${i}`, x, "op", pulsado(leidas().ve[k] === i))).join("")}</div>`;
+};
+const corregidas = (k) =>
+dichos(k)
+.flatMap((x) => x[1])
+.map(([c, x]) => [x, leidas().co[`${k}-${c}`]])
+.filter((x) => x[1]?.si);
+const parrafos = () => {
+const L = leidas(),
+f = new Date();
+return [
+`Lectura de los dos problemas de ${D.P[LE]}, en Datina`,
+...deAca(LE).flatMap((k) => {
+const [uno = L.ve[k] === 2 ? "" : "Nada para corregir.", ...mas] = corregidas(k).map(([x, y]) => `No es así: «${x}»${y.t.trim() ? `\nCambiaría: ${y.t.trim()}` : ""}`);
+return [[TEMAS[k].n, CONOCE[L.ve[k]]?.[1], uno].filter(Boolean).join("\n"), ...mas];
+}),
+L.fal.trim() && `Qué falta: ${L.fal.trim()}`,
+`Leída el ${f.toLocaleDateString("es-AR", { day: "numeric", month: "long" })} a las ${f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
+].filter(Boolean);
+};
+const mensaje = () => parrafos().join("\n\n");
+const enTandas = (P) => {
+const R = [""];
+for (const p of P) {
+if (R[R.length - 1].length + p.length > 3800) R.push("");
+R[R.length - 1] += (R[R.length - 1] && "\n\n") + p;
+}
+return R.map((x, i) => (R.length > 1 ? `Parte ${i + 1} de ${R.length}\n\n${x}` : x));
+};
+const CORREO = [...(D.co || "")].reverse().join(""),
+porWhatsapp = () => "https://wa.me/?text=" + encodeURIComponent(mensaje()),
+porCorreo = () =>
+`mailto:${CORREO}?subject=${encodeURIComponent(`Lectura de ${D.P[LE]}`)}&body=${encodeURIComponent(mensaje() + (leidas().cor.trim() ? `\n\nCorreo: ${leidas().cor.trim()}` : ""))}`;
+const cuenta = () => {
+const K = deAca(LE),
+n = K.reduce((s, k) => s + corregidas(k).length, 0),
+sin = K.filter((k) => leidas().ve[k] === 2).length;
+return n
+? `Marcaste ${n === 1 ? "una frase" : `${n} frases`} para corregir.`
+: `No marcaste nada para corregir.${sin === K.length ? "" : ` Si lo ${ENVIA ? "enviás" : "mandás"} así, entendemos que ${sin ? "el que conocés " : ""}está bien contado.`}`;
+};
+const correoMal = () => leidas().cor.trim() && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(leidas().cor.trim());
+let MAL = 0;
+const cierre = () => {
+const L = leidas(),
+aMano = !ENVIA || FALLO;
+return `<h2 tabindex="-1" id="q-cierre">Para terminar</h2>${campo("le-fal", "¿Qué problema falta?", L.fal, {
+n: 900,
+ay: `Uno que en ${esc(D.P[LE])} pese más que estos dos, o lo que quieras decirnos.`,
+})}<div class="juntos">${campo("le-cor", "Tu correo", L.cor, { l: 1, m: "email", au: "email", ay: "Solo si querés que te contestemos." })}</div>${MAL && correoMal() ? '<p class="aviso mal" role="alert">Revisá el correo: no parece una dirección.</p>' : ""}<div class="manda">${
+FALLO
+? `<p class="aviso" role="alert" id="nosale" tabindex="-1">No se pudo enviar. Lo que escribiste no se perdió: ${ENVIA ? "probá de nuevo o " : ""}mandalo de otra forma.</p>`
+: ""
+}<p id="cuenta"></p>${ENVIA ? `<p class="botones">${bt("envia", 1, SALE ? "Enviando" : FALLO ? "Probar de nuevo" : "Enviar", "lleno")}</p>` : ""}${
+aMano
+? `<p class="botones">${PASADO ? `<a class="${ENVIA ? "borde" : "lleno"}" id="b-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Mandar por WhatsApp</a>` : ""}<a class="${ENVIA || PASADO ? "borde" : "lleno"}" id="b-correo" href="mailto:${CORREO}">Mandar por correo</a>${bt("copialo", 1, ic("copiar") + "Copiar", "borde")}</p>`
+: ""
+}<p class="ay">${
+aMano ? `${PASADO ? "Por WhatsApp, a quien te pasó este enlace. " : ""}Por correo, a ${CORREO}.` : "Nos llega solo lo que marcaste y escribiste en esta pantalla."
+} No hace falta que digas quién sos.</p>${det("mensaje", "Ver el mensaje", '<p id="mensaje"></p>')}</div>`;
+};
+const alDia = () => {
+if (!LE || LLEGO) return;
+$("cuenta").textContent = cuenta();
+$("mensaje").textContent = mensaje();
+if ($("b-whatsapp")) $("b-whatsapp").href = porWhatsapp();
+if ($("b-correo")) $("b-correo").href = porCorreo();
+};
+const pregunta = () =>
+LLEGO ? `Nos llegó tu lectura de ${D.P[LE]}` : LE ? `¿Contamos bien estos dos problemas de ${D.P[LE]}?` : "¿Contamos bien los problemas de tu provincia?";
+const marcoLectura = () => {
+const p = LE || "00";
+return `<div id="ent" class="lee"><div id="cab" class="agua"><h1 id="h1" tabindex="-1">${esc(pregunta())}</h1><p class="bajada">${
+LLEGO
+? "Gracias. La leemos entera, y lo que haya que cambiar lo controlamos antes con una fuente."
+: LE
+? "Los buscamos desde lejos, en documentos. Si vivís ahí, leelos y corregí lo que no sea así. Son unos cinco minutos."
+: "Elegimos dos de cada una y los buscamos desde lejos, en documentos. Elegí la tuya y corregí lo que no sea así."
+}</p></div><div id="donde" class="agua">${
+LLEGO
+? `<p>Si conocés a alguien más que viva ahí, pasale el enlace.</p><p class="botones">${bt("pasala", 1, ic("copiar") + "Copiar el enlace", "lleno")}${bt("acasa", 1, "Trabajar un problema", "borde")}</p>`
+: `<label for="pv">Tu provincia</label>${sel(
+"pv",
+PV.map((q) => [q, D.P[q]]),
+LE,
+LE ? "" : "Elegir",
+)}`
+}</div><div id="atlas" class="agua">${recorte(
+p,
+(m) =>
+(LE ? deAca(LE) : Object.keys(D.F))
+.map((k) => `<circle data-k="${k}" cx="${m.X([D.F[k].lat, D.F[k].lon]).toFixed(1)}" cy="${m.Y([D.F[k].lat, D.F[k].lon]).toFixed(1)}" r="${(m.W * 0.0175).toFixed(1)}"/>`)
+.join(""),
+LE ? `Relieve de ${D.P[LE]}, con sus dos lugares marcados` : `Relieve de la Argentina, con los ${CUANTOS} lugares marcados`,
+)}</div><div id="cred" class="agua">${EOX}</div>${
+LE && !LLEGO
+? `<div id="leer">${deAca(LE)
+.map(
+(k, i) =>
+`<section aria-labelledby="q-${k}"><div class="toma">${foto(k, TEMAS[k].lugar, "corre-" + k).replace(/<img /g, i ? '<img loading="lazy" ' : "<img ")}</div><div class="texto-l"><div><h2 id="q-${k}" tabindex="-1">${esc(TEMAS[k].q)}</h2><p class="ay">${esc(TEMAS[k].lugar)}</p></div><div id="fr-${k}"></div></div></section>`,
+)
+.join("")}<section aria-labelledby="q-cierre"><div class="texto-l" id="cierre"></div></section></div>`
+: ""
+}</div>`;
+};
+const dibLectura = () => {
+const f = document.activeElement?.id,
+forma = `lectura${LE}${LLEGO ? " ya" : ""}`;
+document.title = `${pregunta()}${LLEGO ? "." : ""} Laboratorio | Datina`;
+document.documentElement.dataset.lab = "entrada";
+lab.className = `entrada${LE ? " una" : ""}`;
+if (lab.dataset.forma !== forma) {
+lab.dataset.forma = forma;
+for (const k in M_) delete M_[k];
+$("app").innerHTML = marcoLectura();
+}
+if (LE && !LLEGO) {
+for (const k of deAca(LE)) pinta("fr-" + k, frases(k));
+pinta("cierre", cierre());
+alDia();
+}
+if (f && document.activeElement?.id !== f) $(f)?.focus({ preventScroll: true });
+guardaLectura();
+};
+const pregunto = () => {
+if (ENVIA >= 0) return;
+fetch("/api/contacto")
+.then((r) => r.json())
+.then((j) => (ENVIA = j.envia ? 1 : 0))
+.catch(() => (ENVIA = 0))
+.then(() => LE !== null && dib());
+};
+const leeDe = (p, nueva) => {
+if (LE === null && S.v < 0) YE = scrollY;
+LE = p;
+LLEGO = FALLO = MAL = 0;
+anota(nueva);
+if (nueva) llega();
+else dib();
+pregunto();
+};
+const escribeLectura = (t) => {
+const i = t.id.slice(3),
+L = leidas();
+if (L.co[i]) L.co[i].t = t.value;
+else L[i] = t.value;
+guardaLectura();
+alDia();
+};
+const enviaLectura = async () => {
+if (SALE) return;
+if (correoMal()) {
+MAL = 1;
+dib();
+return $("le-cor").focus();
+}
+SALE = 1;
+MAL = 0;
+dib();
+const p = LE,
+correo = leidas().cor.trim();
+let bien = 0;
+try {
+for (const [i, m] of enTandas(parrafos()).entries()) {
+if (i) await new Promise((r) => setTimeout(r, 600));
+const r = await fetch("/api/contacto", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ mensaje: m, correo, ficha: "lectura-" + p, pregunta: D.P[p], web: "", t: Math.max(ABIERTA, Date.now() - 36e5) }),
+});
+if (r.status === 503) ENVIA = 0;
+if (!r.ok || !(await r.json()).ok) throw 0;
+}
+bien = 1;
+} catch {}
+SALE = 0;
+if (bien) delete LC[p];
+if (LE !== p) return guardaLectura();
+LLEGO = bien;
+FALLO = 1 - bien;
+if (bien) return llega();
+dib();
+$("nosale").focus();
+};
 const IC = {
 atras: "M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z",
 abajo: "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z",
@@ -1492,10 +1735,10 @@ img = (n) => `img/laboratorio/${n}.webp?v=${D.iv}`,
 May = (t) => t && t[0].toUpperCase() + t.slice(1);
 const sel = (id, ops, v, vac = "", mas = "") =>
 `<span class="sel"><select id="${id}" autocomplete="off"${mas}>${vac ? `<option value="">${vac}</option>` : ""}${ops.map(([a, b]) => `<option value="${esc(a)}"${a === v ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>${ic("abajo")}</span>`;
-const campo = (k, et, v, { ay = "", l = 0, m = "", n = l ? 120 : 500 } = {}) =>
+const campo = (k, et, v, { ay = "", l = 0, m = "", n = l ? 120 : 500, au = "off" } = {}) =>
 `<div class="campo"><label for="${k}">${et}</label>${ay ? `<p class="ay" id="ay-${k}">${ay}</p>` : ""}${
 l
-? `<input id="${k}" data-k="${k}" maxlength="${n}" value="${esc(v)}"${m ? ` inputmode="${m}"` : ""}${ay ? ` aria-describedby="ay-${k}"` : ""} autocomplete="off">`
+? `<input id="${k}" data-k="${k}" maxlength="${n}" value="${esc(v)}"${m ? ` inputmode="${m}"` : ""}${ay ? ` aria-describedby="ay-${k}"` : ""} autocomplete="${au}">`
 : `<textarea id="${k}" data-k="${k}" maxlength="${n}" rows="3"${ay ? ` aria-describedby="ay-${k}"` : ""}>${esc(v)}</textarea>`
 }</div>`;
 const AB = new Set();
@@ -1511,8 +1754,8 @@ const papel = (k, t, c) => `<a class="${c}" href="${hojas(k)}" target="_blank">$
 BAJAR = "Bajar las hojas en PDF";
 const marca = (t, c) => esc(t).replace(esc(c), `<mark>${esc(c)}</mark>`),
 marcada = (p = S.pv, v = val(p)) => (v === undefined ? "" : T().frase(`<mark>${numero(v)}</mark>`, v, p));
-const foto = () => {
-const f = D.F[S.pr],
+const foto = (q = S.pr, donde = sitio(), id = "corre") => {
+const f = D.F[q],
 par = f.antes || f.otra,
 [i, d] = f.antes
 ? [
@@ -1524,10 +1767,10 @@ par = f.antes || f.otra,
 ["-2", f.otra],
 ],
 k = [1, 2, 5, 10].filter((x) => x <= f.km * 0.4).pop(),
-im = (s, alt) => `<img src="${img(S.pr + s)}" width="1000" height="1000" alt="${alt}" decoding="async">`;
-return `<figure${par ? ' class="par" style="--x:50"' : ""}><div class="cuad">${im(i[0], `Foto de satélite. ${esc(sitio())}`)}${
+im = (s, alt) => `<img src="${img(q + s)}" width="1000" height="1000" alt="${alt}" decoding="async">`;
+return `<figure${par ? ' class="par" style="--x:50"' : ""}><div class="cuad">${im(i[0], `Foto de satélite. ${esc(donde)}`)}${
 par
-? `${im(d[0], "")}<i>${ic("mover")}</i><input type="range" id="corre" min="0" max="100" value="50" data-r="1" aria-label="Comparar las dos fechas" aria-valuetext="${mitad(50, i[1], d[1])}">`
+? `${im(d[0], "")}<i>${ic("mover")}</i><input type="range" id="${id}" min="0" max="100" value="50" data-r="${q}" aria-label="Comparar las dos fechas" aria-valuetext="${mitad(50, i[1], d[1])}">`
 : ""
 }</div>${par ? `<p class="fechas"><b>${largo(i[1])}</b><b>${largo(d[1])}</b></p>` : ""}<figcaption><span class="esc" style="--k:${((100 * k) / f.km).toFixed(2)}%">${k} km</span><p>${esc(f.pie)}</p><p class="cred">Satélite Sentinel-2${par ? "" : `, ${largo(f.dia)}`}. Contiene datos modificados de Copernicus Sentinel (${[...new Set([i[1], d[1]].filter(Boolean).map((x) => x.slice(0, 4)))].join(" y ")}).</p></figcaption></figure>`;
 };
@@ -1645,14 +1888,16 @@ K.map(
 ).join(""),
 S.el ? `Relieve de ${lugar()}, con sus dos lugares marcados` : `Relieve de la Argentina, con los ${CUANTOS} lugares marcados`,
 )}</div><div id="cred" class="agua">${EOX}</div><div id="resto">${empezados()}${
-S.el ? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}</section>` : muro()
+S.el
+? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}<p class="fuente">¿Vivís en ${esc(lugar())} y algo no es así? ${avisanos(S.pv, "Avisanos")}.</p></section>`
+: muro()
 }${indice()}<section class="mio"><div><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</div><div><h2>¿Lo vas a usar en clase?</h2><p>Abrí un problema y bajá su guía docente y siete hojas para cada equipo. Si el problema lo elige el curso, usá las hojas en blanco.</p>${papel("propio", "Bajar las hojas en blanco", "borde")}</div></section></div>${final()}</div>`;
 };
 const DE_FOTOS = Object.values(D.F).flatMap((f) => [f.dia, f.antes, f.otra].filter(Boolean).map((x) => +x.slice(0, 4)));
 const final = () =>
-`<div id="fin"><p>Sin registrarse. Lo que escribís queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
-vacio(S) && !Object.keys(OT).length ? "" : `<p>${bt("borra", BO ? 2 : 1, BO ? "Sí, borrar todo" : "Borrar todo lo que escribí", "texto")}</p>`
-}<p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${enlace("contacto", "avisanos")}.</p><p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
+`<div id="fin"><p>Sin registrarse. Lo que escribís en un problema queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
+vacio(S) && !Object.keys(OT).length && !Object.keys(LC).length ? "" : `<p>${bt("borra", BO ? 2 : 1, BO ? "Sí, borrar todo" : "Borrar todo lo que escribí", "texto")}</p>`
+}${S.el ? "" : `<p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${avisanos("", "avisanos")}.</p>`}<p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
 let BO = 0;
 const tira = (L, at, yo, et) => {
 const v = L.map((x) => x[2]),
@@ -1706,8 +1951,8 @@ S.pr === "vacian" && D.mas[S.pv].length
 .join("")}</tbody></table>`,
 )}`;
 };
-const avisar = () =>
-`<p class="fuente">Lo buscamos desde lejos, en documentos. ¿En tu lugar no es así? ${enlace(`contacto?ficha=f-laboratorio-${S.pr}&p=${encodeURIComponent(T().n)}`, "Avisanos")}</p>`;
+const avisanos = (p, t) => `<a href="${dirLectura(p)}" data-a="leer" data-x="${p}">${t}</a>`;
+const avisar = () => `<p class="fuente">Lo buscamos desde lejos, en documentos. ¿En tu lugar no es así? ${avisanos(T().p, "Avisanos")}.</p>`;
 const enPapel = () => `<div class="papel">${papel(S.pr, BAJAR, "borde")}<p class="ay">8 carillas para imprimir: la guía docente y siete hojas para cada equipo.</p></div>`;
 const Ver = () => (S.sb ? pensar() : mirar() + enPapel());
 const mirar = () => {
@@ -2106,6 +2351,7 @@ T().b || S.pr === "propio" ? "Marcá lo que más te importe averiguar." : "El da
 : [T().q, ""]
 : [PASOS[S.v][1], BAJADA[S.v]];
 const dib = () => {
+if (LE !== null) return dibLectura();
 if (S.v < 0) enCasa();
 const f = document.activeElement?.id,
 paso = S.v >= 0,
@@ -2156,8 +2402,8 @@ AV = setTimeout(() => ($("avi").textContent = ""), 6000);
 const RU = ["ver", "escuchar", "desarmar", "elegir", "probar", "mover", "dejar"],
 ruta0 = () => (S.v === 0 && S.sb ? "averiguar" : RU[S.v]),
 cual = (s) => (s.ej ? "ejemplo" : s.pr + (TEMAS[s.pr].d && s.el ? "-" + s.pv : "")),
-dire = () => location.pathname + (S.v < 0 ? "" : `?problema=${cual(S)}#${ruta0()}`),
-aca = () => [new URLSearchParams(location.search).get("problema"), location.hash.slice(1)];
+dire = () => (LE !== null ? location.pathname + dirLectura().slice(11) : location.pathname + (S.v < 0 ? "" : `?problema=${cual(S)}#${ruta0()}`)),
+aca = () => [new URLSearchParams(location.search).get("problema"), location.hash.slice(1), new URLSearchParams(location.search).get("leer")];
 const anota = (nueva) => {
 if (dire() !== location.pathname + location.search + location.hash) history[nueva ? "pushState" : "replaceState"]({ ...history.state }, "", dire());
 };
@@ -2184,14 +2430,14 @@ return true;
 };
 const arriba = () => Math.round(lab.getBoundingClientRect().top + scrollY);
 const llega = () => {
-const de = ["b-tema-" + S.pr, "b-sigue-" + clave(S), "h1"];
+const de = LE !== null ? ["h1"] : ["b-tema-" + S.pr, "b-sigue-" + clave(S), "h1"];
 ED = "";
 AB.clear();
 dib();
-const va = () => scrollTo(0, S.v < 0 ? YE : arriba());
+const va = () => scrollTo(0, LE !== null ? 0 : S.v < 0 ? YE : arriba());
 va();
 requestAnimationFrame(va);
-if (S.v < 0) de.map($).find(Boolean)?.focus({ preventScroll: true });
+if (S.v < 0 || LE !== null) de.map($).find(Boolean)?.focus({ preventScroll: true });
 else {
 $("h1")?.focus({ preventScroll: true });
 const n = $("pasos"),
@@ -2219,15 +2465,21 @@ anota(1);
 llega();
 };
 addEventListener("popstate", () => {
-const [q, h] = aca();
+const [q, h, l] = aca(),
+leia = LE !== null;
+if (l !== null) {
+if (leia && LE === provDe(l)) return;
+return leeDe(provDe(l), 1);
+}
+LE = null;
 if (!q) {
-if (S.v < 0) return;
+if (S.v < 0) return leia ? llega() : 0;
 if (S.ej) sale();
 S.v = -1;
 S.sb = 0;
 return llega();
 }
-if (S.v >= 0 && q === cual(S) && (h === ruta0() || (h !== "averiguar" && !RU.includes(h)))) return;
+if (!leia && S.v >= 0 && q === cual(S) && (h === ruta0() || (h !== "averiguar" && !RU.includes(h)))) return;
 if (S.v < 0) YE = scrollY;
 if (!abre(q, h)) S.v = -1;
 llega();
@@ -2504,6 +2756,8 @@ if (+x === 1) BO = 1;
 else {
 BO = LOC = 0;
 OT = {};
+LC = {};
+guardaLectura();
 S = Object.assign(nuevo(S.pr, S.pv), { el: S.el, mia: S.mia });
 try {
 localStorage.removeItem("lab2");
@@ -2513,6 +2767,35 @@ avisa("Borrado.");
 }
 dib();
 ($("b-borra-2") || $("h1")).focus({ preventScroll: true });
+},
+leer: (x) => leeDe(x, 1),
+corrige: (x) => {
+const c = (leidas().co[x] ||= { si: 0, t: "" });
+c.si = c.si ? 0 : 1;
+dib();
+$((c.si ? "le-" : "b-corrige-") + x).focus();
+},
+conoce: (x) => {
+const k = x.slice(0, -2),
+i = +x.slice(-1),
+v = leidas().ve;
+v[k] === i ? delete v[k] : (v[k] = i);
+dib();
+},
+envia: enviaLectura,
+copialo: () => {
+$("d-mensaje").open = true;
+copia(mensaje(), "Copiado. Pegalo en un correo o en un mensaje.", $("mensaje"));
+},
+pasala: () => copia(new URL(dirLectura(), location.href).href, "Copiado. Pegalo en un mensaje para alguien que viva ahí.", $("h1")),
+acasa: () => {
+const p = LE;
+LE = null;
+S.v = -1;
+enProvincia(p);
+YE = 0;
+anota(1);
+llega();
 },
 seguir: () => {
 const a = S,
@@ -2538,7 +2821,12 @@ ir(0);
 };
 $("app").addEventListener("click", (e) => {
 const b = e.target.closest("[data-a]");
+if (b?.matches("a")) {
+if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+e.preventDefault();
+}
 if (b) return A[b.dataset.a](b.dataset.x);
+if (LE !== null) return;
 const p = e.target.closest("[data-p]");
 if (p) return provincia(p.dataset.p);
 const c = e.target.closest("[data-c]");
@@ -2566,7 +2854,8 @@ anota();
 dib();
 };
 $("chip-borrar")?.addEventListener("click", () => {
-if (S.v < 0) provincia("");
+if (LE !== null) enTodas();
+else if (S.v < 0) provincia("");
 else S.mia = "";
 });
 const departamento = (x) => {
@@ -2591,13 +2880,14 @@ $("app").addEventListener("input", (e) => {
 const t = e.target;
 if (t.dataset.r) {
 const f = t.closest("figure"),
-d = D.F[S.pr],
+d = D.F[t.dataset.r],
 [a, b] = d.antes ? [d.antes, d.dia] : [d.dia, d.otra];
 f.style.setProperty("--x", t.value);
 return t.setAttribute("aria-valuetext", mitad(+t.value, a, b));
 }
 const k = t.dataset.k;
 if (!k) return;
+if (LE !== null) return escribeLectura(t);
 ruta(k, t.value);
 guarda();
 if (k === "otra") return;
@@ -2620,6 +2910,11 @@ true,
 $("app").addEventListener("change", (e) => {
 const t = e.target,
 v = t.value;
+if (LE !== null) {
+if (t.id === "pv") leeDe(v);
+else if (MAL) luego();
+return;
+}
 if (t.id === "pv") {
 if (v || S.v < 0) provincia(v);
 return;
@@ -2667,13 +2962,20 @@ PEND_R = setTimeout(dib, 150);
 });
 let PEND_R = 0;
 const arranca = () => {
-const [q, h] = aca(),
+const [q, h, l] = aca(),
 habia = carga(),
 mio = habia && [S, ...Object.values(OT)].some((s) => cual(s) === q);
 S.v = -1;
 S.sb = 0;
 if (!q && S.ej) sale();
 adopta();
+LC = lee(pestana, "lab2-lee") || {};
+if (l !== null) {
+PASADO = 1;
+leeDe(l ? provDe(l) : S.mia);
+if (l && !LE) avisa("No encontramos esa provincia. Elegila de la lista.");
+return;
+}
 const no = q && !abre(q, mio ? h : "");
 const escrita = $("ent") && S.v < 0 && !S.el && vacio(S) && !Object.keys(OT).length && !LOC;
 if (escrita) {

@@ -4463,7 +4463,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { const l = window.L
       <p>Problemas de cada provincia y por tema, para resolver en siete pasos, por tu cuenta, en la escuela o con un curso.</p>
     </div>
     <div id="lab" class="entrada" data-datos="datos/laboratorio.json?v=__V_LABORATORIO__">
-      <script>try{if(/[?&](problema|prov)=/.test(location.search)||sessionStorage.lab2||localStorage.lab2||localStorage.prov)document.getElementById("lab").classList.add("espera")}catch(e){}</script>
+      <script>try{if(/[?&](problema|prov|leer)\b/.test(location.search)||sessionStorage.lab2||localStorage.lab2||localStorage.prov)document.getElementById("lab").classList.add("espera")}catch(e){}</script>
       <div id="app"></div>
       <div id="fallo" role="alert" hidden><p>No se pudieron cargar los datos del laboratorio. Revisá la conexión y probá de nuevo.</p><button type="button" class="borde" id="reintenta">Probar de nuevo</button></div>
       <dialog id="dlg" aria-labelledby="dlg-t"></dialog>

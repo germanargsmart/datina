@@ -11,15 +11,18 @@
 //   - el teclado: la línea que compara dos fotos, el foco en el título al cambiar de pantalla, el botón de volver del navegador y la ficha del celular
 //   - el contraste de cada texto, de día y de noche, y el de los bordes y las marcas, y lo mismo con la letra al doble, sin nada encimado
 //   - el papel: que cada problema ofrezca su PDF con la guía y las hojas, y que al imprimir la ficha salga solo ella y entre en una hoja
+//   - la lectura de una provincia, para quien vive ahí: las 24 con sus dos problemas enteros, corregir y deshacer, el mensaje que llega (pasa por la función de
+//     verdad de Contacto, con el correo simulado), lo que queda si no se puede enviar, volver atrás y recargar sin perder lo escrito
 //   - su lugar en el sitio: la entrada que viene escrita en la página, las direcciones de un problema, de un tema y del ejemplo, la provincia elegida en
 //     el sitio, que acá se usa y no se cambia, los enlaces viejos a Dato por dato y el aviso cuando los datos no llegan
 // Uso: node scripts/prueba_laboratorio.mjs (la variable CHROME da la ruta de Chrome, --tiempos dice cuánto tarda cada recorrido y --parte 1/3 la
-// reparte). Termina con 1 si algo falla.
+// reparte. Con --solo lectura corre únicamente los recorridos con esa palabra en el nombre, para mirar un cambio). Termina con 1 si algo falla.
 import { createServer } from "node:http";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
+import { responder, MAX_MENSAJE } from "../functions/_contacto/contacto.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".pdf": "application/pdf" };
@@ -27,6 +30,7 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 const leidos = new Map();
 const servidor = createServer((req, res) => {
   let ruta = decodeURIComponent(new URL(req.url, "http://local").pathname);
+  if (ruta === "/api/contacto") { res.writeHead(200, { "Content-Type": "application/json" }); res.end('{"envia":false}'); return; } // sin el correo configurado
   if (ruta.endsWith("/")) ruta += "index.html";
   else if (!/\.[a-z0-9]+$/i.test(ruta)) ruta += ".html";
   const archivo = normalize(join(SITIO, ruta));
@@ -67,7 +71,7 @@ const AYUDA = `
     if (document.documentElement.scrollWidth > innerWidth) mal("se corre de costado");
     if (qq("h1").length !== 1) mal(qq("h1").length + " títulos");
     const ids = qq("[id]").map(e => e.id), rep = ids.find((i, j) => ids.indexOf(i) !== j); if (rep) mal("el id " + rep + " está repetido");
-    for (const e of qq("#app :is(button, select, input, textarea, summary, a.borde, a.texto)")) {
+    for (const e of qq("#app :is(button, select, input, textarea, summary, a.borde, a.lleno, a.texto)")) {
       const k = e.tagName + e.className + (e.dataset.a || e.id) + que.split(",").pop(); if (vistos.has(k) || !seve(e)) continue; vistos.add(k);
       const r = (e.type === "checkbox" ? e.closest("label") : e).getBoundingClientRect();
       if (r.height < 43.5 || r.width < (e.closest("#pasos") ? 24 : 43.5)) mal("mide " + Math.round(r.width) + " x " + Math.round(r.height) + " " + (e.id || e.className));
@@ -103,9 +107,10 @@ const AYUDA = `
 const ch = await abrirChrome(9500 + Math.floor(Math.random() * 400), ["--disable-background-timer-throttling", "--disable-renderer-backgrounding",
   "--disable-backgrounding-occluded-windows", "--disable-ipc-flooding-protection"]);
 async function cierra(c) { const p = await c.pestana(); await Promise.race([p.send("Browser.close"), espera(1000)]).catch(() => {}); await c.cerrar(); }
-async function abrir(ancho, alto = 800, noche = false, navegador = ch, mas = "") {
+async function abrir(ancho, alto = 800, noche = false, navegador = ch, mas = "", antes = "") {
   const p = await navegador.pestana();
   await p.tamano(ancho, alto);
+  if (antes) await p.send("Page.addScriptToEvaluateOnNewDocument", { source: antes });
   if (noche) await p.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
   await p.ir(PAGINA + mas, 0);
   await listo(p);
@@ -120,8 +125,10 @@ async function listo(p) {
 async function recarga(p) { await p.eval(`document.getElementById("lab").dataset.forma = ""`); await p.send("Page.reload"); await espera(150); await listo(p); await espera(50); }
 // --parte 1/3, 2/3 y 3/3 la reparten en tres corridas que se pueden hacer a la vez: todas las pantallas, los casos, y los colores con el teclado
 const TIEMPOS = process.argv.includes("--tiempos"), PARTE = +(process.argv[process.argv.indexOf("--parte") + 1] || "").split("/")[0] || 0, toca = k => !PARTE || PARTE === k;
-async function recorrido(nombre, ancho, codigo, noche, navegador) {
-  const p = await abrir(ancho, 800, noche, navegador), t0 = Date.now();
+const SOLO = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1] : "", entera = k => toca(k) && !SOLO;
+async function recorrido(nombre, ancho, codigo, noche, navegador, mas, antes) {
+  if (!nombre.includes(SOLO)) return;
+  const p = await abrir(ancho, 800, noche, navegador, mas, antes), t0 = Date.now();
   try {
     const r = await p.eval(`(async () => { ${AYUDA} const r = await (async () => { ${codigo} })(); return {F, r}; })()`);
     fallas.push(...[...r.F, ...p.errores].map(f => `${nombre}, ${ancho}${noche ? " de noche" : ""}: ${f}`));
@@ -262,6 +269,52 @@ const COLORES = `
   const v = n => { const e = document.createElement("i"); e.style.color = "var(--" + n + ")"; q("#lab").append(e); const c = nums(getComputedStyle(e).color).slice(0, 3); e.remove(); return c; };
   for (const [a, b] of [["borde", "bg"], ["borde", "sup"], ["azul", "bg"], ["azul", "sup"], ["azul", "sup2"], ["azul", "agua"], ["lleno", "bg"]]) { const r = razon(v(a), v(b)); if (r < 3) F.push("--" + a + " sobre --" + b + ": " + r.toFixed(2)); }`;
 
+// la lectura de una provincia, para quien vive ahí (scripts/laboratorio/lectura.js). En lugar de la función de Contacto contesta esto, que guarda lo que llega:
+// al final pasa por la función de verdad
+const CONTACTO = `var LLEGA = [], FALLA = 0; { const red = window.fetch; window.fetch = async (u, o) => { if (u !== "/api/contacto") return red(u, o); if (o?.method !== "POST") return Response.json({envia: true});
+  if (FALLA) return Response.json({error: "x"}, {status: FALLA}); LLEGA.push(o.body); return Response.json({ok: true}); }; }`;
+const LEE = `const igual = t => t.replace(/\\u00a0/g, " "), lee = async () => { q('#app [data-a="leer"]').click(); await turno(40); }, hasta = async x => { for (let i = 0; i < 200 && !q(x); i++) await turno(25); if (!q(x)) F.push("no llegó a " + x); };`;
+// las 24, con sus dos problemas enteros: cada frase con su botón, y la línea de las dos fotos
+const LECTURAS = `
+  const ancla = t => t.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ /g, "-"), P = qq("#pv option").map(o => o.value).filter(Boolean);
+  q('#fin [data-a="leer"]').click(); await turno(60); if (location.search !== "?leer" || q("#leer") || !/tu\\s+provincia/.test(q("#h1").textContent)) F.push("la lectura sin provincia no la pide"); mira("sin provincia, lectura");
+  for (const v of P) { await pone("#pv", v); const n = q("#pv").selectedOptions[0].textContent, S = qq("#leer .toma").map(t => t.parentElement);
+    if (location.search !== "?leer=" + ancla(n) || !q("#h1").textContent.replace(/\\s+/g, " ").includes("problemas de " + n)) F.push(v + ": la lectura no es la de " + n);
+    if (S.length !== 2) F.push(v + ": la lectura tiene " + S.length + " problemas"); qq("#leer details").forEach(d => d.open = true); await turno();
+    for (const s of S) { const L = s.querySelectorAll(".frases li").length; if (L < 20 || L > 21 || !s.querySelector("mark") || !s.querySelector(".fuente a") || s.querySelectorAll('[data-a="conoce"]').length !== 3) F.push(v + ": a un problema de la lectura le falta algo, con " + L + " frases"); }
+    const B = qq('[data-a="corrige"]').map(b => b.ariaLabel); if (new Set(B).size !== B.length || B.some(b => b.length > 90)) F.push(v + ": dos botones de corregir se llaman igual, o uno es muy largo");
+    for (const i of qq(".toma input")) { i.value = 70; i.dispatchEvent(new Event("input", {bubbles: true})); if (i.closest("figure").style.getPropertyValue("--x") !== "70" || !/%/.test(i.getAttribute("aria-valuetext"))) F.push(v + ": la línea de las dos fotos no se mueve en la lectura"); }
+    mira(v + ", lectura"); await llegan("#leer", v); }
+  if (q("#b-envia-1") || q("#b-whatsapp") || !q("#b-correo.lleno")) F.push("sin el correo configurado, la lectura ofrece enviar, o WhatsApp a quien no llegó por un enlace");`;
+// corregir, deshacer, el correo mal escrito, el envío que falla y el que sale
+const LEER = `
+  ${LEE} dice("#cuenta", "entendemos que está bien contado", "sin corregir"); if (!q("#b-envia-1") || q("#b-correo")) F.push("con el correo configurado, la lectura no ofrece solo enviar");
+  toca("conoce-p38a-0"); toca("conoce-p38b-2"); dice("#cuenta", "el que conocés está bien contado", "con un lugar que no conoce"); toca("conoce-p38b-2"); if (/No conoce/.test(q("#mensaje").textContent)) F.push("tocar otra vez no saca si conoce el lugar"); toca("conoce-p38b-2"); toca("corrige-p38a-c3"); if (document.activeElement.id !== "le-p38a-c3") F.push("Corregir no lleva a su campo");
+  await pone("#le-p38a-c3", "Son por temporada."); toca("corrige-p38a-h"); toca("corrige-p38b-c0"); dice("#cuenta", "Marcaste 3 frases", "con tres"); toca("corrige-p38b-c0"); dice("#cuenta", "Marcaste 2 frases", "al deshacer una");
+  if (document.activeElement.id !== "b-corrige-p38b-c0") F.push("Deshacer pierde el lugar del foco"); toca("corrige-p38a-c3"); toca("corrige-p38a-c3"); if (q("#le-p38a-c3").value !== "Son por temporada.") F.push("deshacer y volver a corregir perdió lo escrito");
+  q("#d-resto-p38a").open = true; await turno(); toca("corrige-p38a-v0"); if (!q("#d-resto-p38a").open) F.push("corregir algo del resto lo cierra"); mira("con correcciones, corregida"); toca("corrige-p38a-v0");
+  await pone("#le-cor", "sin arroba"); toca("envia-1"); if (LLEGA.length || document.activeElement.id !== "le-cor") F.push("se puede enviar con un correo mal escrito"); dice("#cierre", "Revisá el correo", "el correo mal escrito"); mira("el correo mal escrito, cierre");
+  await pone("#le-cor", "ana@ejemplo.com"); await turno(30); if (q("#cierre .mal")) F.push("el aviso del correo no se va"); FALLA = 502; toca("envia-1"); await hasta("#nosale"); dice("#nosale", "probá de nuevo", "el envío que falla"); dice("#b-envia-1", "Probar de nuevo", "el envío que falla"); mira("no salió, falla");
+  const M = igual(q("#mensaje").textContent), w = decodeURIComponent(q("#b-whatsapp").href.split("?text=")[1]), c = decodeURIComponent(q("#b-correo").href); if (w !== M || !c.startsWith("mailto:contacto@datina.com.ar?") || !c.includes("Son por temporada.") || !c.includes("ana@ejemplo.com")) F.push("por WhatsApp o por correo no va lo mismo");
+  for (const x of ["Litio y agua en la Puna\\nVive ahí.\\nNo es así: «", "No es así: «Hay pocos empleos con sueldo fuera de la mina y el Estado»\\nCambiaría: Son por temporada.", "El plomo que quedó en Abra Pampa\\nNo conoce el lugar."]) if (!M.includes(x)) F.push("el mensaje no dice «" + x + "»");
+  FALLA = 0; toca("envia-1"); await hasta("#b-pasala-1"); dice("#h1", "Nos llegó tu lectura de Jujuy", "lo enviado"); if (document.activeElement.id !== "h1" || sessionStorage.getItem("lab2-lee")) F.push("después de enviar, el foco no va al título o queda guardado lo enviado"); mira("lo enviado, gracias");
+  toca("acasa-1"); if (location.pathname + location.search !== "/laboratorio" || !/Jujuy/.test(q("#h1").textContent)) F.push("desde el agradecimiento no se vuelve a los problemas");
+  // la más larga que se puede escribir: sale en partes
+  await pone("#pv", "06"); await lee(); qq("#leer details").forEach(d => d.open = true); await turno(); const todas = xs("corrige"); for (const b of todas) { toca("corrige-" + b); await pone("#le-" + b, "ñ".repeat(400)); } await pone("#le-fal", "ü".repeat(900)); toca("envia-1"); await hasta("#b-pasala-1");
+  dice("#h1", "Nos llegó tu lectura de Buenos Aires", "la más larga"); toca("acasa-1");
+  // sin el correo configurado: lo manda la persona
+  await pone("#pv", "02"); await lee(); FALLA = 503; toca("envia-1"); await hasta("#nosale"); if (q("#b-envia-1") || !q("#b-whatsapp.lleno")) F.push("sin el correo configurado sigue ofreciendo enviar"); mira("sin el correo, a mano");
+  return {llega: LLEGA, todas: todas.length};`;
+// volver con el botón del navegador, sin perder el lugar ni lo escrito
+const VOLVER = `
+  ${LEE} const vuelve = async n => { const p = new Promise(r => addEventListener("popstate", r, {once: true})); history.go(n); await Promise.race([p, turno(5000)]); await turno(60); }; await pone("#pv", "38"); scrollTo(0, 400); await turno(40); const y = scrollY; await lee(); if (location.search !== "?leer=jujuy" || scrollY || document.activeElement.id !== "h1") F.push("Avisanos no abre la lectura de Jujuy desde arriba"); await pone("#le-fal", "El agua en Susques."); await vuelve(-1);
+  if (location.search || Math.abs(scrollY - y) > 2) F.push("volver de la lectura deja la entrada en " + scrollY + " y estaba en " + y); await vuelve(1); if (q("#le-fal")?.value !== "El agua en Susques.") F.push("al volver a la lectura se perdió lo escrito");
+  await vuelve(-1); toca("tema-p38a"); await lee(); if (location.search !== "?leer=jujuy") F.push("desde Ver no se llega a la lectura"); await vuelve(-1); if (location.hash !== "#ver" || !q("#b-sig")) F.push("volver de la lectura no deja en Ver");
+  toca("paso--1"); toca("borra-1"); toca("borra-2"); if (sessionStorage.getItem("lab2-lee")) F.push("Borrar todo no borra la lectura");`;
+const COLORES_LECTURA = `
+  ${LEE} const w = t => { mira(t); contraste(t); pisan(t); }; q('#fin [data-a="leer"]').click(); await turno(40); w("la lectura sin provincia, color"); await pone("#pv", "38"); qq("#leer details").forEach(d => d.open = true); await turno(); w("la lectura, color");
+  toca("corrige-p38a-h"); toca("corrige-p38a-c1"); await pone("#le-cor", "x"); toca("envia-1"); w("corregida, color"); await pone("#le-cor", ""); await turno(30); FALLA = 502; toca("envia-1"); await hasta("#nosale"); w("no salió, color"); FALLA = 0; toca("envia-1"); await hasta("#b-pasala-1"); w("el agradecimiento, color");`;
+
 // con las teclas de verdad: lo que hace Chrome cuando se aprietan
 async function teclado() {
   const p = await abrir(390, 844), F = [], t0 = Date.now();
@@ -347,6 +400,12 @@ async function enElSitio() {
   [r, p] = await ve("?problema=p38a"); ok(/#ver$/.test(r.url) && /litio/.test(r.h1) && r.lab === "paso", "la dirección de un problema propio no lo abre: " + JSON.stringify(r)); await fin(p);
   [r, p] = await ve("?problema=hospital-38#probar"); ok(/hospital/.test(r.h1) && r.pv === "38" && /#ver$/.test(r.url), "un enlace que manda otra persona no abre el problema desde el principio: " + JSON.stringify(r)); await fin(p);
   [r, p] = await ve("?problema=ejemplo"); ok(r.h1 === "Un ejemplo terminado" && r.lab === "paso ej", "la dirección del ejemplo no lo abre"); await fin(p);
+  // la lectura de una provincia: su enlace, sin perder lo escrito al recargar, sin provincia, con una que no existe y con la elegida en el sitio
+  [r, p] = await ve("?leer=santiago-del-estero"); ok(r.h1 === "¿Contamos bien estos dos problemas de Santiago del Estero?" && r.lab === "entrada" && r.pv === "86", "el enlace de la lectura no la abre: " + JSON.stringify(r));
+  await p.eval(`(() => { const e = document.getElementById("le-fal"); e.value = "El agua salada"; e.dispatchEvent(new Event("input", {bubbles: true})); })()`); await recarga(p); ok(await p.eval(`document.getElementById("le-fal")?.value`) === "El agua salada", "al recargar la lectura se pierde lo escrito"); await fin(p);
+  [r, p] = await ve("?leer"); ok(r.h1 === "¿Contamos bien los problemas de tu provincia?" && r.pv === "", "la lectura sin provincia: " + JSON.stringify(r)); await fin(p);
+  [r, p] = await ve("?leer=narnia"); ok(/No encontramos esa provincia/.test(r.avi) && r.url === "/laboratorio?leer", "la lectura de una provincia que no existe no avisa: " + JSON.stringify(r)); await fin(p);
+  [r, p] = await ve("?leer", `localStorage.setItem("prov", "38")`); ok(r.url === "/laboratorio?leer=jujuy", "la lectura no toma la provincia elegida en el sitio: " + JSON.stringify(r)); await p.eval(`localStorage.removeItem("prov")`); await fin(p);
   [r, p] = await ve("?problema=noexiste"); ok(/No encontramos ese problema/.test(r.avi) && r.url === "/laboratorio", "un problema que no existe no avisa: " + JSON.stringify(r)); await fin(p);
   // los enlaces del menú: cada tema lleva al suyo, sin quedar debajo de la barra, y todos existen
   const temas = [...new Set([...html.matchAll(/href="laboratorio#((?:el|la|las|los)-[a-z]+)"/g)].map(m => m[1]))];
@@ -382,20 +441,29 @@ try {
     recorrido("cinco días, basura", 1280, cinco("basura")), recorrido("cinco días, calor", 390, cinco("calor")),
     recorrido("varias, Concordia", 1280, varias("30", "p30b")), recorrido("varias, Posadas", 390, varias("54", "p54b")),
     recorrido("en el mapa", 1280, MAPA), recorrido("en el mapa", 390, MAPA), recorrido("con personas", 390, PERSONAS),
-    recorrido("un departamento", 1280, DEPARTAMENTO), recorrido("el problema propio", 390, PROPIO), recorrido("las causas y la nota", 1280, CAUSAS), recorrido("retomar", 390, RETOMAR), guardado()]);
+    recorrido("un departamento", 1280, DEPARTAMENTO), recorrido("el problema propio", 390, PROPIO), recorrido("las causas y la nota", 1280, CAUSAS), recorrido("retomar", 390, RETOMAR), entera(2) && guardado(),
+    recorrido("las 24 lecturas", 1280, LECTURAS), recorrido("las 24 lecturas", 390, LECTURAS), recorrido("las 24 lecturas", 320, LECTURAS), ...[1280, 390].map(w => recorrido("volver de la lectura", w, VOLVER, false, ch, "", CONTACTO))]);
+  // lo que manda la lectura, por la función de Contacto de verdad, con el correo simulado: el asunto, el largo y que no se corte nada
+  // la función no manda dos veces lo mismo en una hora: la segunda lectura llega dos horas después
+  if (toca(2)) for (const [i, L] of (await Promise.all([1280, 320].map(w => recorrido("la lectura", w, LEER, false, ch, "?leer=jujuy", CONTACTO)))).entries()) {
+    if (!L) continue; const C = []; for (const body of L.llega) { const r = await responder(new Request("https://datina.com.ar/api/contacto", { method: "POST", headers: { Origin: "https://datina.com.ar", "Content-Type": "application/json" }, body }),
+      { env: { RESEND_API_KEY: "x", CONTACTO_REMITENTE: "x" }, ahora: () => Date.now() + 5000 + i * 72e5, buscar: async (u, o) => { C.push(JSON.parse(o.body)); return new Response("{}"); } }); if (r.status !== 200) fallas.push(`la función no toma la lectura: ${r.status}`); }
+    const todo = C.slice(1).map(c => c.text).join(""), enteras = todo.split("ñ".repeat(400)).length - 1;
+    if (C[0]?.subject !== "Datina, lectura de Jujuy" || C[0].reply_to !== "ana@ejemplo.com" || C.length < 5 || enteras !== L.todas || !todo.includes("ü".repeat(900)) || C.some(c => c.text.length > MAX_MENSAJE + 100)) fallas.push(`la lectura llega mal: ${C.length} mensajes, con ${enteras} correcciones enteras de ${L.todas}`); }
   if (toca(3)) await Promise.all([...[1280, 390].flatMap(w => [false, true].map(noche => recorrido("los colores", w, COLORES, noche)))]);
-  if (toca(3)) await teclado();
-  if (toca(3)) { await enPapel(1280); await enPapel(390); await enElSitio(); }
+  if (toca(3)) await Promise.all([...[1280, 390].flatMap(w => [false, true].map(noche => recorrido("los colores de la lectura", w, COLORES_LECTURA, noche, ch, "", CONTACTO)))]);
+  if (entera(3)) await teclado();
+  if (entera(3)) { await enPapel(1280); await enPapel(390); await enElSitio(); }
   // con la letra al doble, como la agranda quien la necesita en las opciones de su navegador
   if (toca(3)) { const g = await abrirChrome(9950 + Math.floor(Math.random() * 40), ["--blink-settings=defaultFontSize=32"]);
-    try { await Promise.all([1280, 768].map(w => recorrido("con la letra al doble", w, COLORES, false, g))); } finally { await cierra(g); } }
+    try { await Promise.all([1280, 768].flatMap(w => [recorrido("con la letra al doble", w, COLORES, false, g), recorrido("la lectura con la letra al doble", w, COLORES_LECTURA, false, g, "", CONTACTO)])); } finally { await cierra(g); } }
   // cada PDF que se ofrece existe, y no sobra ninguno
-  if (toca(1)) { const hay = readdirSync(join(SITIO, "hojas")).filter(n => n.endsWith(".pdf")).map(n => "hojas/" + n), van = new Set([...r.flatMap(x => x.hojas), "hojas/en-blanco.pdf"]);
+  if (entera(1)) { const hay = readdirSync(join(SITIO, "hojas")).filter(n => n.endsWith(".pdf")).map(n => "hojas/" + n), van = new Set([...r.flatMap(x => x.hojas), "hojas/en-blanco.pdf"]);
     for (const h of van) if (!hay.includes(h) || readFileSync(join(SITIO, h)).subarray(0, 5).toString() !== "%PDF-") fallas.push(`las hojas que se ofrecen no están: ${h}`);
     const sobran = hay.filter(h => !van.has(h)); if (sobran.length) fallas.push(`hojas que ningún problema ofrece: ${sobran.slice(0, 5).join(", ")}`); }
   const sin = r.flatMap(x => x.sin).sort();
-  if (toca(1) && String(sin) !== String(SIN_DATO)) fallas.push(`sin dato: ${sin.join(", ") || "ninguno"} y se esperaba ${SIN_DATO.join(", ")}`);
-  console.log([toca(1) && `${r.reduce((x, y) => x + y.n, 0)} pantallas en las 24 jurisdicciones`, toca(2) && "las cuatro pruebas, el ejemplo y lo guardado", toca(3) && "el teclado, los colores de día y de noche y su lugar en el sitio"].filter(Boolean).join(", ") + `, en ${Math.round((Date.now() - t0) / 1000)} segundos`);
+  if (entera(1) && String(sin) !== String(SIN_DATO)) fallas.push(`sin dato: ${sin.join(", ") || "ninguno"} y se esperaba ${SIN_DATO.join(", ")}`);
+  console.log(SOLO ? `solo «${SOLO}»` : [toca(1) && `${r.reduce((x, y) => x + y.n, 0)} pantallas en las 24 jurisdicciones`, toca(2) && "las cuatro pruebas, el ejemplo y lo guardado", toca(3) && "el teclado, los colores de día y de noche y su lugar en el sitio"].filter(Boolean).join(", ") + `, en ${Math.round((Date.now() - t0) / 1000)} segundos`);
 } finally { await cierra(ch); servidor.close(); }
 if (fallas.length) { const u = [...new Set(fallas)]; console.error(`${u.length} fallas:\n- ${u.slice(0, 40).join("\n- ")}`); process.exit(1); }
 console.log("Sin fallas");

@@ -37,6 +37,7 @@ La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también 
 | **En `scripts/laboratorio/`** | |
 | `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso. Los de Ver y Escuchar cambian según lo que muestra el problema: una tabla de provincias, la foto de un lugar, un número del país o ningún dato (`CONSEJOS`) |
 | `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
+| `lectura.js` | La pantalla para que quien vive en una provincia corrija sus dos problemas, y el mensaje que manda |
 | `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
 | `arranque.js` | Baja los datos y pone a andar lo anterior. Si no llegan, deja la entrada a la vista con un aviso y un botón para probar de nuevo |
 | `laboratorio.css` | Los estilos, de día y de noche. Todo va adentro de `#lab`, salvo el lugar y el color de las migas: ni los del sitio entran ahí ni los suyos salen |
@@ -45,13 +46,13 @@ La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también 
 | `laboratorio_hojas.mjs` | La guía docente y las hojas para imprimir de cada problema. Con `laboratorio/hojas.css` (sus estilos), `laboratorio/marca.svg` (el logo), `qr.mjs` (el código para el teléfono) y `fuentes/papel/` (las letras) |
 | `plantilla.html`, sección `laboratorio` | El lugar donde va todo, y la frase con las palabras que encuentra la lupa, que en la página no se ve |
 
-De ahí salen `sitio/laboratorio.html`, `laboratorio.css`, `laboratorio.js` (los cuatro archivos juntos), `datos/laboratorio.json`, `img/laboratorio/` y `hojas/`. No se editan a mano. La entrada va escrita en el HTML, para que se vea enseguida y la lean los buscadores (`scripts/texto_en_html.mjs`).
+De ahí salen `sitio/laboratorio.html`, `laboratorio.css`, `laboratorio.js` (los cinco archivos de código juntos), `datos/laboratorio.json`, `img/laboratorio/` y `hojas/`. No se editan a mano. La entrada va escrita en el HTML, para que se vea enseguida y la lean los buscadores (`scripts/texto_en_html.mjs`).
 
 Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy que el padrón escribe sin su tilde están en `TILDES`, en `scripts/laboratorio_sitio.py`.
 
-Las direcciones: `laboratorio?problema=hospital-38` abre un problema. Cada paso tiene la suya (`#ver`, `#escuchar`, `#desarmar`, `#elegir`, `#probar`, `#mover` y `#dejar`): sirve para volver con el botón del navegador y para recargar, y a quien recibe el enlace sin haber empezado ese problema se le abre desde el principio. También `laboratorio?problema=ejemplo`, el ejemplo terminado, y `laboratorio#la-casa`, un tema. Con una provincia elegida en el sitio, el laboratorio empieza por ella. Al revés no: lo que se elige acá no cambia la del sitio.
+Las direcciones: `laboratorio?problema=hospital-38` abre un problema. Cada paso tiene la suya (`#ver`, `#escuchar`, `#desarmar`, `#elegir`, `#probar`, `#mover` y `#dejar`): sirve para volver con el botón del navegador y para recargar, y a quien recibe el enlace sin haber empezado ese problema se le abre desde el principio. También `laboratorio?problema=ejemplo`, el ejemplo terminado, `laboratorio?leer=jujuy`, la lectura de una provincia, y `laboratorio#la-casa`, un tema. Con una provincia elegida en el sitio, el laboratorio empieza por ella. Al revés no: lo que se elige acá no cambia la del sitio.
 
-Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla, salvo que elija guardarlo en su aparato. Puede empezar varios problemas y volver a cualquiera. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
+Lo que escribe cada uno en un problema no sale de la página: queda en la pestaña y se pierde al cerrarla, salvo que elija guardarlo en su aparato. Lo único que sale es la lectura de una provincia, y solo cuando la persona la manda. Puede empezar varios problemas y volver a cualquiera. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
 
 ## En papel
 
@@ -112,7 +113,7 @@ Uno de los dos es de la provincia o de una región de ella, y el otro, de una ci
 
 Los números de los 48 están en la fuente que cita cada uno. 30 los encontró un programa en el documento, nueve salen de tablas de Datina y nueve se leyeron a mano. No se leyó entero cada documento. Las causas, las preguntas, las ideas y la comparación con otro lugar las escribimos nosotros y no tienen una fuente detrás. La página lo dice al lado de las causas y de la comparación.
 
-**Nadie de cada lugar los leyó.** Se buscaron en documentos, desde lejos. Una persona de cada provincia tiene que decir si el problema es ese, si está bien contado y cuál falta. Mientras tanto, la página lo avisa en la entrada y en cada problema, con un enlace a Contacto que ya dice de cuál se trata.
+**Nadie de cada lugar los leyó.** Se buscaron en documentos, desde lejos. Una persona de cada provincia tiene que decir si el problema es ese, si está bien contado y cuál falta. Mientras tanto, la página lo avisa en la entrada y en cada problema, con un enlace a la lectura de esa provincia.
 
 Para mirar primero:
 
@@ -123,13 +124,23 @@ Para mirar primero:
 
 Las vacunas quedaron afuera: algunas provincias figuran con más de 100% de cobertura y confunde si no se explica.
 
+## La lectura de cada provincia
+
+Es la forma de que alguien del lugar diga si los dos problemas de su provincia están bien contados. `laboratorio?leer=jujuy` los muestra enteros en una sola pantalla: el dato con su fuente, las ocho causas y, en un desplegable, todo lo demás. Cada frase tiene al lado "Corregir", que abre un campo debajo. Al final de cada uno pregunta si conoce el lugar, y al pie, qué problema falta y, si la persona quiere una respuesta, su correo. Ese enlace es el que conviene mandar. También se llega desde "Avisanos", en la entrada y en cada problema propio. El nombre de la provincia va como en su página: `santiago-del-estero`, `caba`.
+
+- **Qué se pide.** Solo corregir lo que está mal. Son unas 40 frases, y nadie contestaría una por una si están bien. No marcar nada también es una respuesta, y la página lo dice antes de enviar.
+- **Por qué pregunta si conoce el lugar.** Una provincia es grande: quien vive en San Salvador de Jujuy puede no haber estado en Susques. Sin esa respuesta, alguien que no corrige nada porque no sabe se confunde con alguien que lo leyó y está de acuerdo. Un problema queda leído cuando contestó al menos una persona que vive ahí o que lo conoce.
+- **Cómo llega.** Al correo de Datina, con el asunto "Datina, lectura de Jujuy", por la misma función que los mensajes de Contacto (`docs/deploy/CONTACTO.md`). Si esa función no tiene sus claves, la persona lo manda por WhatsApp a quien le pasó el enlace, lo manda por correo o lo copia. A quien llega desde "Avisanos", sin que nadie le pase nada, no se le ofrece WhatsApp. La página pregunta antes cuál de las dos cosas anda y muestra solo esos botones.
+- **Qué sale de la página.** Lo que la persona marcó y escribió ahí, cuando toca el botón. "Ver el mensaje" lo muestra entero antes. El sitio no guarda nada. Hasta que se manda, queda en la pestaña, también al recargar.
+- **Qué hacer con lo que llega.** Una corrección no entra sola: primero se busca una fuente. Si cambia el hecho, van su año y su enlace en `problemas.json`, y al armar el sitio cambian la página y las hojas en papel. Si la persona dice que el problema es otro, hace falta escribir uno nuevo, con las reglas de arriba.
+
 ## La mesa de pruebas
 
 `docs/aula/mesa/` tiene el prototipo anterior, solo con el hospital y solo con Jujuy, que en el laboratorio es una de las cuatro pruebas: `mesa-de-pruebas.html`, en pantalla, y `mesa-de-pruebas-en-papel.pdf`, cinco hojas A4 con una guía docente, que arma `python scripts/aula_mesa.py`. La mesa pregunta antes a quién ayudar. El laboratorio todavía no.
 
 ## Qué falta
 
-1. Que una persona de cada provincia lea sus dos problemas.
+1. Que una persona de cada provincia lea sus dos problemas. La pantalla ya está ("La lectura de cada provincia"): falta mandar los 24 enlaces.
 2. Que cinco o seis personas, chicos y adultos, lo usen sin ayuda.
 3. Que alguien la use con un lector de pantalla y en un teléfono de verdad.
 4. Que dos o tres docentes den una clase con las hojas, y digan qué sobra y qué no se entiende.

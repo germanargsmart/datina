@@ -11,6 +11,7 @@ Cómo se ve y cómo se usa el laboratorio de problemas, desde el rediseño del 1
 5. **La ficha se escribe sola**, al costado en la computadora y detrás de un botón en el celular. Nadie llega al final a llenar un formulario.
 6. **Lo que es para docentes va plegado al pie de cada paso.** Quien entra por su cuenta no lo necesita. Las hojas en papel son la excepción: su botón está a la vista en Ver, porque quien prepara una clase las busca antes de empezar, y repetido en lo plegado de los demás pasos.
 7. **Lo que no es de un lugar va por tema, todo a la vista** (2 de enero de 2027). Hasta ese día eran tres pestañas, "De este siglo", "En toda la provincia" y "Del barrio o la escuela", que mezclaban cuándo con dónde y dejaban ver un solo grupo por vez. Un índice se recorre de un vistazo y agrupa con un solo criterio. Las cifras salieron de la lista porque había filas con y sin número, y aparecen al abrir cada problema.
+8. **La lectura de una provincia va entera en una pantalla, y se corrige sobre el texto** (2 de enero de 2027). Quien vive ahí lee los dos problemas como los lee cualquiera, y toca "Corregir" al lado de la frase que no es así. Un cuestionario con "¿está bien?" en cada frase tendría unas 40 preguntas. En la computadora, la foto queda fija al costado mientras se lee.
 
 Lo que no va, porque es lo que hacía que la primera maqueta pareciera de molde: etiquetas en mayúsculas arriba de los títulos, tarjetas iguales repetidas, íconos o dibujos de adorno, barras de avance, "Paso 1 de 7", textos encima de las fotos, emojis, degradés y más de un color de acento.
 
@@ -27,7 +28,7 @@ Nada de lo que `datina.css` le da a un título, un botón o un texto entra al la
 | `--tinta`, `--gris` | `#18212b`, `#56606c` | `#e9ebee`, `#aeb5bd` | El texto y lo que acompaña |
 | `--azul`, `--hondo` | `#2c74b5`, `#1f5e97` | `#8fc1ec`, `#b4d6f3` | El único acento. `--hondo` es para texto sobre un fondo de color |
 | `--lleno`, `--enlleno` | `#2c74b5`, `#ffffff` | `#74acdf`, `#0e1012` | El botón principal y su letra |
-| `--sol`, `--marca`, `--solsuave` | `#f6b40e`, `#fbdb82`, `#fdf0cc` | `#f6b40e`, `#604d1a`, `#3d3519` | Solo para marcar: un lugar en el mapa, la cifra del dato, los problemas que más pesan en la provincia y un aviso |
+| `--sol`, `--marca`, `--solsuave` | `#f6b40e`, `#fbdb82`, `#fdf0cc` | `#f6b40e`, `#604d1a`, `#3d3519` | Solo para marcar: un lugar en el mapa, la cifra del dato, los problemas que más pesan en la provincia, la frase que se corrige y un aviso |
 | `--mal` | `#b34700` | `#ff9e63` | Un error |
 | `--m0`, `--m1` | `#d5e5f3`, `#174a79` | `#33424f`, `#c3e0f8` | Los extremos del mapa pintado con el dato |
 | `--borde`, `--linea` | `#7f8c99`, `#dfe6ee` | `#7c858f`, `#33383e` | El borde de lo que se toca y la línea que separa |
@@ -51,7 +52,7 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Pieza | Función y clase | Variantes | Estados |
 |---|---|---|---|
 | Botón | `bt()`, `.lleno`, `.borde`, `.texto`, `.redondo` | Principal, uno por pantalla. Con borde, para lo demás. Subrayado, para lo secundario. Redondo, con un ícono y su nombre en `aria-label` | Al pasar, al tocar (se achica 3%), con foco y apagado |
-| Opción | `opciones()`, `.op` | Con una bajada, o de a dos en un renglón | Elegida: fondo celeste, círculo lleno y letra más gruesa |
+| Opción | `opciones()`, `.op` | Con una bajada, o de a dos o de a tres en un renglón (en el celular, siempre una debajo de la otra) | Elegida: fondo celeste, círculo lleno y letra más gruesa |
 | Tramo | `.tramo` | Dos a cuatro valores de lo mismo | Elegido: fondo blanco con borde azul |
 | Casilla | `.marcas` | Varias a la vez | Marcada: fondo celeste y tilde |
 | Campo | `campo()`, `sel()`, `.campo` | De un renglón, de varios, numérico, fecha y lista | La etiqueta va arriba y la ayuda entre la etiqueta y el campo. El error va debajo y dice cómo se arregla |
@@ -65,6 +66,8 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Línea de lugares | `tira()`, `.tira` | Provincias o departamentos | El propio en amarillo y el que se compara, con su nombre |
 | Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece. Las tareas de afuera van al final, en "Lo que falta hacer" |
 | Hojas en papel | `papel()`, `enPapel()`, `.papel` | Con borde y su ayuda al lado, en Ver. Con borde, en la mitad de "¿Lo vas a usar en clase?", en la entrada. Subrayado, adentro de lo plegado | Los del botón. Es un enlace: el lector de pantalla dice que es un PDF y que se abre aparte |
+| Frase para corregir | `fila()`, en `lectura.js`, `.frases` | El dato, con su fuente, o una frase sola | Con "Corregir" a la derecha. Corregida: fondo amarillo claro, "Deshacer" y su campo debajo, con el foco adentro. Deshacer no borra lo escrito: vuelve si se corrige otra vez |
+| Cierre de la lectura | `cierre()`, en `lectura.js`, `.manda` | Con "Enviar" o, si el sitio no puede mandarlo, con correo y copiar, y con WhatsApp si se entró por un enlace | Dice cuántas frases se marcaron. El correo mal escrito se avisa debajo del campo. Mientras sale dice "Enviando". Si no salió, no se pierde nada y ofrece probar de nuevo o mandarlo de otra forma. Si llegó, la pantalla pasa a ser el agradecimiento |
 | Falta de datos | `#fallo`, en `arranque.js` | | Se ve la entrada, que viene escrita en la página, con el aviso al pie y "Probar de nuevo". Lo que se tocó mientras cargaba se hace al llegar los datos |
 | Aviso | `avisa()`, `#avi` | Arriba de la barra de abajo o, si no hay barra, al pie | Dura seis segundos y lo lee el lector de pantalla. Nunca tapa lo que hay que tocar |
 
@@ -122,6 +125,6 @@ El contraste de lo que más se usa. Hace falta 4,5 para el texto y 3 para los bo
 
 **Con el teclado:** Tab recorre la pantalla en el orden en que se lee, Enter o la barra espaciadora tocan, las flechas mueven la línea que compara dos fotos y Escape cierra la ficha. Al cambiar de pantalla, el foco va al título. El botón de volver del navegador vuelve una pantalla.
 
-**Con qué se revisó:** axe-core 4.14 en 33 pantallas distintas, de día y de noche, en la computadora y en el celular, la prueba de este laboratorio, el árbol de accesibilidad del navegador, el espaciado de texto del criterio 1.4.12 y la letra al doble.
+**Con qué se revisó:** axe-core 4.14 en 33 pantallas distintas, y el 2 de enero de 2027 en las cinco de la lectura de una provincia, de día y de noche, en la computadora y en el celular, la prueba de este laboratorio, el árbol de accesibilidad del navegador, el espaciado de texto del criterio 1.4.12 y la letra al doble.
 
 **Lo que falta:** nadie la usó con un lector de pantalla de verdad (NVDA, VoiceOver o TalkBack) ni en un teléfono de verdad. Un programa encuentra una parte de los problemas. El resto aparece cuando la usa alguien.

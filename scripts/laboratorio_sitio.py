@@ -3,7 +3,7 @@
 Prototipo desde el 1 de enero de 2027 y en el sitio desde el 2 (docs/aula/laboratorio/LABORATORIO.md). Lo corre scripts/03_construir_sitio.py en cada
 armado, con tres funciones:
 
-    codigo()    el código, para sitio/laboratorio.js: scripts/laboratorio/arranque.js con temas.js, motor.js y pantallas.js adentro
+    codigo()    el código, para sitio/laboratorio.js: scripts/laboratorio/arranque.js con temas.js, motor.js, lectura.js y pantallas.js adentro
     temas()     los temas de la entrada con su pregunta, para el menú Laboratorio de la barra
     armar()     los datos (sitio/datos/laboratorio.json) y las fotos (sitio/img/laboratorio/), y los controles: si un problema no cumple, no se arma
 
@@ -275,7 +275,9 @@ def datos(resumen):
     calor = leer("clima_desvio")[-1]
     nacional = {"joven": red(joven["informalidad"], 1), "calor": [calor["anio"], float(calor["desvio_temperatura"])]}
 
-    return {"P": provincias, "V": valor, "hog": hogares, "ritmo": ritmo, "muer": muertes, "pier": por_anio, "mas": mas_bajan, "G": contornos(), "S": escuelas(),
+    # el correo de Datina va al revés, como en Contacto, para que no lo lean los robots que los juntan: lo usa la lectura de una provincia (lectura.js)
+    correo = json.loads((RAIZ / "datos/manual/sitio.json").read_text(encoding="utf-8")).get("correo_contacto", "").strip()
+    return {"co": correo[::-1], "P": provincias, "V": valor, "hog": hogares, "ritmo": ritmo, "muer": muertes, "pier": por_anio, "mas": mas_bajan, "G": contornos(), "S": escuelas(),
             "H": hospitales(), "DP": departamentos, "DV": por_dep, "fut": futuro, "NAC": nacional, "A": de_anio,
             "CU": {"transito": EN_LETRAS[de_anio["transito"][1] - de_anio["transito"][0] + 1], "dengue": EN_LETRAS[len(resumen["dengue"]["temps_prov"])]},
             "NV": json_de("problemas.json"),
@@ -287,7 +289,7 @@ def datos(resumen):
 
 def codigo():
     """El código de la página, para sitio/laboratorio.js."""
-    partes = "".join((CODIGO / n).read_text(encoding="utf-8") for n in ("temas.js", "motor.js", "pantallas.js"))
+    partes = "".join((CODIGO / n).read_text(encoding="utf-8") for n in ("temas.js", "motor.js", "lectura.js", "pantallas.js"))
     arranque = (CODIGO / "arranque.js").read_text(encoding="utf-8")
     assert arranque.count("/*CODIGO*/") == 1, "arranque.js no tiene el lugar del código"
     return arranque.replace("/*CODIGO*/", partes)
