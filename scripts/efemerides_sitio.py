@@ -5,8 +5,9 @@ lleva su castellano, su inglés, su tema y sus fuentes con su dirección. 03 las
   sitio/datos/efemerides/<mes>.json      {día: [[año, texto, gobierno], ...]}, lo que pide la portada: solo el mes en curso, unos pocos KB
   sitio/datos/efemerides/en-<mes>.json   lo mismo en inglés
   sitio/datos/efemerides.csv             la tabla entera, con las fuentes, para el Catálogo
-Frena si un día quedó sin ninguna, si una se repite, si le falta el inglés o la fuente, o si trata un tema sensible.
+Frena si un día tiene menos de tres (pedido del autor del 2 de enero de 2027: con una sola, la cinta la repetía sin fin), si una se repite, si le falta el inglés o la fuente, o si trata un tema sensible.
 """
+import collections
 import csv
 import datetime
 import json
@@ -20,6 +21,7 @@ DATOS = RAIZ / "sitio" / "datos"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 TEMAS = {"Política", "Batallas y militares", "Próceres y fundadores", "Cultura", "Ciencia y sociedad", "Economía", "Deporte", "Mundo"}
 LARGO = 90   # letras: en el zócalo cada una va en dos renglones
+MINIMO = 3   # por día: la cinta no tiene fin y con menos se ve siempre lo mismo
 
 
 def leer(ids_gobiernos=None):
@@ -49,9 +51,10 @@ def leer(ids_gobiernos=None):
             malas.append(f"{ref}: cada fuente necesita su dirección")
         if x["gobierno"] and ids_gobiernos is not None and x["gobierno"] not in ids_gobiernos:
             malas.append(f"{ref}: el gobierno \"{x['gobierno']}\" no está en Historia de los gobiernos")
-    faltan = sorted(dias - {x["dia"] for x in filas})
+    por_dia = collections.Counter(x["dia"] for x in filas)
+    faltan = [f"{d} ({por_dia[d]})" for d in sorted(dias) if por_dia[d] < MINIMO]
     if faltan:
-        malas.append("días sin ninguna: " + ", ".join(faltan))
+        malas.append(f"días con menos de {MINIMO}: " + ", ".join(faltan))
     if malas:
         raise SystemExit("Efemérides (datos/manual/efemerides.csv), el sitio no se armó:\n" + "\n".join(malas[:40]))
     return filas

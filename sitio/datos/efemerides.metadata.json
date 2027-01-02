@@ -11,7 +11,7 @@
  "periodo": "1431 a 2026",
  "anio_desde": 1431,
  "anio_hasta": 2026,
- "filas": 862,
+ "filas": 1150,
  "columnas": [
   {
    "nombre": "mes",
@@ -31,7 +31,7 @@
   {
    "nombre": "efemeride",
    "tipo": "Texto",
-   "valores": "862 valores distintos"
+   "valores": "1150 valores distintos"
   },
   {
    "nombre": "tema",
@@ -41,12 +41,12 @@
   {
    "nombre": "fuentes",
    "tipo": "Texto",
-   "valores": "140 valores distintos"
+   "valores": "141 valores distintos"
   },
   {
    "nombre": "url",
    "tipo": "Texto",
-   "valores": "763 valores distintos"
+   "valores": "875 valores distintos"
   }
  ],
  "unidades": [],
