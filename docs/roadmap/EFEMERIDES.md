@@ -12,9 +12,11 @@ Una cinta al pie del bloque del mapa de la portada, solo en la portada, en caste
 
 ## Los datos
 
-`datos/manual/efemerides.csv`, 862 hechos, con al menos uno por cada día del año (también el 29 de febrero). Columnas: `dia` (MM-DD), `anio`, `efemeride`, `efemeride_en`, `tema`, `gobierno` (la clave de Historia de los gobiernos, si el hecho lleva ahí), `fuentes` y `url`, separadas por " | " cuando hay más de una.
+`datos/manual/efemerides.csv`, 1.150 hechos, con al menos tres por cada día del año (también el 29 de febrero). Columnas: `dia` (MM-DD), `anio`, `efemeride`, `efemeride_en`, `tema`, `gobierno` (la clave de Historia de los gobiernos, si el hecho lleva ahí), `fuentes` y `url`, separadas por " | " cuando hay más de una.
 
-`scripts/efemerides_sitio.py` los controla (cada día con su hecho, hasta 90 letras, sin punto y coma, cada hecho con su fuente, nada sobre suicidio) y publica un archivo por mes en cada idioma (`sitio/datos/efemerides/MM.json` y `en-MM.json`) y la tabla `sitio/datos/efemerides.csv`, que está en el Catálogo. La portada baja solo el mes que corre.
+`scripts/efemerides_sitio.py` los controla (al menos tres hechos por día, hasta 90 letras, sin punto y coma, cada hecho con su fuente, nada sobre suicidio) y publica un archivo por mes en cada idioma (`sitio/datos/efemerides/MM.json` y `en-MM.json`) y la tabla `sitio/datos/efemerides.csv`, que está en el Catálogo. La portada baja solo el mes que corre.
+
+El 2 de enero de 2027 el autor pidió que ningún día pase con una sola efeméride. Había 862 hechos, con 54 días de uno y 180 de dos, y se sumaron 288. Como la primera vez, quedan afuera los hechos sobre suicidios, también la muerte de quienes murieron así. Cada fecha tomada de Wikipedia se leyó en su página, y los nacimientos y las muertes tomados de El Historiador se compararon con Wikidata: donde no coincidían se eligió otro hecho, salvo unos pocos en los que la fecha de El Historiador es la conocida (Esquiú, Yrigoyen, Cándido López). Los demás hechos de El Historiador tienen esa sola fuente. Ese día se corrigió también uno publicado: el 24 de mayo de 1889 el Museo Histórico Nacional se creó, y abrió el 15 de febrero de 1891.
 
 ## Cómo se suma o se corrige un hecho
 
