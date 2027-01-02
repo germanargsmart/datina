@@ -100,10 +100,13 @@ const enTandas = (P) => {
   }
   return R.map((x, i) => (R.length > 1 ? `Parte ${i + 1} de ${R.length}\n\n${x}` : x));
 };
-const CORREO = [...(D.co || "")].reverse().join(""),
+// Windows no abre un enlace de correo de más de unas 2.000 letras, y el navegador no avisa. Los teléfonos y los demás sistemas aguantan más, y una lectura
+// común entra. La que se pasa se copia al tocar el botón, y el correo se abre con el lugar para pegarla. En un enlace de WhatsApp entra siempre
+const tope = () => (/Windows/.test(navigator.userAgent) ? 1900 : 6000),
+  CORREO = [...(D.co || "")].reverse().join(""),
   porWhatsapp = () => "https://wa.me/?text=" + encodeURIComponent(mensaje()),
-  porCorreo = () =>
-    `mailto:${CORREO}?subject=${encodeURIComponent(`Lectura de ${D.P[LE]}`)}&body=${encodeURIComponent(mensaje() + (leidas().cor.trim() ? `\n\nCorreo: ${leidas().cor.trim()}` : ""))}`;
+  paraCorreo = () => mensaje() + (leidas().cor.trim() ? `\n\nCorreo: ${leidas().cor.trim()}` : ""),
+  correoCon = (t) => `mailto:${CORREO}?subject=${encodeURIComponent(`Lectura de ${D.P[LE]}`)}&body=${encodeURIComponent(t)}`;
 const cuenta = () => {
   const K = deAca(LE),
     n = K.reduce((s, k) => s + corregidas(k).length, 0),
@@ -138,7 +141,17 @@ const alDia = () => {
   $("cuenta").textContent = cuenta();
   $("mensaje").textContent = mensaje();
   if ($("b-whatsapp")) $("b-whatsapp").href = porWhatsapp();
-  if ($("b-correo")) $("b-correo").href = porCorreo();
+  const b = $("b-correo");
+  if (!b) return;
+  const todo = paraCorreo(),
+    entra = correoCon(todo).length <= tope();
+  b.href = correoCon(entra ? todo : "Pegá acá tu lectura: ya está copiada.\n\n");
+  b.onclick = entra
+    ? null
+    : () => {
+        $("d-mensaje").open = true;
+        copia(todo, "No entra entera en el correo. Quedó copiada: pegala en el que se abre.", $("mensaje"));
+      };
 };
 // ---------------------------------------------------------------- la pantalla
 const pregunta = () =>

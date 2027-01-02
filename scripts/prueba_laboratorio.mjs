@@ -304,6 +304,12 @@ const LEER = `
   dice("#h1", "Nos llegó tu lectura de Buenos Aires", "la más larga"); toca("acasa-1");
   // sin el correo configurado: lo manda la persona
   await pone("#pv", "02"); await lee(); FALLA = 503; toca("envia-1"); await hasta("#nosale"); if (q("#b-envia-1") || !q("#b-whatsapp.lleno")) F.push("sin el correo configurado sigue ofreciendo enviar"); mira("sin el correo, a mano");
+  // una lectura larga no entra en un enlace de correo de Windows: se copia, y el correo se abre con el lugar para pegarla
+  let COP = ""; Object.defineProperty(navigator, "clipboard", {configurable: true, value: {writeText: async t => { COP = t; }}}); document.addEventListener("click", e => e.target.closest("#b-correo") && e.preventDefault(), true);
+  const va = () => decodeURIComponent(q("#b-correo").href); q("#b-correo").click(); await turno(30); if (COP || !va().includes("Leída el")) F.push("un correo que entra entero se copia, o va sin la lectura");
+  for (const b of xs("corrige").slice(0, 8)) { toca("corrige-" + b); await pone("#le-" + b, "Por acá no es así, y lo contamos distinto. ".repeat(4)); } q("#b-correo").click(); await turno(30); if (COP || va().split("lo contamos distinto").length !== 33) F.push("fuera de Windows, una lectura de ocho correcciones no va entera en el correo");
+  Object.defineProperty(navigator, "userAgent", {configurable: true, value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}); await pone("#le-fal", "El agua."); if (q("#b-correo").href.length > 2000 || !va().includes("Pegá acá tu lectura")) F.push("una lectura larga va entera en el enlace de correo, que en Windows no se abre");
+  q("#b-correo").click(); await turno(30); if (COP.split("lo contamos distinto").length !== 33 || !COP.includes("Leída el")) F.push("una lectura larga no se copia entera al mandarla por correo"); dice("#avi", "Quedó copiada", "la lectura larga por correo"); if (igual(decodeURIComponent(q("#b-whatsapp").href.split("?text=")[1])) !== igual(q("#mensaje").textContent)) F.push("por WhatsApp una lectura larga no va entera");
   return {llega: LLEGA, todas: todas.length};`;
 // volver con el botón del navegador, sin perder el lugar ni lo escrito
 const VOLVER = `
