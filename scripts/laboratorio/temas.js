@@ -394,6 +394,16 @@ const PASOS = [
     "Viene de los laboratorios ciudadanos, que documentan para que otro siga.",
   ],
 ];
+// la frase de abajo de la pregunta de cada paso, en la página y en las hojas para imprimir. Ver no lleva
+const BAJADA = [
+  "",
+  "Un dato muestra dónde mirar. Las personas cuentan lo que el dato no dice.",
+  "Estas son causas posibles. Vos decís cuáles pasan en tu lugar.",
+  "No hace falta resolver todo.",
+  "Primero escribís lo que esperás. Después probás.",
+  "Una propuesta sin destinatario se queda en el cuaderno.",
+  "Otra persona tendría que poder seguir leyendo solo esta ficha.",
+];
 // los números a la argentina. r1 es con un decimal, y sin él si es redondo: 40%, no 40,0% (regla de Datina)
 const nf = (x, d = 0) => {
   const r = Math.floor(Math.abs(x) * 10 ** d + 0.5) / 10 ** d;

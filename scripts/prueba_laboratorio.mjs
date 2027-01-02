@@ -10,18 +10,19 @@
 //   - el departamento, el problema propio, el ejemplo terminado, retomar lo empezado, guardar, borrar y lo que quedó guardado con una versión anterior
 //   - el teclado: la línea que compara dos fotos, el foco en el título al cambiar de pantalla, el botón de volver del navegador y la ficha del celular
 //   - el contraste de cada texto, de día y de noche, y el de los bordes y las marcas, y lo mismo con la letra al doble, sin nada encimado
+//   - el papel: que cada problema ofrezca su PDF con la guía y las hojas, y que al imprimir la ficha salga solo ella y entre en una hoja
 //   - su lugar en el sitio: la entrada que viene escrita en la página, las direcciones de un problema, de un tema y del ejemplo, la provincia elegida en
 //     el sitio, que acá se usa y no se cambia, los enlaces viejos a Dato por dato y el aviso cuando los datos no llegan
 // Uso: node scripts/prueba_laboratorio.mjs (la variable CHROME da la ruta de Chrome, --tiempos dice cuánto tarda cada recorrido y --parte 1/3 la
 // reparte). Termina con 1 si algo falla.
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abrirChrome, espera } from "./cdp.mjs";
 
 const SITIO = normalize(fileURLToPath(new URL("../sitio/", import.meta.url)));
-const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg" };
+const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".pdf": "application/pdf" };
 // como Cloudflare Pages: /laboratorio sirve laboratorio.html. Lo ya leído queda a mano, que se abre en muchas pestañas a la vez
 const leidos = new Map();
 const servidor = createServer((req, res) => {
@@ -66,15 +67,19 @@ const AYUDA = `
     if (document.documentElement.scrollWidth > innerWidth) mal("se corre de costado");
     if (qq("h1").length !== 1) mal(qq("h1").length + " títulos");
     const ids = qq("[id]").map(e => e.id), rep = ids.find((i, j) => ids.indexOf(i) !== j); if (rep) mal("el id " + rep + " está repetido");
-    for (const e of qq("#app :is(button, select, input, textarea, summary)")) {
+    for (const e of qq("#app :is(button, select, input, textarea, summary, a.borde, a.texto)")) {
       const k = e.tagName + e.className + (e.dataset.a || e.id) + que.split(",").pop(); if (vistos.has(k) || !seve(e)) continue; vistos.add(k);
       const r = (e.type === "checkbox" ? e.closest("label") : e).getBoundingClientRect();
       if (r.height < 43.5 || r.width < (e.closest("#pasos") ? 24 : 43.5)) mal("mide " + Math.round(r.width) + " x " + Math.round(r.height) + " " + (e.id || e.className));
-      if (e.matches("button, summary") ? !(e.innerText.trim() || e.ariaLabel) : !(e.labels?.length || e.ariaLabel)) mal("sin nombre " + (e.id || e.outerHTML.slice(0, 60)));
+      if (e.matches("button, summary, a") ? !(e.innerText.trim() || e.ariaLabel) : !(e.labels?.length || e.ariaLabel)) mal("sin nombre " + (e.id || e.outerHTML.slice(0, 60)));
       if (e.matches("input, select, textarea") && parseFloat(getComputedStyle(e).fontSize) < 16) mal("la letra de " + e.id + " hace zoom en el iPhone"); }
     for (const e of qq("#app :is(p, span, small, b, li, a, label, td, th, h1, h2, h3, button, em)")) {
       const k = "letra" + e.tagName + e.className + e.parentElement.className; if (vistos.has(k)) continue; vistos.add(k);
       if (parseFloat(getComputedStyle(e).fontSize) < 13 && e.innerText?.trim()) mal("letra de " + getComputedStyle(e).fontSize + " (" + e.innerText.slice(0, 30) + ")"); } };
+  // el PDF con la guía docente y las hojas: el del problema que está abierto, con el mismo texto en Ver y en "Para usarlo en clase" de los otros pasos
+  const HOJAS = new Set(), hojas = (donde, que) => { const a = q(donde + ' a[href^="hojas/"]'), h = a?.getAttribute("href") || ""; HOJAS.add(h);
+    const n = (q("#rot b")?.textContent || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().match(/[a-z0-9]+/g)?.join("-");
+    if (h !== "hojas/" + n + ".pdf" || a.target !== "_blank" || a.textContent !== "Bajar las hojas en PDF, se abre aparte") F.push("las hojas en " + que + " no son las de " + n + ": " + (a?.outerHTML.slice(0, 80) || "no están")); };
   // que nada se encime en los renglones con varias cosas: se mide el texto y no su caja, porque lo que no entra se sale de ella
   const caja = e => { if (e.matches(".quien")) return e.getBoundingClientRect(); const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), R = [];
     while (w.nextNode()) if (!w.currentNode.parentElement.closest(".sr")) { const r = document.createRange(); r.selectNode(w.currentNode); R.push(...r.getClientRects()); }
@@ -147,12 +152,12 @@ const todo = (parte, partes) => `
     const P0 = ${JSON.stringify(PESAN)}[v]; if (P0 && P0.join() !== [...P0].filter(x => marcados.includes(x)).join() || P0 && P0.length !== marcados.length) F.push(v + ": resalta " + marcados);
     for (const T of [propios, temas]) {
       for (const t of T) { const d = v + " " + t; if (t === "sin" || (${JSON.stringify(SIN_NINGUNO)}.includes(t) && j >= ${partes})) continue;
-        toca("tema-" + t); ve(d + ", Ver"); await llegan("#lado", d);
+        toca("tema-" + t); ve(d + ", Ver"); hojas(".papel", d + ", Ver"); await llegan("#lado", d);
         if (q("#dp")) { const o = qq("#dp option").map(e => e.value).filter(Boolean);
           for (const c of [o[0], o[o.length >> 1], o[o.length - 1]]) { await pone("#dp", c); ve(d + " " + c + ", departamento"); } }
         if (q("#cmp")) { await pone("#cmp", v === "38" ? "66" : "38"); ve(d + ", comparar"); }
         toca("#b-sig"); toca("no-0"); toca("no-2"); ve(d + ", averiguar");
-        toca("#b-sig"); ve(d + ", Escuchar"); toca("con-1"); toca("ya-1"); ve(d + ", Escuchar con alguien");
+        toca("#b-sig"); ve(d + ", Escuchar"); hojas(".clase", d + ", Escuchar"); toca("con-1"); toca("ya-1"); ve(d + ", Escuchar con alguien");
         toca("#b-sig"); ve(d + ", Desarmar"); toca("pasa-s"); ve(d + ", cómo lo sabe"); toca("sabe-1"); toca("pasa-n"); toca("pasa-d"); toca("pasa-d"); toca("pasa-d"); ve(d + ", Desarmar con causas");
         toca("#b-sig"); ve(d + ", Elegir"); toca("foco-0"); toca("dec-3"); toca("id-1"); ve(d + ", Elegir con una idea");
         toca("#b-sig"); ve(d + ", Probar");
@@ -161,11 +166,11 @@ const todo = (parte, partes) => `
           if (q("#b-modo-d")) for (const m of ["p", "d"]) { toca("modo-" + m); q("#d-toma-a").open = true; await turno(); await pone("#med-" + (m === "p" ? "pa" : "a") + "-0", "12"); await pone("#med-" + (m === "p" ? "pa" : "a") + "-1", "9"); ve(d + ", medir de la forma " + m); }
           if (q("#q-numeros")) for (const g of xs("gnum")) { toca("gnum-" + g); ve(d + " " + g + ", meta"); toca("rnum-0"); toca("#b-vnum"); ve(d + " " + g + ", resultado"); toca("renum-0"); }
           if (q("#lug")) { await pone("#lug", q("#lug").options[1].value); toca("rmapa-1"); toca("#b-vmapa"); ve(d + ", en el mapa"); } }
-        toca("#b-sig"); ve(d + ", Mover"); toca("#b-sig"); ve(d + ", Dejar"); await llegan("#lado", d);
+        toca("#b-sig"); ve(d + ", Mover"); toca("#b-sig"); ve(d + ", Dejar"); hojas(".clase", d + ", Dejar"); await llegan("#lado", d);
         toca("paso--1");
       } }
     toca("borra-1"); toca("borra-2"); if (q("#b-borra-1")) F.push("no borró todo"); }
-  return {sin: [...sin], n};`;
+  return {sin: [...sin], n, hojas: [...HOJAS]};`;
 
 // sin contestar nada se llega al final, y la barra no deja de estar
 const SEGUIR = `
@@ -296,10 +301,36 @@ async function guardado() {
   fallas.push(...[...uno, ...dos, ...p.errores].map(f => "el ejemplo: " + f));
 }
 
+// la ficha en papel: el botón imprime, sale solo la ficha y entera, con su renglón para el nombre y su dirección, y una terminada entra en una hoja. En los
+// navegadores de adentro de otras aplicaciones, que no imprimen, el botón no está
+async function enPapel(ancho) {
+  const F = [], t0 = Date.now(), p = await abrir(ancho), ok = (si, t) => { if (!si) F.push(t); };
+  const hojas = async () => (Buffer.from((await p.send("Page.printToPDF", { paperWidth: 8.27, paperHeight: 11.69 })).data, "base64").toString("latin1").match(/\/Type \/Page\b(?!s)/g) || []).length;
+  const seVe = () => p.eval(`(() => { const ve = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, h = document.getElementById("hoja"), L = [...document.querySelectorAll("body *")].filter(e => ve(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()));
+    return { afuera: [...new Set(L.filter(e => !h?.contains(e)).map(e => (e.id || e.className || e.tagName) + " «" + e.textContent.trim().slice(0, 30) + "»"))].slice(0, 4), fotos: [...document.querySelectorAll("#lab :is(img, svg)")].filter(ve).length,
+      dice: h?.innerText.replace(/\\s+/g, " ") || "", alto: h ? h.scrollHeight - h.clientHeight : 0, tinta: getComputedStyle(h?.querySelector("p") || document.body).color }; })()`);
+  await p.eval(`window.print = () => { window.imprimio = (window.imprimio || 0) + 1; }`);
+  F.push(...await p.eval(`(async () => { ${AYUDA} ${EJEMPLO} toca("imprime-1"); if (window.imprimio !== 1) F.push("Imprimir la ficha no imprime el ejemplo"); return F; })()`));
+  const papel = async (que, dice, maximo) => { await p.send("Emulation.setEmulatedMedia", { media: "print" }); const r = await seVe(); await p.send("Emulation.setEmulatedMedia", { media: "" });
+    ok(!r.afuera.length, `${que}: al imprimir sale algo que no es la ficha: ${r.afuera.join(", ")}`); ok(!r.fotos, `${que}: salen ${r.fotos} imágenes`); ok(r.alto <= 1, `${que}: la ficha queda cortada`);
+    for (const x of dice) ok(r.dice.includes(x), `${que}: en papel no dice «${x}»`); const n = await hojas(); ok(n <= maximo, `${que}: ocupa ${n} hojas y van ${maximo}`); };
+  await papel("el ejemplo", ["Ejemplo inventado", "Lo que queda para quien siga", "/laboratorio?problema=ejemplo"], 1);
+  await p.ir(PAGINA + "?problema=hospital-38#dejar", 0); await listo(p); await espera(50);
+  await p.eval(`window.print = () => { window.imprimio = (window.imprimio || 0) + 1; }`);
+  F.push(...await p.eval(`(async () => { ${AYUDA} toca("imprime-1"); if (window.imprimio !== 1) F.push("Imprimir la ficha no imprime"); if (qq("#hoja .firma, #hoja .dir").some(seve)) F.push("lo que es solo del papel se ve en la pantalla"); return F; })()`));
+  await papel("la ficha", ["Quién la hizo", "de " + new Date().getFullYear(), "Lo que falta hacer", "/laboratorio?problema=hospital-38"], 1);
+  await p.eval(`document.getElementById("p-2").click()`); await espera(80); await papel("la ficha a mitad de camino", ["Quién la hizo", "El problema"], 1);
+  F.push(...p.errores); fallas.push(...[...new Set(F)].map(f => `en papel, ${ancho}: ${f}`)); await p.eval(`sessionStorage.clear()`);
+  const q = await ch.pestana(); await q.tamano(390, 800); await q.send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Linux; Android 15; wv) AppleWebKit/537.36 Chrome/141.0 Mobile Safari/537.36 Instagram 400.0.0" });
+  await q.ir(PAGINA + "?problema=ejemplo", 0); await listo(q); if (await q.eval(`!!document.getElementById("b-imprime-1")`)) fallas.push("el botón de imprimir está adentro de Instagram, donde no anda");
+  await q.send("Page.close").catch(() => {}); if (TIEMPOS) console.log(`en papel, ${ancho}: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
+
 // lo que no depende de las pantallas sino de estar en el sitio. Los casos van de a uno: la provincia elegida y lo guardado se comparten entre pestañas
 async function enElSitio() {
   const t0 = Date.now(), F = [], ok = (si, t) => { if (!si) F.push(t); };
   const html = readFileSync(join(SITIO, "laboratorio.html"), "utf8").replace(/&nbsp;/g, " "); // las dos últimas palabras de cada título van unidas
+  ok(/<a class="borde" href="hojas\/en-blanco\.pdf"[^>]*>.*?Bajar las hojas en blanco/.test(html), "la entrada no ofrece las hojas en blanco");
   ok(/<div id="app">\s*<div id="ent">/.test(html) && html.includes("Algunos de los 48 lugares") && html.includes("O empezá por un tema"), "la entrada no viene escrita en la página");
   const ve = async (mas, antes = "", ancho = 1280) => {
     const p = await ch.pestana(); await p.tamano(ancho, 800);
@@ -354,10 +385,14 @@ try {
     recorrido("un departamento", 1280, DEPARTAMENTO), recorrido("el problema propio", 390, PROPIO), recorrido("las causas y la nota", 1280, CAUSAS), recorrido("retomar", 390, RETOMAR), guardado()]);
   if (toca(3)) await Promise.all([...[1280, 390].flatMap(w => [false, true].map(noche => recorrido("los colores", w, COLORES, noche)))]);
   if (toca(3)) await teclado();
-  if (toca(3)) await enElSitio();
+  if (toca(3)) { await enPapel(1280); await enPapel(390); await enElSitio(); }
   // con la letra al doble, como la agranda quien la necesita en las opciones de su navegador
   if (toca(3)) { const g = await abrirChrome(9950 + Math.floor(Math.random() * 40), ["--blink-settings=defaultFontSize=32"]);
     try { await Promise.all([1280, 768].map(w => recorrido("con la letra al doble", w, COLORES, false, g))); } finally { await cierra(g); } }
+  // cada PDF que se ofrece existe, y no sobra ninguno
+  if (toca(1)) { const hay = readdirSync(join(SITIO, "hojas")).filter(n => n.endsWith(".pdf")).map(n => "hojas/" + n), van = new Set([...r.flatMap(x => x.hojas), "hojas/en-blanco.pdf"]);
+    for (const h of van) if (!hay.includes(h) || readFileSync(join(SITIO, h)).subarray(0, 5).toString() !== "%PDF-") fallas.push(`las hojas que se ofrecen no están: ${h}`);
+    const sobran = hay.filter(h => !van.has(h)); if (sobran.length) fallas.push(`hojas que ningún problema ofrece: ${sobran.slice(0, 5).join(", ")}`); }
   const sin = r.flatMap(x => x.sin).sort();
   if (toca(1) && String(sin) !== String(SIN_DATO)) fallas.push(`sin dato: ${sin.join(", ") || "ninguno"} y se esperaba ${SIN_DATO.join(", ")}`);
   console.log([toca(1) && `${r.reduce((x, y) => x + y.n, 0)} pantallas en las 24 jurisdicciones`, toca(2) && "las cuatro pruebas, el ejemplo y lo guardado", toca(3) && "el teclado, los colores de día y de noche y su lugar en el sitio"].filter(Boolean).join(", ") + `, en ${Math.round((Date.now() - t0) / 1000)} segundos`);

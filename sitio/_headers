@@ -360,3 +360,5 @@
   Content-Type: text/plain; charset=utf-8
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+/hojas/*
+  Cache-Control: public, max-age=0, must-revalidate

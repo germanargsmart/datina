@@ -378,6 +378,15 @@ const PASOS = [
 "Viene de los laboratorios ciudadanos, que documentan para que otro siga.",
 ],
 ];
+const BAJADA = [
+"",
+"Un dato muestra dónde mirar. Las personas cuentan lo que el dato no dice.",
+"Estas son causas posibles. Vos decís cuáles pasan en tu lugar.",
+"No hace falta resolver todo.",
+"Primero escribís lo que esperás. Después probás.",
+"Una propuesta sin destinatario se queda en el cuaderno.",
+"Otra persona tendría que poder seguir leyendo solo esta ficha.",
+];
 const nf = (x, d = 0) => {
 const r = Math.floor(Math.abs(x) * 10 ** d + 0.5) / 10 ** d;
 return r.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: r >= 1000 ? "always" : false });
@@ -1100,6 +1109,8 @@ sitio = () => (dep() ? `${dep()[1]}, ${lugar()}` : T().lugar || (S.el ? lugar() 
 const sinLugar = () => !!T().d && !S.el;
 const nombre = (s) => (s.pr === "propio" ? s.tit.trim() || "Mi problema" : TEMAS[s.pr].n),
 titulo = () => nombre(S);
+const hojas = (k = S.pr) =>
+`hojas/${k === "propio" ? "en-blanco" : TEMAS[k].n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
 const PV = Object.keys(D.P).sort((a, b) => D.P[a].localeCompare(D.P[b], "es"));
 const pesan = (p) =>
 INDICE.flatMap((x) => x[1])
@@ -1453,6 +1464,8 @@ cerrar:
 "M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z",
 copiar:
 "M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z",
+bajar:
+"M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z",
 ficha:
 "M84,108A12,12,0,0,1,96,96h64a12,12,0,0,1,0,24H96A12,12,0,0,1,84,108Zm32,28H96a12,12,0,0,0,0,24h20a12,12,0,0,0,0-24ZM228,48V156.69a19.86,19.86,0,0,1-5.86,14.14l-51.31,51.31A19.86,19.86,0,0,1,156.69,228H48a20,20,0,0,1-20-20V48A20,20,0,0,1,48,28H208A20,20,0,0,1,228,48ZM52,204h92V156a12,12,0,0,1,12-12h48V52H52Zm139-36H168v23Z",
 cruz: "M232,108v40a16,16,0,0,1-16,16H164v52a16,16,0,0,1-16,16H108a16,16,0,0,1-16-16V164H40a16,16,0,0,1-16-16V108A16,16,0,0,1,40,92H92V40a16,16,0,0,1,16-16h40a16,16,0,0,1,16,16V92h52A16,16,0,0,1,232,108Z",
@@ -1480,6 +1493,8 @@ r && ED !== k
 : `<section class="preg"><h2 id="q-${k}" tabindex="-1">${t}</h2>${ay ? `<p class="ay">${ay}</p>` : ""}${x}</section>`;
 const opciones = (a, L, e, c = "") => `<div class="ops ${c}">${L.map((x, i) => (x ? bt(a, i, x, "op", pulsado(e === i)) : "")).join("")}</div>`;
 const fuente = (x, u) => `<p class="fuente">Fuente: ${enlace(u, esc(x))}</p>`;
+const papel = (k, t, c) => `<a class="${c}" href="${hojas(k)}" target="_blank">${ic("bajar")}<span>${t}<span class="sr">, ${/PDF/.test(t) ? "" : "PDF que "}se abre aparte</span></span></a>`,
+BAJAR = "Bajar las hojas en PDF";
 const marca = (t, c) => esc(t).replace(esc(c), `<mark>${esc(c)}</mark>`),
 marcada = (p = S.pv, v = val(p)) => (v === undefined ? "" : T().frase(`<mark>${numero(v)}</mark>`, v, p));
 const foto = () => {
@@ -1617,13 +1632,13 @@ K.map(
 S.el ? `Relieve de ${lugar()}, con sus dos lugares marcados` : `Relieve de la Argentina, con los ${CUANTOS} lugares marcados`,
 )}</div><div id="cred" class="agua">${EOX}</div><div id="resto">${empezados()}${
 S.el ? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}</section>` : muro()
-}${indice()}<section class="mio"><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</section></div>${final()}</div>`;
+}${indice()}<section class="mio"><div><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</div><div><h2>¿Lo vas a usar en clase?</h2><p>Abrí un problema y bajá su guía docente y siete hojas para cada equipo. Si el problema lo elige el curso, usá las hojas en blanco.</p>${papel("propio", "Bajar las hojas en blanco", "borde")}</div></section></div>${final()}</div>`;
 };
 const DE_FOTOS = Object.values(D.F).flatMap((f) => [f.dia, f.antes, f.otra].filter(Boolean).map((x) => +x.slice(0, 4)));
 const final = () =>
 `<div id="fin"><p>Sin registrarse. Lo que escribís queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
 vacio(S) && !Object.keys(OT).length ? "" : `<p>${bt("borra", BO ? 2 : 1, BO ? "Sí, borrar todo" : "Borrar todo lo que escribí", "texto")}</p>`
-}<p>¿Sos docente? Al final de cada paso hay una guía plegada: cuánto dura, qué conviene decir y dónde se traban.</p><p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${enlace("contacto", "avisanos")}.</p><p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
+}<p>Los problemas de cada lugar los buscamos desde lejos, en documentos. Si vivís ahí y algo no es así, o falta uno más importante, ${enlace("contacto", "avisanos")}.</p><p>Las fotos de los lugares contienen datos modificados de Copernicus Sentinel, de ${Math.min(...DE_FOTOS)} a ${Math.max(...DE_FOTOS)}. Íconos de Phosphor. ${enlace("img/laboratorio/licencias.txt", "Licencias")}</p></div>`;
 let BO = 0;
 const tira = (L, at, yo, et) => {
 const v = L.map((x) => x[2]),
@@ -1679,9 +1694,10 @@ S.pr === "vacian" && D.mas[S.pv].length
 };
 const avisar = () =>
 `<p class="fuente">Lo buscamos desde lejos, en documentos. ¿En tu lugar no es así? ${enlace(`contacto?ficha=f-laboratorio-${S.pr}&p=${encodeURIComponent(T().n)}`, "Avisanos")}</p>`;
-const Ver = () => {
+const enPapel = () => `<div class="papel">${papel(S.pr, BAJAR, "borde")}<p class="ay">8 carillas para imprimir: la guía docente y siete hojas para cada equipo.</p></div>`;
+const Ver = () => (S.sb ? pensar() : mirar() + enPapel());
+const mirar = () => {
 const t = T();
-if (S.sb) return pensar();
 return S.pr === "propio"
 ? campo("tit", "Ponele un nombre corto", S.tit, { l: 1, n: 60, ay: "Por ejemplo, el patio se inunda." }) +
 campo("dat", "¿Qué muestra que pasa?", S.dat, { ay: "Cuántas veces, a cuántas personas, desde cuándo. Si no hay un dato, contalo." })
@@ -2017,8 +2033,10 @@ const Dejar = () =>
 S.ej
 ? `<p class="aviso">El curso y lo que averiguó son inventados. Los datos de Jujuy son reales.</p><p>Así queda una ficha cuando alguien hizo los siete pasos: la idea no funcionó de entrada, cambió una sola cosa y volvió a probar.</p>`
 : `<section class="preg">${S.ini.trim() ? `<blockquote>${esc(S.ini.trim())}</blockquote>` : ""}${campo("ah", S.ini.trim() ? "Eso creías al principio. ¿Y ahora?" : "¿Por qué creés ahora que pasa?", S.ah, { ay: "Cambiar de idea es un buen resultado." })}</section>${preg("est", "Lo que esperabas, ¿se sostuvo?", S.est, opciones("est", ES, ES.indexOf(S.est)))}<section class="preg">${campo("fal", "¿Qué queda sin averiguar?", S.fal)}</section>`;
+const firma = () => (S.ej ? "" : `<p class="firma"><span>Quién la hizo</span><i></i><span>${largo(new Date().toLocaleDateString("sv"))}</span></p>`),
+direccion = () => `<p class="dir">${location.host}${location.pathname}?problema=${cual(S)}</p>`;
 const hoja = () =>
-`<h2>${esc(titulo())}</h2>${sitio() || S.ej ? `<p class="lug">${esc(sitio())}${S.ej ? ". Ejemplo inventado, con datos reales" : ""}</p>` : ""}${ficha()
+`<h2>${esc(titulo())}</h2>${sitio() || S.ej ? `<p class="lug">${esc(sitio())}${S.ej ? ". Ejemplo inventado, con datos reales" : ""}</p>` : ""}${firma()}${ficha()
 .map(([h, x]) => `<h3>${h}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}`)
 .join("")}${
 tareas().length
@@ -2026,17 +2044,8 @@ tareas().length
 .map((x) => `<li>${esc(x)}</li>`)
 .join("")}</ul>`
 : ""
-}`;
+}${direccion()}`;
 const V = [Ver, Escuchar, Desarmar, Elegir, Probar, Mover, Dejar];
-const BAJADA = [
-"",
-"Un dato muestra dónde mirar. Las personas cuentan lo que el dato no dice.",
-"Estas son causas posibles. Vos decís cuáles pasan en tu lugar.",
-"No hace falta resolver todo.",
-"Primero escribís lo que esperás. Después probás.",
-"Una propuesta sin destinatario se queda en el cuaderno.",
-"Otra persona tendría que poder seguir leyendo solo esta ficha.",
-];
 const M_ = {},
 TITULO = document.title;
 const pinta = (id, h) => {
@@ -2058,13 +2067,17 @@ S.ej
 : va(S.v + 1, 0, `Seguir a ${PASOS[S.v + 1][0]}`, "lleno", "b-sig")
 }`;
 };
-const otras = () =>
-S.v === 6 && !S.ej
-? `<div class="otras">${LOC ? bt("olvida", 1, "Dejar de guardarla en este aparato", "texto") : bt("guarda", 1, "Guardarla en este aparato", "texto")}${T().d ? bt("seguir", 1, "Probar lo mismo en otra provincia", "texto") : ""}<button type="button" id="b-otro" class="texto" data-a="paso" data-x="-1">Trabajar otro problema</button></div>`
-: "";
+const IMPRIME = typeof print === "function" && !/Instagram|FBA[NV]|FB_IAB|; wv\)/.test(navigator.userAgent);
+const otras = () => {
+if (S.v !== 6) return "";
+const suyas = () =>
+`${LOC ? bt("olvida", 1, "Dejar de guardarla en este aparato", "texto") : bt("guarda", 1, "Guardarla en este aparato", "texto")}${T().d ? bt("seguir", 1, "Probar lo mismo en otra provincia", "texto") : ""}<button type="button" id="b-otro" class="texto" data-a="paso" data-x="-1">Trabajar otro problema</button>`,
+b = (IMPRIME ? bt("imprime", 1, "Imprimir la ficha", "texto") : "") + (S.ej ? "" : suyas());
+return b && `<div class="otras">${b}</div>`;
+};
 const clase = () => {
 const P = PASOS[S.v];
-return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${P[3]}</p><p><b>Dónde se traban.</b> ${P[4]}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p></div></details>`;
+return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${P[3]}</p><p><b>Dónde se traban.</b> ${P[4]}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p>${S.v || S.sb ? papel(S.pr, BAJAR, "texto") : ""}</div></details>`;
 };
 const cabeza = () =>
 S.ej
@@ -2448,6 +2461,7 @@ S.est = ES[x];
 sigue("est");
 },
 ficha: abreFicha,
+imprime: () => print(),
 copiar: () => copia(textoFicha(), "Copiada. Pegala en un documento o en un mensaje.", $("hoja")),
 guarda: () => {
 try {
