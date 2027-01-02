@@ -9,7 +9,7 @@ Cómo se ve y cómo se usa el laboratorio de problemas, desde el rediseño del 1
 3. **Siempre se puede seguir.** "Seguir" nunca se apaga, tampoco sin contestar. Lo que hay que hacer lejos de la pantalla, como hablar con alguien o medir, queda en la ficha como "Lo que falta hacer".
 4. **Las causas pasan de a una, como cartas.** Ocho casillas juntas se marcan sin leer.
 5. **La ficha se escribe sola**, al costado en la computadora y detrás de un botón en el celular. Nadie llega al final a llenar un formulario.
-6. **Lo que es para docentes va plegado al pie de cada paso.** Quien entra por su cuenta no lo necesita.
+6. **Lo que es para docentes va plegado al pie de cada paso.** Quien entra por su cuenta no lo necesita. Las hojas en papel son la excepción: su botón está a la vista en Ver, porque quien prepara una clase las busca antes de empezar, y repetido en lo plegado de los demás pasos.
 7. **Lo que no es de un lugar va por tema, todo a la vista** (2 de enero de 2027). Hasta ese día eran tres pestañas, "De este siglo", "En toda la provincia" y "Del barrio o la escuela", que mezclaban cuándo con dónde y dejaban ver un solo grupo por vez. Un índice se recorre de un vistazo y agrupa con un solo criterio. Las cifras salieron de la lista porque había filas con y sin número, y aparecen al abrir cada problema.
 
 Lo que no va, porque es lo que hacía que la primera maqueta pareciera de molde: etiquetas en mayúsculas arriba de los títulos, tarjetas iguales repetidas, íconos o dibujos de adorno, barras de avance, "Paso 1 de 7", textos encima de las fotos, emojis, degradés y más de un color de acento.
@@ -64,10 +64,32 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Fotos | `foto()`, `.par`, `.cuad` | Una, o dos para comparar | La línea se mueve con el dedo, el mouse o las flechas |
 | Línea de lugares | `tira()`, `.tira` | Provincias o departamentos | El propio en amarillo y el que se compara, con su nombre |
 | Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece. Las tareas de afuera van al final, en "Lo que falta hacer" |
+| Hojas en papel | `papel()`, `enPapel()`, `.papel` | Con borde y su ayuda al lado, en Ver. Con borde, en la mitad de "¿Lo vas a usar en clase?", en la entrada. Subrayado, adentro de lo plegado | Los del botón. Es un enlace: el lector de pantalla dice que es un PDF y que se abre aparte |
 | Falta de datos | `#fallo`, en `arranque.js` | | Se ve la entrada, que viene escrita en la página, con el aviso al pie y "Probar de nuevo". Lo que se tocó mientras cargaba se hace al llegar los datos |
 | Aviso | `avisa()`, `#avi` | Arriba de la barra de abajo o, si no hay barra, al pie | Dura seis segundos y lo lee el lector de pantalla. Nunca tapa lo que hay que tocar |
 
 Una pieza nueva usa estos valores. Si hace falta otro color u otra medida, primero se suma arriba.
+
+## El papel
+
+Dos cosas se imprimen: las hojas de cada problema (`scripts/laboratorio/hojas.css`) y, desde la página, la ficha (el final de `laboratorio.css`).
+
+**Las hojas** llevan la misma letra y los mismos azules que la página, y se entienden igual en una fotocopia en blanco y negro: ningún color dice algo que no esté escrito. Arriba están los siete pasos con el de esa hoja marcado, como en la barra. Después, la pregunta, lo que hay que hacer y el lugar para escribir.
+
+| Valor | Cuánto | Para qué |
+|---|---|---|
+| Margen | 16 mm a los costados y 9 arriba y abajo | Lo que una impresora común alcanza a imprimir |
+| Renglón | 8,2 mm | Como el de una carpeta. Nunca menos |
+| Casillero | 4 mm | Marcar con lápiz |
+| Texto | 10,5 puntos, y 9,25 la ayuda | Lo más chico, 7,75, es solo para créditos |
+| Título | 25 puntos, condensada | La pregunta del paso |
+| `--gris` | `#4c5762` | Más oscuro que en la página, para que salga en la fotocopia |
+| `--raya` | `#8b97a4` | Todo lo que se usa para escribir o dibujar: los renglones, los recuadros y la cuadrícula |
+| `--fina` | `#c9d2db` | Solo las líneas que separan. En una fotocopia clara se pierden |
+
+Lo que sobra de cada hoja se llena de renglones: el programa mide cuántos entran. El PDF lleva su título y sus etiquetas, para que lo lea un lector de pantalla.
+
+**La ficha** sale sola, en dos columnas y en colores claros aunque la página esté de noche. Lo que solo sirve en papel, como el renglón para el nombre, no se ve en la pantalla.
 
 ## La revisión de accesibilidad
 

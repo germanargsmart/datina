@@ -194,6 +194,9 @@ const cur = () => (dep() ? D.DV[S.pr][S.dp] : val()),
 const sinLugar = () => !!T().d && !S.el;
 const nombre = (s) => (s.pr === "propio" ? s.tit.trim() || "Mi problema" : TEMAS[s.pr].n),
   titulo = () => nombre(S);
+// el PDF con la guía docente y las hojas de un problema (scripts/laboratorio_hojas.mjs), con un nombre que se entienda entre las descargas
+const hojas = (k = S.pr) =>
+  `hojas/${k === "propio" ? "en-blanco" : TEMAS[k].n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
 const PV = Object.keys(D.P).sort((a, b) => D.P[a].localeCompare(D.P[b], "es"));
 // los problemas, hasta tres, que en una jurisdicción pesan más que en la mayoría: está entre las seis primeras, contando desde donde es más problema,
 // y da peor que el país. Si dos empatan, va antes el que más se aparta del valor del medio

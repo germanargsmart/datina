@@ -1310,6 +1310,13 @@ print(rutas_sitio.armar(SITIO / "datos" / "rutas_servicios.csv", SITIO / "datos"
 (SITIO / "laboratorio.css").write_text(CSS_LABORATORIO, encoding="utf-8", newline="\n")
 _lab_renglon, V_LABORATORIO = laboratorio_sitio.armar(SITIO, RESUMEN, UBIC)
 print(_lab_renglon)
+# y, para cada problema, la guía docente y las hojas para imprimir, en un PDF (2 de enero de 2027, scripts/laboratorio_hojas.mjs). Llevan los datos de las
+# 24, así que van después. Chrome imprime solo las que cambiaron. Si una no entra en su carilla, el armado frena, salvo en la actualización automática
+# (DATINA_INGLES_TOLERANTE): queda la de antes y sale el aviso
+_hojas = __import__("subprocess").run(["node", str(RAIZ / "scripts" / "laboratorio_hojas.mjs")], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+if _hojas.returncode and not os.environ.get("DATINA_INGLES_TOLERANTE"):
+    sys.exit("No se pudieron armar las hojas para imprimir del laboratorio: el sitio no se armó.\n" + (_hojas.stderr or _hojas.stdout)[-3000:])
+print(("AVISO: quedan las hojas de antes. " if _hojas.returncode else "") + (_hojas.stdout or _hojas.stderr).strip())
 assert base.count("__V_LABORATORIO__") == 1, "la plantilla no tiene el lugar de la huella de los datos del laboratorio"
 base = base.replace("__V_LABORATORIO__", V_LABORATORIO)
 EN_CATALOGO = sorted(re.findall(r'<li class="cat-item" id="cat-(\w+)"', _catalogo))
@@ -3074,7 +3081,10 @@ MESAS_TEXTO = "/datos/mesas/*\n  Content-Type: text/plain; charset=utf-8\n"
 # lo mismo con las escuelas y los hospitales de cada provincia (9 de noviembre de 2026): Buenos Aires son 1,4 MB de CSV y unos 400 KB comprimidos
 EST_TEXTO = "/datos/establecimientos/*\n  Content-Type: text/plain; charset=utf-8\n"
 (SITIO / "_headers").write_text("".join(f"{r}\n  Cache-Control: public, max-age=31536000, immutable\n" for r in CACHE_LARGO) + MESAS_TEXTO + EST_TEXTO
-                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n",
+                                + "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n"
+                                # las hojas para imprimir cambian con los datos y su dirección no lleva huella, así un enlace guardado sigue andando:
+                                # el navegador pregunta cada vez si cambiaron
+                                + "/hojas/*\n  Cache-Control: public, max-age=0, must-revalidate\n",
                                 encoding="utf-8", newline="\n")
 # El texto en el HTML (plan técnico, fase 4, 16 de noviembre de 2026): el cuerpo de los artículos y la interpretación de cada ficha los
 # escribe datina.js al cargar, y los rastreadores de los buscadores de IA no ejecutan JavaScript. scripts/texto_en_html.mjs abre cada página en

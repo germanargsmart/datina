@@ -18,12 +18,13 @@ Una página en la que cualquiera elige un problema de su lugar, averigua por qu�
 6. El 2 de enero de 2027 dudó de la entrada: "no estoy seguro si la etiqueta este siglo funciona, incluso si el apartado funciona en sí". No funcionaba. Dos etiquetas decían dónde pasa algo y esa decía cuándo, y los 77 problemas son de este siglo. Además, las tres separaban por el dato que había detrás y no por lo que le preocupa a quien entra. Ahora no hay etiquetas: los 29 que no son de un lugar están todos a la vista, por tema.
 
 7. El mismo 2 de enero pidió llevarla al sitio: "habría que crear otra pestaña del menú, como temas, para laboratorio, y cambiar a otro nombre el que es laboratorio ahora". La galería de gráficos que se llamaba así es ahora Dato por dato (`dato-por-dato`).
+8. Ese día, después de decir que se publicara, pidió seguir con "la guía y las hojas para descargar". Es la parte de abajo que se llama "En papel".
 
 ## Cómo se arma
 
 La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también en la actualización de cada mes: los datos se renuevan solos. `scripts/laboratorio_sitio.py` controla los 48 problemas propios y, si a uno le falta algo, el sitio no se arma.
 
-`node scripts/prueba_laboratorio.mjs` la recorre en Chrome, en un minuto y medio: las 24 jurisdicciones, sus problemas propios y los 29 por tema, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche, la letra al doble y su lugar en el sitio. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez. La corre cada PR. La de páginas controla la pestaña y su menú, y la de fallas, qué se ve si no llegan los datos o el código.
+`node scripts/prueba_laboratorio.mjs` la recorre en Chrome, en un minuto y medio: las 24 jurisdicciones, sus problemas propios y los 29 por tema, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche, la letra al doble, las hojas que ofrece cada problema, la ficha impresa y su lugar en el sitio. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez. La corre cada PR. La de páginas controla la pestaña y su menú, y la de fallas, qué se ve si no llegan los datos o el código.
 
 | Archivo | Qué tiene |
 |---|---|
@@ -34,22 +35,37 @@ La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también 
 | `fotos/` y `marcos.json` | Las fotos ya armadas, el relieve del país y el de cada jurisdicción, con sus bordes para ubicar puntos encima |
 | `licencias.txt` | De dónde salen las fotos, el relieve, la letra y los íconos |
 | **En `scripts/laboratorio/`** | |
-| `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
+| `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso. Los de Ver y Escuchar cambian según lo que muestra el problema: una tabla de provincias, la foto de un lugar, un número del país o ningún dato (`CONSEJOS`) |
 | `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
 | `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
 | `arranque.js` | Baja los datos y pone a andar lo anterior. Si no llegan, deja la entrada a la vista con un aviso y un botón para probar de nuevo |
 | `laboratorio.css` | Los estilos, de día y de noche. Todo va adentro de `#lab`, salvo el lugar y el color de las migas: ni los del sitio entran ahí ni los suyos salen |
 | **En `scripts/`** | |
 | `laboratorio_sitio.py` | Los controles, los datos y las preguntas de su menú (`EN_EL_MENU`) |
+| `laboratorio_hojas.mjs` | La guía docente y las hojas para imprimir de cada problema. Con `laboratorio/hojas.css` (sus estilos), `laboratorio/marca.svg` (el logo), `qr.mjs` (el código para el teléfono) y `fuentes/papel/` (las letras) |
 | `plantilla.html`, sección `laboratorio` | El lugar donde va todo, y la frase con las palabras que encuentra la lupa, que en la página no se ve |
 
-De ahí salen `sitio/laboratorio.html`, `laboratorio.css`, `laboratorio.js` (los cuatro archivos juntos), `datos/laboratorio.json` y `img/laboratorio/`. No se editan a mano. La entrada va escrita en el HTML, para que se vea enseguida y la lean los buscadores (`scripts/texto_en_html.mjs`).
+De ahí salen `sitio/laboratorio.html`, `laboratorio.css`, `laboratorio.js` (los cuatro archivos juntos), `datos/laboratorio.json`, `img/laboratorio/` y `hojas/`. No se editan a mano. La entrada va escrita en el HTML, para que se vea enseguida y la lean los buscadores (`scripts/texto_en_html.mjs`).
 
 Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy que el padrón escribe sin su tilde están en `TILDES`, en `scripts/laboratorio_sitio.py`.
 
 Las direcciones: `laboratorio?problema=hospital-38` abre un problema. Cada paso tiene la suya (`#ver`, `#escuchar`, `#desarmar`, `#elegir`, `#probar`, `#mover` y `#dejar`): sirve para volver con el botón del navegador y para recargar, y a quien recibe el enlace sin haber empezado ese problema se le abre desde el principio. También `laboratorio?problema=ejemplo`, el ejemplo terminado, y `laboratorio#la-casa`, un tema. Con una provincia elegida en el sitio, el laboratorio empieza por ella. Al revés no: lo que se elige acá no cambia la del sitio.
 
 Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla, salvo que elija guardarlo en su aparato. Puede empezar varios problemas y volver a cualquiera. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
+
+## En papel
+
+Cada problema tiene un PDF de ocho carillas A4, para usarlo sin pantalla ni internet: 78 archivos, los 77 problemas y uno en blanco, para el que elige cada equipo. La carilla 1 es la guía para quien da la clase. Las otras siete son un juego para cada equipo, una por paso, con los mismos nombres y las mismas preguntas que la página: se puede empezar en papel y seguir en la pantalla. Arriba de la guía y al final de la última hoja hay un código para abrir el problema con el teléfono.
+
+- **Dónde se bajan.** En Ver, el primer paso, con el botón "Bajar las hojas en PDF", y adentro de "Para usarlo en clase", al pie de cada paso. Las que están en blanco, también en la entrada, debajo de la lista. Se abren en otra pestaña, sin forzar la descarga: los navegadores de adentro de otras aplicaciones, como el de Instagram, no la permiten.
+- **Cómo se arman.** 03 corre `node scripts/laboratorio_hojas.mjs`. Los textos y los datos son los de la página: si cambia un problema o se actualiza un dato, cambia solo en el papel. Chrome imprime únicamente los que cambiaron, porque `sitio/hojas/huellas.json` guarda de qué salió cada uno. Un problema nuevo tiene sus hojas sin hacer nada más.
+- **Qué controla.** El sitio no se arma si una hoja se pasa de su carilla, si en una no queda lugar para escribir o si un texto lleva un signo que no va. En la actualización de cada mes, en cambio, queda la hoja de antes y sale un aviso. La más justa es la guía docente del tránsito, a la que le sobran menos de 4 mm: un texto más largo ahí puede no entrar.
+- **Para mirar una sin armar el sitio:** `node scripts/laboratorio_hojas.mjs --solo p38a,internet --en CARPETA`.
+- **Las letras** son cuatro cortes de Roboto Flex, en `scripts/fuentes/papel/`. Los hizo `python scripts/laboratorio_letras.py`, que se corre a mano solo si cambia la letra o el logo del sitio.
+
+**La ficha** se imprime con "Imprimir la ficha", en el último paso. Sale sola, en una carilla, con un renglón para el nombre, la fecha, sus tareas con casilleros y la dirección del problema. Los otros pasos también se pueden imprimir con el navegador. El botón no aparece adentro de Instagram o de Facebook, que no imprimen.
+
+Ninguna se usó todavía en un aula, y cada guía lo dice.
 
 ## Las fotos
 
@@ -116,6 +132,6 @@ Las vacunas quedaron afuera: algunas provincias figuran con más de 100% de cobe
 1. Que una persona de cada provincia lea sus dos problemas.
 2. Que cinco o seis personas, chicos y adultos, lo usen sin ayuda.
 3. Que alguien la use con un lector de pantalla y en un teléfono de verdad.
-4. La guía y las hojas para bajar de cualquier problema, e imprimir la ficha.
+4. Que dos o tres docentes den una clase con las hojas, y digan qué sobra y qué no se entiende.
 5. El inglés. El menú está en los dos idiomas y la página, solo en castellano: conviene traducirla cuando los problemas ya estén leídos en cada lugar.
 6. Decidir si va en la portada del sitio, que hoy no la nombra fuera de la barra y el pie.
