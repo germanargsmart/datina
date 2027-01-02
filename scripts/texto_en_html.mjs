@@ -83,11 +83,14 @@ const ANTES = `{
 
 // las secciones de la página fija de cada provincia que arma datina.js con sus datos
 const PROV = ["prov-grid", "prov-destaca", "prov-puestos", "prov-censos", "prov-empresas"];
+// en la entrada del laboratorio se repite el ajuste de las últimas palabras de cada texto (atar, en datina.js) hasta que no cambia nada: al cargar da una pasada
+// y a lo que se escribe después le da más, y según qué llegaba primero la página quedaba distinta en cada computadora (2 de enero de 2027)
 const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt: [...document.querySelectorAll("[data-t]")].map(e => [e.dataset.t, e.textContent]),
   dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
     [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
   arts: ${EN ? "null" : "window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null"},
-  lab: document.querySelector("#lab > #app")?.innerHTML ?? null,
+  lab: (() => { const e = document.querySelector("#lab > #app"); if (!e) return null;
+    for (let i = 0, h = ""; i < 20 && h !== e.innerHTML; i++) { h = e.innerHTML; atar(e); } return e.innerHTML; })(),
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
     // los enlaces a una ficha de otra página (#f-empleo) los resuelve datina.js al tocarlos: en el HTML van con la dirección de su página,
