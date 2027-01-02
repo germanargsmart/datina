@@ -6,6 +6,10 @@ Desde el 4 de diciembre de 2026 (decisión del autor) la página Contacto y el e
 Mientras no esté configurado, la función responde 503 y la página usa el respaldo de antes: abre el programa de correo de quien escribe con el mensaje armado, y ofrece copiarlo.
 Nada se rompe por no tenerlo, pero llegan menos mensajes.
 
+Desde el 2 de enero de 2027 también manda por ahí la lectura de los dos problemas de una provincia (`laboratorio?leer=jujuy`, en `docs/aula/laboratorio/LABORATORIO.md`). Llega con el asunto "Datina, lectura de Jujuy" y, si es muy larga, en varias partes. Sin configurar, quien lee la manda por WhatsApp, por correo o la copia.
+
+**Cómo saber si está configurado:** abrir https://datina.com.ar/api/contacto. Si dice `{"envia":true}`, los mensajes llegan solos. Si dice `{"envia":false}`, faltan los pasos de abajo. No manda nada.
+
 ## Pasos (los hace el autor: son secretos y DNS)
 
 1. Crear una cuenta en Resend (https://resend.com), plan gratis (100 correos por día, 3.000 por mes).

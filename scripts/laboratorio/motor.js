@@ -1,6 +1,7 @@
 // El laboratorio de problemas, lo que no se ve: lo que elige y escribe quien lo usa, las cuentas de cada prueba, la ficha, la nota y lo que falta hacer.
 // Las pantallas están en pantallas.js, los problemas en temas.js y problemas.json, y los datos (D) los arma scripts/laboratorio_sitio.py.
-// Nada de lo que se escribe sale de la página: queda en la pestaña (sessionStorage) y, solo si la persona lo pide, en su aparato (localStorage).
+// Nada de lo que se escribe en un problema sale de la página: queda en la pestaña (sessionStorage) y, solo si la persona lo pide, en su aparato
+// (localStorage). Lo único que sale es la lectura de una provincia, cuando la persona la manda (lectura.js).
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"),
   // la primera letra en minúscula, para seguir una oración. Una causa puede empezar con el nombre de un lugar, que no cambia

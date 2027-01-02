@@ -1,5 +1,9 @@
 // POST /api/contacto: los mensajes de la página Contacto y del enlace «Avisar de un error» de cada ficha (4 de diciembre de 2026, decisión del autor:
 // un formulario de verdad en lugar de abrir el programa de correo de quien escribe, que fallaba en las computadoras sin uno configurado).
+// Desde el 2 de enero de 2027, también la lectura de los dos problemas de una provincia del laboratorio (laboratorio?leer=jujuy, en
+// scripts/laboratorio/lectura.js), que llega con ficha "lectura-38" y su propio asunto.
+// GET /api/contacto dice solo si el envío está configurado, {"envia": true} o {"envia": false}: con eso la lectura ofrece de entrada los botones que andan, y
+// el autor puede controlarlo abriendo la dirección, sin mandar un mensaje de prueba.
 // Entrega el mensaje por correo con Resend (https://resend.com/docs/api-reference/emails/send-email) a contacto@datina.com.ar, que Email Routing de
 // Cloudflare reenvía al autor. Necesita dos variables en Cloudflare Pages (Settings > Variables and Secrets), que carga el autor:
 //   RESEND_API_KEY      secreto: la clave de Resend (solo con permiso de enviar)
@@ -32,6 +36,8 @@ const origenValido = p => {
 };
 
 export async function responder(pedido, {env = {}, buscar = fetch, ahora = Date.now} = {}) {
+  const listo = Boolean(env.RESEND_API_KEY && env.CONTACTO_REMITENTE);
+  if (pedido.method === "GET") return json({envia: listo});
   if (pedido.method !== "POST") return json({error: "Solo se puede enviar con POST."}, 405);
   if (!origenValido(pedido)) return json({error: "origen"}, 403);
   if (Number(pedido.headers.get("Content-Length") || 0) > 20000) return json({error: "tamaño"}, 413);
@@ -49,11 +55,13 @@ export async function responder(pedido, {env = {}, buscar = fetch, ahora = Date.
   if (correo && !correoValido(correo)) return json({error: "correo"}, 400);
   const nombre = texto(d.nombre, 120);
   const ficha = texto(d.ficha, 120), pregunta = texto(d.pregunta, 300);
-  if (!env.RESEND_API_KEY || !env.CONTACTO_REMITENTE) return json({error: "no_configurado"}, 503);
+  if (!listo) return json({error: "no_configurado"}, 503);
   const clave = huella(`${correo}|${mensaje}`), antes = recientes.get(clave);
   if (antes && ahora() - antes < 3600 * 1000) return json({ok: true});
-  const asunto = ficha ? `Datina, error en un dato: ${pregunta || ficha}`.slice(0, 200) : `Datina, mensaje${nombre ? " de " + nombre : ""}`.slice(0, 200);
-  const cuerpo = [ficha ? `Sobre la ficha ${ficha}${pregunta ? `: ${pregunta}` : ""}` : "", mensaje, "", nombre ? `Nombre: ${nombre}` : "",
+  const lectura = /^lectura-\d\d$/.test(ficha) && pregunta;
+  const asunto = (lectura ? `Datina, lectura de ${pregunta}` : ficha ? `Datina, error en un dato: ${pregunta || ficha}` : `Datina, mensaje${nombre ? " de " + nombre : ""}`)
+    .replace(/\s+/g, " ").slice(0, 200);
+  const cuerpo = [ficha && !lectura ? `Sobre la ficha ${ficha}${pregunta ? `: ${pregunta}` : ""}` : "", mensaje, "", nombre ? `Nombre: ${nombre}` : "",
     correo ? `Correo: ${correo}` : "Sin correo: no se puede responder."].filter((x, i) => x || i === 2).join("\n");
   let r;
   try {
