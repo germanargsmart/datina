@@ -28,6 +28,18 @@ Se cambia la redacción. No se cambia lo que el sitio informa ni lo que hace.
 - La bajada (`p.ficha-sub`) dice qué se mide, en qué unidad y de qué período, con el período de `{{ruta}}` o del resumen. No enumera las vistas de la ficha.
 - Ninguna pregunta cambia si la página o la ficha no contesta la pregunta nueva.
 
+### La pregunta corta de cada tema
+
+Va debajo del nombre del tema en el menú Temas y en la portada (pedido del autor del 2 de enero de 2027). Tiene dos trabajos a la vez: que den ganas de entrar y que se entienda, en general, qué hay adentro.
+
+- Empieza por lo que se pregunta la gente, en palabras de la calle ("¿Para qué alcanza el sueldo...?", "¿A quién no le alcanza...?"), y no por el nombre de una estadística ("¿Cuánto empleo registrado hay?").
+- Junta dos o tres cosas bien distintas de la página. Una sola no dice qué más hay.
+- Cada parte la contesta una ficha de esa página, anotada en `CONTESTAN` de 03. El gancho nunca promete de más: "¿Qué delitos se registran...?", porque la ficha cuenta los registrados, y "cómo le fue a la Argentina" en Deportes, y no "qué ganó", porque la página no tiene las Copas América.
+- No repite el nombre del tema, que está justo arriba.
+- Neutra, sin cifras, años ni adjetivos, como toda pregunta del sitio.
+- Hasta 60 letras, para que entre en dos renglones del menú. Cerca del tope puede pasar a tres en las ventanas más angostas: se mira en 1100 píxeles, y en 1280 la inglesa. En inglés, hasta 64, y la versión puede tener una parte menos si no entra.
+- Dos temas seguidos no empiezan con la misma palabra: la lista se recorre con la vista.
+
 ## Cifras y límites
 
 - Ninguna cifra ni año que cambia con los datos se escribe a mano: sale del resumen (`${...}` en `datina.js`, `{{ruta}}` en la plantilla). Si el texto nuevo necesita una cifra que el resumen no tiene, no se agrega: se anota como pendiente.

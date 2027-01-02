@@ -769,6 +769,26 @@ GRUPOS = [
     # culturales). Por ahora, Deportes con los Juegos Olímpicos (docs/roadmap/DEPORTES.md)
     ("cultura", "Cultura y deportes", ["deportes"]),
 ]
+# La pregunta corta de cada tema (data-corta en la plantilla) va debajo de su nombre en el menú Temas y en la portada. Desde el 2 de enero de 2027
+# (pedido del autor: "con algún hook, pero describiendo en términos generales qué se encuentra uno ahí") empieza por lo que se pregunta quien entra y
+# junta dos o tres cosas distintas de la página, sin repetir el nombre del tema. Acá va qué ficha contesta cada parte, en su orden. Si una ficha se va,
+# si la pregunta suma una parte sin ficha o si pasa de 60 letras (más no entran en dos renglones del menú), el armado frena
+CONTESTAN = {
+    "poblacion": ["f-nacimientos", "f-estado-conyugal", "f-poblacion-proy"], "salud": ["f-esperanza", "f-causas-ranking", "f-medicos"],
+    "educacion": ["f-aprender", "f-salario-docente"], "pobreza": ["f-pobreza-ninez", "f-censo"],
+    "trabajo": ["f-empleo", "f-salarios", "f-informalidad"], "economia": ["f-salario-minimo", "f-inflacion-rubros", "f-emae"],
+    "externo": ["f-exporta-rubros", "f-importaciones", "f-balanza"], "turismo": ["f-receptivo", "f-eti"],
+    "politica": ["f-elecciones", "f-votaciones"], "justicia": ["f-jueces-federales", "f-corte-casos"],
+    "seguridad": ["f-delitos", "f-carceles"], "energia": ["f-centrales", "f-tarifa-luz", "f-electricidad-provincias"],
+    "movilidad": ["f-sube", "f-rutas-nacionales", "f-combustibles"], "naturaleza": ["f-protegida", "f-cobertura-suelo", "f-ant-bases"],
+    "deportes": ["f-historial-clasicos", "f-mundiales-instancia"],
+}
+assert list(CONTESTAN) == [it[1][0] if isinstance(it, tuple) else it for _, _, items in GRUPOS for it in items], "CONTESTAN no tiene los temas de GRUPOS, en su orden"
+for _ct_p, _ct_f in CONTESTAN.items():
+    _ct_q = next(s[7] for s in SECCIONES if s[0] == _ct_p)
+    assert _ct_q and len(_ct_q) <= 60, f"{_ct_p}: la pregunta corta del menú Temas falta o pasa de 60 letras ({len(_ct_q)}): {_ct_q}"
+    assert len(re.split(r", | [ye] ", _ct_q)) == len(_ct_f), f"{_ct_p}: cada parte de «{_ct_q}» lleva en CONTESTAN la ficha que la contesta, y hay {len(_ct_f)}"
+    assert all(UBIC.get(f) == _ct_p for f in _ct_f), f"{_ct_p}: «{_ct_q}» promete algo que ya no está en la página ({[f for f in _ct_f if UBIC.get(f) != _ct_p]})"
 # cuántos grupos de temas hay, en palabras, para los textos que los cuentan ("Los cinco grupos en la portada")
 GRUPOS_EN_PALABRAS = {4: "cuatro", 5: "cinco", 6: "seis", 7: "siete"}[len(GRUPOS)]
 TODOS_LOS_GRUPOS = f"Los {GRUPOS_EN_PALABRAS} grupos en la portada"

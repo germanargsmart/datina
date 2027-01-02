@@ -239,7 +239,7 @@
 .mn-serie circle.ext { fill: var(--mn-sol); stroke: var(--mn-azul-hondo); stroke-width: 1.5; }
 
 /* ---------- 6. Pie del panel de Temas: los subtemas, en un renglón ---------- */
-.mn-pie { margin-top: 12px; padding: 12px 8px 0; border-top: 1px solid var(--mn-linea); font-size: 13px; line-height: 1.5; color: var(--mn-texto-2); }
+.grupo-panel .mn p.mn-pie { margin-top: 12px; padding: 12px 8px 0; border-top: 1px solid var(--mn-linea); font-size: 13px; line-height: 1.5; color: var(--mn-texto-2); }
 .grupo-panel .mn-pie a {
   display: inline; padding: 0; border-radius: 4px; background: none; font: inherit; font-weight: 500;
   color: var(--mn-azul-hondo); text-decoration: underline; text-underline-offset: 3px;
