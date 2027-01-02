@@ -21,7 +21,7 @@ EN.anotar("TX", () => {
       `${cu.varon0} for boys.` + (cu.lionel_anio ? ` In ${cu.lionel_anio}, ${n0(cu.lionel_max)} babies were registered with the name Lionel, ` +
       `${(t => t === "2" ? "twice" : `${t} times`)(veces(cu.lionel_max, cu.lionel_prev))} as many as the year before.` : ""),
     carne: EN.breves.carne(),
-    vino: `Wineries in Mendoza supplied ${pct(cu.vino_mza)} of the wine sold in Argentina in ${cu.vino_anio}.` + vaDelAnio(R.ytd.vino, cu.vino_anio, "sales"),
+    vino: `In ${cu.vino_anio}, ${n0(cu.vino_v)} million liters were sold nationwide, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "less" : "more"} than in ${cu.vino_ini}. Wineries in Mendoza supplied ${pct(cu.vino_mza)} of the wine sold in Argentina in ${cu.vino_anio}.` + vaDelAnio(R.ytd.vino, cu.vino_anio, "sales"),
     yerba: `In ${CY.anio}, Argentines consumed ${n1(CY.razon)} kilograms of yerba mate for every kilogram of coffee: ${n1(CY.yerba_hab)} kilograms of yerba mate per person, compared with ${n1(CY.cafe_hab)} of coffee. ` +
       `Coffee per person ${CY.cafe_p1 > CY.cafe_p0 ? "rose" : "did not rise"} over 20 years: it averaged ${n2(CY.cafe_p0)} kilograms a year from ${CY.p0_ini} through ${CY.p0_fin} and ${n2(CY.cafe_p1)} from ${CY.p1_ini} through ${CY.anio}.`,
     "origen-cafe-yerba": `Of every 100 kilograms of yerba mate leaf harvested in ${CY.hoja_anio}, ${CY.misiones} came from Misiones Province and ${CY.corrientes} from Corrientes Province. Coffee comes from abroad: of every 100 kilograms imported in ${CY.anio}, ` +
@@ -34,14 +34,14 @@ EN.anotar("TX", () => {
 });
 EN.anotar("TXP:curiosidades", () => EN.textos("curiosidades", {
   contextoNombres: (prov, anio) => `${prov ? nom(prov) : "Nationwide"}, ${anio}. The ten most common names.`,
-  carne: "Beef", vino: "Wine", yerba: "Yerba mate", precio: "Price", consumo: "Consumption",
-  litros: v => n0(v) + "M liters", kilos: v => n1(v) + "M kg", eje: v => n0(v) + "M",
+  carne: "Beef", carneCorta: "Beef", pollo: "Chicken", cerdo: "Pork", vino: "Wine", yerba: "Yerba mate", precio: "Price", consumo: "Consumption",
+  litros: v => n0(v) + "M liters", litrosHab: v => n1(v) + " L", ejeLitros: v => v + " L", kilos: v => n1(v) + "M kg", eje: v => n0(v) + "M",
   cafe: "Coffee", exportada: "Exports", otros: "Other countries", kg: v => n1(v) + " kg", ejeKg: v => v + " kg",
   pais: p => EN.celda("pais", p) + (p === "Siria" ? " (partial)" : ""), destino: p => EN.celda("pais", p),
   faltan: f => `Data are missing for ${lista(f.map(([p, a]) => `${EN.celda("pais", p)} in ${lista(a)}`))}.`,
   consumoDe: d => `Consumption: ${n1(d.consumo_valor)} ${val(d.consumo_unidad)}`,
 }));
-EN.anotar("curiosidades", () => { const PCO = R.precio_consumo, CY = R.cafe_yerba; EN.notas({
+EN.anotar("curiosidades", () => { const PCO = R.precio_consumo, CY = R.cafe_yerba, cu = R.curiosidades; EN.notas({
   "precio-consumo-nota": `Price: the average price in Greater Buenos Aires from the spreadsheet that INDEC (National Institute of Statistics and Censuses) publishes with the ` +
     `consumer price index (CPI), divided by that region's CPI, averaged over each full year. Beef: simple average of asado (beef ribs), regular ground beef, shoulder, ` +
     `top sirloin and top round. Yerba mate (the dried leaves brewed to make a drink called mate): 500-gram package. Wine: table wine, per liter. INDEC notes that these prices are meant for tracking changes over time. ` +
@@ -50,9 +50,14 @@ EN.anotar("curiosidades", () => { const PCO = R.precio_consumo, CY = R.cafe_yerb
     `The fact that two things move in opposite directions does not prove that one causes the other.`,
   "nombres-nota": `Number of times each name was registered as a first name with the National Registry of Persons (RENAPER). RENAPER publishes the names without accent marks: ` +
     `Datina adds them from a table of equivalents, and the downloadable table has both forms. When a province is selected, the chart shows its ten most common names.`,
-  "carne-nota": `Apparent consumption per resident, estimated from production and foreign trade. Each month is expressed as an annual rate, and each year's figure is the average of its ` +
-    `months. Only full years are shown.`,
-  "vino-nota": `Wine shipped to the domestic market, as reported by the National Institute of Viticulture. The province is where the wine comes from, not where it is consumed.`,
+  "carne-nota": `Apparent consumption: production plus imports minus exports, divided by the population estimated by INDEC (National Institute of Statistics and Censuses). It does not come from asking households what they eat. ` +
+    `Beef: each month is expressed as an annual rate, and each year's figure is the average of its months. Only full years are shown. ` +
+    `Chicken and pork: the source lists chicken as poultry. The figures start in ${cu.ca_ini} for chicken and ${cu.ca_t_ini} for pork. We read the figures before 2015 off the source's charts, because it does not publish the table, and they can be off by a tenth of a kilogram. ` +
+    `The total adds up the three meats and can differ slightly from the one published by the Secretariat of Agriculture, which since 2022 has used the population from the latest census.`,
+  "vino-nota": `Wine shipped to the domestic market, as reported by the National Institute of Viticulture (INV): what leaves wineries and bottling plants for stores, not what is drunk at home. ` +
+    `The per-person figure counts the whole population, children included. Through ${cu.vh_inv_fin}, it is the one INV publishes. From ${cu.vino_ini} on, Datina divides shipments by the population that INDEC (National Institute of Statistics and Censuses) estimates for each year. ` +
+    `INV publishes figures for those years too, using a different population for several of them: the largest gap is in ${cu.vh_peor_anio}, when our calculation is ${pct(Math.abs(cu.vh_peor))} ${cu.vh_peor < 0 ? "lower" : "higher"}. ` +
+    `The province is where the wine comes from, not where it is consumed.`,
   "yerba-nota": `Yerba mate: what mills ship to the domestic market. Coffee: imports minus exports, by weight as it clears customs: green, roasted, instant and coffee-based preparations, which can contain sugar or milk. ` +
     `Without the preparations, coffee in ${CY.anio} falls to ${n2(CY.cafe_sin_prep)} kilograms per person. This is not exactly what people drink: some of it may be stored from one year to the next. ` +
     `A kilogram of coffee and a kilogram of yerba mate do not make the same number of cups. Converted to green coffee with the International Coffee Organization's factors, and counting the preparations as instant coffee, coffee per person ` +

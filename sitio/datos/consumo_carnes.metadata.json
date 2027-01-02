@@ -1,0 +1,69 @@
+{
+ "tabla": "consumo_carnes.csv",
+ "titulo": "¿Cuánta carne come cada habitante?",
+ "descripcion": "Consumo aparente de carne vacuna, pollo y cerdo por habitante, en kilos por año, 1990 a 2025",
+ "seccion": "Curiosidades",
+ "ficha": "https://datina.com.ar/curiosidades#f-carne",
+ "fuente": "Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI).",
+ "organismos": [
+  "SAGyP (Secretaría de Agricultura, Ganadería y Pesca)",
+  "SSPMI (Subsecretaría de Programación Microeconómica)"
+ ],
+ "actualizacion": "Se actualiza cada mes.",
+ "cobertura": "Sin desglose territorial",
+ "periodo": "1990 a 2025",
+ "anio_desde": 1990,
+ "anio_hasta": 2025,
+ "filas": 36,
+ "columnas": [
+  {
+   "nombre": "anio",
+   "tipo": "Año",
+   "valores": "1990 a 2025"
+  },
+  {
+   "nombre": "vacuna_kg",
+   "tipo": "Número",
+   "valores": "47,81 a 77,47"
+  },
+  {
+   "nombre": "aviar_kg",
+   "tipo": "Número",
+   "valores": "11,9 a 47,66 (1 celda vacía)"
+  },
+  {
+   "nombre": "porcina_kg",
+   "tipo": "Número",
+   "valores": "4,98 a 18,89 (8 celdas vacías)"
+  },
+  {
+   "nombre": "total_kg",
+   "tipo": "Número",
+   "valores": "80,66 a 116,48 (8 celdas vacías)"
+  }
+ ],
+ "unidades": [],
+ "como_se_calcula": "Consumo aparente: producción más importación menos exportación, dividido por la población. La carne aviar es la de pollo. Las cifras de la aviar y la porcina anteriores a 2015 se leyeron de los gráficos de la fuente, con hasta una décima de diferencia. La vacuna sale de otra publicación: el total puede diferir algo del que publica la Secretaría de Agricultura.",
+ "origen": [
+  {
+   "archivo": "datos/crudo/sspmi_carne_vacuna.csv",
+   "nombre": "Indicadores de la cadena de carne vacuna",
+   "organismo": "SSPMI",
+   "descargado": "2026-11-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "error: <urlopen error [Errno 110] Connection timed out>",
+   "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_carnica-vacuna.csv"
+  },
+  {
+   "archivo": "datos/manual/consumo_carnes.csv",
+   "nombre": "Consumo aparente de carne aviar y porcina por habitante, por año",
+   "organismo": "SAGyP",
+   "armado": "2027-01-02",
+   "url": "https://www.argentina.gob.ar/sites/default/files/anual_2025_consumo_per_capita_carnes_vf.pdf"
+  }
+ ],
+ "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
+ "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+ "como_citar": "Datina (año de la consulta). ¿Cuánta carne come cada habitante? Con datos de Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI). https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta.",
+ "datos_actualizados": "23/12/2026"
+}

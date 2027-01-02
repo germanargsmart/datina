@@ -1610,6 +1610,24 @@
    "columna_periodo": "anio"
   },
   {
+   "variable": "vino_por_habitante",
+   "tabla": "vino_mercado_interno",
+   "columna": "litros_por_habitante",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "consumo_carne_aviar_por_habitante",
+   "tabla": "consumo_carnes",
+   "columna": "aviar_kg",
+   "columna_periodo": "anio"
+  },
+  {
+   "variable": "consumo_carne_porcina_por_habitante",
+   "tabla": "consumo_carnes",
+   "columna": "porcina_kg",
+   "columna_periodo": "anio"
+  },
+  {
    "variable": "visitas_parques_nacionales",
    "tabla": "visitas_parques_nacionales",
    "columna": "total",

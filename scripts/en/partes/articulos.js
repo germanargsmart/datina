@@ -11,7 +11,7 @@ EN.anotar("TXP:articulos", () => EN.textos("articulos", {
 }));
 EN.anotar("TXP:breves", () => EN.textos("breves", {
   ficha: f => { if (!BREVES[f[0]]) throw new Error(`datina, inglés: falta la pregunta de ${f[0]} (Datos breves)`); return BREVES[f[0]]; },
-  argentina: "Argentina", ocde: "OECD", turistas: "Tourists", autos: "Cars", motos: "Motorcycles", carne: "Beef",
+  argentina: "Argentina", ocde: "OECD", turistas: "Tourists", autos: "Cars", motos: "Motorcycles", carne: "Beef", carneCorta: "Beef", pollo: "Chicken", cerdo: "Pork",
   otroPais: "Born in another country", otroPaisCorto: "Other country", limitrofes: "Born in neighboring countries", limitrofesCorto: "Neighboring",
   total: "Total", residentes: "Residents", noResidentes: "Nonresidents",
   millones: v => n2(v / 1e6) + "M", millonesEje: v => n1(v / 1e6) + "M", miles: v => n0(v / 1e3) + "K",
