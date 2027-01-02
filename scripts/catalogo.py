@@ -296,7 +296,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
     # la sigla va entre paréntesis solo si no está ya en el nombre: "Datina (selección propia)", "¿Cómo Votó?" o "Secretaría de Hacienda", no
     # "Datina (Datina (selección propia))" ni "Hacienda (Secretaría de Hacienda)" (auditoría del 26 de octubre de 2026, R11)
     nom_org = lambda o: org[o]["nombre"] if not org[o].get("sigla") or re.search(rf"(^|\W){re.escape(norm(org[o]['sigla']))}($|\W)", norm(org[o]["nombre"])) else f'{org[o]["sigla"]} ({org[o]["nombre"]})'
-    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "laboratorio": "Laboratorio", "inicio": "Portada"}
+    tit_sec = {s[0]: s[1] for s in secciones} | {"provincia": "Tu provincia", "dato-por-dato": "Dato por dato", "inicio": "Portada"}
     # la tabla del pie de cada ficha (la primera que ofrece)
     pie_de = {}
     for m in re.finditer(r'<article class="ficha[^"]*" id="(f-[\w-]+)"[^>]*>.*?<div class="pie">(.*?)</div>', plantilla, re.S):
@@ -304,10 +304,10 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
         if t0:
             pie_de[m.group(1)] = t0.group(1)
     sec_de_art = dict(re.findall(r'<article class="nota" id="(a-[\w-]+)"[^>]*data-sec="([\w-]+)"', plantilla))
-    pagina_de = lambda i: sec_de_art.get(i) or {"pieza": "laboratorio", "pagina": i}.get(tipo_de(i)) or ubic.get(i, "")
+    pagina_de = lambda i: sec_de_art.get(i) or {"pieza": "dato-por-dato", "pagina": i}.get(tipo_de(i)) or ubic.get(i, "")
     items, cuenta_org, anios, para_indice = [], {}, set(), []
     orden_sec = ([s for _, _, its in grupos for it in its for s in (it[1] if isinstance(it, tuple) else [it])]
-                 + [x[0] for x in secciones if x[4]] + ["provincia", "laboratorio", "inicio"])
+                 + [x[0] for x in secciones if x[4]] + ["provincia", "dato-por-dato", "inicio"])
     for t, ruta in tablas.items():
         cols, filas = leer(ruta)
         us = usos[t]
@@ -366,7 +366,7 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
             f'<caption class="solo-lector">Columnas de {t}.csv: nombre, tipo y valores</caption>'
             f'<thead><tr><th scope="col">Columna</th><th scope="col">Tipo</th><th scope="col">Valores</th></tr></thead><tbody>{filas_dic}</tbody></table></div>'
             f"{unid}{uso_txt}{compl_txt}{nota}</div></li>"))
-    # en el orden del sitio: los temas como en la barra, después las herramientas, Tu provincia y el Laboratorio, y dentro de cada tema
+    # en el orden del sitio: los temas como en la barra, después las herramientas, Tu provincia y Dato por dato, y dentro de cada tema
     # en el orden de las fichas, con la tabla del pie de cada una primero
     items = [x for _, x in sorted(items)]
     if indice is not None:

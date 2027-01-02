@@ -18,6 +18,9 @@
 // - los doce datos destacados de la portada (1 de diciembre de 2026, revisión de la portada, pedido del autor): la fecha, la cifra, el contexto y su pie,
 //   sin provincia elegida. Sin esto, sin JavaScript las tarjetas quedaban vacías y la portada no tenía ninguna cifra escrita. Si una tarjeta
 //   no se puede escribir, el armado frena. datina.js las vuelve a escribir al cargar (con una provincia guardada, con la suya)
+// - la entrada del laboratorio de problemas (2 de enero de 2027), que dibuja scripts/laboratorio/ con sus datos: el título, los lugares y los temas, sin
+//   provincia elegida ni nada empezado. Sin esto, la página llegaba vacía y se llenaba recién con el código y los datos. Al cargar, si no hay nada guardado
+//   el laboratorio la deja como está. Si sale vacía, el armado frena
 // - la edición en inglés (docs/roadmap/INGLES.md, 28 de noviembre de 2026) va en una corrida aparte, con --en: solo las páginas de sitio/en/,
 //   después de todo el castellano (03 la corre al final, y si falla, el castellano ya está escrito). Los artículos que están en inglés quedan escritos
 //   como en castellano (30 de diciembre de 2026). Lo de los artículos fuera de sus páginas no se calcula otra vez: ya lo escribió scripts/ingles.py. Si solo
@@ -57,7 +60,7 @@ const leer = f => readFileSync(join(SITIO, f), "utf8");
 const PAGINAS = readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html") && f !== "404.html").map(f => CARPETA + f).filter(f => {
   const h = leer(f);
   return !h.includes("Esta página se mudó") && (/<article class="nota"/.test(h) || /\sdata-t="/.test(h) || /<body[^>]*\sdata-prov="/.test(h) ||
-    /<article class="ficha/.test(h) || /\sid="art-grid-home"/.test(h) || /<span class="art-resp"/.test(h));
+    /<article class="ficha/.test(h) || /\sid="art-grid-home"/.test(h) || /<span class="art-resp"/.test(h) || /\sid="lab"/.test(h));
 }).sort();
 
 // lo que corre en la página antes que datina.js: el reloj fijo y el registro de lo primero que se escribe en cada artículo
@@ -84,6 +87,7 @@ const LEER = `(() => ({notas: window.__notas, secciones: window.__secciones, dt:
   dest: [...document.querySelectorAll(".pb-dato[data-clave]")].map(a => [a.dataset.clave, a.innerHTML,
     [".pb-dato__fecha", ".pb-dato__cifra", ".pb-dato__ctx", ".pb-pie"].filter(s => !a.querySelector(s)?.textContent.trim())]),
   arts: ${EN ? "null" : "window.DATINA_ARMADO_ARTICULOS ? window.DATINA_ARMADO_ARTICULOS() : null"},
+  lab: document.querySelector("#lab > #app")?.innerHTML ?? null,
   prov: document.body.dataset.prov ? Object.fromEntries(${JSON.stringify(PROV)}.map(id => document.getElementById(id)).filter(Boolean).map(e => {
     const c = e.cloneNode(true); c.querySelectorAll("svg").forEach(s => s.replaceChildren());
     // los enlaces a una ficha de otra página (#f-empleo) los resuelve datina.js al tocarlos: en el HTML van con la dirección de su página,
@@ -189,7 +193,7 @@ function pieArts(h, id, html) {
   if (n || x.index > fin) { console.error(`${id}: no se encontró dónde termina el pie de la ficha`); process.exit(1); }
   return h.slice(0, x.index) + html + h.slice(x.index);
 }
-let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0, nDest = 0;
+let nArt = 0, nPar = 0, nProv = 0, nPies = 0, nResp = 0, nPortada = 0, nDest = 0, nLab = 0;
 for (const f of PAGINAS) {
   let h = leer(f);
   // lo de los artículos (DATINA_ARMADO_ARTICULOS): la primera fila de la lista de Historias de la portada, la respuesta de cada
@@ -200,7 +204,13 @@ for (const f of PAGINAS) {
       return ARTS.respuestas[id] == null ? "" : `<span class="art-resp" data-art="${id}">${esc(ARTS.respuestas[id])}</span>`; });
     for (const [id, html] of Object.entries(ARTS.pies)) { const h2 = pieArts(h, id, html); if (h2 !== h) nPies++; h = h2; }
   }
-  const {notas, secciones, dt, prov, dest} = resultado[f];
+  const {notas, secciones, dt, prov, dest, lab} = resultado[f];
+  // la entrada del laboratorio de problemas
+  if (lab != null) {
+    const nuevo = /<h1\b/.test(lab) ? reemplazarTodo(h, "app", lab, false) : null;
+    if (nuevo == null) { console.error(`${f}: la entrada del laboratorio no se dibujó: el texto no quedó completo.`); process.exit(1); }
+    h = nuevo; nLab++;
+  }
   // los datos destacados: cada ficha de la portada, entera (la fecha, la pregunta, la cifra, el contexto y el pie). Las doce tienen que quedar
   // escritas, sin ningún lugar vacío
   for (const [id, html, vacios] of dest) {
@@ -243,6 +253,7 @@ const deHtml = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot
 const respMenu = EN ? Object.fromEntries([...leer(CARPETA + "articulos.html").matchAll(/<span class="art-resp" data-art="(a-[\w-]+)"[^>]*>([^<]+)<\/span>/g)].map(([, id, t]) => [id, deHtml(t)]))
   : ARTS.respuestas;
 if (!EN && nPortada !== 1) { console.error(`La fila de Historias que se calcula con los datos se escribió ${nPortada} veces en la portada, y va una: el texto no quedó completo.`); process.exit(1); }
+if (!EN && nLab !== 1) { console.error(`La entrada del laboratorio se escribió ${nLab} veces, y va una: el texto no quedó completo.`); process.exit(1); }
 let nMenus = 0;
 for (const f of readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html")).map(f => CARPETA + f)) {
   const antes = leer(f);
@@ -257,5 +268,5 @@ for (const f of readdirSync(join(SITIO, CARPETA)).filter(f => f.endsWith(".html"
   writeFileSync(join(SITIO, f), h); nMenus++;
 }
 if (!nMenus) { console.error("Ninguna página tiene los menús de la barra con sus fichas (data-mn-dato): el texto no quedó completo."); process.exit(1); }
-console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias y ${nDest} datos destacados. ` +
+console.log(`Texto en el HTML${EN ? " (inglés)" : ""}: ${PAGINAS.length} páginas, ${nArt} artículos, ${nPar} párrafos calculados, ${nProv} secciones de las provincias, ${nDest} datos destacados${nLab ? " y la entrada del laboratorio" : ""}. ` +
   `De los artículos (calculado en ${conArts.length} páginas): ${nPortada} portada, ${nResp} respuestas y ${nPies} pies de fichas. Los menús, en ${nMenus} páginas.`);

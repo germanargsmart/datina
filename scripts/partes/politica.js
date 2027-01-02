@@ -291,7 +291,7 @@ TABLA_PROPIA["f-legisladores"] = () => lgCargar().then(() => {
     .sort((p, q) => p.cámara.localeCompare(q.cámara, "es") || p.legislador.localeCompare(q.legislador, "es"));
 });
 // Quién ocupa cada banca en la fecha de la composición del período, su leyenda y su cuadro: los usan los hemiciclos de la ficha y del
-// Laboratorio (etapa 33)
+// Dato por dato (etapa 33)
 const bancasHemi = per => (LGP.hemiciclo[per] || []).map(([cam, p, i, bl, e]) => ({cam, prov: p, nom: lgNom(i), bloque: LGP.bloques[bl], e}));
 const leyHemi = arr => CG.espacios.filter(k => arr.some(b => LGP.espacios[b.e] === k))
   .map(k => `<span><i style="background:${ESP_COLOR[k]}"></i>${L.esp(k)} <b>${arr.filter(b => LGP.espacios[b.e] === k).length}</b></span>`).join("");

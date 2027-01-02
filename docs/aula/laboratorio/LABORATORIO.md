@@ -1,8 +1,9 @@
 # El laboratorio de problemas
 
-Una página en la que cualquiera elige un problema de su lugar, averigua por qué pasa, prueba una idea que puede fallar y deja una ficha para que otro la siga. Sirve sola, sin docente, y también con un curso. Es un prototipo del 1 de enero de 2027, rediseñado ese mismo día: no está en el sitio y nadie la usó todavía.
+Una página en la que cualquiera elige un problema de su lugar, averigua por qué pasa, prueba una idea que puede fallar y deja una ficha para que otro la siga. Sirve sola, sin docente, y también con un curso. Empezó como un prototipo el 1 de enero de 2027, se rediseñó ese mismo día y el 2 entró al sitio, con su propia pestaña en la barra. Nadie la usó todavía.
 
-- La página, privada del autor: https://claude.ai/artifact/2ubbzEL65pRqJyczgm6pS9. Para actualizarla se arma la carpeta (`python scripts/aula_laboratorio.py --carpeta DIR`) y se sube entera a ese mismo enlace: la página, las fotos, la letra y las licencias.
+- La página: `laboratorio`, la quinta pestaña de la barra. Su menú está explicado en `docs/roadmap/NAVEGACION.md`, "Menú B".
+- El prototipo, privado del autor: https://claude.ai/artifact/2ubbzEL65pRqJyczgm6pS9. Quedó como estaba el 2 de enero, antes de entrar al sitio, y no se actualiza más.
 - La guía completa del proyecto, también privada: https://claude.ai/artifact/J64uiutq8rPLuq5XxMarki. Ahí están el método, la clase, el plan, los riesgos y las decisiones pendientes. Este documento explica solo cómo está hecho.
 - Cómo se ve y por qué, las piezas y la revisión de accesibilidad: `DISENO.md`.
 - La investigación de la que sale: `docs/aula/reports/` y `docs/aula/laboratorio-opciones.html`.
@@ -16,30 +17,43 @@ Una página en la que cualquiera elige un problema de su lugar, averigua por qu�
 5. La primera maqueta le pareció de molde: "pienses en el ux ui del usuario, que sea lindo y responsive". De ahí salió el rediseño: se entra por el lugar y su foto de satélite, y cada pantalla hace una sola pregunta.
 6. El 2 de enero de 2027 dudó de la entrada: "no estoy seguro si la etiqueta este siglo funciona, incluso si el apartado funciona en sí". No funcionaba. Dos etiquetas decían dónde pasa algo y esa decía cuándo, y los 77 problemas son de este siglo. Además, las tres separaban por el dato que había detrás y no por lo que le preocupa a quien entra. Ahora no hay etiquetas: los 29 que no son de un lugar están todos a la vista, por tema.
 
+7. El mismo 2 de enero pidió llevarla al sitio: "habría que crear otra pestaña del menú, como temas, para laboratorio, y cambiar a otro nombre el que es laboratorio ahora". La galería de gráficos que se llamaba así es ahora Dato por dato (`dato-por-dato`).
+
 ## Cómo se arma
 
-`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, que se abre sin servidor junto con su carpeta `fotos/`. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en un minuto y medio: las 24 jurisdicciones, sus problemas propios y los 29 por tema, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche y la letra al doble. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez.
+La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también en la actualización de cada mes: los datos se renuevan solos. `scripts/laboratorio_sitio.py` controla los 48 problemas propios y, si a uno le falta algo, el sitio no se arma.
+
+`node scripts/prueba_laboratorio.mjs` la recorre en Chrome, en un minuto y medio: las 24 jurisdicciones, sus problemas propios y los 29 por tema, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche, la letra al doble y su lugar en el sitio. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez. La corre cada PR. La de páginas controla la pestaña y su menú, y la de fallas, qué se ve si no llegan los datos o el código.
 
 | Archivo | Qué tiene |
 |---|---|
+| **En `datos/manual/laboratorio/`** | |
 | `problemas.json` | Los 48 problemas propios, dos por jurisdicción |
-| `temas.js` | Los otros 29 y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
 | `hechos.json` | El dato y la fuente de cinco problemas que no salen de una tabla de Datina, como el de la inteligencia artificial o el de las apuestas |
-| `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
-| `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
-| `laboratorio.css` | Los estilos, de día y de noche |
 | `fotos.json` | De cada uno de los 48 lugares, dónde se centra la foto, cuántos kilómetros abarca, de qué día es y su epígrafe |
 | `fotos/` y `marcos.json` | Las fotos ya armadas, el relieve del país y el de cada jurisdicción, con sus bordes para ubicar puntos encima |
 | `licencias.txt` | De dónde salen las fotos, el relieve, la letra y los íconos |
-| `laboratorio.html` | La página armada, con los datos del 1 de enero de 2027. No se edita a mano |
+| **En `scripts/laboratorio/`** | |
+| `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
+| `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
+| `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
+| `arranque.js` | Baja los datos y pone a andar lo anterior. Si no llegan, deja la entrada a la vista con un aviso y un botón para probar de nuevo |
+| `laboratorio.css` | Los estilos, de día y de noche. Todo va adentro de `#lab`, salvo el lugar y el color de las migas: ni los del sitio entran ahí ni los suyos salen |
+| **En `scripts/`** | |
+| `laboratorio_sitio.py` | Los controles, los datos y las preguntas de su menú (`EN_EL_MENU`) |
+| `plantilla.html`, sección `laboratorio` | El lugar donde va todo, y la frase con las palabras que encuentra la lupa, que en la página no se ve |
 
-Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy con sus tildes salen de `docs/aula/mesa/datos.json`. Ni la actualización mensual ni la prueba de cada PR arman esta página, porque todavía no está en el sitio. Cuando pase, se suman las dos cosas.
+De ahí salen `sitio/laboratorio.html`, `laboratorio.css`, `laboratorio.js` (los cuatro archivos juntos), `datos/laboratorio.json` y `img/laboratorio/`. No se editan a mano. La entrada va escrita en el HTML, para que se vea enseguida y la lean los buscadores (`scripts/texto_en_html.mjs`).
+
+Los datos salen de las tablas que ya publica el sitio (`sitio/datos/`), de la tabla larga y de las escuelas y los hospitales de `datos/manual/establecimientos/`. Los nombres de Jujuy que el padrón escribe sin su tilde están en `TILDES`, en `scripts/laboratorio_sitio.py`.
+
+Las direcciones: `laboratorio?problema=hospital-38` abre un problema. Cada paso tiene la suya (`#ver`, `#escuchar`, `#desarmar`, `#elegir`, `#probar`, `#mover` y `#dejar`): sirve para volver con el botón del navegador y para recargar, y a quien recibe el enlace sin haber empezado ese problema se le abre desde el principio. También `laboratorio?problema=ejemplo`, el ejemplo terminado, y `laboratorio#la-casa`, un tema. Con una provincia elegida en el sitio, el laboratorio empieza por ella. Al revés no: lo que se elige acá no cambia la del sitio.
 
 Lo que escribe cada uno no sale de la página: queda en la pestaña y se pierde al cerrarla, salvo que elija guardarlo en su aparato. Puede empezar varios problemas y volver a cualquiera. No hay cuentas, puntaje, orden de mérito ni inteligencia artificial.
 
 ## Las fotos
 
-Las arma `python scripts/aula_fotos.py --cache CARPETA`, que se corre a mano y necesita `rasterio` y `Pillow` instalados aparte. Con el nombre de un lugar (`p38a`) arma solo ese.
+Las arma `python scripts/laboratorio_fotos.py --cache CARPETA`, que se corre a mano y necesita `rasterio` y `Pillow` instalados aparte. Con el nombre de un lugar (`p38a`) arma solo ese.
 
 - **Los 48 lugares** son del satélite Sentinel-2, del programa europeo Copernicus: uso libre con la mención "Contiene datos modificados de Copernicus Sentinel" y el año. Cada punto de la foto son 10 metros. Cada una se miró para que se vea lo que dice su epígrafe, y en once hay dos fechas.
 - **El relieve del país y de las jurisdicciones** es EOxCloudless 2016, con licencia CC BY 4.0: el crédito con su enlace va al lado de cada mapa. Las versiones de 2018 en adelante no permiten uso comercial y no se usan.
@@ -82,11 +96,11 @@ Uno de los dos es de la provincia o de una región de ella, y el otro, de una ci
 
 Los números de los 48 están en la fuente que cita cada uno. 30 los encontró un programa en el documento, nueve salen de tablas de Datina y nueve se leyeron a mano. No se leyó entero cada documento. Las causas, las preguntas, las ideas y la comparación con otro lugar las escribimos nosotros y no tienen una fuente detrás. La página lo dice al lado de las causas y de la comparación.
 
-**Nadie de cada lugar los leyó.** Se buscaron en documentos, desde lejos. Antes de que salgan en el sitio, una persona de cada provincia tiene que decir si el problema es ese, si está bien contado y cuál falta.
+**Nadie de cada lugar los leyó.** Se buscaron en documentos, desde lejos. Una persona de cada provincia tiene que decir si el problema es ese, si está bien contado y cuál falta. Mientras tanto, la página lo avisa en la entrada y en cada problema, con un enlace a Contacto que ya dice de cuál se trata.
 
 Para mirar primero:
 
-- **El plomo de Abra Pampa** (`p38b`) es el más delicado: el dato es de 2006 y habla de la sangre de chicos de la ciudad. Falta que el autor decida si queda.
+- **El plomo de Abra Pampa** (`p38b`) es el más delicado: el dato es de 2006 y habla de la sangre de chicos de la ciudad. Falta que el autor decida si queda. Para sacarlo hace falta otro problema de Jujuy, porque cada jurisdicción lleva dos.
 - **Datos viejos**: Santa Fe (`p82b`, 2003), Santa Rosa (`p42b`, 2009), el Pilcomayo (`p66a`, 2009), el Reconquista (`p06a`, 2014), los pozos de La Rioja (`p46a`, 2015) y el río nuevo de San Luis (`p74a`, 2016). Cada texto dice su año.
 - **La fuente es un medio que cita a un organismo** en seis: `p10a`, `p14a`, `p34b`, `p46b`, `p50a` y `p58a`.
 - **Cambian rápido**: el cierre del paso de Clorinda (`p34b`, diciembre de 2026) y el pronóstico de nieve de Mendoza (`p50a`).
@@ -103,5 +117,5 @@ Las vacunas quedaron afuera: algunas provincias figuran con más de 100% de cobe
 2. Que cinco o seis personas, chicos y adultos, lo usen sin ayuda.
 3. Que alguien la use con un lector de pantalla y en un teléfono de verdad.
 4. La guía y las hojas para bajar de cualquier problema, e imprimir la ficha.
-5. Decidir cómo se llama: `laboratorio.html` ya existe en el sitio y es una galería de piezas.
-6. Para pasarlo al sitio: la barra, el pie y los estilos de Datina, el inglés, las pruebas de cada PR y los datos de cada mes.
+5. El inglés. El menú está en los dos idiomas y la página, solo en castellano: conviene traducirla cuando los problemas ya estén leídos en cada lugar.
+6. Decidir si va en la portada del sitio, que hoy no la nombra fuera de la barra y el pie.

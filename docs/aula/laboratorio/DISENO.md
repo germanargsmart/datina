@@ -16,7 +16,9 @@ Lo que no va, porque es lo que hacía que la primera maqueta pareciera de molde:
 
 ## Los valores
 
-Son los de Datina (`scripts/datina.css` y `scripts/noche.css`) y están en `:root`, al comienzo de `laboratorio.css`. Se usan siempre por su nombre. Los de noche se escriben una sola vez y el armado los repite para quien tiene su aparato en oscuro.
+Son los de Datina (`scripts/datina.css` y `scripts/noche.css`), con un nombre corto, y están en `#lab`, al comienzo de `scripts/laboratorio/laboratorio.css`. Se usan siempre por su nombre. Los de noche son los del botón de la luna del sitio (`docs/roadmap/NOCHE.md`).
+
+Nada de lo que `datina.css` le da a un título, un botón o un texto entra al laboratorio, y nada de lo suyo sale: `#lab` corta lo que se hereda (`all: initial`) y cada cosa de adentro vuelve a lo del navegador (`all: revert`). Lo que depende de la barra del sitio va aparte, sobre `html[data-lab]`.
 
 | Valor | De día | De noche | Para qué |
 |---|---|---|---|
@@ -36,9 +38,11 @@ Son los de Datina (`scripts/datina.css` y `scripts/noche.css`) y están en `:roo
 
 **Los espacios** son los de la escala de Datina: 8 y 12 dentro de una pieza, 24 y 32 entre preguntas, 64 entre las partes de la entrada.
 
+**El lugar en el sitio** (2 de enero de 2027). En la entrada se ven la barra, las migas, "Seguí explorando" y el pie de siempre, y el relieve va de borde a borde. En los siete pasos queda arriba una sola barra, la del problema: la del sitio se va al bajar y vuelve si se abre uno de sus menús. Las migas y "Seguí explorando" no se muestran ahí, para no sacar del problema.
+
 **El movimiento** tiene tres usos, todos de 250 ms: la pantalla que llega, la carta que pasa y la ficha que sube. Avisan que algo cambió. Además, el botón que se toca se achica apenas. Con el movimiento reducido no hay ninguno.
 
-**Los cortes** son 360, 480, 560, 600, 860 y 1180 px, escritos en em. Hasta 860 hay una sola columna. Desde 860, la foto y la ficha van a la izquierda y el trabajo a la derecha. Desde 1180, el encabezado entra en un renglón.
+**Los cortes** son 360, 480, 560, 600, 860 y 1180 px, escritos en em. Hasta 860 hay una sola columna. Desde 860, la foto y la ficha van a la izquierda y el trabajo a la derecha. Desde 1180, el encabezado de los pasos entra en un renglón.
 
 ## Las piezas
 
@@ -60,6 +64,7 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Fotos | `foto()`, `.par`, `.cuad` | Una, o dos para comparar | La línea se mueve con el dedo, el mouse o las flechas |
 | Línea de lugares | `tira()`, `.tira` | Provincias o departamentos | El propio en amarillo y el que se compara, con su nombre |
 | Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece. Las tareas de afuera van al final, en "Lo que falta hacer" |
+| Falta de datos | `#fallo`, en `arranque.js` | | Se ve la entrada, que viene escrita en la página, con el aviso al pie y "Probar de nuevo". Lo que se tocó mientras cargaba se hace al llegar los datos |
 | Aviso | `avisa()`, `#avi` | Arriba de la barra de abajo o, si no hay barra, al pie | Dura seis segundos y lo lee el lector de pantalla. Nunca tapa lo que hay que tocar |
 
 Una pieza nueva usa estos valores. Si hace falta otro color u otra medida, primero se suma arriba.

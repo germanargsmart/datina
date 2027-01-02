@@ -36,6 +36,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /gobiernos.js
   Cache-Control: public, max-age=31536000, immutable
+/laboratorio.css
+  Cache-Control: public, max-age=31536000, immutable
+/laboratorio.js
+  Cache-Control: public, max-age=31536000, immutable
+/datos/laboratorio.json
+  Cache-Control: public, max-age=31536000, immutable
 /datos/fichas.js
   Cache-Control: public, max-age=31536000, immutable
 /datos/relieve/*

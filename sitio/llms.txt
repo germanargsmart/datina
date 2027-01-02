@@ -85,7 +85,7 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 ## Historias con datos
 
 - [Artículos: ¿Qué cuentan los datos cuando se los cruza?](https://datina.com.ar/articulos): Cada artículo cruza datos públicos y dice sus fuentes y sus límites.
-- [Laboratorio](https://datina.com.ar/laboratorio): Piezas visuales con datos públicos: cada juez de la Corte Suprema, cada pozo de Vaca Muerta y las 24 jurisdicciones año por año, con sus fuentes.
+- [Dato por dato](https://datina.com.ar/dato-por-dato): Piezas visuales con datos públicos: cada juez de la Corte Suprema, cada pozo de Vaca Muerta y las 24 jurisdicciones año por año, con sus fuentes.
 - [¿Qué gobierno designó a cada juez de la Corte Suprema?](https://datina.com.ar/corte-suprema): Cada juez de la Corte Suprema de Justicia de la Nación desde 1863, cuánto estuvo en el cargo y qué gobierno lo designó, con la composición de cada año y las leyes que fijaron cuántos jueces tiene.
 - [Curiosidades: ¿Qué nombres se eligen para los bebés y cuánta carne, vino y yerba consumimos?](https://datina.com.ar/curiosidades): Cada dato con su fuente, su período y su tabla para descargar.
 - [¿Cuánto se alejó la Argentina de los países ricos?](https://datina.com.ar/a-paises-ricos): Compara estimaciones históricas de la Argentina y de otros países, de la base de Maddison y dice de dónde salen y qué no permiten concluir.
@@ -124,6 +124,10 @@ Los textos, los gráficos y las tablas de Datina se pueden copiar y adaptar, tam
 - [Salud democrática: ¿Qué piensan los argentinos de la democracia?](https://datina.com.ar/salud-democratica): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 - [Mapa de creencias: ¿En qué creen los argentinos?](https://datina.com.ar/mapa-de-creencias): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
 - [Catálogo de datos: ¿Qué datos puedo bajar?](https://datina.com.ar/catalogo): Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones.
+
+## Laboratorio
+
+- [Laboratorio: ¿Qué problema querés trabajar?](https://datina.com.ar/laboratorio): Elegí uno de tu provincia o por tema, averiguá por qué pasa, probá una idea y dejá una ficha para quien siga.
 
 ## Sobre Datina
 
@@ -219,6 +223,7 @@ The English edition covers the pages listed below: the home page, the key figure
 - [Which government appointed each justice of Argentina's Supreme Court?](https://datina.com.ar/en/corte-suprema): Every justice of Argentina's Supreme Court since 1863: how long each one served and which government made the appointment, with the makeup of the Court each year and the laws that set the number of justices.
 - [Correlations: Which indicators go together across Argentina's provinces?](https://datina.com.ar/en/cruces): Compare any two across the 24 jurisdictions. Every figure comes with its source and its period.
 - [Odd facts: What names do Argentines give their babies, how much beef and wine do they consume, and do they consume more coffee or yerba mate?](https://datina.com.ar/en/curiosidades): Every figure comes with its source, its period and a downloadable table.
+- [Point by point](https://datina.com.ar/en/dato-por-dato): Large charts made with public data: every justice of Argentina's Supreme Court, every well in Vaca Muerta and the 24 jurisdictions year by year, with their sources.
 - [Key figures: What is the main number on each topic?](https://datina.com.ar/en/datos-destacados): Every figure comes with its source, its period and a downloadable table.
 - [Departments (counties): How much do they differ within the same province?](https://datina.com.ar/en/departamentos): Every figure comes with its source, its period and a downloadable table.
 - [Sports: How many World Cups and Olympic medals has Argentina won, and which soccer clubs have the most titles?](https://datina.com.ar/en/deportes): Every figure comes with its source, its period and a downloadable table.
@@ -232,7 +237,6 @@ The English edition covers the pages listed below: the home page, the key figure
 - [History of governments: Who governed Argentina, and under what rules?](https://datina.com.ar/en/gobiernos): Every government since 1776, with its biography, how it came to power, how long it lasted, and its Congress, ministries and Supreme Court.
 - [Rank the 24 jurisdictions: Which province is doing best on what matters to you?](https://datina.com.ar/en/indice): Every figure comes with its source, its period and a downloadable table.
 - [Justice: How many cases does the Supreme Court resolve, and how many judges, prosecutors and public defenders does each province have?](https://datina.com.ar/en/justicia): Every figure comes with its source, its period and a downloadable table.
-- [Lab](https://datina.com.ar/en/laboratorio): Large charts made with public data: every justice of Argentina's Supreme Court, every well in Vaca Muerta and the 24 jurisdictions year by year, with their sources.
 - [Map of religious beliefs: What do Argentines believe in?](https://datina.com.ar/en/mapa-de-creencias): Catholics, evangelicals and people with no religion in four surveys, by year and by area, and freedom of religion.
 - [Elections by polling station: How did each electoral circuit and each polling station vote?](https://datina.com.ar/en/mesas): Results of Argentina's elections for president, Congress and governor since 1912, with their sources and downloadable tables.
 - [Internal migration: Where do Argentines move to?](https://datina.com.ar/en/migracion-interna): Moves between the 24 jurisdictions, population change by department and unoccupied homes, on maps and in tables, according to the 2022 census.

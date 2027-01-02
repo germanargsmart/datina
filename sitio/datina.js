@@ -14,7 +14,7 @@ const tr = s => IDIOMA !== "en" ? s : window.EN?.UI?.[s] ?? enFalta(s);
 const enFalta = s => { throw new Error(`datina, inglés: falta "${s}" en EN.UI (scripts/en/nucleo.js)`); };
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
-const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
+const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "dato-por-dato" : PAGINA;
 const SITIO = D.indice, UBIC = SITIO.ubic;
 const INSERTAR = (() => {
 if (!new URLSearchParams(location.search).has("insertar")) return null;
@@ -2327,7 +2327,7 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
 anios_senado: d.sen, sigue: d.sigue})), "total", "");
 CU.tinte = d3.scaleLinear().domain([3000, 4500, 5500, 6400, 7000]).range(["#EADCB8", "#F1E7CF", "#F4EFE4", "#F6F9FC", "#FFFFFF"]).clamp(true);
 const RELIEVE = {"aconcagua": "e014295616", "antofalla": "cf3af4401b", "bonete-chico": "6f5c543508", "cerro-bayo": "4756782b44", "cumbre-del-libertador-general-san-martin": "af14c24008", "el-condor": "e177ca8510", "el-muerto": "cea3d18170", "incahuasi": "bf212562b5", "llullaillaco": "5bc6979152", "mercedario": "7f66b6a569", "monte-pissis": "62f9401a2e", "ojos-del-salado": "d680bdf3d8", "tipas": "29fb91180e", "tres-cruces": "298424f80c", "tupungato": "e875cb2653"};
-const LAB_TX = textosDe("laboratorio", {
+const LAB_TX = textosDe("dato-por-dato", {
 cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
 nomProv: n => n,
 nombre: m => m.nombre,
@@ -4992,7 +4992,7 @@ ev.preventDefault();
 if (destino.tagName === "H1") destino.setAttribute("tabindex", "-1");
 destino.focus();
 });
-const SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin", "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "deportes": "podio", "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico", "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "gobiernos": "mastil", "datos-destacados": "mosaico", "consulta-ia": "dialogo", "a-paises-ricos": "globo", "a-empleo-mujeres": "maletin", "a-nombres-provincias": "mosaico", "a-vaca-muerta": "rayo", "a-migracion-interna": "pin", "a-ganador-provincias": "podio", "a-salario-real": "billetes", "a-aportantes": "personas", "a-madres-adolescentes": "mamadera", "a-peso-voto": "congreso", "a-coparticipacion": "balanza", "a-canasta-regiones": "carrito", "a-dolar-inversion": "billetes", "a-compras-dolares": "monedas", "a-turismo-dolar": "valija", "a-nafta-dolares": "ciguena", "a-exportaciones-dolar": "buque", "a-pobreza-desocupacion": "maletin", "a-alquiler-pobreza": "casa", "a-atn-presupuesto": "monedas", "a-viviendas-alquiler": "casa", "a-exportaciones-empleo": "buque", "a-cloacas-mortalidad": "gota", "a-cobertura-esperanza": "reloj", "a-internet-aprender": "laptop", "a-inversion-aprender": "birrete", "corte-suprema": "balanza"};
+const SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin", "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "deportes": "podio", "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico", "diagnostico": "portapapeles", "catalogo": "planilla", "dato-por-dato": "mosaico", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "gobiernos": "mastil", "datos-destacados": "mosaico", "laboratorio": "matraz", "consulta-ia": "dialogo", "a-paises-ricos": "globo", "a-empleo-mujeres": "maletin", "a-nombres-provincias": "mosaico", "a-vaca-muerta": "rayo", "a-migracion-interna": "pin", "a-ganador-provincias": "podio", "a-salario-real": "billetes", "a-aportantes": "personas", "a-madres-adolescentes": "mamadera", "a-peso-voto": "congreso", "a-coparticipacion": "balanza", "a-canasta-regiones": "carrito", "a-dolar-inversion": "billetes", "a-compras-dolares": "monedas", "a-turismo-dolar": "valija", "a-nafta-dolares": "ciguena", "a-exportaciones-dolar": "buque", "a-pobreza-desocupacion": "maletin", "a-alquiler-pobreza": "casa", "a-atn-presupuesto": "monedas", "a-viviendas-alquiler": "casa", "a-exportaciones-empleo": "buque", "a-cloacas-mortalidad": "gota", "a-cobertura-esperanza": "reloj", "a-internet-aprender": "laptop", "a-inversion-aprender": "birrete", "corte-suprema": "balanza"};
 const pintarCifras = () => {
 const sec = document.getElementById(PAGINA), intro = sec?.querySelector(".tema-intro"), orden = EN_CIFRAS[PAGINA];
 if (IDIOMA === "en" && orden) EN.cubierto("EXTRA", orden.filter(k => k.startsWith("x-") && EXTRA[k]));
@@ -5289,7 +5289,7 @@ const ent = document.getElementById("busca"), res = document.getElementById("bus
 if (!btn) return;
 const st = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ir = (id, hash) => { const p = paginaDe(id); return p === PAGINA ? hash : urlPagina(p, hash); };
-const MENU_G = {provincias: "Provincias", historias: "Historias", herramientas: "Herramientas"};
+const MENU_G = {provincias: "Provincias", historias: "Historias", herramientas: "Herramientas", laboratorio: "Laboratorio"};
 const grupoPag = id => MENU_G[SITIO.menu[id]] || "Temas";
 const SEC_FICHA = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[1]]));
 const FUENTE = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[9] || ""]));
@@ -5299,11 +5299,11 @@ IDX = [];
 Object.values(SEC).forEach(t => IDX.push({t: t.t, g: grupoPag(t.id), u: urlPagina(t.id), x: t.x, sec: 1}));
 IDX.push({t: "Tu provincia", g: "Provincias", u: "provincia", x: "perfil provincia provincias comparar país posición historia", sec: 1});
 Object.entries(NOMBRES).forEach(([c, n]) => IDX.push({t: `${n} en números`, g: "Provincias", u: urlProv(c), x: n, sec: 2, c}));
-IDX.push({t: "Laboratorio", g: "Historias", u: "laboratorio", x: "piezas visuales gráficos", sec: 1});
+IDX.push({t: "Dato por dato", g: "Historias", u: "dato-por-dato", x: "piezas visuales gráficos", sec: 1});
 IDX.push({t: "¿Qué gobierno designó a cada juez de la Corte Suprema?", g: "Historias", u: "corte-suprema",
-x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial laboratorio", sec: 1});
+x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial dato por dato", sec: 1});
 IDX.push({t: tr("¿Qué cambió en la Constitución desde 1853?"), g: "Temas", sm: nombreSec("politica"), u: "politica#g-constitucion", x: tr("constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis")});
-SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Laboratorio", u: "laboratorio#" + id, x: "laboratorio pieza visual"}));
+SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Dato por dato", u: "dato-por-dato#" + id, x: "dato por dato pieza visual"}));
 IDX.push({t: "Consultor de pobreza", g: "Temas", u: "pobreza/", x: "pobreza indigencia aglomerado partido comuna consultas sql parquet descargar", sec: 1});
 IDX.push({t: "Explorador de relaciones", g: "Datina", u: "relaciones", x: "de dónde sale cada número origen fuentes organismos archivos", sec: 1});
 IDX.push({t: "Sobre nosotros", g: "Datina", u: "nosotros", x: "propósito quiénes fuentes principios cómo se hace método"});

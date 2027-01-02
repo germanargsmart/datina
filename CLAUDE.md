@@ -23,7 +23,7 @@ scripts/02_procesar.py         arma datos/ordenado/tabla_larga.csv, datos/ordena
 scripts/03_construir_sitio.py  corre pruebas_datos.py y escribe sitio/datos/fichas.js, sitio/datina.css, sitio/datina.js y una página por sección
 scripts/plantilla.html         el marcado de todas las secciones: títulos, textos fijos y fichas
 scripts/datina.css / datina.js el diseño (valores en :root) y los textos calculados, gráficos (D3 7.8.5) y comportamiento
-scripts/menu-b.css / .js       desde el 29 de diciembre de 2026, el diseño de los cuatro menús de la barra ("Menú B", del autor) y el cambio de su ficha: los pide toda página
+scripts/menu-b.css / .js       desde el 29 de diciembre de 2026, el diseño de los menús de la barra ("Menú B", del autor) y el cambio de su ficha: los pide toda página
                                con la barra. El contenido lo escribe 03 (docs/roadmap/NAVEGACION.md)
 scripts/efemerides_sitio.py    desde el 31 de diciembre de 2026, el zócalo de efemérides de la portada: controla datos/manual/efemerides.csv y publica un archivo por mes. Lo dibuja
                                scripts/partes/efemerides.js: docs/roadmap/EFEMERIDES.md
@@ -47,7 +47,7 @@ scripts/partes/                desde el 24 de noviembre de 2026 (plan técnico, 
                                página (catalogo.js, departamentos.js...). 03 lo publica en sitio/partes/ y lo pide solo esa página, antes de datina.js,
                                que ya no es una función que se llama a sí misma: cada parte se anota y datina.js la corre con parte("...") donde
                                estaba su código, con todo lo de datina.js a mano. Una parte de varias páginas lleva su propio nombre y sus páginas
-                               van en PARTE_EN de 03 (desde el 25 de noviembre de 2026, corte.js: laboratorio y corte-suprema, y articulos.js: las
+                               van en PARTE_EN de 03 (desde el 25 de noviembre de 2026, corte.js: dato-por-dato y corte-suprema, y articulos.js: las
                                páginas de los artículos, a-*.html, no la página Artículos). Desde el 26 de noviembre de 2026 cada página de sección
                                tiene la suya con sus gráficos y sus notas (entradas de DIB, MED y TABLA_PROPIA en un Object.assign, y las notas de
                                TX en textosParte, que las escribe en su lugar). Los textos de TX que lee la lupa y los de LEAD quedan en datina.js
@@ -117,10 +117,13 @@ scripts/*_historia.py, censo_2022_*.py, banderas.py, iconos_isometricos.py, geom
                                programas que se corren una sola vez o una vez por año y guardan en datos/manual/
 scripts/aula_cuadernillo.py    desde el 1 de enero de 2027, el cuadernillo para la escuela secundaria (docs/aula/cuadernillo/), en PDF, con los datos de un departamento. Se corre a
                                mano y no publica nada en sitio/: docs/aula/reports/Resolver problemas con datos.md
-scripts/aula_laboratorio.py    desde el 1 de enero de 2027, el prototipo del laboratorio de problemas (docs/aula/laboratorio/): 77 problemas, dos propios de cada jurisdicción, que
-                               cualquiera trabaja en siete pasos. No está en el sitio. La prueba es scripts/prueba_aula_laboratorio.mjs: docs/aula/laboratorio/LABORATORIO.md.
-                               El diseño, sus piezas y la accesibilidad: DISENO.md, en esa carpeta. Las fotos de satélite, scripts/aula_fotos.py, a mano.
-                               scripts/aula_mesa.py arma las hojas en papel de la mesa de pruebas (docs/aula/mesa/)
+scripts/laboratorio_sitio.py   desde el 2 de enero de 2027, el laboratorio de problemas (laboratorio.html, la quinta pestaña de la barra): 77 problemas, dos propios de cada
+                               jurisdicción, que cualquiera trabaja en siete pasos. Su código, aparte de datina.js, está en scripts/laboratorio/ (03 junta los cuatro
+                               archivos en sitio/laboratorio.js) y sus problemas y fotos, en datos/manual/laboratorio/. 03 arma con cada actualización sus datos
+                               (sitio/datos/laboratorio.json). La prueba es scripts/prueba_laboratorio.mjs: docs/aula/laboratorio/LABORATORIO.md. El diseño, sus piezas
+                               y la accesibilidad: DISENO.md, en esa carpeta. Las fotos de satélite, scripts/laboratorio_fotos.py, a mano. La página que hasta ese
+                               día se llamaba Laboratorio, la de los gráficos grandes, es Dato por dato (dato-por-dato.html)
+scripts/aula_mesa.py           las hojas en papel de la mesa de pruebas (docs/aula/mesa/), a mano
 datos/manual/                  datos armados a mano o una sola vez, explicadores.json, distorsiones.json, banderas, íconos
 pobreza/                       consultor de pobreza aparte (Observable Framework, DuckDB, Parquet): ver pobreza/README.md
 functions/                     consultas con IA: la función de Cloudflare Pages /api/consulta, con dos motores ("consulta_ia_motor"): el gratis,
@@ -181,7 +184,7 @@ docs/roadmap/                  plan vigente, estado, decisiones, criterios de ac
 - Roboto Flex con reemplazos medidos (Roboto, Verdana). Nada de serif ni Arial. Roboto Mono para etiquetas. La bajada de cada página, en Roboto Flex 340 con su propio reemplazo (`--f-bajada`).
 - Colores de la bandera sobre fondo blanco: celeste (`--celeste`, `--celeste-fuerte`) y el amarillo del Sol de Mayo (`--sol`). Nada de azul marino. Desde el 29 de diciembre de 2026, modo nocturno en gris carbón con su botón (aprobado por el autor): un color nuevo va con su valor de noche, `docs/roadmap/NOCHE.md`. Violeta solo para la OCDE. Verde y rojo solo para cambios buenos o malos indiscutidos.
 - Todo valor sale de `:root` en `datina.css` (colores, letra, espacios, radios, sombras, duraciones). Espacios en la escala del autor (4, 8, 12, 16, 24, 32, 48, 72, 96 y 144) con tres ritmos: dentro de un componente, entre bloques (`--bloque`, de 24 a 40) y entre capítulos (`--capitulo`, de 48 a 72, solo donde cambia el tema de la página). El autor pidió el 10 de octubre de 2026 menos espacio en blanco: lo que va junto, junto. Ninguna animación de interfaz pasa de 300 ms. Respetar movimiento reducido.
-- Las secciones se ordenan en grupos y categorías que salen de `GRUPOS` y `MENUS` en `03_construir_sitio.py`: la barra (desde el 23 de octubre de 2026, Temas, Provincias, Historias y Herramientas, cada uno con su menú, y "Menú" hasta 1080 píxeles; desde el 6 de noviembre de 2026, logo a la izquierda y menús con la lupa a la derecha), migas, pie, portada y recorrido. Barra y portada usan siempre el mismo orden y los mismos nombres. `scripts/prueba_navegacion.py` lo controla.
+- Las secciones se ordenan en grupos y categorías que salen de `GRUPOS` y `MENUS` en `03_construir_sitio.py`: la barra (desde el 23 de octubre de 2026, Temas, Provincias, Historias y Herramientas y, desde el 2 de enero de 2027, Laboratorio, cada uno con su menú, y "Menú" hasta 1080 píxeles; desde el 6 de noviembre de 2026, logo a la izquierda y menús con la lupa a la derecha), migas, pie, portada y recorrido. Barra y portada usan siempre el mismo orden y los mismos nombres. `scripts/prueba_navegacion.py` lo controla.
 - Seis tipos de botón y nada más. Sin viñetas. Sin flechas decorativas.
 - La provincia se elige solo en `provincia.html` y en las 24 páginas fijas que salen de ella (`provincia-neuquen.html`, desde el 3 de noviembre de 2026).
 - Accesibilidad: foco visible, teclado completo, contraste 4,5 a 1, "Ver tabla" como alternativa a los gráficos, nada que dependa solo del mouse.

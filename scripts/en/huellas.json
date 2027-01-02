@@ -618,7 +618,7 @@
     "TX.justicia-provincial": "d9c6015f"
   },
   "politica": {
-    "parte": "59ab42f7",
+    "parte": "33adadc0",
     "TX.mujeres-congreso": "950518bb",
     "TX.mujeres-congreso-serie": "401ff227",
     "TX.anioscong": "bb77713c",
@@ -747,21 +747,21 @@
     "tendencias.error": "dd825b1f",
     "tendencias.local": "73feee20"
   },
-  "laboratorio": {
-    "parte.corte": "44dfd451",
+  "dato-por-dato": {
+    "parte.corte": "c5a5318a",
     "TX.lab-pozos": "7b8dc38b",
     "TX.lab-cruces": "28be53d9",
-    "laboratorio.cortes": "abdfe4b8",
-    "laboratorio.nomProv": "60a57d84",
-    "laboratorio.nombre": "9a8e0480",
-    "laboratorio.unidad": "4d60222c",
-    "laboratorio.enAnio": "b08e920b",
-    "laboratorio.grafico": "ec62b221",
-    "laboratorio.tip": "b4ee9c33",
-    "laboratorio.bajan": "5102986e"
+    "dato-por-dato.cortes": "abdfe4b8",
+    "dato-por-dato.nomProv": "60a57d84",
+    "dato-por-dato.nombre": "9a8e0480",
+    "dato-por-dato.unidad": "4d60222c",
+    "dato-por-dato.enAnio": "b08e920b",
+    "dato-por-dato.grafico": "ec62b221",
+    "dato-por-dato.tip": "b4ee9c33",
+    "dato-por-dato.bajan": "5102986e"
   },
   "corte-suprema": {
-    "parte.corte": "44dfd451"
+    "parte.corte": "c5a5318a"
   },
   "cruces": {
     "cruces.meta": "33bd41ec",

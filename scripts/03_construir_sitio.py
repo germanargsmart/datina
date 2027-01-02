@@ -130,6 +130,12 @@ plantilla = plantilla.replace("__V_SALUD_JS__", hashlib.sha1(JS_SALUD.encode("ut
 # Historia de los gobiernos (23 de diciembre de 2026): lo pide solo gobiernos.html
 JS_GOBIERNOS = (RAIZ / "scripts" / "gobiernos.js").read_text(encoding="utf-8")
 plantilla = plantilla.replace("__V_GOBIERNOS_JS__", hashlib.sha1(JS_GOBIERNOS.encode("utf-8")).hexdigest()[:10])
+# El laboratorio de problemas (2 de enero de 2027, docs/aula/laboratorio/LABORATORIO.md): su código, que es un solo archivo armado con los cuatro de
+# scripts/laboratorio/, lo pide solo laboratorio.html. Los datos, las fotos y los controles, en scripts/laboratorio_sitio.py
+import laboratorio_sitio  # noqa: E402
+JS_LABORATORIO = laboratorio_sitio.codigo()
+CSS_LABORATORIO = (RAIZ / "scripts" / "laboratorio" / "laboratorio.css").read_text(encoding="utf-8")
+plantilla = plantilla.replace("__V_LABORATORIO_JS__", hashlib.sha1(JS_LABORATORIO.encode("utf-8")).hexdigest()[:10])
 # Cada id una sola vez en la plantilla (etapa 25): una ficha nueva repitió el id de otra (f-actividad) y, como sus claves en datina.js salen
 # del id, sus textos, su gráfico y su cifra pisaron los de la otra sin dar ningún error
 _ids = re.findall(r'\sid="([^"]+)"', plantilla)
@@ -142,12 +148,13 @@ assert not _rep, f"ids repetidos en la plantilla: {_rep}"
 # (la SUBE desde diciembre de 2024 y mayo de 2025, la encuesta que el INDEC reformula desde 2026, el cambio de fuente de los nacimientos,
 # el nombre de las proyecciones de población del INDEC, los límites para comprar dólares que rigieron hasta abril de 2025 y, desde el 1 de
 # diciembre de 2026, el año de publicación de las dos citas del artículo de los países ricos: Bolt y van Zanden (2024) y Guthmann (2025).
-# Desde el 23 de diciembre de 2026, el año de Santa Fe que cambió de forma de contar, en la nota de los divorcios: docs/roadmap/DIVORCIOS.md)
+# Desde el 23 de diciembre de 2026, el año de Santa Fe que cambió de forma de contar, en la nota de los divorcios: docs/roadmap/DIVORCIOS.md.
+# Desde el 2 de enero de 2027, la fecha de la visita del ejemplo terminado del laboratorio, que es inventada y el ejemplo lo dice)
 FIJOS = ["en 2024 se anunció el pase", "diciembre de 2024 el subte", "diciembre de 2024 parte de los viajes", "mayo de 2025 pagos con qr", "desde 2026 el indec reformula",
          "hasta octubre de 2026 el sitio", "2022 a 2040, base censo", "septiembre de 2019 y abril de 2025",
          "enero de 2026 incluyen la venta", "internet archive de septiembre de 2024",
          "la revista de la cepal n.° 145 (2025)", "bolt y van zanden, 2024, journal of economic surveys",
-         "en santa fe queda afuera 2025"]
+         "en santa fe queda afuera 2025", 'fec: "2027-06-15"']
 
 
 def anios_a_mano(nombre, fuente):
@@ -180,6 +187,8 @@ malos = anios_a_mano("plantilla.html", plantilla) + anios_a_mano("datina.js", (R
 malos += [m for n in ("relaciones.html", "relaciones.js", "mesas.js", "rutas.js", "mudanzas.js", "salud.js", "encuestas.js", "creencias.js", "gobiernos.js") for m in anios_a_mano(n, (RAIZ / "scripts" / n).read_text(encoding="utf-8"))]
 # y las partes de datina.js de cada página (fase 5)
 malos += [m for f in sorted((RAIZ / "scripts" / "partes").glob("*.js")) for m in anios_a_mano("partes/" + f.name, f.read_text(encoding="utf-8"))]
+# y las del laboratorio de problemas
+malos += [m for f in sorted((RAIZ / "scripts" / "laboratorio").glob("*.js")) for m in anios_a_mano("laboratorio/" + f.name, f.read_text(encoding="utf-8"))]
 if malos:
     sys.exit("Hay años recientes escritos a mano en los textos: quedarían viejos con la próxima actualización. Usar {{ruta}} en la "
              "plantilla o un dato de R en datina.js, o sumarlo a FIJOS si es un hecho fijo:\n" + "\n".join(malos))
@@ -679,9 +688,9 @@ def bloques(h):
 PAGINA_DE_BLOQUE = {"portada": "inicio", "secciones": "inicio", "articulos-home": "inicio", "herramientas-home": "inicio",
                     "destacados": "inicio",
                     "provincias": "provincia", "nosotros": "nosotros", "usar-datos": "usar-datos", "contacto": "contacto", "no-encontrada": "404",
-                    "laboratorio": "laboratorio"}
+                    "dato-por-dato": "dato-por-dato"}
 def pagina_de(b):
-    """Página de un bloque: cada sección (tema) y cada pieza del Laboratorio (etapa 33) tiene la suya, con su id. El resto, según su clase."""
+    """Página de un bloque: cada sección (tema) y cada pieza de Dato por dato (etapa 33) tiene la suya, con su id. El resto, según su clase."""
     if "tema" in b["clases"] or "pieza" in b["clases"]:
         return b["id"]
     return next((PAGINA_DE_BLOQUE[c] for c in b["clases"] if c in PAGINA_DE_BLOQUE), None)
@@ -695,7 +704,7 @@ TEMAS = [b for b in BLOQUES if "tema" in b["clases"]]
 # artículos: id, título, ícono y sección (data-ico y data-sec en la plantilla)
 NOTAS = re.findall(r'<article class="nota" id="(a-[\w-]+)" data-ico="([\w-]+)" data-sec="([\w-]+)" data-titulo="([^"]+)"', base)
 assert NOTAS, "no se encontraron los artículos en la plantilla"
-# piezas del Laboratorio con página propia (etapa 33): id, ícono, título y descripción (data-ico, data-titulo y data-descr en la plantilla)
+# piezas de Dato por dato con página propia (etapa 33): id, ícono, título y descripción (data-ico, data-titulo y data-descr en la plantilla)
 PIEZAS = re.findall(r'<section class="pieza" id="([\w-]+)" data-ico="([\w-]+)" data-titulo="([^"]+)" data-descr="([^"]+)"', base)
 
 
@@ -792,8 +801,8 @@ for _ct_p, _ct_f in CONTESTAN.items():
 # cuántos grupos de temas hay, en palabras, para los textos que los cuentan ("Los cinco grupos en la portada")
 GRUPOS_EN_PALABRAS = {4: "cuatro", 5: "cinco", 6: "seis", 7: "siete"}[len(GRUPOS)]
 TODOS_LOS_GRUPOS = f"Los {GRUPOS_EN_PALABRAS} grupos en la portada"
-# La barra (Fase 2, respuesta del autor del 23 de octubre de 2026: "Temas, Provincias, Historias, Herramientas"): "Temas" abre los cuatro
-# grupos de arriba en columnas, como la portada, y los otros tres menús salen de MENUS. Reemplaza los "4 grupos con menú" y "Más" de la
+# La barra (Fase 2, respuesta del autor del 23 de octubre de 2026: "Temas, Provincias, Historias, Herramientas"): "Temas" abre los
+# grupos de arriba en columnas, como la portada, y los otros menús salen de MENUS. Reemplaza los "4 grupos con menú" y "Más" de la
 # etapa 39. Cada menú: id, nombre en la barra, nombre completo (pie, migas y filtros del catálogo), adónde lleva donde no hay menú (el
 # Explorador de relaciones) y sus páginas. Una tupla es un subgrupo con su nombre. Las 24 jurisdicciones del menú Provincias (respuesta
 # del autor del mismo día) las agrega la barra.
@@ -805,9 +814,12 @@ MENUS = [
     ("provincias", "Provincias", "Provincias", "provincia", ["provincia", "indice", "departamentos"]),
     # Datos destacados estuvo acá del 6 al 28 de noviembre de 2026. Desde el rediseño de la navegación (pedido del autor del 28 de noviembre de 2026:
     # "Datos destacados va con el descubrimiento de datos, no con lo editorial") va al pie del menú Temas (TEMAS_EXTRA, abajo)
-    ("historias", "Historias", "Historias con datos", "articulos", ["articulos", "laboratorio", "corte-suprema", "curiosidades"]),
+    ("historias", "Historias", "Historias con datos", "articulos", ["articulos", "dato-por-dato", "corte-suprema", "curiosidades"]),
     # Elecciones por mesa, desde el 4 de noviembre de 2026 (decisión del autor: en Herramientas, con un enlace desde la ficha de elecciones de Política)
     ("herramientas", "Herramientas", "Herramientas", "./#herr-titulo", ["cruces", "mesas", "rutas", "migracion-interna", "salud-democratica", "mapa-de-creencias", "catalogo"]),
+    # Laboratorio, desde el 2 de enero de 2027 (pedido del autor: "habría que crear otra pestaña del menú, como temas, para laboratorio, y cambiar a otro
+    # nombre el que es laboratorio ahora"): el laboratorio de problemas, una sola página. El de antes se llama Dato por dato y sigue en Historias
+    ("laboratorio", "Laboratorio", "Laboratorio", "laboratorio", ["laboratorio"]),
 ]
 _secs_de = lambda items: [s for it in items for s in (it[1] if isinstance(it, tuple) else [it])]
 CATEGORIA = {s: (it[0], it[1]) for _, _, items in GRUPOS for it in items if isinstance(it, tuple) for s in it[1]}
@@ -828,18 +840,18 @@ assert sorted(ORDEN_TEMAS + [p for p in MENU_DE if p in _temas]) == sorted(_tema
     f"las secciones y los menús no coinciden: {set(ORDEN_TEMAS + list(MENU_DE)) ^ set(_temas)}"
 HERRAMIENTAS = [x[0] for x in SECCIONES if x[4]]
 assert set(HERRAMIENTAS) <= set(MENU_DE) | set(ORDEN_TEMAS), f"herramientas sin menú: {set(HERRAMIENTAS) - set(MENU_DE) - set(ORDEN_TEMAS)}"
-# las páginas de los menús que arma la plantilla como sección, más Tu provincia y el Laboratorio (la otra es la pieza de la Corte Suprema):
+# las páginas de los menús que arma la plantilla como sección, más Tu provincia y Dato por dato (la otra es la pieza de la Corte Suprema):
 # en ese orden van el recorrido y los filtros del catálogo
-PAGINAS_MENU = [p for p in _secs_de([it for m in MENUS for it in m[4]]) if p in {x[0] for x in SECCIONES} | {"provincia", "laboratorio"}]
+PAGINAS_MENU = [p for p in _secs_de([it for m in MENUS for it in m[4]]) if p in {x[0] for x in SECCIONES} | {"provincia", "dato-por-dato"}]
 # Preguntas de ejemplo (Fase 2, paso 2): tres de la lista de preguntas del buscador (PREG en datina.js), de temas distintos y que no
 # repiten los datos destacados. Las ofrece el buscador con el campo vacío y cuando no encuentra nada. Desde el 25 de octubre de 2026
 # (pedido del autor) ya no van escritas debajo del buscador de la portada
 EJEMPLOS = [("f-combustibles", "¿Cuánto cuesta un litro de nafta?"), ("f-censo", "¿Qué parte de los hogares tiene cloacas?"),
             ("f-glaciares", "¿Qué provincia tiene más glaciares?")]
-# las piezas del Laboratorio que viven en laboratorio.html (la de la Corte Suprema tiene página propia): su ancla y su título, para el buscador
+# las piezas de Dato por dato que viven en dato-por-dato.html (la de la Corte Suprema tiene página propia): su ancla y su título, para el buscador
 LAB_PIEZAS_IDX = [(i, texto(t)) for i, t in re.findall(r'<article class="lab-pieza[^"]*" id="(l-[\w-]+)".*?<h2[^>]*>(.*?)</h2>', base, re.S)
                   if i != "l-corte-lab"]
-assert LAB_PIEZAS_IDX, "no se encontraron las piezas del Laboratorio para el buscador"
+assert LAB_PIEZAS_IDX, "no se encontraron las piezas de Dato por dato para el buscador"
 # Los artículos de datina.js (ART_SERIE y ART), en su orden: primero los de series, después los de cruces. De cada uno se leen su id, cada
 # cuánto se actualiza (frec) y su bajada (dek). De acá salen la lista de Artículos (abajo) y, desde el 25 de noviembre de 2026 (plan técnico,
 # fase 5), lo que la lupa busca de cada artículo, en el índice del sitio: así la lupa no necesita el código de los artículos. Desde el mismo
@@ -862,7 +874,7 @@ _ARTS_JS = _arts_js("const ART_SERIE = [", "\n}];") + _arts_js("const ART = [", 
 _NOTA_DE = {i: (ico, sec, html.unescape(t)) for i, ico, sec, t in NOTAS}
 assert sorted(i for i, *_ in _ARTS_JS) == sorted(_NOTA_DE), "los artículos de datina.js no son los de la plantilla"
 # el índice del sitio que lee datina.js. Desde la Fase 2 (paso 3) también lleva el menú de cada página (el buscador agrupa los resultados
-# como la barra), las preguntas de ejemplo y las piezas del Laboratorio. Cada artículo: [id, título, ícono, sección, bajada], en el orden de
+# como la barra), las preguntas de ejemplo y las piezas de Dato por dato. Cada artículo: [id, título, ícono, sección, bajada], en el orden de
 # la lista de Artículos (la bajada y el orden, desde el 25 de noviembre de 2026: los usa la lupa)
 INDICE = {"prov_pag": PAG_PROV, "secciones": SECCIONES, "fichas": FICHAS, "articulos": [[i, _NOTA_DE[i][2], *_NOTA_DE[i][:2], dek] for i, _, dek in _ARTS_JS], "ubic": UBIC,
           "grupos": [[g, n, [list(it) if isinstance(it, tuple) else it for it in items]] for g, n, items in GRUPOS],
@@ -1007,7 +1019,7 @@ for _obj in ("LEAD", "TX", "DIB", "CLAVE", "EXTRA", "EN_CIFRAS", "SERIE_CIFRA"):
 SEC_ICONO = {"articulos": "periodico", "provincia": "pin", "trabajo": "maletin", "empresas": "tienda", "pobreza": "casa", "salud": "botiquin",
              "educacion": "birrete", "poblacion": "personas", "politica": "congreso", "justicia": "balanza", "movilidad": "colectivo", "construccion": "grua", "energia": "rayo", "petroleo": "ciguena", "seguridad": "escudo", "economia": "carrito", "migraciones": "globo", "gobierno": "mastil", "externo": "buque", "turismo": "valija", "deportes": "podio",
              "naturaleza": "andes", "curiosidades": "mate", "cruces": "dispersion", "indice": "podio", "departamentos": "mosaico",
-             "diagnostico": "portapapeles", "catalogo": "planilla", "laboratorio": "matraz", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "gobiernos": "mastil", "datos-destacados": "mosaico"} | ({"consulta-ia": "dialogo"} if CONSULTA_IA else {})
+             "diagnostico": "portapapeles", "catalogo": "planilla", "dato-por-dato": "mosaico", "mesas": "urna", "rutas": "buque", "migracion-interna": "valija", "salud-democratica": "congreso", "mapa-de-creencias": "personas", "gobiernos": "mastil", "datos-destacados": "mosaico", "laboratorio": "matraz"} | ({"consulta-ia": "dialogo"} if CONSULTA_IA else {})
 SEC_ICONO.update({i: ico for i, ico, _, _ in NOTAS})
 SEC_ICONO.update({i: ico for i, ico, _, _ in PIEZAS})
 assert set(SEC_ICONO.values()) <= set(ICONOS), set(SEC_ICONO.values()) - set(ICONOS)
@@ -1292,6 +1304,14 @@ print(rutas_sitio.armar_cosecha(SITIO / "datos" / "rutas_cosecha.csv", SITIO / "
 # y las importaciones y los servicios (26 de noviembre de 2026): la página los baja al elegirlos
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_importaciones.csv", SITIO / "datos" / "rutas_imp.json", RESUMEN["externo"]["rutas_imp"]["anio"], "imp"))
 print(rutas_sitio.armar(SITIO / "datos" / "rutas_servicios.csv", SITIO / "datos" / "rutas_ser.json", RESUMEN["externo"]["rutas_ser"]["anio"], "ser"))
+# el laboratorio de problemas: el código, los estilos, los datos y las fotos. Los datos se rehacen en cada armado con las tablas del sitio, así sus cifras
+# son siempre las de las fichas, y la página los pide con su huella
+(SITIO / "laboratorio.js").write_text(achicar_js.achicar(JS_LABORATORIO), encoding="utf-8", newline="\n")
+(SITIO / "laboratorio.css").write_text(CSS_LABORATORIO, encoding="utf-8", newline="\n")
+_lab_renglon, V_LABORATORIO = laboratorio_sitio.armar(SITIO, RESUMEN, UBIC)
+print(_lab_renglon)
+assert base.count("__V_LABORATORIO__") == 1, "la plantilla no tiene el lugar de la huella de los datos del laboratorio"
+base = base.replace("__V_LABORATORIO__", V_LABORATORIO)
 EN_CATALOGO = sorted(re.findall(r'<li class="cat-item" id="cat-(\w+)"', _catalogo))
 for marca, valor in {"/*ICONOS*/{}": ICONOS, "/*SEC_ICONO*/{}": SEC_ICONO, "/*SIN_RELACIONES*/[]": sorted(relaciones.SIN_MOSTRAR),
                      "/*EN_CATALOGO*/[]": EN_CATALOGO, "/*RELIEVE*/{}": RELIEVE_V}.items():
@@ -1318,14 +1338,14 @@ JS_SITIO = achicar_js.achicar(js)
 # en sitio/partes/. Solo esa página la pide, antes de datina.js (abajo, en pagina()), y datina.js la corre con parte("<página>") donde estaba su
 # código. Cada parte necesita su llamada en datina.js y al revés: una parte sin llamada no correría nunca, y una llamada sin parte no haría nada
 # Desde el 25 de noviembre de 2026 (cuarto paso) una parte puede pedirse en más de una página: PARTE_EN dice cuáles, y entonces el archivo lleva
-# el nombre de la parte, no el de una página. La Corte Suprema la usan la pieza del Laboratorio (lab-corte) y su página (la nota #l-corte).
+# el nombre de la parte, no el de una página. La Corte Suprema la usan la pieza de Dato por dato (lab-corte) y su página (la nota #l-corte).
 # Una parte que no está acá la pide solo la página de su nombre. Cada página que pide una parte tiene que armarse: si no, 03 frena (al final)
 # El perfil de provincia (quinto paso, 25 de noviembre de 2026) no necesita estar: la parte "provincia" la pide provincia.html, y las 24 páginas
 # fijas (provincia-neuquen.html...) son copias de esa página, con su pedido (abajo, donde se arman, se controla que cada una lo lleve)
 # Los artículos (séptimo paso, 25 de noviembre de 2026) los piden solo sus páginas (a-coparticipacion.html...): la parte se llama "articulos",
 # pero la página Artículos no la pide (sus tarjetas y sus respuestas, y lo que se ve de los artículos en las demás páginas, los escribe el
 # armado: DATINA_ARMADO_ARTICULOS en la parte, que corre scripts/texto_en_html.mjs)
-PARTE_EN = {"corte": ["laboratorio", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS], "efemerides": ["inicio"], "constitucion": ["politica"]}
+PARTE_EN = {"corte": ["dato-por-dato", "corte-suprema"], "articulos": [_i for _i, *_ in NOTAS], "efemerides": ["inicio"], "constitucion": ["politica"]}
 PARTES_V = {}
 (SITIO / "partes").mkdir(exist_ok=True)
 for _f in sorted((RAIZ / "scripts" / "partes").glob("*.js")):
@@ -1430,13 +1450,13 @@ url_pagina = lambda p: "./" if p == "inicio" else p
 TITULO_DE = {s[0]: s[1] for s in SECCIONES}
 
 
-# Recorrido de "Anterior / Siguiente", en el orden de la barra (Fase 2, 23 de octubre de 2026): los temas, Provincias, Historias con datos
-# y Herramientas, y Sobre nosotros. Hasta entonces empezaba por los artículos, el Laboratorio y Tu provincia
+# Recorrido de "Anterior / Siguiente", en el orden de la barra (Fase 2, 23 de octubre de 2026): los temas, Provincias, Historias con datos,
+# Herramientas y Laboratorio, y Sobre nosotros. Hasta entonces empezaba por los artículos, Dato por dato (entonces Laboratorio) y Tu provincia
 ORDEN = ORDEN_TEMAS + TEMAS_EXTRA + PAGINAS_MENU + list(FUERA_DE_MENU) + ["nosotros"]
-TITULO_DE.update({"provincia": "Tu provincia", "nosotros": "Sobre nosotros", "usar-datos": "Usar los datos", "contacto": "Contacto", "laboratorio": "Laboratorio"})
-# piezas del Laboratorio: las cuenta la tarjeta que lleva a él en "Seguí explorando"
+TITULO_DE.update({"provincia": "Tu provincia", "nosotros": "Sobre nosotros", "usar-datos": "Usar los datos", "contacto": "Contacto", "dato-por-dato": "Dato por dato"})
+# piezas de Dato por dato: las cuenta la tarjeta que lleva a él en "Seguí explorando"
 LAB_PIEZAS = len(re.findall(r'<article class="lab-pieza', base))
-assert LAB_PIEZAS, "no se encontraron las piezas del Laboratorio en la plantilla"
+assert LAB_PIEZAS, "no se encontraron las piezas de Dato por dato en la plantilla"
 # sin flechas desde el 14 de noviembre de 2026 (decisión del autor, con capturas: regla "sin flechas decorativas"). Quedan los nombres para
 # no tocar las llamadas
 FLECHA_ANT, FLECHA_SIG = "", ""
@@ -1466,7 +1486,7 @@ def carta(pid, meta=None):
     sec = next((x for x in SECCIONES if x[0] == pid), None)
     desc = {"provincia": "Cada provincia frente al país", "nosotros": "Qué es Datina", "usar-datos": "Licencia, cita y descargas", "articulos": f"{len(NOTAS)} artículos",
             "datos-destacados": f"{_N_DATOS_DEST} cifras",
-            "laboratorio": f"{LAB_PIEZAS} piezas visuales"}.get(pid) or (
+            "dato-por-dato": f"{LAB_PIEZAS} piezas visuales", "laboratorio": f"{LAB_CUANTOS} problemas"}.get(pid) or (
         "Herramienta" if sec and sec[4] else f"{sec[5]} fichas" if sec else "")
     return (url_pagina(pid), TITULO_DE[pid], meta or desc, SEC_ICONO.get(pid, "sol"), f"t-{pid}" if sec else "")
 
@@ -1486,8 +1506,9 @@ def pasos(ant, sig, relacionadas, todas):
 def relacionadas(pagina, ya):
     """Las dos tarjetas que acompañan a la anterior y la siguiente: los artículos de la sección y, si faltan, tu provincia, Cruces y
     las páginas que siguen en el recorrido. Nunca la página actual ni una que ya está."""
-    # el Laboratorio lleva a las secciones de sus piezas
-    candidatas = [i for i, _, sec, _ in NOTAS if sec == pagina] + (["politica", "petroleo"] if pagina == "laboratorio" else []) + ["provincia", "cruces"]
+    # Dato por dato lleva a las secciones de sus piezas, y el laboratorio, a los datos del lugar de cada uno
+    propias = {"dato-por-dato": ["politica", "petroleo"], "laboratorio": ["provincia", "departamentos"]}.get(pagina, [])
+    candidatas = [i for i, _, sec, _ in NOTAS if sec == pagina] + propias + ["provincia", "cruces"]
     if pagina in ORDEN:
         i = ORDEN.index(pagina)
         candidatas += ORDEN[i + 2:] + ORDEN[:i]
@@ -1560,13 +1581,13 @@ def navegacion(h, pagina):
     b = next((b for b in bloques(h) if b["id"] == ident), None)
     if not b or pagina in ("inicio", "404"):
         return h
-    # una pieza del Laboratorio (etapa 33): las migas pasan por el Laboratorio, y al final cuatro tarjetas sin anterior ni siguiente
+    # una pieza de Dato por dato (etapa 33): las migas pasan por Dato por dato, y al final cuatro tarjetas sin anterior ni siguiente
     if "pieza" in b["clases"]:
         blo = h[b["ini"]:b["fin"]]
-        blo = re.sub(r"^(<section[^>]*>)", lambda m: m.group(1) + migas(("", MENU_DE["laboratorio"][1]), ("laboratorio", "Laboratorio"),
+        blo = re.sub(r"^(<section[^>]*>)", lambda m: m.group(1) + migas(("", MENU_DE["dato-por-dato"][1]), ("dato-por-dato", "Dato por dato"),
                                                                      prov=False), blo)
-        blo = blo[:-len("</section>")] + pasos(None, None, ["laboratorio", "politica", "gobierno", "articulos"],
-                                                ("laboratorio", "Todo el Laboratorio")) + "</section>"
+        blo = blo[:-len("</section>")] + pasos(None, None, ["dato-por-dato", "politica", "gobierno", "articulos"],
+                                                ("dato-por-dato", "Más gráficos dato por dato")) + "</section>"
         return h[:b["ini"]] + blo + h[b["fin"]:]
     blo = h[b["ini"]:b["fin"]]
     # "Para entender los datos" (etapa 31): al final de la página, después de las fichas y antes de "Seguí explorando"
@@ -1585,7 +1606,8 @@ def navegacion(h, pagina):
             partes.append((url_pagina(CATEGORIA[pagina][1][0]), CATEGORIA[pagina][0]))
     elif pagina in MENU_DE:
         partes.append(("./#secciones" if MENU_DE[pagina][0] == "temas" else "", MENU_DE[pagina][1]))
-    blo = blo.replace("<h2", migas(*partes, prov=pagina not in ("nosotros", "usar-datos", "contacto")) + "<h2", 1)
+    # (en el laboratorio la provincia se ve y se cambia en su propio selector)
+    blo = blo.replace("<h2", migas(*partes, prov=pagina not in ("nosotros", "usar-datos", "contacto", "laboratorio")) + "<h2", 1)
     # la fila de la categoría, después de la entrada (datina.js pone "En cifras" después de ella)
     if pagina in CATEGORIA:
         blo = re.sub(r'(<div class="tema-intro">.*?</div>)', lambda m: m.group(1) + subsecciones(pagina), blo, count=1, flags=re.S)
@@ -1617,8 +1639,8 @@ def navegacion(h, pagina):
     return h[:b["ini"]] + blo + h[b["fin"]:]
 
 
-# Mapa del sitio en el pie de todas las páginas, con las mismas partes que la barra (Fase 2, 23 de octubre de 2026): los cuatro grupos
-# de Temas, Provincias, Historias con datos, Herramientas y Datina
+# Mapa del sitio en el pie de todas las páginas, con las mismas partes que la barra (Fase 2, 23 de octubre de 2026): los grupos
+# de Temas, Provincias, Historias con datos, Herramientas, Laboratorio y Datina
 def lista(items):
     return "<ul>" + "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in items) + "</ul>"
 
@@ -1629,9 +1651,16 @@ NOMBRE_MENU = {"corte-suprema": "La Corte Suprema"}
 url_menu = url_pagina
 nombre_menu = lambda p: NOMBRE_MENU.get(p) or TITULO_DE[p]
 _col = lambda nombre, pares: f'<div class="pie-col"><h2>{e(nombre)}</h2>{lista(pares)}</div>'
+# el laboratorio de problemas: sus temas con su pregunta (para el menú), cuántos problemas tiene y lo que se puede hacer además de elegir un tema, con los
+# mismos nombres que en la página. Es una sola página: en el pie su columna lleva estos tres enlaces, y no "Laboratorio" debajo de "Laboratorio"
+LAB_TEMAS, LAB_PROPIOS = laboratorio_sitio.temas(), len(laboratorio_sitio.json_de("problemas.json"))
+LAB_CUANTOS = LAB_PROPIOS + sum(len(t["problemas"]) for t in LAB_TEMAS)
+LAB_TODOS, LAB_EJEMPLO, LAB_MIO = [("laboratorio", "Todos los problemas"), ("laboratorio?problema=ejemplo", "Ver un ejemplo terminado"),
+                                   ("laboratorio?problema=propio", "Escribir mi problema")]
 # en el pie, cada menú con las páginas que son suyas aunque no estén en él (Consultas con IA), y el Explorador de relaciones en Datina
 MAPA = ("".join(_col(n, [(url_pagina(s), TITULO_DE[s]) for s in _secs_de(items)]) for _, n, items in GRUPOS)
-        + "".join(_col(completo, [(url_menu(p), nombre_menu(p)) for p in _secs_de(items) + [q for q, d in FUERA_DE_MENU.items() if d == m]])
+        + "".join(_col(completo, [LAB_TODOS, LAB_EJEMPLO, LAB_MIO] if m == "laboratorio" else
+                       [(url_menu(p), nombre_menu(p)) for p in _secs_de(items) + [q for q, d in FUERA_DE_MENU.items() if d == m]])
                   for m, _, completo, _, items in MENUS)
         + _col("Datina", [("nosotros", "Sobre nosotros"), ("nosotros#como-se-hace", "Cómo se hace"),
                           ("nosotros#fuentes", "De dónde salen los datos"), ("usar-datos", "Usar los datos"),
@@ -1639,7 +1668,7 @@ MAPA = ("".join(_col(n, [(url_pagina(s), TITULO_DE[s]) for s in _secs_de(items)]
                           ("contacto", "Contacto")]))
 assert "<!--MAPA-->" in base
 base = base.replace("<!--MAPA-->", MAPA)
-# La barra (Fase 2, 23 de octubre de 2026): Temas, Provincias, Historias y Herramientas, cada uno con su menú (el mismo código que los
+# La barra (Fase 2, 23 de octubre de 2026): Temas, Provincias, Historias, Herramientas y Laboratorio, cada uno con su menú (el mismo código que los
 # grupos de la etapa 39). data-secs: las páginas del menú, para marcar el de la página actual. data-ir: adónde lleva donde no hay menú
 # (el Explorador de relaciones). Los menús siguen la regla del autor del 4 de octubre de 2026: la letra del texto, un solo tamaño y sin
 # negrita. Los nombres de los grupos se ven en gris, con esa misma letra, porque en Temas cuatro columnas sin nombre no se entienden
@@ -1732,7 +1761,7 @@ _ART_MENU = next(i for b in ("pais", "provincias") for i, *_ in _ARTS_JS if _ART
 # barra al vidrio con capítulos del 28 de noviembre: cada grupo en su caja, con un ícono en un cuadrado celeste y su nombre en azul, sus
 # páginas en renglones con › a la derecha (la de la página actual marcada: lo hace datina.js con aria-current), una tarjeta a la derecha con
 # datos de verdad y una fila de accesos abajo. Los capítulos de cada tema quedan en su página y en el menú del celular, que no cambia.
-# Los cuatro menús de la barra, "Menú B" (29 de diciembre de 2026, diseño del autor, docs/roadmap/NAVEGACION.md): una lista de enlaces a la izquierda
+# Los menús de la barra, "Menú B" (29 de diciembre de 2026, diseño del autor, docs/roadmap/NAVEGACION.md): una lista de enlaces a la izquierda
 # y, a la derecha, una ficha blanca que muestra el enlace que se apoya con el mouse o se enfoca con el teclado. Reemplaza a los menús en cajas del 30 de
 # noviembre y del 1 de diciembre de 2026. El estilo está en scripts/menu-b.css y el cambio de ficha en scripts/menu-b.js: los pide toda página con la
 # barra (pagina(), abajo). Abrir, cerrar y el filtro de provincias siguen en datina.js, que busca .prov-filtro.mx-filtro, #mc-prov-cajas, a[data-cod],
@@ -1879,7 +1908,7 @@ def _mn_provincias():
                      _mn_lado("Buscar provincia", ficha), [(url_menu(p), nombre_menu(p)) for p in items])
 
 
-# Historias: las partes de Historias con datos y las piezas del Laboratorio (la de la Corte Suprema, con página propia) en una columna, y ocho artículos en
+# Historias: las partes de Historias con datos y las piezas de Dato por dato (la de la Corte Suprema, con página propia) en una columna, y ocho artículos en
 # la otra. La ficha que se ve al abrir es el último artículo (1 de diciembre de 2026, decisión del autor: "siempre el más nuevo"): su pregunta, su
 # respuesta y un gráfico chico de su tabla. La respuesta de cada artículo, la misma de la lista de Artículos, la escribe en cada página
 # scripts/texto_en_html.mjs (data-mn-art), en castellano y en inglés. El más nuevo es el primero de la lista de
@@ -1956,16 +1985,16 @@ def _mn_ultimo():
                      f'<span class="mn-ficha__txt" data-mn-art="{_ART_NUEVO}"></span><span class="pb-pie">{_mn_pie_tit(m["rotulo"]())}{graf}</span>', True)
 
 
-# el ícono de cada pieza del Laboratorio, el de la página de su tema. Una pieza nueva sin el suyo lleva el del Laboratorio
+# el ícono de cada pieza de Dato por dato, el de la página de su tema. Una pieza nueva sin el suyo lleva el de Dato por dato
 MN_LAB_ICONO = {"l-pozos": "petroleo", "l-cruces": "cruces"}
 
 
 def _mn_historias():
     items, titulo = next((x[4], x[2]) for x in MENUS if x[0] == "historias")
-    lab, arts = nombre_menu("laboratorio"), nombre_menu("articulos")
+    lab, arts = nombre_menu("dato-por-dato"), nombre_menu("articulos")
     partes = [_mn_fila(url_menu(p), nombre_menu(p), _preg_pagina(p), icono_svg(SEC_ICONO[p]), etq=titulo, ver="Ver la sección") for p in items if p != "corte-suprema"]
-    piezas = [("corte-suprema", url_menu("corte-suprema"), _TITULO_CORTE)] + [(i, f'{url_menu("laboratorio")}#{i}', t) for i, t in LAB_PIEZAS_IDX]
-    piezas = [_mn_fila(u, t, ico=icono_svg(SEC_ICONO[MN_LAB_ICONO.get(i, i if i in SEC_ICONO else "laboratorio")]), cls=" mn-item--largo", etq=lab,
+    piezas = [("corte-suprema", url_menu("corte-suprema"), _TITULO_CORTE)] + [(i, f'{url_menu("dato-por-dato")}#{i}', t) for i, t in LAB_PIEZAS_IDX]
+    piezas = [_mn_fila(u, t, ico=icono_svg(SEC_ICONO[MN_LAB_ICONO.get(i, i if i in SEC_ICONO else "dato-por-dato")]), cls=" mn-item--largo", etq=lab,
                        ver="Ver el gráfico") for i, u, t in piezas]
     notas = [_mn_fila(url_pagina(i), _NOTA_DE[i][2], ico=icono_svg(_NOTA_DE[i][0]), cls=" mn-item--largo",
                       **({"ficha": "mn-f-ultimo"} if i == _ART_NUEVO else {"etq": arts, "mn_art": i})) for i, *_ in _ARTS_JS[:8]]
@@ -2015,13 +2044,35 @@ def _mn_herramientas():
                      _mn_lado("Herramienta destacada", _mn_democracia() + _mn_rutas() + _MN_MOLDE, "Ver la herramienta"))
 
 
+# Laboratorio (2 de enero de 2027, pedido del autor: "como temas"): los temas de la entrada en dos columnas, cada uno con su pregunta. Al apoyar uno, la
+# ficha genérica dice cuántos problemas tiene y cuáles. La que se ve al abrir es la otra entrada, los problemas propios de cada provincia, con la foto de
+# satélite de uno de sus lugares (Río Grande), que se baja recién cuando se abre el menú
+MN_LAB_FOTO = "p94b"
+
+
+def _mn_laboratorio():
+    # los problemas de un tema, en una oración: el primero con mayúscula
+    cuales = lambda t: ", ".join(x if k == 0 else x[0].lower() + x[1:] for k, x in enumerate(t["problemas"]))
+    filas = [_mn_fila(f'{LAB_TODOS[0]}#{t["ancla"]}', t["nombre"], t["pregunta"], icono_svg(t["icono"]), etq=f'{len(t["problemas"])} problemas', txt=cuales(t)) for t in LAB_TEMAS]
+    alto = math.ceil(len(filas) / 2)
+    foto = f"{MN_LAB_FOTO}-c.webp"
+    v = hashlib.sha1((laboratorio_sitio.LAB / "fotos" / foto).read_bytes()).hexdigest()[:10]
+    lugares = (f'<img class="mn-ficha__foto" src="img/laboratorio/{foto}?v={v}" alt="" width="360" height="360" loading="lazy" decoding="async">'
+               f'<span class="mn-etq">{LAB_PROPIOS} problemas</span><span class="mn-ficha__tit">Dos de cada provincia</span>'
+               '<span class="mn-ficha__txt">Uno de una zona amplia y otro de una ciudad, con su foto de satélite.</span>'
+               '<span class="mn-boton mn-boton--primario">Elegir provincia</span>')
+    return _mn_panel("mn-laboratorio", _SEC_PREG("laboratorio"), _mn_cols([_mn_ul(filas[i:i + alto]) for i in range(0, len(filas), alto)]),
+                     _mn_lado("Laboratorio", _mn_ficha("lugares", f"{LAB_TODOS[0]}#donde", lugares, True) + _MN_MOLDE, "Ver los problemas"),
+                     [LAB_TODOS, LAB_EJEMPLO], f'<p class="mn-pie">¿No está el tuyo? <a href="{LAB_MIO[0]}">{LAB_MIO[1]}</a></p>')
+
+
 def contenido_menu(m, pre):
     """Lo que lleva cada menú (rediseño de la navegación, 28 de noviembre de 2026). El de la barra (pre "mc") y la parte del menú del
     celular (pre "mp") llevan los mismos enlaces en el mismo orden: en el celular, los grupos de Temas se pliegan y en Provincias los atajos
     van antes de la lista, para no quedar debajo de 24 nombres"""
     movil = pre == "mp"
     if not movil:
-        return {"temas": _mn_temas, "provincias": _mn_provincias, "historias": _mn_historias, "herramientas": _mn_herramientas}[m]()
+        return {"temas": _mn_temas, "provincias": _mn_provincias, "historias": _mn_historias, "herramientas": _mn_herramientas, "laboratorio": _mn_laboratorio}[m]()
     if m == "temas":
         cols = "".join(f'<details class="menu-sub" name="{pre}-temas"><summary>{e(n)}{_FLECHA}</summary><ul class="tm-lista">{"".join(_tema_barra(it) for it in items)}</ul></details>'
                        for g, n, items in GRUPOS)
@@ -2053,6 +2104,14 @@ def contenido_menu(m, pre):
         tarjeta = lambda p, cls: f'<li class="{cls}">' + _enlace_desc(p, sec[p][7] or sec[p][2], "mp-herr", SEC_ICONO[p]) + "</li>"
         return ('<ul class="mp-herrs">' + "".join(tarjeta(p, "") for p in items if p != "catalogo")
                 + "".join(tarjeta(p, "mp-ancha") for p in items if p == "catalogo") + "</ul>")
+    if m == "laboratorio":
+        # primero la página entera y la entrada por provincia, después los temas con su pregunta, y abajo el ejemplo y el problema propio
+        enl = lambda u, nombre, desc: f'<li>{_enlace_desc_url(u, nombre, desc, "mp-item")}</li>'
+        return ('<ul class="mp-cats">' + enl(*LAB_TODOS, f"{LAB_PROPIOS} de las provincias y {LAB_CUANTOS - LAB_PROPIOS} por tema")
+                + enl(f"{LAB_TODOS[0]}#donde", "Dos de cada provincia", "Uno de una zona amplia y otro de una ciudad")
+                + "".join(enl(f'{LAB_TODOS[0]}#{t["ancla"]}', t["nombre"], t["pregunta"]) for t in LAB_TEMAS) + '</ul><div class="mp-pie">'
+                + _enlace_desc_url(*LAB_EJEMPLO, "El recorrido entero, ya completo", "mp-pie-a")
+                + _enlace_desc_url(*LAB_MIO, "Si el tuyo no está en la lista", "mp-pie-a") + "</div>")
     raise ValueError(m)
 
 
@@ -2063,13 +2122,13 @@ def _enlace_desc_url(u, nombre, desc, cls):
 _PARTES = [("temas", "Temas")] + [(m, corto) for m, corto, *_ in MENUS]
 _grupos_menu = "".join(f'<nav class="menu-panel grupo-panel panel-{m}" id="gm-{m}" aria-labelledby="gb-{m}" hidden>{contenido_menu(m, "mc")}</nav>'
                        for m, _ in _PARTES)
-# hasta 1080 píxeles la barra no tiene lugar: un botón "Menú" con las mismas cuatro partes, plegables
+# hasta 1080 píxeles la barra no tiene lugar: un botón "Menú" con las mismas partes, plegables
 # Desde el rediseño de la navegación (28 de noviembre de 2026) es un panel propio, no una lista debajo del botón: arriba el buscador (abre la
-# lupa, el mismo buscador de toda la página) y las cuatro partes, de a una abierta por vez (name, y datina.js donde el navegador no lo entiende)
+# lupa, el mismo buscador de toda la página) y las partes, de a una abierta por vez (name, y datina.js donde el navegador no lo entiende)
 _LUPA_ICO = ('<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31'
              'l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>')
 _menu = (f'<button type="button" class="menu-buscar" data-abre-lupa>{_LUPA_ICO}<span>Buscar datos, temas, provincias</span></button>'
-         + "".join(f'<details class="menu-parte" name="mp-partes"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
+         + "".join(f'<details class="menu-parte" name="mp-partes" data-parte="{m}"><summary>{e(n)}{_FLECHA}</summary><div class="menu-parte-cont">{contenido_menu(m, "mp")}</div></details>'
                    for m, n in _PARTES))
 # Los temas de la portada: desde el 28 de diciembre de 2026 (portada opción B, diseño del autor), un solo bloque con un riel de pestañas, una por
 # grupo, y al lado sus temas (ícono, nombre y pregunta corta). Los enlaces de los cinco grupos están siempre en el HTML: scripts/portada-b.js
@@ -2165,7 +2224,7 @@ _datos_destacados = (f'<div class="conmutador dd-grupos" role="group" aria-label
 # maqueta con tres) la más nueva va en grande, con su gráfico, y las otras cinco en una lista, cada una con un gráfico chico de sus datos y su dato en
 # una frase, sin ícono, sin tema y sin cada cuánto se actualiza. La primera de la lista es el artículo de la relación más marcada (regla aprobada el 5 de
 # octubre de 2026), que cambia solo con los datos: la calcula y la dibuja filaHome, en scripts/partes/articulos.js, y la escribe texto_en_html.mjs. Las
-# demás se escriben acá: el segundo artículo más nuevo (MINI_ART, arriba), las piezas del Laboratorio con página propia y los dos artículos elegidos por
+# demás se escriben acá: el segundo artículo más nuevo (MINI_ART, arriba), las piezas de Dato por dato con página propia y los dos artículos elegidos por
 # el autor (HISTORIAS_FIJAS, que scripts/partes/articulos.js no elige). Los gráficos chicos no llevan texto: la frase de al lado da las cifras
 HISTORIAS_FIJAS = ["a-salario-real", "a-nombres-provincias"]
 
@@ -2431,14 +2490,15 @@ def siluetas(h, id_):
 
 # Un h1 por página (11 de octubre de 2026, auditoría: 49 de 52 páginas no tenían): el título de la página, que hasta acá es el primer h2
 # de <main>, pasa a h1 al final del armado, cuando el constructor ya lo leyó para el índice, los menús y las migas. El aspecto no cambia
-# (datina.css estiliza h1 y h2 igual). La portada ya tiene su h1. Los artículos y las piezas del Laboratorio arman su título con
+# (datina.css estiliza h1 y h2 igual). La portada ya tiene su h1. Los artículos y las piezas de Dato por dato arman su título con
 # datina.js, que lo escribe como h1. scripts/prueba_encabezados.py controla el resultado en las páginas armadas.
 # En las secciones con la pregunta como título (class="tema con-pregunta", etapa 35) el título grande que se ve es la pregunta: desde el
 # 14 de octubre de 2026 es también el h1 (h1.pregunta), y el nombre de la sección, chico arriba, pasa a p.tema-nombre. Así el lector de
 # pantalla encuentra como título lo mismo que se ve como título (pendiente de la etapa 37). El aspecto no cambia: datina.css estiliza
 # p.tema-nombre como el h2 y h1.pregunta como la p.pregunta
 def encabezado_principal(h, id_):
-    if id_ == "inicio" or '<article class="nota"' in h or '<section class="pieza"' in h:
+    # el laboratorio dibuja su propio h1, que cambia con cada paso (scripts/laboratorio/pantallas.js)
+    if id_ in ("inicio", "laboratorio") or '<article class="nota"' in h or '<section class="pieza"' in h:
         return h
     ini = h.find("<main")
     a = h.find("<h2", ini)
@@ -2460,7 +2520,7 @@ def encabezado_principal(h, id_):
 # Metadatos para buscadores y redes (11 de octubre de 2026). La dirección pública sale de datos/manual/sitio.json: mientras esté vacía
 # no hay canonical absolutos, og:url, sitemap.xml, robots.txt ni Dataset, para no apuntar a un dominio inventado. Las etiquetas
 # Open Graph y Twitter van siempre en las páginas que se indexan, con un título que dice algo (en las secciones, el nombre y su
-# pregunta). Los artículos y las piezas del Laboratorio llevan además un Article en JSON-LD. scripts/prueba_metadatos.py lo controla
+# pregunta). Los artículos y las piezas de Dato por dato llevan además un Article en JSON-LD. scripts/prueba_metadatos.py lo controla
 URL_SITIO = SITIO_CONF["url"].strip().rstrip("/")
 assert not URL_SITIO or URL_SITIO.startswith("https://"), "datos/manual/sitio.json: la dirección tiene que empezar con https://"
 INDEXADAS = []
@@ -2607,6 +2667,8 @@ TITULO_GOOGLE = {
     "migracion-interna": "Migración interna en Argentina: a dónde se mudan | Datina",
     "departamentos": "Datos por departamento de Argentina | Datina",
     "catalogo": "Datos abiertos de Argentina en CSV | Datina",
+    "dato-por-dato": "La Argentina dato por dato, en gráficos | Datina",
+    "laboratorio": "Laboratorio de problemas de cada provincia | Datina",
 }
 
 
@@ -2654,6 +2716,15 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
         _a = f'<link rel="stylesheet" href="datina.css?v={huella(css)}">'
         assert h.count(_a) == 1
         h = h.replace(_a, f'{_a}\n<link rel="stylesheet" href="constitucion.css?v={huella(CSS_CONSTITUCION)}">', 1)
+    if id_ == "laboratorio":
+        # sus estilos después de datina.css, los datos pedidos desde el principio (el código, que los usa, llega al final) y <main> sin el ancho de
+        # siempre: la entrada va de borde a borde y cada parte pone el suyo. data-lab dice en qué pantalla está y el código lo cambia en cada paso
+        _a = f'<link rel="stylesheet" href="datina.css?v={huella(css)}">'
+        for _x, _y in [(_a, f'{_a}\n<link rel="stylesheet" href="laboratorio.css?v={huella(CSS_LABORATORIO)}">\n'
+                            f'<link rel="preload" href="datos/laboratorio.json?v={V_LABORATORIO}" as="fetch" crossorigin>'),
+                       ('<main class="envoltura">', "<main>"), ('<html lang="es">', '<html lang="es" data-lab="entrada">')]:
+            assert h.count(_x) == 1, f"laboratorio: {_x}"
+            h = h.replace(_x, _y, 1)
     if id_ == "404":
         h = h.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
         # "Saltar al contenido" (29 de diciembre de 2026): con ese <base>, #contenido a secas es la portada. Con JavaScript lo corrige datina.js, y sin
@@ -2680,6 +2751,10 @@ def pagina(id_, titulo, descripcion, quedan, recorte=None, titulo_social=None, t
         return f'href="{url_pagina(p)}{"" if p == id2 else "#" + id2}"'
     h = re.sub(r'href="#([\w-]+)"', destino, h)
     h = navegacion(h, id_)
+    if id_ == "laboratorio":
+        # el nombre y la pregunta de la sección son para los menús y los buscadores: en la página, la entrada dibuja su título
+        h, _n = re.subn(r'<h2 style="view-transition-name:t-laboratorio">Laboratorio</h2>\s*<div class="tema-intro">.*?</div>\s*', "", h, count=1, flags=re.S)
+        assert _n == 1, "laboratorio: no se encontró el nombre de la sección, que en la página no va"
     h = siluetas(h, id_)
     h = encabezado_principal(h, id_)
     (SITIO / ("index.html" if id_ == "inicio" else f"{id_}.html")).write_text(h, encoding="utf-8", newline="\n")
@@ -2787,11 +2862,11 @@ _HTML_SITIO["nosotros"] = pagina("nosotros", "Sobre nosotros",
 _HTML_SITIO["usar-datos"] = pagina("usar-datos", "Usar los datos",
        "Cómo reutilizar los datos de Datina: la licencia, cómo citar una ficha, qué tablas y metadatos se pueden descargar y de dónde sale cada dato.",
        {"usar-datos"})
-# Laboratorio (etapa 33): piezas visuales grandes, como The Viz Lab de USAFacts
+# Dato por dato (etapa 33, hasta el 2 de enero de 2027 Laboratorio): piezas visuales grandes, como The Viz Lab de USAFacts
 # (quedan en memoria para la edición en inglés, HTML_ES, desde el 29 de diciembre de 2026)
-_HTML_LAB = {"laboratorio": pagina("laboratorio", "Laboratorio",
+_HTML_LAB = {"dato-por-dato": pagina("dato-por-dato", "Dato por dato",
        "Piezas visuales con datos públicos: cada juez de la Corte Suprema, cada pozo de Vaca Muerta y las 24 jurisdicciones año por año, con sus fuentes.",
-       {"laboratorio"})}
+       {"dato-por-dato"})}
 for id_, _, titulo, descr in PIEZAS:
     _HTML_LAB[id_] = pagina(id_, html.unescape(titulo), html.unescape(descr), {id_}, tipo="article")
 # Contacto: formulario del proyecto (se activa al publicar en Netlify)
@@ -2853,7 +2928,8 @@ for id_, titulo, preg, _, es_herr, *_ in SECCIONES:
     preg = preg or PREG_SOLO_META.get(id_, "")
     if preg and not preg.startswith("¿"):  # un título que no es una pregunta (Deportes) sigue a los dos puntos en minúscula
         preg = preg[0].lower() + preg[1:]
-    cola = ("Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
+    cola = ("Elegí uno de tu provincia o por tema, averiguá por qué pasa, probá una idea y dejá una ficha para quien siga." if id_ == "laboratorio" else
+            "Herramienta de Datina con datos públicos de la Argentina y sus 24 jurisdicciones." if es_herr else
             "Cada artículo cruza datos públicos y dice sus fuentes y sus límites." if id_ == "articulos" else
             "Cada dato con su fuente, su período y su tabla para descargar.")
     descr = f"{titulo}: {preg}{'' if preg.endswith('?') else '.'} {cola}" if preg else f"{titulo} en Datina."
@@ -2990,7 +3066,7 @@ assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", LASTMOD), f"la fecha de actualización
 # Caché en Cloudflare Pages (23 de octubre de 2026, decisión del autor): sitio/_headers es el equivalente de los [[headers]] de
 # netlify.toml. Los archivos que las páginas piden con su huella en la dirección (?v=...) se guardan un año: cuando cambia el contenido
 # cambia la dirección. Los demás (por ejemplo, las tablas que se piden sin huella) quedan con la caché común
-CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/constitucion.css", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
+CACHE_LARGO = (["/noche.css"] * NOCHE + ["/datina.css", "/datina.js", "/portada-b.css", "/portada-b.js", "/constitucion.css", "/menu-b.css", "/menu-b.js", "/partes/*", "/en/nucleo.js", "/en/comun.js", "/en/partes/*", "/mesas.js", "/rutas.js", "/mudanzas.js", "/salud.js", "/encuestas.js", "/creencias.js", "/gobiernos.js", "/laboratorio.css", "/laboratorio.js", "/datos/laboratorio.json", "/datos/fichas.js", "/datos/relieve/*", "/lib/*", "/fuentes/*", "/img/*", "/relaciones.css", "/relaciones.js", "/datos/relaciones.json", "/en/datos/relaciones.json"]
                + [f"/datos/{n}.json" for n in DIFERIDAS] + ["/consulta-ia.js"] * CONSULTA_IA)
 # Las tablas de Elecciones por mesa (4 de noviembre de 2026): Cloudflare comprime el JSON y el texto, pero no el CSV, y Buenos Aires bajaba unos 5 MB. Se sirven como
 # texto: el archivo es el mismo y sigue llamándose .csv, y los enlaces de descarga llevan el atributo download
@@ -3048,6 +3124,18 @@ except Exception as _ex:  # cualquier falla del inglés: el castellano ya está 
 # Lo que lleva las páginas en inglés va después de su paso (28 de diciembre de 2026, cuando se publicó la edición en inglés): el botón y los hreflang de
 # las castellanas, las imágenes al compartir, el sitemap y llms.txt. Mira las páginas que hay en sitio/en/, también si el paso falló y volvió a la de antes
 EN_PUBLICADAS = ingles.enlazar_gemelas(SITIO, URL_SITIO or "") if INGLES_PUBLICADO else []
+# La página que hasta el 2 de enero de 2027 se llamaba Laboratorio es Dato por dato, y su nombre quedó para el laboratorio de problemas, que por ahora está
+# solo en castellano: en inglés, la dirección de antes lleva a la misma página con su nombre nuevo. En castellano no hace falta: las anclas de sus piezas
+# (laboratorio#l-pozos) las lleva datina.js, y sin ancla abre el laboratorio, que es lo que dice la dirección
+REDIRECCIONES_EN = {"laboratorio": "dato-por-dato"}
+for viejo, nuevo in REDIRECCIONES_EN.items() if EN_PUBLICADAS else ():
+    assert (SITIO / "en" / f"{nuevo}.html").exists() and not (SITIO / "en" / f"{viejo}.html").exists(), f"en/{viejo}: la página nueva no está, o la vieja sí"
+    (SITIO / "en" / f"{viejo}.html").write_text(
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Datina</title>'
+        f'<meta name="robots" content="noindex"><link rel="canonical" href="{nuevo}">'
+        f'<script>location.replace("{nuevo}" + location.search + location.hash)</script>'
+        f'<noscript><meta http-equiv="refresh" content="0; url={nuevo}"></noscript></head>'
+        f'<body><p><a href="{nuevo}">This page has moved</a></p></body></html>\n', encoding="utf-8", newline="\n")
 # El modo nocturno (28 de diciembre de 2026, docs/roadmap/NOCHE.md), con las páginas ya escritas: su texto sale siempre de las de día. Con "noche" apagado
 # en datos/manual/sitio.json las páginas no cambian
 import noche  # noqa: E402

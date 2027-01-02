@@ -17,7 +17,7 @@ EN.cmFrase = {circulatorias: "heart and circulatory diseases", tumores: "tumors"
 // una causa de la lista del capítulo "De qué se muere" de Salud dentro de una frase (dmMin en datina.js): en minúscula salvo las siglas y los
 // nombres propios, y sin el detalle de las causas externas ("external causes")
 EN.dmMin = l => { const e = EN.val(l).replace(/: .+$/, ""); return /^(COPD|COVID|HIV|Chagas|Alzheimer|Parkinson)/.test(e) ? e : e[0].toLowerCase() + e.slice(1); };
-// el mapa de los pozos (mapaPozos y POZOS_TX en datina.js), que está en Petróleo y gas y en el Laboratorio
+// el mapa de los pozos (mapaPozos y POZOS_TX en datina.js), que está en Petróleo y gas y en Dato por dato
 const TIPO_POZO = {"Petróleo": "oil", Gas: "gas", Otro: "other"};
 EN.anotar("TXP:pozos", () => EN.textos("pozos", {
   nombre: (n, cuenca) => `Map of the ${n0(n)} unconventional wells ${cuenca ? "in the Neuquén Basin" : "in Argentina"} over the concession areas`,

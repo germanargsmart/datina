@@ -1,0 +1,2147 @@
+/* El laboratorio de problemas (laboratorio.html). Lo pide solo esa página, después de datina.css. Los valores son los de Datina (datina.css y noche.css) y se
+   usan siempre por su nombre: qué es cada uno, los componentes y sus estados, en docs/aula/laboratorio/DISENO.md. Se escribe desde el celular: lo que cambia
+   en una pantalla ancha va al final de cada bloque. Los cortes van en em (1em son 16 píxeles): así, quien agranda la letra en su navegador ve el diseño de
+   una pantalla más chica y nada se encima. */
+
+/* ---------------------------------------------------------------- el lugar en la página del sitio
+   data-lab dice en qué está: "entrada" (lo escribe el constructor), "paso" en los siete pasos y "paso ej" en el ejemplo terminado (pantallas.js). Lo que
+   depende de la barra del sitio y del marco de la ventana va acá, sobre <html> */
+html[data-lab] {
+  --mar: 5px; /* el marco de la ventana (body::after de datina.css): lo que se pega a un borde le deja lugar */
+  --m: clamp(16px, 4.2vw, 40px); /* el margen de los costados */
+  --mapa: max(300px, 38vw); /* la columna del mapa, en una pantalla ancha */
+  --enc: calc(max(97px, 2.1875rem + 54px) + var(--mar)); /* el alto del encabezado de los pasos, que crece con la letra */
+  --pie: calc(72px + env(safe-area-inset-bottom, 0px) + var(--mar)); /* el de la barra de abajo */
+}
+@media (max-width: 760px) {
+  html[data-lab] {
+    --mar: 0px;
+  }
+}
+html[data-lab~="paso"] {
+  scroll-padding: calc(var(--enc) + 24px) 0 calc(var(--pie) + 24px);
+}
+/* en los pasos acompaña la barra del problema, y no las dos. La del sitio vuelve si se abre uno de sus menús o el buscador */
+html[data-lab~="paso"] .barra {
+  position: relative;
+}
+html[data-lab~="paso"] .barra:has([aria-expanded="true"]) {
+  position: sticky;
+}
+html[data-lab~="paso"] #laboratorio > :is(.pildoras, .migas, .pasos) {
+  display: none;
+}
+#laboratorio {
+  padding-top: 0;
+}
+#laboratorio > .pildoras {
+  margin: 0;
+  background: var(--bg);
+}
+/* las migas van encima del título, en la misma columna */
+#laboratorio > .migas {
+  position: absolute;
+  margin: 16px 0 0 var(--m);
+}
+#laboratorio > .pasos {
+  max-width: var(--col);
+  margin: var(--capitulo) auto 0;
+  padding: 0 var(--margen);
+}
+@media (min-width: 53.75em) {
+  #laboratorio > .migas {
+    margin: 32px 0 0 calc(var(--mapa) + var(--m));
+  }
+}
+
+/* ---------------------------------------------------------------- de acá en adelante, lo de adentro
+   Nada de lo que datina.css le da a un título, un botón o un texto entra al laboratorio: se corta lo que se hereda y lo que le toca a cada etiqueta, y todo
+   lo que se ve está escrito en este archivo. Los dibujos y las imágenes no llevan ese corte, que les borraría sus medidas */
+#lab {
+  all: initial;
+  display: block;
+  color-scheme: light;
+  /* los del sitio, con el nombre corto de acá. --bg, --azul, --sol, --rojo y --f son los mismos */
+  --tinta: var(--ink);
+  --gris: var(--muted);
+  --hondo: var(--azul-hondo);
+  --lleno: var(--azul-lleno);
+  --enlleno: var(--sobre-azul);
+  --mal: var(--malo-texto);
+  /* los propios. Los de noche, abajo */
+  --sup: #f6f8fb;
+  --sup2: #edf2f8;
+  --agua: #dcebf8;
+  --linea: #dfe6ee;
+  --borde: #7f8c99;
+  --lleno2: #1f5e97;
+  --marca: #fbdb82;
+  --solsuave: #fdf0cc;
+  --m0: #d5e5f3;
+  --m1: #174a79;
+  --sombra: 0 1px 2px rgba(31, 94, 151, 0.08), 0 12px 32px -16px rgba(31, 94, 151, 0.35);
+  --r: 10px;
+  --r2: 16px;
+  --curva: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--bg);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 var(--f);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+#lab :where(:not(svg, svg *, img)),
+#lab :where(:not(svg, svg *, img))::before,
+#lab :where(:not(svg, svg *, img))::after {
+  all: revert;
+}
+/* el modo nocturno es el del sitio (docs/roadmap/NOCHE.md): acá, solo los valores propios */
+@media screen {
+  html[data-tema="noche"] #lab {
+    color-scheme: dark;
+    --sup: #1f2326;
+    --sup2: #272c31;
+    --agua: #26333e;
+    --linea: #33383e;
+    --borde: #7c858f;
+    --lleno2: #8fc1ec;
+    --marca: #604d1a;
+    --solsuave: #3d3519;
+    --m0: #33424f;
+    --m1: #c3e0f8;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+#lab *,
+#lab ::before,
+#lab ::after {
+  box-sizing: border-box;
+}
+/* con una provincia, un problema o algo empezado, lo que va a verse no es la entrada que viene escrita en la página: se espera a dibujarlo para que no
+   salte. Si el código no llega en tres segundos, se ve igual */
+#lab.espera #app {
+  animation: espera 1ms 3s both;
+}
+@keyframes espera {
+  from {
+    visibility: hidden;
+  }
+}
+#lab h1,
+#lab h2,
+#lab h3,
+#lab p,
+#lab ul,
+#lab figure,
+#lab blockquote {
+  margin: 0;
+  padding: 0;
+}
+#lab h1,
+#lab .dos b,
+#lab #hoja h2,
+#lab .hoja h2 {
+  font-weight: 500;
+  font-variation-settings:
+    "wdth" 55,
+    "opsz" 144;
+  color: var(--azul);
+  text-wrap: balance;
+}
+#lab h1 {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
+  line-height: 1.04;
+}
+#lab h2 {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#lab h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#lab [tabindex="-1"]:focus {
+  outline: none;
+}
+#lab ul {
+  list-style: none;
+}
+#lab a {
+  color: var(--azul);
+  text-underline-offset: 3px;
+}
+#lab img,
+#lab svg {
+  display: block;
+  max-width: 100%;
+}
+#lab b {
+  font-weight: 600;
+}
+#lab button,
+#lab input,
+#lab select,
+#lab textarea {
+  font: inherit;
+  color: inherit;
+}
+#lab :focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+#lab .ic {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex: none;
+}
+#lab .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#lab .bajada {
+  color: var(--gris);
+  text-wrap: pretty;
+}
+#lab .ay,
+#lab .fuente,
+#lab .cred {
+  color: var(--gris);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+#lab .cred {
+  font-size: 0.8125rem;
+}
+#lab .ay a,
+#lab .fuente a,
+#lab .cred a {
+  color: inherit;
+}
+/* ---------------------------------------------------------------- los botones */
+#lab button {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms var(--curva);
+}
+#lab button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+#lab .lleno,
+#lab .borde,
+#lab .texto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--r);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+#lab .lleno {
+  background: var(--lleno);
+  color: var(--enlleno);
+}
+#lab .lleno:disabled {
+  background: var(--sup2);
+  color: var(--gris);
+  cursor: default;
+}
+#lab .borde {
+  box-shadow: inset 0 0 0 1.5px var(--borde);
+  color: var(--azul);
+}
+#lab .texto {
+  min-height: 44px;
+  padding: 0;
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+#lab .redondo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--gris);
+}
+@media (hover: hover) {
+  #lab .lleno:hover:not(:disabled) {
+    background: var(--lleno2);
+  }
+  #lab .borde:hover {
+    box-shadow: inset 0 0 0 1.5px var(--azul);
+  }
+  #lab .texto:hover {
+    text-decoration-thickness: 2px;
+  }
+  #lab .redondo:hover {
+    background: var(--sup2);
+  }
+}
+/* ---------------------------------------------------------------- los campos */
+#lab .campo {
+  display: grid;
+  gap: 8px;
+}
+#lab .campo label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+#lab .campo .ay {
+  margin-top: -4px;
+}
+#lab input:not([type="checkbox"], [type="range"]),
+#lab textarea,
+#lab select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--r);
+  background: var(--bg);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  appearance: none;
+}
+#lab textarea {
+  display: block;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 92px;
+}
+#lab input:focus,
+#lab textarea:focus,
+#lab select:focus {
+  outline: 3px solid var(--azul);
+  outline-offset: -1px;
+  border-color: var(--azul);
+}
+#lab .sel {
+  position: relative;
+  display: block;
+}
+#lab .sel select {
+  padding-right: 44px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+#lab .sel .ic {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -10px;
+  color: var(--gris);
+  pointer-events: none;
+}
+#lab .juntos {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 35em) {
+  #lab .juntos {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+/* ---------------------------------------------------------------- las imágenes: la foto, el mapa y el número */
+#lab .agua {
+  background: var(--agua);
+}
+#lab .cuad {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 62dvh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--sup2);
+}
+#lab .cuad img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#lab .par {
+  --en: calc(22px + (100% - 44px) * var(--x) / 100);
+}
+#lab .par img + img {
+  clip-path: inset(0 0 0 var(--en));
+}
+#lab .par i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--en);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(24, 33, 43, 0.35);
+}
+#lab .par i .ic {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  max-width: none;
+  height: 44px;
+  margin: -22px;
+  padding: 11px;
+  border-radius: 50%;
+  background: #fff;
+  color: #18212b;
+  box-shadow: 0 2px 10px rgba(24, 33, 43, 0.45);
+}
+#lab .par input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  appearance: none;
+}
+#lab .par input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 62dvh;
+}
+#lab .par input::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+}
+#lab .cuad:has(input:focus-visible) i .ic {
+  outline: 4px solid var(--azul);
+  outline-offset: 2px;
+}
+#lab .fechas {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--m) 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+#lab .fechas b:last-child {
+  text-align: right;
+}
+#lab figcaption {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+}
+#lab figcaption p {
+  padding: 0 var(--m);
+  text-wrap: pretty;
+}
+#lab figcaption > p:not(.cred) {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+/* la escala mide lo mismo que en la foto: por eso el ancho es un porcentaje de ella */
+#lab .esc {
+  justify-self: start;
+  width: var(--k);
+  margin: 0 var(--m);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-align: center;
+}
+#lab .esc::after {
+  content: "";
+  display: block;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+}
+#lab .mapa {
+  position: relative;
+  aspect-ratio: var(--ra);
+  width: 100%;
+  max-height: 100%;
+}
+#lab .mapa img,
+#lab .mapa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#lab .mapa circle {
+  fill: var(--sol);
+  stroke: #18212b;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms var(--curva);
+  pointer-events: none;
+}
+#lab .mapa circle.on {
+  transform: scale(2.4);
+}
+#lab .mapa path {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+}
+#lab .dato {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  padding: 16px var(--m);
+  background: var(--sup);
+}
+#lab .dato .mapa {
+  width: clamp(136px, 21dvh, 200px);
+}
+#lab .dato .mapa path {
+  fill: color-mix(in oklab, var(--m1) var(--p), var(--m0));
+  stroke: var(--sup);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+#lab .dato .mapa path[fill="none"] {
+  fill: none;
+  stroke: var(--borde);
+}
+#lab .dato .mapa path.yo {
+  stroke: var(--sol);
+  stroke-width: 3.5px;
+  paint-order: stroke;
+}
+@media (hover: hover) {
+  #lab #atlas path:hover {
+    fill: rgba(255, 255, 255, 0.3);
+    stroke: #fff;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+  #lab .dato .mapa path:hover {
+    stroke: var(--tinta);
+    stroke-width: 2px;
+  }
+}
+#lab .leyenda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+#lab .leyenda i {
+  width: 96px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg in oklab, var(--m0), var(--m1));
+}
+#lab .cifra,
+#lab .lema {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  padding: clamp(28px, 9vw, 64px) var(--m);
+}
+#lab .cifra p,
+#lab .lema p {
+  color: var(--hondo);
+  font-weight: 500;
+  font-variation-settings:
+    "wdth" 30,
+    "opsz" 144;
+  text-wrap: balance;
+}
+#lab .cifra p {
+  font-size: min(240cqw / var(--n), 62cqw);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+#lab .lema p {
+  font-size: clamp(2rem, 11cqw, 3.75rem);
+  line-height: 1;
+}
+#lab .lema small {
+  max-width: 40ch;
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+#lab .libre {
+  display: none;
+}
+/* ---------------------------------------------------------------- la entrada */
+#lab #ent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(96px, 32vw, 260px);
+}
+#lab #cab {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 52px 8px 16px var(--m); /* arriba, las migas */
+}
+#lab #cab h1,
+#lab #cab .bajada {
+  color: var(--hondo);
+}
+#lab #cab .bajada {
+  color: var(--tinta);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+#lab #atlas {
+  grid-area: 1 / 2;
+  display: grid;
+  align-content: center;
+  padding: 20px var(--m) 12px 4px;
+}
+/* los puntos miden lo mismo en la pantalla aunque cada mapa tenga su escala: --w es el ancho del dibujo */
+#lab #atlas circle {
+  r: calc(var(--w) * 0.0246px);
+}
+#lab #donde {
+  grid-area: 2 / 1 / 3 / 3;
+  display: grid;
+  gap: 8px;
+  padding: 0 var(--m);
+}
+#lab #donde label {
+  font-weight: 600;
+}
+#lab #donde p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+#lab #donde .texto {
+  color: var(--hondo);
+}
+#lab #cred {
+  grid-area: 3 / 1 / 4 / 3;
+  padding: 8px var(--m) 16px;
+}
+#lab #cred .cred {
+  color: var(--tinta);
+}
+#lab #resto {
+  grid-area: 4 / 1 / 5 / 3;
+  display: grid;
+  align-content: start;
+  gap: 48px;
+  min-width: 0;
+  padding: 28px var(--m) 48px;
+}
+#lab #resto > section {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+#lab #resto > section > div {
+  width: 100%;
+}
+#lab .lugar {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  border-radius: var(--r);
+}
+#lab .lugar img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border-radius: var(--r);
+  background: var(--sup2);
+}
+#lab .lugar b {
+  line-height: 1.25;
+}
+#lab .lugar span {
+  color: var(--gris);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+#lab .muro > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 12px;
+}
+#lab .muro:not(.todo) .lugar:is(:first-child, :last-child) {
+  grid-column: span 2;
+}
+#lab .dos {
+  grid-template-columns: minmax(0, 1fr);
+}
+#lab .dos .lugar {
+  gap: 6px;
+}
+#lab .dos img {
+  margin-bottom: 6px;
+  border-radius: var(--r2);
+}
+#lab .dos b {
+  font-size: 1.875rem;
+  line-height: 1.04;
+}
+#lab .dos span {
+  color: var(--tinta);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+#lab .dos small {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+#lab .sigue > div {
+  display: grid;
+  gap: 8px;
+}
+#lab .sigue button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 16px 8px 8px;
+  border-radius: var(--r2);
+  background: var(--solsuave);
+}
+#lab .sigue button > :first-child:not(img) {
+  padding-left: 8px;
+}
+#lab .sigue img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r);
+}
+#lab .sigue span {
+  display: grid;
+}
+#lab .sigue small {
+  font-size: 0.9375rem;
+}
+/* elegir una entre dos o cuatro: la elegida se ve por el borde y la letra, no solo por el color */
+#lab .tramo {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--sup2);
+}
+#lab .tramo button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r);
+  line-height: 1.15;
+  text-align: center;
+}
+#lab .tramo [aria-pressed="true"] {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--azul);
+  color: var(--azul);
+  font-weight: 600;
+}
+#lab .tramo button:disabled {
+  cursor: default;
+}
+#lab .tramo button:disabled:not([aria-pressed="true"]) {
+  color: var(--gris);
+}
+/* los problemas por tema, como el índice de un diario: en columnas que se leen de arriba abajo. Con la letra al doble queda una */
+#lab .temas > p {
+  color: var(--gris);
+}
+#lab .temas > div {
+  columns: 8em 3;
+  column-gap: 16px;
+}
+#lab .temas > div > div {
+  break-inside: avoid;
+  padding-bottom: 20px;
+}
+#lab .temas h3 {
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--linea);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variation-settings:
+    "wdth" 55,
+    "opsz" 144;
+}
+#lab .temas li > * {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#lab .temas li button {
+  color: var(--azul);
+  font-weight: 500;
+}
+/* el resaltador sale de los lados sin correr el texto, y el azul es el hondo para que se lea encima */
+#lab .temas mark {
+  padding: 0.04em 0;
+  border-radius: 2px;
+  box-shadow:
+    -0.2em 0 var(--marca),
+    0.2em 0 var(--marca);
+  color: var(--hondo);
+  font-weight: inherit;
+}
+#lab .temas .sin {
+  color: var(--gris);
+}
+#lab .temas small {
+  display: block;
+  font-size: 0.9375rem;
+}
+#lab .mio {
+  padding: 24px;
+  border-radius: var(--r2);
+  background: var(--sup2);
+}
+#lab .mio p {
+  max-width: 52ch;
+}
+#lab .mio .borde {
+  background: var(--bg);
+}
+/* lo que conviene saber antes de empezar: qué pasa con lo escrito, la guía y los créditos */
+#lab #fin {
+  grid-area: 5 / 1 / 6 / 3;
+  display: grid;
+  gap: 10px;
+  padding: 24px var(--m) 40px;
+  border-top: 1px solid var(--linea);
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+#lab #fin p {
+  max-width: 78ch;
+}
+@media (hover: hover) {
+  #lab .lugar:hover b,
+  #lab .sigue button:hover b,
+  #lab .temas li button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+@media (min-width: 37.5em) {
+  #lab .dos {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  #lab .muro > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 16px;
+  }
+  #lab .muro:not(.todo) .lugar:first-child {
+    grid-area: span 2 / span 2;
+  }
+  #lab .muro:not(.todo) .lugar:last-child {
+    grid-column: auto;
+  }
+  #lab .muro:not(.todo) .lugar:first-child b {
+    font-size: 1.3125rem;
+  }
+  #lab .sigue > div {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 53.75em) {
+  /* en una pantalla ancha el mapa queda fijo a la izquierda mientras se recorren las fotos */
+  #lab #ent {
+    grid-template-columns: var(--mapa) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+  }
+  /* el celeste va de punta a punta de la columna, también detrás de la barra del sitio cuando se achica */
+  #lab #ent::before {
+    content: "";
+    grid-area: 1 / 1 / 5 / 2;
+    background: var(--agua);
+  }
+  #lab #ent > :is(#cab, #donde) {
+    background: none;
+  }
+  #lab #atlas {
+    grid-area: 1 / 1 / 5 / 2;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    position: sticky;
+    top: 72px; /* la barra del sitio */
+    height: calc(100dvh - 72px);
+    padding: 24px 32px 76px;
+  }
+  #lab #atlas circle {
+    r: calc(var(--w) * 0.0139px);
+  }
+  #lab.una #atlas circle {
+    r: calc(var(--w) * 0.0175px);
+  }
+  #lab #atlas .mapa {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    justify-self: center;
+    min-height: 0;
+  }
+  #lab.una #atlas .mapa {
+    width: 100%;
+    height: auto;
+  }
+  #lab #cred {
+    grid-area: 1 / 1 / 5 / 2;
+    align-self: end;
+    position: sticky;
+    bottom: 0;
+    padding: 0 32px calc(16px + var(--mar));
+  }
+  #lab #cab {
+    grid-area: 1 / 2;
+    padding: clamp(84px, 11dvh, 96px) var(--m) 20px;
+  }
+  #lab #cab h1 {
+    color: var(--azul);
+    font-size: clamp(2.75rem, 1.4rem + 3.4vw, 4rem);
+    line-height: 1;
+  }
+  #lab #cab .bajada {
+    max-width: 46ch;
+    font-size: 1.1875rem;
+  }
+  #lab #donde {
+    grid-area: 2 / 2;
+    grid-template-columns: minmax(0, 340px);
+  }
+  #lab #donde p {
+    width: max-content;
+  }
+  #lab #donde .texto {
+    color: var(--azul);
+  }
+  #lab #resto {
+    grid-area: 3 / 2;
+    gap: 64px;
+    padding-top: 40px;
+  }
+  #lab #fin {
+    grid-area: 4 / 2;
+  }
+}
+/* ---------------------------------------------------------------- los pasos: el marco */
+#lab #enc {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: var(--mar);
+  background: var(--bg);
+  border-bottom: 1px solid var(--linea);
+}
+/* de qué problema se trata, con la vuelta a los problemas y la ficha */
+#lab #rot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px max(8px, calc(var(--m) - 12px));
+}
+#lab .atras {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  border-radius: var(--r);
+  color: var(--azul);
+  font-weight: 600;
+}
+/* en el celular entra solo "Ficha" */
+#lab .atras span,
+#lab #b-ficha-1 > :not(:last-child) {
+  display: none;
+}
+#lab #b-ficha-1 {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  box-shadow: none;
+}
+#lab .quien {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+#lab .quien img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+#lab .quien p {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+#lab .quien b,
+#lab .quien small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#lab .quien b {
+  font-size: 0.9375rem;
+}
+#lab .quien small {
+  color: var(--gris);
+  font-size: 0.8125rem;
+}
+/* el ejemplo terminado no tiene pasos para recorrer */
+html[data-lab~="ej"] {
+  --enc: calc(max(53px, 2.1875rem + 9px) + var(--mar));
+}
+/* con la letra muy agrandada los siete no entran: la fila se corre, y no la página */
+#lab #pasos {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 max(4px, calc(var(--m) - 12px));
+}
+#lab #pasos button {
+  position: relative;
+  flex: none;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 28px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--gris);
+  font-size: clamp(0.9375rem, 0.84rem + 0.45vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.1;
+  font-variation-settings: "wdth" 62;
+}
+/* el hecho se ve por la tilde de abajo y el de ahora por la línea gruesa: ninguno depende del color */
+#lab #pasos .ic {
+  position: absolute;
+  bottom: 3px;
+  width: 11px;
+  height: 11px;
+  color: var(--azul);
+}
+#lab #pasos :focus-visible {
+  outline-offset: -3px;
+}
+#lab #pasos [aria-current] {
+  color: var(--azul);
+  font-weight: 700;
+}
+#lab #pasos [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--azul);
+}
+#lab #pasos [aria-current] .ic {
+  bottom: 4px;
+}
+@media (max-width: 22.4375em) {
+  #lab #pasos button {
+    padding: 0 2px;
+    font-size: 0.875rem;
+    font-variation-settings: "wdth" 48;
+  }
+}
+@media (min-width: 37.5em) {
+  #lab #pasos {
+    justify-content: flex-start;
+    gap: clamp(8px, 2.4vw, 28px);
+    padding: 0 calc(var(--m) - 4px);
+  }
+}
+@media (hover: hover) {
+  #lab #pasos button:hover {
+    color: var(--azul);
+  }
+}
+#lab #tra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr var(--pie) auto;
+  min-height: calc(100dvh - var(--enc) + 100px); /* lo de más es la guía plegada: así la barra queda al pie de la pantalla */
+}
+#lab #tit0 {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 8px;
+  padding: 20px var(--m) 20px;
+}
+#lab #lado {
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+#lab #zona {
+  grid-area: 3 / 1;
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  min-width: 0;
+  padding: 4px var(--m) 32px;
+}
+#lab.v0 #zona {
+  padding-top: 24px;
+}
+/* la barra de abajo ocupa su propio lugar: acompaña al bajar y no tapa lo último de la pantalla */
+#lab #pie {
+  grid-area: 1 / 1 / 5 / 2;
+  align-self: end;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  height: var(--pie);
+  padding: 12px var(--m) calc(12px + env(safe-area-inset-bottom, 0px) + var(--mar));
+  border-top: 1px solid var(--linea);
+  background: var(--bg);
+}
+#lab #pie:empty {
+  visibility: hidden;
+}
+/* en el celular, Ver se baja entero antes de seguir: la barra no tapa el dato */
+@media (max-width: 53.6875em) {
+  #lab.mira #pie {
+    position: static;
+    border: 0;
+  }
+  #lab.mira .cuad {
+    max-height: 42dvh;
+  }
+}
+#lab #pie .lleno {
+  flex: 1;
+}
+#lab #pie .borde {
+  padding: 0 16px;
+}
+#lab #cola {
+  grid-area: 5 / 1;
+  display: grid;
+  gap: 12px;
+  padding: 16px var(--m) 32px;
+}
+#lab #cola:empty {
+  display: none;
+}
+#lab .otras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+/* en el celular la ficha está en su botón: a la vista, solo la foto de Ver y la ficha de Dejar */
+#lab.paso:not(.mira, .v6) #lado {
+  display: none;
+}
+#lab .tira-foto {
+  width: 100%;
+  height: clamp(160px, 26dvh, 260px);
+  object-fit: cover;
+}
+#lab .relieve {
+  display: grid;
+  gap: 12px;
+  padding: 16px var(--m) 12px;
+}
+#lab .relieve .cred {
+  color: var(--tinta);
+}
+#lab .relieve .mapa {
+  max-height: clamp(140px, 24dvh, 240px);
+}
+#lab .relieve .mapa path {
+  pointer-events: none;
+}
+#lab .chica {
+  padding: 24px var(--m);
+}
+#lab .chica p {
+  font-size: min(140cqw / var(--n), 30cqw);
+}
+#lab #hoja,
+#lab .hoja {
+  display: grid;
+  gap: 4px;
+  padding: 20px var(--m) 24px;
+}
+#lab #hoja h2,
+#lab .hoja h2 {
+  font-size: 1.875rem;
+  line-height: 1.04;
+}
+#lab #hoja h3,
+#lab .hoja h3 {
+  margin-top: 14px;
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+#lab #hoja p,
+#lab .hoja p,
+#lab #hoja li,
+#lab .hoja li {
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#lab #hoja .lug,
+#lab .hoja .lug {
+  color: var(--gris);
+}
+#lab #hoja li + li,
+#lab .hoja li + li {
+  margin-top: 6px;
+}
+/* en Dejar la ficha va después de las preguntas, que la completan. En el ejemplo ya está completa y va antes */
+#lab.v6 #zona:has(+ #lado) {
+  grid-area: 2 / 1;
+}
+#lab.v6 #zona + #lado {
+  grid-area: 3 / 1;
+}
+#lab.v6 #lado {
+  margin: 0 var(--m) 24px;
+  border-radius: var(--r2);
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow:
+    var(--sombra),
+    0 0 0 1px var(--linea);
+}
+@media (min-width: 30em) {
+  #lab .atras span {
+    display: inline;
+  }
+  #lab #rot {
+    gap: 16px;
+    padding: 4px var(--m);
+  }
+  #lab #b-ficha-1 {
+    padding: 0 16px;
+    box-shadow: inset 0 0 0 1.5px var(--borde);
+  }
+  #lab #b-ficha-1 > :not(:last-child) {
+    display: block;
+  }
+  #lab #b-ficha-1 > :last-child {
+    display: none;
+  }
+  #lab #pie .lleno {
+    flex: none;
+    min-width: 220px;
+  }
+}
+@media (min-width: 53.75em) {
+  #lab #tra {
+    grid-template-columns: minmax(0, 1fr) clamp(430px, 50vw, 720px);
+    grid-template-rows: auto 1fr var(--pie) auto;
+    column-gap: clamp(28px, 3.6vw, 56px);
+  }
+  #lab #tit0 {
+    grid-area: 1 / 2;
+    padding: clamp(28px, 5dvh, 48px) var(--m) 20px 0;
+  }
+  #lab #zona,
+  #lab.v6 #zona:has(+ #lado) {
+    grid-area: 2 / 2;
+    padding-left: 0;
+  }
+  #lab #zona,
+  #lab.v0 #zona {
+    padding-top: 4px;
+  }
+  #lab #pie {
+    grid-area: 1 / 2 / 4 / 3;
+    padding-left: 0;
+  }
+  #lab #cola {
+    grid-area: 4 / 2;
+    padding-left: 0;
+  }
+  #lab.paso #lado,
+  #lab.v6 #zona + #lado,
+  #lab.paso:not(.mira, .v6) #lado {
+    grid-area: 1 / 1 / 5 / 2;
+    align-self: start;
+    position: sticky;
+    top: var(--enc);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - var(--enc));
+    margin: 0;
+    border-radius: 0;
+    background: var(--sup);
+    box-shadow: none;
+  }
+  #lab.paso.mira #lado {
+    display: block;
+    overflow: auto;
+    background: none;
+  }
+  #lab #hoja {
+    align-content: start;
+    overflow: auto;
+    padding-right: 24px;
+  }
+  #lab .cuad {
+    max-height: calc(100dvh - var(--enc) - 148px);
+  }
+  #lab .par input::-webkit-slider-thumb {
+    height: calc(100dvh - var(--enc) - 148px);
+  }
+  #lab.mira :is(.cifra, .lema, .dato) {
+    min-height: calc(100dvh - var(--enc));
+  }
+  #lab .dato .mapa {
+    width: min(78%, 40dvh);
+  }
+  #lab .libre {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    height: calc(100dvh - var(--enc));
+    padding: 24px var(--m) 20px;
+  }
+  #lab .libre .mapa {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  #lab .dato {
+    align-content: center;
+  }
+  /* la ficha ya está a la izquierda */
+  #lab.paso:not(.mira) #b-ficha-1 {
+    display: none;
+  }
+}
+@media (min-width: 73.75em) {
+  /* todo el encabezado en un renglón */
+  html[data-lab],
+  html[data-lab~="ej"] {
+    --enc: calc(max(61px, 2.1875rem + 9px) + var(--mar));
+  }
+  #lab #enc {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    min-height: calc(61px + var(--mar));
+    padding-right: var(--m);
+  }
+  #lab #rot {
+    flex: 1;
+    min-width: 0;
+    padding-right: 0;
+  }
+  #lab .quien {
+    flex: 0 1 auto;
+    order: 2;
+  }
+  #lab #b-ficha-1 {
+    order: 3;
+    margin-left: auto;
+  }
+  #lab #pasos {
+    gap: 12px;
+    padding: 0;
+  }
+  #lab #pasos button {
+    padding: 0 6px;
+    font-variation-settings: "wdth" 80;
+  }
+  #lab #pasos .ic {
+    bottom: 7px;
+  }
+}
+@media (max-height: 480px) {
+  #lab #enc,
+  #lab #pie,
+  #lab.paso #lado,
+  #lab #atlas {
+    position: static;
+  }
+}
+/* ---------------------------------------------------------------- lo que va adentro de cada paso */
+#lab .preg {
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+  align-content: start;
+}
+#lab .preg > .borde,
+#lab .preg > .texto,
+#lab .preg > .lleno,
+#lab .prueba > :is(.borde, .texto, .lleno) {
+  justify-self: start;
+}
+#lab .preg h2 + .ay {
+  margin-top: -6px;
+}
+/* la pregunta ya contestada, en un renglón */
+#lab .lista {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  align-items: center;
+}
+#lab .lista h2 {
+  color: var(--gris);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+#lab .lista .resp {
+  grid-column: 1;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+#lab .lista .texto {
+  grid-area: 1 / 2 / 3 / 3;
+}
+/* las respuestas: un círculo si se elige una y un cuadrado si se marcan varias */
+#lab .ops,
+#lab .marcas {
+  display: grid;
+  gap: 4px;
+}
+#lab .op,
+#lab .marcas label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  min-height: 52px;
+  padding: 13px 14px;
+  border-radius: var(--r);
+  background: var(--sup);
+  line-height: 1.45;
+  cursor: pointer;
+}
+#lab .op::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--borde);
+  border-radius: 50%;
+  background: var(--bg);
+}
+#lab .op[aria-pressed="true"]::before {
+  border: 7px solid var(--azul);
+}
+#lab .op[aria-pressed="true"],
+#lab .marcas label:has(:checked) {
+  background: var(--agua);
+}
+#lab .op small {
+  grid-column: 2;
+  color: var(--gris);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+#lab .op[aria-pressed="true"] small {
+  color: var(--tinta);
+}
+#lab .marcas input {
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--azul);
+}
+#lab .marcas label:has(:focus-visible) {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+#lab .marcas input:focus-visible {
+  outline: none;
+}
+@media (hover: hover) {
+  #lab .op:hover,
+  #lab .marcas label:hover {
+    background: var(--sup2);
+  }
+  #lab .op[aria-pressed="true"]:hover,
+  #lab .marcas label:has(:checked):hover {
+    background: var(--agua);
+  }
+}
+@media (min-width: 35em) {
+  #lab .ops.par {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#lab details {
+  border-radius: var(--r);
+}
+#lab summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--azul);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+#lab summary::-webkit-details-marker {
+  display: none;
+}
+#lab summary .ic {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms var(--curva);
+}
+#lab details[open] > summary .ic {
+  transform: rotate(180deg);
+}
+#lab details > div {
+  display: grid;
+  gap: 16px;
+  padding: 8px 0 4px;
+}
+/* lo que se anota otro día: se abre cuando hace falta */
+#lab .abre > summary {
+  display: flex;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  background: var(--sup2);
+  color: var(--hondo);
+}
+#lab .abre > div {
+  padding: 16px 0 4px;
+}
+#lab .clase {
+  color: var(--gris);
+}
+#lab .clase summary {
+  color: var(--gris);
+}
+#lab .clase > div {
+  padding: 12px 16px 16px;
+  border-radius: var(--r);
+  background: var(--sup);
+  color: var(--tinta);
+  font-size: 1rem;
+}
+#lab .dato-g {
+  font-size: clamp(1.375rem, 1.24rem + 0.6vw, 1.6875rem);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+#lab mark {
+  padding: 0.04em 0.16em;
+  border-radius: 4px;
+  background: var(--marca);
+  color: inherit;
+  font-weight: 650;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#lab .aviso {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--solsuave);
+  text-wrap: pretty;
+}
+#lab .aviso.mal {
+  background: none;
+  padding: 0;
+  color: var(--mal);
+  font-weight: 600;
+}
+#lab .idea {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--agua);
+}
+#lab .res {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  font-variation-settings:
+    "wdth" 60,
+    "opsz" 144;
+  text-wrap: balance;
+}
+#lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#lab th {
+  padding: 8px 0;
+  border-bottom: 1.5px solid var(--borde);
+  font-weight: 600;
+  text-align: left;
+}
+#lab td {
+  padding: 7px 0;
+}
+#lab :is(th, td):last-child {
+  text-align: right;
+}
+/* las jurisdicciones en una línea, de la que menos a la que más */
+#lab .tira {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+#lab .tira > div {
+  position: relative;
+  height: 38px;
+  margin: 0 4px;
+  border-bottom: 1.5px solid var(--borde);
+}
+#lab .tira i,
+#lab .tira u {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--x) * 1%);
+  width: 3px;
+  height: 22px;
+  margin-left: -1.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--azul);
+}
+#lab .tira i::before {
+  content: "";
+  position: absolute;
+  inset: -12px -5px 0;
+}
+#lab .tira i[data-c],
+#lab .tira i[data-dp] {
+  cursor: pointer;
+}
+#lab .tira i.yo {
+  z-index: 1;
+  width: 9px;
+  height: 36px;
+  margin-left: -4.5px;
+  border: 1.5px solid #18212b;
+  border-bottom: 0;
+  background: var(--sol);
+}
+#lab .tira i.ot {
+  width: 7px;
+  height: 30px;
+  margin-left: -3.5px;
+  background: var(--hondo);
+}
+#lab .tira u {
+  width: 0;
+  height: 38px;
+  margin: 0;
+  border-left: 2px dashed var(--gris);
+  background: none;
+}
+#lab .tira span {
+  position: relative;
+  justify-self: start;
+  left: calc(var(--x) * 1%);
+  transform: translateX(calc(var(--x) * -1%));
+  white-space: nowrap;
+}
+#lab .tira .yo {
+  font-weight: 600;
+}
+#lab .tira .pa {
+  color: var(--gris);
+}
+#lab .tira .ot {
+  color: var(--hondo);
+  font-weight: 600;
+}
+/* lo que se lleva a la charla */
+#lab .charla {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--r2);
+  background: var(--agua);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+#lab .charla li {
+  text-wrap: pretty;
+}
+#lab .mias {
+  font-size: 1rem;
+}
+#lab .mias span {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.1875rem;
+}
+#lab .voces {
+  gap: 24px;
+}
+#lab .voces > div {
+  display: grid;
+  gap: 16px;
+}
+/* las causas, como un mazo de cartas: abajo asoman las que quedan */
+#lab .mazo {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 20px;
+  border-radius: var(--r2);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1.5px var(--azul),
+    0 7px 0 -1px var(--bg),
+    0 7px 0 0.5px var(--azul),
+    0 14px 0 -2px var(--bg),
+    0 14px 0 -0.5px var(--azul);
+}
+#lab .mazo[data-q="2"] {
+  box-shadow:
+    0 0 0 1.5px var(--azul),
+    0 7px 0 -1px var(--bg),
+    0 7px 0 0.5px var(--azul);
+}
+#lab .mazo[data-q="1"],
+#lab .mazo.fin {
+  box-shadow: 0 0 0 1.5px var(--azul);
+}
+#lab .mazo h2 {
+  min-height: 3.3em;
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.12;
+  font-variation-settings:
+    "wdth" 68,
+    "opsz" 144;
+}
+#lab .mazo.fin h2 {
+  min-height: 0;
+}
+#lab .mazo .texto {
+  justify-self: start;
+}
+#lab .grupo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+#lab .como {
+  font-weight: 600;
+}
+#lab .tres {
+  display: grid;
+  gap: 8px;
+}
+#lab .tres > * {
+  padding: 0 12px;
+}
+@media (min-width: 26.25em) {
+  #lab .tres {
+    grid-template-columns: repeat(3, auto);
+  }
+}
+#lab .causas {
+  display: grid;
+  gap: 4px;
+}
+#lab .causas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 0 8px;
+  align-items: center;
+  padding: 8px 4px 8px 14px;
+  border-radius: var(--r);
+  background: var(--sup);
+}
+#lab .causas p {
+  display: grid;
+  line-height: 1.35;
+}
+#lab .causas small {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+#lab .causas .tres {
+  grid-column: 1 / 3;
+  padding: 8px 10px 6px 0;
+}
+#lab .suma {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+/* las pruebas */
+#lab .prueba {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--r2);
+  background: var(--sup);
+}
+#lab .prueba .op {
+  background: var(--bg);
+}
+#lab .prueba .op[aria-pressed="true"] {
+  background: var(--agua);
+}
+#lab .sobre {
+  border-radius: var(--r2);
+  overflow: hidden;
+}
+#lab .esc-mapa {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  cursor: crosshair;
+}
+#lab .esc-mapa .cerca {
+  fill: #fff;
+  stroke: #18212b;
+  stroke-width: 1;
+}
+#lab .esc-mapa .lejos {
+  fill: var(--sol);
+  stroke: #18212b;
+  stroke-width: 1.25;
+}
+#lab .esc-mapa .alcance {
+  fill: rgba(255, 255, 255, 0.28);
+  stroke: #fff;
+  stroke-width: 2;
+}
+#lab .esc-mapa text {
+  fill: #18212b;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 600;
+}
+#lab .relieve .esc-mapa {
+  cursor: default;
+}
+#lab .clave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+#lab .clave li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#lab .clave i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #18212b;
+  border-radius: 50%;
+}
+#lab .clave .cerca {
+  width: 11px;
+  height: 11px;
+  background: #fff;
+}
+#lab .clave .lejos {
+  background: var(--sol);
+}
+#lab .clave .hosp {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #fff;
+  color: #18212b;
+}
+#lab .clave .hosp .ic {
+  width: 12px;
+  height: 12px;
+}
+#lab .clave :is(.hoy, .mas, .nada) {
+  border: 0;
+  border-radius: 3px;
+}
+#lab .cuadros {
+  width: 100%;
+  max-width: 480px;
+}
+#lab .cuadros rect {
+  fill: none;
+  stroke: var(--borde);
+  stroke-width: 0.5;
+}
+#lab .cuadros .hoy,
+#lab .cuadros .mas {
+  stroke: none;
+}
+#lab .cuadros .hoy {
+  fill: var(--azul);
+}
+#lab .cuadros .mas {
+  fill: var(--sol);
+}
+#lab .clave .hoy {
+  background: var(--azul);
+}
+#lab .clave .mas {
+  background: var(--sol);
+}
+#lab .clave .nada {
+  border: 1.5px solid var(--borde);
+}
+#lab .dias {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+#lab .dias > div {
+  display: grid;
+  grid-template-rows: 88px auto auto;
+  gap: 6px;
+}
+#lab .dias i {
+  align-self: end;
+  height: var(--h);
+  border-radius: 4px 4px 0 0;
+  background: var(--azul);
+}
+#lab .dias input {
+  padding: 8px 4px;
+  text-align: center;
+}
+#lab .dias label {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+#lab .carta {
+  padding: 24px 20px;
+  border-radius: var(--r2);
+  background: var(--bg);
+  box-shadow:
+    var(--sombra),
+    0 0 0 1px var(--linea);
+  font-size: 1rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#lab blockquote {
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+#lab blockquote::before {
+  content: "\201C";
+}
+#lab blockquote::after {
+  content: "\201D";
+}
+/* ---------------------------------------------------------------- la ficha en el celular y los avisos */
+#lab dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100dvh - 24px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r2) var(--r2) 0 0;
+  background: var(--bg);
+  color: var(--tinta);
+}
+#lab dialog::backdrop {
+  background: rgba(14, 16, 18, 0.55);
+}
+#lab dialog > div {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 24px);
+}
+#lab dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px var(--m);
+  border-bottom: 1px solid var(--linea);
+}
+#lab dialog .hoja {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#lab dialog > div > .borde {
+  margin: 12px var(--m) calc(12px + env(safe-area-inset-bottom, 0px));
+}
+#lab #avi {
+  position: fixed;
+  inset: auto 16px calc(var(--pie) + 12px);
+  z-index: 3;
+  width: fit-content;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: var(--r);
+  background: var(--tinta);
+  color: var(--bg);
+  line-height: 1.35;
+}
+/* sin la barra de abajo, cuando falta elegir la provincia, baja para no tapar la lista */
+#lab #app:has(#pie:empty) ~ #avi {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+#lab #avi:empty {
+  display: none;
+}
+/* no llegaron los datos: queda a la vista, abajo, hasta que se prueba de nuevo */
+#lab #fallo {
+  position: fixed;
+  inset: auto 16px calc(16px + env(safe-area-inset-bottom, 0px) + var(--mar));
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  width: fit-content;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: var(--r2);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--borde),
+    var(--sombra);
+}
+#lab #fallo p {
+  flex: 1 1 240px;
+  line-height: 1.35;
+}
+@media (min-width: 53.75em) {
+  #lab dialog {
+    margin: auto;
+    border-radius: var(--r2);
+  }
+}
+/* ---------------------------------------------------------------- alto contraste de Windows: saca los fondos y las sombras, que acá dibujan los bordes */
+@media (forced-colors: active) {
+  #lab .lleno,
+  #lab .borde,
+  #lab .op,
+  #lab .tramo button,
+  #lab .sigue button,
+  #lab .mazo,
+  #lab .prueba,
+  #lab .charla,
+  #lab .carta,
+  #lab .causas li,
+  #lab .marcas label,
+  #lab dialog {
+    border: 1px solid;
+  }
+  #lab [aria-pressed="true"],
+  #lab #pasos [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  #lab .tira i,
+  #lab .tira u,
+  #lab .dias i,
+  #lab .clave i,
+  #lab .cuad i {
+    forced-color-adjust: none;
+  }
+}
+/* ---------------------------------------------------------------- el movimiento: dice que se pasó de paso o de carta */
+@media (prefers-reduced-motion: no-preference) {
+  #lab .llega {
+    animation: llega 250ms var(--curva);
+  }
+  #lab .mazo.entra {
+    animation: carta 250ms var(--curva);
+  }
+  #lab dialog[open] {
+    animation: sube 250ms var(--curva);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lab *,
+  #lab ::before,
+  #lab ::after {
+    transition: none !important;
+  }
+  #lab button:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes llega {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes carta {
+  from {
+    opacity: 0;
+    transform: translateX(28px) rotate(1.2deg);
+  }
+}
+@keyframes sube {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}

@@ -30,8 +30,8 @@ await new Promise(r => servidor.listen(0, "127.0.0.1", r));
 const B = `http://127.0.0.1:${servidor.address().port}/`;
 // de las 24 páginas fijas de las provincias (D3) se mide una: son la misma página
 const PAGINAS = [...readdirSync(SITIO).filter(f => f.endsWith(".html") && f !== "emprendedores.html" && (!f.startsWith("provincia-") || f === "provincia-neuquen.html") && (!/^(pobreza|salarios)-en-/.test(f) || ["pobreza-en-chaco.html", "salarios-en-neuquen.html"].includes(f))).sort(), "relaciones.html?v=tabla", "pobreza/index.html",
-  // las páginas en inglés (docs/roadmap/INGLES.md), desde el 28 de noviembre de 2026
-  ...(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html")).sort().map(f => "en/" + f) : [])].filter((f, i) => i % N === K - 1);
+  // las páginas en inglés (docs/roadmap/INGLES.md), desde el 28 de noviembre de 2026, sin las que cambiaron de nombre
+  ...(existsSync(join(SITIO, "en")) ? readdirSync(join(SITIO, "en")).filter(f => f.endsWith(".html") && !readFileSync(join(SITIO, "en", f), "utf8").includes('http-equiv="refresh"')).sort().map(f => "en/" + f) : [])].filter((f, i) => i % N === K - 1);
 // los elementos que corren la página: los que pasan el borde derecho sin estar dentro de algo con su propio desplazamiento o recortado
 const MEDIR = `(() => { const d = document.documentElement, fuera = [];
   if (d.scrollWidth <= d.clientWidth + 1) return JSON.stringify({sobra: 0, fuera});
