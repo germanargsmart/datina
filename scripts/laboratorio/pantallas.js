@@ -381,7 +381,7 @@ const Elegir = () => {
           S.id >= 0 ? campo("ideas-" + S.id, S.id === 3 ? "Tu idea" : "Escribila con tus palabras", id, { n: 200 }) : ""
         }</section>${
           S.id >= 0 && id.trim()
-            ? `<section class="preg">${campo("afu", "¿A quién deja afuera?", S.afu, { l: 1, ay: "Toda idea deja a alguien. Por ejemplo, quienes viven lejos o todavía no leen." })}</section>`
+            ? `<section class="preg">${campo("afu", "¿A quién deja afuera?", S.afu, { l: 1, ay: "Toda idea deja a alguien afuera. Por ejemplo, quienes viven lejos o todavía no leen." })}</section>`
             : ""
         }`
       : ""
@@ -667,8 +667,9 @@ const otras = () => {
   return b && `<div class="otras">${b}</div>`;
 };
 const clase = () => {
-  const P = PASOS[S.v];
-  return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${P[3]}</p><p><b>Dónde se traban.</b> ${P[4]}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p>${S.v || S.sb ? papel(S.pr, BAJAR, "texto") : ""}</div></details>`;
+  const P = PASOS[S.v],
+    [decir, traban] = consejo(T(), S.v);
+  return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${decir}</p><p><b>Dónde se traban.</b> ${traban}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p>${S.v || S.sb ? papel(S.pr, BAJAR, "texto") : ""}</div></details>`;
 };
 // el título y la bajada de cada pantalla
 const cabeza = () =>

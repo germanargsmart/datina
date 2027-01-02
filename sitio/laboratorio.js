@@ -387,6 +387,20 @@ const BAJADA = [
 "Una propuesta sin destinatario se queda en el cuaderno.",
 "Otra persona tendría que poder seguir leyendo solo esta ficha.",
 ];
+const CONSEJOS = {
+lugar: { 0: ["Que digan qué ven en la foto antes de leer el dato.", "Creen que con el dato alcanza. Preguntá qué falta saber."] },
+pais: {
+0: [
+"Que lean la oración en voz alta y digan qué cuenta, de dónde y de qué año.",
+"Creen que en su lugar pasa lo mismo que en el país. Preguntá cómo podrían saberlo.",
+],
+},
+nada: {
+0: ["Que cuenten dónde y cuándo lo vieron, sin dar nombres.", "Hablan del problema en general. Pediles que elijan un solo lugar."],
+1: ["Acordá las charlas antes. Que pregunten por la última vez que pasó.", PASOS[1][4]],
+},
+};
+const consejo = (t, i) => CONSEJOS[t.nat ? "lugar" : t.d ? "" : t.hecho ? "pais" : "nada"]?.[i] || PASOS[i].slice(3, 5);
 const nf = (x, d = 0) => {
 const r = Math.floor(Math.abs(x) * 10 ** d + 0.5) / 10 ** d;
 return r.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: r >= 1000 ? "always" : false });
@@ -1801,7 +1815,7 @@ campo("para", "¿Para quién?", S.para, { l: 1, ay: "Por ejemplo, quienes están
 S.id >= 0 ? campo("ideas-" + S.id, S.id === 3 ? "Tu idea" : "Escribila con tus palabras", id, { n: 200 }) : ""
 }</section>${
 S.id >= 0 && id.trim()
-? `<section class="preg">${campo("afu", "¿A quién deja afuera?", S.afu, { l: 1, ay: "Toda idea deja a alguien. Por ejemplo, quienes viven lejos o todavía no leen." })}</section>`
+? `<section class="preg">${campo("afu", "¿A quién deja afuera?", S.afu, { l: 1, ay: "Toda idea deja a alguien afuera. Por ejemplo, quienes viven lejos o todavía no leen." })}</section>`
 : ""
 }`
 : ""
@@ -2076,8 +2090,9 @@ b = (IMPRIME ? bt("imprime", 1, "Imprimir la ficha", "texto") : "") + (S.ej ? ""
 return b && `<div class="otras">${b}</div>`;
 };
 const clase = () => {
-const P = PASOS[S.v];
-return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${P[3]}</p><p><b>Dónde se traban.</b> ${P[4]}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p>${S.v || S.sb ? papel(S.pr, BAJAR, "texto") : ""}</div></details>`;
+const P = PASOS[S.v],
+[decir, traban] = consejo(T(), S.v);
+return `<details id="d-clase" class="clase"${S.doc ? " open" : ""}><summary>Para usarlo en clase, unos ${P[2]} minutos${ic("abajo")}</summary><div><p><b>Qué conviene decir.</b> ${decir}</p><p><b>Dónde se traban.</b> ${traban}</p>${T().cui ? `<p><b>Cuidado con este tema.</b> ${esc(T().cui)}</p>` : ""}<p><b>De dónde sale este paso.</b> ${P[5]}</p>${S.v || S.sb ? papel(S.pr, BAJAR, "texto") : ""}</div></details>`;
 };
 const cabeza = () =>
 S.ej

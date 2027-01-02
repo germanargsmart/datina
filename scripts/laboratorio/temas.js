@@ -404,6 +404,22 @@ const BAJADA = [
   "Una propuesta sin destinatario se queda en el cuaderno.",
   "Otra persona tendría que poder seguir leyendo solo esta ficha.",
 ];
+// los consejos de PASOS son para los problemas con una tabla de provincias. Los demás muestran la foto de un lugar, un número del país o ningún dato
+const CONSEJOS = {
+  lugar: { 0: ["Que digan qué ven en la foto antes de leer el dato.", "Creen que con el dato alcanza. Preguntá qué falta saber."] },
+  pais: {
+    0: [
+      "Que lean la oración en voz alta y digan qué cuenta, de dónde y de qué año.",
+      "Creen que en su lugar pasa lo mismo que en el país. Preguntá cómo podrían saberlo.",
+    ],
+  },
+  nada: {
+    0: ["Que cuenten dónde y cuándo lo vieron, sin dar nombres.", "Hablan del problema en general. Pediles que elijan un solo lugar."],
+    1: ["Acordá las charlas antes. Que pregunten por la última vez que pasó.", PASOS[1][4]],
+  },
+};
+// qué conviene decir y dónde se traban, en cada paso de un problema: en "Para usarlo en clase" y en la guía docente
+const consejo = (t, i) => CONSEJOS[t.nat ? "lugar" : t.d ? "" : t.hecho ? "pais" : "nada"]?.[i] || PASOS[i].slice(3, 5);
 // los números a la argentina. r1 es con un decimal, y sin él si es redondo: 40%, no 40,0% (regla de Datina)
 const nf = (x, d = 0) => {
   const r = Math.floor(Math.abs(x) * 10 ** d + 0.5) / 10 ** d;

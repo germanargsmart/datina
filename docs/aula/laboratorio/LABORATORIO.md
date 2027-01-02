@@ -35,7 +35,7 @@ La arma `python scripts/03_construir_sitio.py` con el resto del sitio, también 
 | `fotos/` y `marcos.json` | Las fotos ya armadas, el relieve del país y el de cada jurisdicción, con sus bordes para ubicar puntos encima |
 | `licencias.txt` | De dónde salen las fotos, el relieve, la letra y los íconos |
 | **En `scripts/laboratorio/`** | |
-| `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
+| `temas.js` | Los otros 29 problemas y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso. Los de Ver y Escuchar cambian según lo que muestra el problema: una tabla de provincias, la foto de un lugar, un número del país o ningún dato (`CONSEJOS`) |
 | `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
 | `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
 | `arranque.js` | Baja los datos y pone a andar lo anterior. Si no llegan, deja la entrada a la vista con un aviso y un botón para probar de nuevo |

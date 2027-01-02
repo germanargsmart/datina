@@ -27,9 +27,9 @@ const D = JSON.parse(lee("sitio/datos/laboratorio.json")),
   SITIO = JSON.parse(lee("datos/manual/sitio.json")).url,
   CORTA = SITIO.replace(/^https?:\/\//, "");
 // los problemas, los pasos y la forma de escribir los números son los de la página
-const { TEMAS, PASOS, BAJADA, GR, DE, TI, ES, fmt, nf, r1, largo, esc, hojas } = new Function(
+const { TEMAS, PASOS, BAJADA, consejo, GR, DE, TI, ES, fmt, nf, r1, largo, esc, hojas } = new Function(
   "D",
-  `${lee("scripts/laboratorio/temas.js")}\n${lee("scripts/laboratorio/motor.js")}\nreturn {TEMAS, PASOS, BAJADA, GR, DE, TI, ES, fmt, nf, r1, largo, esc, hojas};`,
+  `${lee("scripts/laboratorio/temas.js")}\n${lee("scripts/laboratorio/motor.js")}\nreturn {TEMAS, PASOS, BAJADA, consejo, GR, DE, TI, ES, fmt, nf, r1, largo, esc, hojas};`,
 )(D);
 
 // ---------------------------------------------------------------- piezas
@@ -147,7 +147,7 @@ const elegir = (k) => {
     t,
     4,
     PASOS[3][1],
-    `<h2>¿Con qué causa empezás?</h2>${ay("Alcanza con una en la que puedas hacer algo, aunque sea chico.")}${lin(1)}<h2>¿Quién puede cambiar eso?</h2><div class="marcas tres">${DE.map((x) => casilla(x)).join("")}</div><h2>Convertila en una pregunta</h2>${fin("¿Cómo podríamos")}${fin("para", "?")}<h2>¿Qué probarías?</h2>${ay("Una idea chica, que se pueda probar en una semana. Estas tres son para arrancar: cambialas o escribí la tuya.")}<div class="ideas">${TI.map((x, i) => `<div><h3>${x}</h3><p>${esc(punto(t.id[i]))}</p>${llena(3)}</div>`).join("")}</div><h2>La idea que vas a probar</h2>${lin(2)}<h2>¿A quién deja afuera?</h2>${ay("Toda idea deja a alguien. Por ejemplo, quienes viven lejos o todavía no leen.")}${lin(1)}`,
+    `<h2>¿Con qué causa empezás?</h2>${ay("Alcanza con una en la que puedas hacer algo, aunque sea chico.")}${lin(1)}<h2>¿Quién puede cambiar eso?</h2><div class="marcas tres">${DE.map((x) => casilla(x)).join("")}</div><h2>Convertila en una pregunta</h2>${fin("¿Cómo podríamos")}${fin("para", "?")}<h2>¿Qué probarías?</h2>${ay("Una idea chica, que se pueda probar en una semana. Estas tres son para arrancar: cambialas o escribí la tuya.")}<div class="ideas">${TI.map((x, i) => `<div><h3>${x}</h3><p>${esc(punto(t.id[i]))}</p>${llena(3)}</div>`).join("")}</div><h2>La idea que vas a probar</h2>${lin(2)}<h2>¿A quién deja afuera?</h2>${ay("Toda idea deja a alguien afuera. Por ejemplo, quienes viven lejos o todavía no leen.")}${lin(1)}`,
   );
 };
 // ---------------------------------------------------------------- hoja 5, Probar
@@ -265,7 +265,7 @@ const guia = (k) => {
   )}</div><div>${caja("Si tenés una clase", "<p>En 80 minutos entran las hojas 1, 3 y 4. Al final, cada uno vuelve a leer su primera idea y dice si la cambiaría.</p>")}${caja(
     "Si tenés cuatro",
     `<p>En la primera, hojas 1 y 2. En la segunda, 3 y 4. En la tercera, la 5. En la cuarta, 6 y 7. Las charlas se hacen entre la primera y la segunda. ${demora(k)}</p>`,
-  )}</div></div><table class="paso"><thead><tr><th scope="col">Hoja</th><th scope="col">Minutos</th><th scope="col">Qué conviene decir</th><th scope="col">Dónde se traban</th></tr></thead><tbody>${PASOS.map((p, i) => `<tr><th scope="row">${i + 1}. ${p[0]}</th><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join("")}</tbody></table><div class="cajas">${caja(
+  )}</div></div><table class="paso"><thead><tr><th scope="col">Hoja</th><th scope="col">Minutos</th><th scope="col">Qué conviene decir</th><th scope="col">Dónde se traban</th></tr></thead><tbody>${PASOS.map((p, i) => `<tr><th scope="row">${i + 1}. ${p[0]}</th><td>${p[2]}</td>${consejo(t, i).map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="cajas">${caja(
     "Cuidados",
     `${k === "propio" ? "<p><b>Que el problema sea de un lugar, y no de una persona.</b></p>" : t.cui ? `<p><b>${esc(t.cui)}</b></p>` : ""}<p>Nadie tiene que contar algo propio ni de su familia. Si alguien lo cuenta igual, se lo escucha aparte. Las charlas las acuerda un adulto de la escuela, y en las hojas no van nombres.</p><p>Resolver el problema no les toca a los chicos: la hoja 6 es para pedírselo a quien le corresponde.</p>`,
   )}${caja(t.hecho || t.d ? "Lo que hay que saber del dato" : "El dato lo hace el equipo", `<p>${saber}</p>`)}${caja(
