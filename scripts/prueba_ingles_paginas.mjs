@@ -592,7 +592,9 @@ for (const pid of PAGS) {
       const deFichas = estados[idioma].flatMap(x => x.enlaces).map(u => [new URL(u, `${B}${ruta}relaciones`).href]);
       for (const [u, hl, c] of [...enlaces, ...deFichas]) { if (!u.startsWith(B)) continue;
         const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) problemas.push(`relaciones: enlace a un archivo que no existe: ${pth}`);
-        if (idioma === "en" && hl === "es" && c !== "idioma-btn") problemas.push(`relaciones: un enlace lleva a una página en castellano: ${pth}`); }
+        // las que están solo en castellano, como el laboratorio de problemas (2 de enero de 2027), sí: su enlace lo avisa con hreflang="es"
+        if (idioma === "en" && hl === "es" && c !== "idioma-btn" && confDe(pth.slice(1) || "inicio"))
+          problemas.push(`relaciones: un enlace lleva al castellano de una página que está en inglés: ${pth}`); }
     }
     compararRelaciones(estados.es, estados.en, datos.es, datos.en, new Set(Object.keys(TEXTOS.paginas)), numeros).forEach(x => problemas.push(`relaciones: ${x}`));
     console.log(`relaciones: ${estados.en.length} estados en cada idioma, ${Math.round((Date.now() - t0) / 1000)} s`);
