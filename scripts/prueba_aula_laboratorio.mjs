@@ -1,6 +1,8 @@
 // Prueba del laboratorio de problemas (docs/aula/laboratorio/laboratorio.html, que arma scripts/aula_laboratorio.py), en Chrome sin ventana.
 // Abre la página como archivo, sin servidor ni red, y controla, en menos de un minuto:
-//   - las 24 jurisdicciones por las cuatro puertas: cada problema en todas sus pantallas y sus pruebas, en 1280, 768, 390 y 320 píxeles. En cada una, que
+//   - las 24 jurisdicciones, con sus dos problemas propios y los 29 por tema: cada uno en todas sus pantallas y sus pruebas, en 1280, 768, 390 y 320
+//     píxeles. Que los 29 estén una sola vez y a la vista, y que el resaltador marque los que pesan en cada una. Sin provincia, que se abran los 29 y que
+//     no se pase de Ver sin elegirla. En cada pantalla, que
 //     no haya "undefined", punto y coma, rayas ni errores de concordancia, que no se corra de costado, que tenga un solo título, que cada campo tenga su
 //     etiqueta, que cada botón mida al menos 44 píxeles de alto, que ninguna letra baje de 13 y que las fotos lleguen
 //   - que apretando siempre "Seguir", sin contestar nada, se llegue al final
@@ -17,6 +19,11 @@ const PAGINA = pathToFileURL(fileURLToPath(new URL("../docs/aula/laboratorio/lab
 const fallas = [];
 // los problemas que una jurisdicción no puede abrir porque no tiene el dato: CABA no tiene escuelas rurales
 const SIN_DATO = ["02 Lejos del hospital"];
+// los que no tienen ningún dato son iguales en todas las jurisdicciones: se recorren en una sola por ancho
+const SIN_NINGUNO = ["inunda", "basura", "colectivo", "plaza", "comida", "canilla"];
+// lo que el resaltador tiene que marcar en seis jurisdicciones, mirado en las tablas. En Mendoza, la población de 60 años o más es la sexta de las 24 pero
+// queda por debajo del país: no se resalta
+const PESAN = { "22": ["leer", "abandono", "dengue"], "94": ["hospital", "aulas"], "78": ["aulas"], "58": ["hospital"], "30": ["monte"], "50": ["aulas"] };
 
 // lo que cada recorrido usa adentro de la página: tocar, escribir y mirar
 const AYUDA = `
@@ -89,21 +96,28 @@ async function recorrido(nombre, ancho, codigo, noche, navegador) {
   finally { if (TIEMPOS) console.log(`${nombre}, ${ancho}: ${((Date.now() - t0) / 1000).toFixed(1)} s`); }
 }
 
-// todo lo que se puede abrir: cada jurisdicción, cada puerta y cada problema, en todas sus pantallas y sus pruebas
+// todo lo que se puede abrir: cada jurisdicción y cada problema, en todas sus pantallas y sus pruebas
 const todo = (parte, partes) => `
   const sin = new Set(); let n = 0; const ve = w => { mira(w); n++; };
   const P = qq("#pv option").map(o => o.value).filter(Boolean); if (P.length !== 24) F.push("hay " + P.length + " jurisdicciones");
   ve("todo el país, entrada"); toca("todos-1"); ve("los 48 lugares, entrada"); if (qq(".muro .lugar").length !== 48) F.push("hay " + qq(".muro .lugar").length + " lugares");
+  toca("temas-1"); if (document.activeElement.id !== "q-temas") F.push("Empezar por un tema no lleva a los temas"); if (q(".temas mark")) F.push("sin provincia hay algo resaltado");
+  // sin provincia se abren los 29. El que tiene un dato por provincia la pide, y hasta elegirla no se pasa de Ver
+  const sinella = qq('.temas [data-a="tema"]').map(e => e.dataset.x); let piden = 0; if (sinella.length !== 29) F.push("sin provincia hay " + sinella.length + " problemas por tema");
+  for (const t of sinella) { toca("tema-" + t); ve("todo el país " + t + ", Ver"); if (q("#pv")) { piden++; if (q("#b-sig")) F.push(t + ": deja seguir sin provincia"); toca("#p-4");
+      if (document.activeElement.id !== "pv" || !q("#avi").textContent) F.push(t + ": saltar de paso no lleva a elegir la provincia");
+      const a = q("#avi").getBoundingClientRect(), s = q("#pv").getBoundingClientRect(); if (a.top < s.bottom && a.bottom > s.top) F.push(t + ": el aviso tapa la lista de provincias"); location.hash = "probar"; await turno(30); if (!q("#pv")) F.push(t + ": la dirección deja pasar sin provincia"); }
+    else if (!q("#b-sig")) F.push(t + ": no deja seguir"); toca("paso--1"); } if (piden !== 16) F.push(piden + " problemas piden la provincia, y son 16");
   for (const [j, v] of P.entries()) { if (j % ${partes} !== ${parte}) continue;
     await pone("#pv", v); ve(v + ", entrada"); await llegan("#ent", v);
-    for (const z of ["aca", "prov", "siglo", "barrio"]) {
-      if (z === "barrio" && j >= ${partes}) continue;                // los del barrio son los mismos en todas
-      if (z !== "aca") toca("cat-" + z);
-      const T = qq((z === "aca" ? ".dos" : ".filas") + ' [data-a="tema"]').map(e => e.dataset.x);
-      if (z === "aca" && T.length !== 2) F.push(v + " tiene " + T.length + " problemas propios");
-      for (const e of qq(".fila.sin b")) sin.add(v + " " + e.textContent);
-      for (const t of T) { const d = v + " " + t;
-        if (z !== "aca" && !q("#b-cat-" + z + '[aria-pressed="true"]')) toca("cat-" + z);
+    const propios = qq('.dos [data-a="tema"]').map(e => e.dataset.x), temas = qq('.temas [data-a="tema"]').map(e => e.dataset.x), marcados = qq(".temas mark").map(e => e.closest("button").dataset.x);
+    if (propios.length !== 2) F.push(v + " tiene " + propios.length + " problemas propios");
+    for (const e of qq(".temas .sin")) { sin.add(v + " " + e.firstChild.data); temas.push("sin"); }
+    if (temas.length !== 29 || new Set(temas).size !== 29) F.push(v + " tiene " + new Set(temas).size + " problemas por tema");
+    if (marcados.length < 1 || marcados.length > 3 || !q(".temas > p").textContent.startsWith("Resaltamos " + ["", "uno", "dos", "tres"][marcados.length] + " que")) F.push(v + ": resaltados " + marcados.length);
+    const P0 = ${JSON.stringify(PESAN)}[v]; if (P0 && P0.join() !== [...P0].filter(x => marcados.includes(x)).join() || P0 && P0.length !== marcados.length) F.push(v + ": resalta " + marcados);
+    for (const T of [propios, temas]) {
+      for (const t of T) { const d = v + " " + t; if (t === "sin" || (${JSON.stringify(SIN_NINGUNO)}.includes(t) && j >= ${partes})) continue;
         toca("tema-" + t); ve(d + ", Ver"); await llegan("#lado", d);
         if (q("#dp")) { const o = qq("#dp option").map(e => e.value).filter(Boolean);
           for (const c of [o[0], o[o.length >> 1], o[o.length - 1]]) { await pone("#dp", c); ve(d + " " + c + ", departamento"); } }
@@ -126,8 +140,8 @@ const todo = (parte, partes) => `
 
 // sin contestar nada se llega al final, y la barra no deja de estar
 const SEGUIR = `
-  for (const [z, t, v] of [["", "p38a", "38"], ["prov", "hospital", "38"], ["prov", "medicos", "02"], ["siglo", "pantallas", ""], ["siglo", "compu", ""], ["barrio", "basura", ""], ["", "propio", ""]]) {
-    await pone("#pv", v); if (z) toca("cat-" + z); toca("tema-" + t); if (t === "compu") await pone("#pv", "18");
+  for (const [t, v] of [["p38a", "38"], ["hospital", "38"], ["medicos", "02"], ["pantallas", ""], ["compu", ""], ["basura", ""], ["propio", ""]]) {
+    await pone("#pv", v); toca("tema-" + t); if (t === "compu") await pone("#pv", "18");
     let k = 0; while (q("#b-sig") && k < 20) { toca("#b-sig"); mira(t + ", sin contestar"); k++; }
     if (k !== 7 || !q("#b-copiar-1")) F.push(t + ": con Seguir se llegó en " + k + " pasos y no en 7"); toca("paso--1"); }
   if (q("#b-borra-1")) F.push("mirar sin escribir quedó como algo empezado");`;
@@ -135,8 +149,8 @@ const SEGUIR = `
 // de Desarmar a Elegir, con tres causas y una idea
 const CON_IDEA = `toca("#p-2"); for (const s of [0, 1, 2]) { toca("pasa-s"); toca("sabe-" + s); } toca("#b-sig"); toca("foco-0"); toca("dec-0"); toca("id-0"); await pone("#afu", "Quienes viven lejos"); toca("#b-sig");`;
 
-const cinco = (puerta, tema) => `
-  toca("cat-${puerta}"); toca("tema-${tema}"); toca("#b-sig"); await pone("#ini", "Hay pocos."); ${CON_IDEA}
+const cinco = (tema) => `
+  toca("tema-${tema}"); toca("#b-sig"); await pone("#ini", "Hay pocos."); ${CON_IDEA}
   toca("ban-medir"); await pone("#med-esp", "20"); q("#d-toma-a").open = true; await turno(); for (const [i, x] of ["12", "15", "9", "14", "10"].entries()) await pone("#med-a-" + i, x);
   dice("#zona", "12 ", "el promedio de los cinco días"); await pone("#med-cam", "Una sola cosa"); await pone("#med-meta", "6");
   q("#d-toma-b").open = true; await turno(); for (const [i, x] of ["6", "5", "7", "4", "3"].entries()) await pone("#med-b-" + i, x);
@@ -154,7 +168,7 @@ const varias = (pv, tema) => `
 
 // el hospital de Jujuy: las cifras que también están en la guía y en la mesa de pruebas en papel
 const MAPA = `
-  await pone("#pv", "38"); toca("cat-prov"); toca("tema-hospital"); toca("#p-4"); toca("ban-mapa"); toca("corte-30");
+  await pone("#pv", "38"); toca("tema-hospital"); toca("#p-4"); toca("ban-mapa"); toca("corte-30");
   dice("#zona", "Hoy son 36 de 109 las secundarias rurales a más de 30 km", "el punto de partida");
   await pone("#lug", "Lagunillas"); toca("rmapa-0"); toca("#b-vmapa"); dice("#zona", "a 79,3 km", "la primera prueba"); mira("la primera prueba, mapa");
   await pone("#lug", "Catua"); toca("rmapa-1"); toca("#b-vmapa"); dice("#zona", "Segunda prueba", "la segunda prueba"); mira("la segunda prueba, mapa");
@@ -192,7 +206,7 @@ const CAUSAS = `
 // lo empezado en un problema no se pierde por abrir otro
 const RETOMAR = `
   await pone("#pv", "38"); toca("tema-p38a"); toca("#b-sig"); await pone("#ini", "Falta agua."); toca("#p-3"); toca("paso--1"); dice(".sigue", "Ibas por Elegir", "lo empezado");
-  await pone("#pv", "66"); toca("cat-siglo"); toca("tema-calor"); toca("#b-sig"); await pone("#ini", "Hace más calor."); toca("paso--1"); if (qq(".sigue button").length !== 2) F.push("lo empezado no son dos");
+  await pone("#pv", "66"); toca("tema-calor"); toca("#b-sig"); await pone("#ini", "Hace más calor."); toca("paso--1"); if (qq(".sigue button").length !== 2) F.push("lo empezado no son dos");
   toca("sigue-p38a"); dice("#h1", "¿Por dónde se puede entrar?", "retomar"); toca("#p-6"); dice("#hoja", "Falta agua.", "lo retomado"); toca("guarda-1");
   if (!localStorage.getItem("lab2")?.includes("Falta agua")) F.push("no se guardó en el aparato"); toca("olvida-1"); if (localStorage.getItem("lab2")) F.push("sigue guardado en el aparato");
   toca("paso--1"); toca("borra-1"); dice("footer", "Sí, borrar todo", "se pide dos veces"); toca("borra-2"); if (q(".sigue") || sessionStorage.getItem("lab2").includes("Falta")) F.push("quedó algo después de borrar");`;
@@ -207,9 +221,9 @@ const COLORES = `
   w("la entrada, color"); await pone("#pv", "38"); w("Jujuy, color"); toca("tema-p38a"); w("Ver, color"); toca("#b-sig"); toca("no-0"); w("averiguar, color"); toca("#b-sig"); toca("con-0"); toca("ya-1"); q("#d-clase").open = true; await turno(); w("Escuchar, color");
   toca("#b-sig"); toca("pasa-s"); w("Desarmar, color"); toca("sabe-0"); await pone("#otra", "Otra"); toca("suma-1"); w("las causas, color"); toca("#b-sig"); toca("foco-0"); toca("dec-2"); toca("id-1"); w("Elegir, color"); toca("#b-sig"); toca("ban-medir");
   for (const x of ["a", "b"]) q("#d-toma-" + x).open = true; await turno(); await pone("#med-a-0", "4"); w("medir, color"); toca("modo-p"); await pone("#med-pa-0", "4"); await pone("#med-pa-1", "9"); w("el aviso de error, color"); toca("ed-ban"); toca("ban-personas"); await pone("#r1", "2"); w("personas, color");
-  toca("#b-sig"); w("Mover, color"); toca("conota-1"); await turno(60); w("un aviso, color"); toca("#b-sig"); w("Dejar, color"); toca("paso--1"); w("con algo empezado, color"); toca("cat-prov"); toca("tema-hospital"); await pone("#cmp", "66"); q("#d-tabla").open = true; await turno(); w("el hospital, color");
+  toca("#b-sig"); w("Mover, color"); toca("conota-1"); await turno(60); w("un aviso, color"); toca("#b-sig"); w("Dejar, color"); toca("paso--1"); w("con algo empezado, color"); toca("tema-hospital"); await pone("#cmp", "66"); q("#d-tabla").open = true; await turno(); w("el hospital, color");
   toca("#p-4"); toca("ban-mapa"); await pone("#lug", "Catua"); w("el mapa, color"); toca("rmapa-0"); toca("#b-vmapa"); w("el mapa con resultado, color"); toca("paso--1"); toca("tema-cocina"); toca("#p-4"); toca("ban-numeros"); toca("gnum-pais"); w("los números, color"); toca("rnum-0"); toca("#b-vnum"); w("los números con resultado, color");
-  toca("paso--1"); toca("cat-siglo"); toca("tema-pantallas"); w("de este siglo, color"); toca("paso--1"); toca("cat-barrio"); toca("tema-basura"); w("del barrio, color");
+  toca("paso--1"); toca("tema-pantallas"); w("con un dato del país, color"); toca("paso--1"); toca("tema-basura"); w("sin ningún dato, color"); toca("paso--1"); await pone("#pv", ""); toca("tema-compu"); toca("#p-4"); await turno(60); w("sin provincia, color");
   // lo que no es texto: los bordes de los campos, las marcas y el foco, al menos 3 a 1
   const v = n => { const e = document.createElement("i"); e.style.color = "var(--" + n + ")"; document.body.append(e); const c = nums(getComputedStyle(e).color).slice(0, 3); e.remove(); return c; };
   for (const [a, b] of [["borde", "bg"], ["borde", "sup"], ["azul", "bg"], ["azul", "sup"], ["azul", "sup2"], ["azul", "agua"], ["lleno", "bg"]]) { const r = razon(v(a), v(b)); if (r < 3) F.push("--" + a + " sobre --" + b + ": " + r.toFixed(2)); }`;
@@ -256,7 +270,7 @@ try {
   const t0 = Date.now();
   const r = toca(1) ? (await Promise.all([1280, 768, 390, 320].map((w, i) => recorrido("todo", w, todo(i, 4))))).filter(Boolean) : [];
   if (toca(2)) await Promise.all([recorrido("seguir", 390, SEGUIR), recorrido("seguir", 1280, SEGUIR),
-    recorrido("cinco días, basura", 1280, cinco("barrio", "basura")), recorrido("cinco días, calor", 390, cinco("siglo", "calor")),
+    recorrido("cinco días, basura", 1280, cinco("basura")), recorrido("cinco días, calor", 390, cinco("calor")),
     recorrido("varias, Concordia", 1280, varias("30", "p30b")), recorrido("varias, Posadas", 390, varias("54", "p54b")),
     recorrido("en el mapa", 1280, MAPA), recorrido("en el mapa", 390, MAPA), recorrido("con personas", 390, PERSONAS),
     recorrido("un departamento", 1280, DEPARTAMENTO), recorrido("el problema propio", 390, PROPIO), recorrido("las causas y la nota", 1280, CAUSAS), recorrido("retomar", 390, RETOMAR), guardado()]);

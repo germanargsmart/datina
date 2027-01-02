@@ -5,7 +5,7 @@ Desde el 1 de enero de 2027 (docs/aula/laboratorio/LABORATORIO.md). Es un protot
     python scripts/aula_laboratorio.py                  (con --revisar controla los problemas sin armar la página)
     python scripts/aula_laboratorio.py --carpeta DIR    además arma en DIR la carpeta para subir, con sus fotos, su letra y sus licencias
 
-Lee los textos de docs/aula/laboratorio/ (problemas.json, siglo.json y temas.js), el código (motor.js, las cuentas, y pantallas.js, lo que se ve), los
+Lee los textos de docs/aula/laboratorio/ (problemas.json, hechos.json y temas.js), el código (motor.js, las cuentas, y pantallas.js, lo que se ve), los
 estilos (laboratorio.css), las fotos de satélite (fotos.json, marcos.json y fotos/, de scripts/aula_fotos.py) y los datos de las tablas que ya publica el
 sitio, de la tabla larga y de las escuelas y los hospitales. Escribe docs/aula/laboratorio/laboratorio.html, que se abre sin servidor. La prueba es
 scripts/prueba_aula_laboratorio.mjs.
@@ -49,7 +49,7 @@ def red(x, d=2):
 def revisar(propios, provincias, fotos):
     """Los 48 problemas propios: dos por jurisdicción, uno de una zona amplia y otro de una ciudad, cada uno con su hecho, su año, su fuente y su foto."""
     mal = [f"falta la imagen {n}.webp" for n in ["pais", *(f"r{p}" for p in provincias)] if not (LAB / f"fotos/{n}.webp").exists()]
-    mal += [f"{x['id']}: la cifra «{x['cifra']}» tiene que estar una vez en el hecho" for x in json_de("siglo.json") if x["hecho"].count(x["cifra"]) != 1]
+    mal += [f"{x['id']}: la cifra «{x['cifra']}» tiene que estar una vez en el hecho" for x in json_de("hechos.json") if x["hecho"].count(x["cifra"]) != 1]
     for p in provincias:
         ambitos = sorted(x["amb"] for x in propios if x["p"] == p)
         if ambitos != ["ciudad", "provincia"]:
@@ -232,14 +232,14 @@ def datos():
     valor["medicos"] = {r["codigo_indec"]: red(r["activos_cada_10000"], 1) for r in medicos}
     valor["medicos"]["00"] = red(sum(float(r["activos"]) for r in medicos) / sum(float(r["poblacion"]) for r in medicos) * 1e4, 1)
 
-    # los dos problemas de este siglo con un dato de Datina de todo el país
+    # los dos problemas con un dato de Datina de todo el país y no por provincia
     joven = next(r for r in leer("informalidad_grupos") if r["grupo"] == "Hasta 24 años")
     calor = leer("clima_desvio")[-1]
     nacional = {"joven": red(joven["informalidad"], 1), "calor": [calor["anio"], float(calor["desvio_temperatura"])]}
 
     return {"P": provincias, "V": valor, "hog": hogares, "ritmo": ritmo, "muer": muertes, "pier": por_anio, "mas": mas_bajan, "G": contornos(), "S": escuelas(),
             "H": hospitales(), "DP": departamentos, "DV": por_dep, "fut": en_2040, "NAC": nacional, "NV": json_de("problemas.json"),
-            "SG": {x["id"]: x for x in json_de("siglo.json")}, "M": json_de("marcos.json"),
+            "HE": {x["id"]: x for x in json_de("hechos.json")}, "M": json_de("marcos.json"),
             "F": {k: {c: v for c, v in f.items() if c != "luz"} for k, f in json_de("fotos.json").items()}}
 
 
@@ -248,7 +248,7 @@ def datos():
 PAGINA = """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Laboratorio de problemas</title>
-<meta name="claude:search" content="Laboratorio de problemas públicos de la Argentina, de Datina. Se elige uno de 48 lugares por su foto de satélite, un problema de este siglo, de toda la provincia o del barrio, o uno propio, y se trabaja en siete pasos: ver, escuchar, desarmar, elegir, probar, mover y dejar. Queda una ficha y una nota para mandar. Con guía para usarlo en clase.">
+<meta name="claude:search" content="Laboratorio de problemas públicos de la Argentina, de Datina. Se elige uno de 48 lugares por su foto de satélite, un problema por su tema (la escuela, las pantallas, el trabajo, la casa, la calle, la salud, el ambiente o la población) o uno propio, y se trabaja en siete pasos: ver, escuchar, desarmar, elegir, probar, mover y dejar. Queda una ficha y una nota para mandar. Con guía para usarlo en clase.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Roboto Flex";font-weight:300 800;font-stretch:25%% 151%%;font-display:swap;src:url(%(letra)sroboto-flex-latin.woff2) format("woff2")}

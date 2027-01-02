@@ -141,12 +141,20 @@ const muro = () => {
   const L = TODOS ? D.NV.map((t) => t.id).sort((a, b) => D.F[b].lat - D.F[a].lat) : MUESTRA;
   return `<section class="muro${TODOS ? " todo" : ""}"><h2 id="q-muro" tabindex="-1">${TODOS ? "Los 48 lugares, de norte a sur" : "Algunos de los 48 lugares"}</h2><div>${L.map((k, i) => tarjeta(k, 0, TODOS || i)).join("")}</div>${TODOS ? "" : bt("todos", 1, "Ver los 48 lugares", "borde")}</section>`;
 };
-const puerta = () => (S.cat === "aca" || (S.cat === "prov" && !S.el) ? (S.el ? "prov" : "siglo") : S.cat);
-const fila = (k) => {
-  const t = TEMAS[k],
-    v = t.d && val(S.el ? S.pv : "00", k);
-  if (t.d && v === undefined) return `<p class="fila sin"><b>${esc(t.n)}</b><span>No hay dato de ${esc(lugar())}</span></p>`;
-  return bt("tema", k, `<b>${esc(t.n)}</b>${t.d ? `<em>${fmt(v, k)}</em>` : ""}<span>${esc(t.d || t.q)}</span>`, "fila");
+// los que no son de un lugar, por tema. Están los 29 a la vista, sin pestañas ni cifras: así nadie tiene que adivinar en qué cajón está el suyo. Con la
+// provincia elegida, los que más pesan ahí van con resaltador
+const indice = () => {
+  const P = S.el ? pesan(S.pv) : [],
+    uno = (k) => {
+      const t = TEMAS[k];
+      if (S.el && t.d && val(S.pv, k) === undefined) return `<p class="sin">${esc(t.n)}<small>Sin dato de ${esc(lugar())}</small></p>`;
+      return bt("tema", k, P.includes(k) ? `<mark>${esc(t.n)}</mark><span class="sr">, resaltado</span>` : esc(t.n));
+    };
+  return `<section class="temas"><h2 id="q-temas" tabindex="-1">O empezá por un tema</h2><p>${
+    P.length
+      ? `Resaltamos ${["", "uno", "dos", "tres"][P.length]} que en ${esc(lugar())} pesa${P.length > 1 ? "n" : ""} más que en la mayoría de las provincias.`
+      : "Con tu provincia elegida, resaltamos los que más pesan ahí."
+  }</p><div>${INDICE.map(([n, L]) => `<div><h3>${n}</h3><ul>${L.map((k) => `<li>${uno(k)}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
 };
 const mini = (k) => (TEMAS[k].nat ? `<img src="fotos/${k}-c.webp" width="360" height="360" alt="" decoding="async">` : "");
 const empezados = () => {
@@ -157,21 +165,20 @@ const empezados = () => {
 };
 const entrada = () => {
   const p = S.el ? S.pv : "00",
-    z = puerta(),
-    L = S.el ? deCat("aca", S.pv) : [],
+    L = S.el ? deAca(S.pv) : [],
     K = S.el ? L : Object.keys(D.F),
     chico = !matchMedia("(min-width:53.75em)").matches,
     r = ((chico ? 3.2 : S.el ? 7 : 4.6) * D.M[p][4]) / (chico ? 130 : S.el ? 400 : 330);
   return `<header id="top">${LOGO}<p>Laboratorio de problemas</p></header><main id="ent"><div id="cab" class="agua"><h1 id="h1" tabindex="-1">¿Qué problema${S.el ? ` de ${esc(lugar())}` : ""} querés trabajar?</h1><p class="bajada">${
     S.el
       ? "Los buscamos desde lejos, en documentos. Si en tu lugar importa otro, empezá por ese."
-      : "Elegí un lugar. Averiguás por qué pasa, probás una idea y dejás una ficha para quien siga."
+      : "Elegí un lugar o un tema. Averiguás por qué pasa, probás una idea y dejás una ficha para quien siga."
   }</p></div><div id="elige" class="agua"><label for="pv">Tu provincia</label>${sel(
     "pv",
     PV.map((q) => [q, D.P[q]]),
     S.el ? S.pv : "",
     "Todo el país",
-  )}${S.el ? "" : bt("ejemplo", 1, "Ver un ejemplo terminado", "texto")}</div><div id="atlas" class="agua">${recorte(
+  )}${S.el ? "" : `<p>${bt("temas", 1, "Empezar por un tema", "texto")}${bt("ejemplo", 1, "Ver un ejemplo terminado", "texto")}</p>`}</div><div id="atlas" class="agua">${recorte(
     p,
     (m) =>
       (S.el
@@ -185,14 +192,7 @@ const entrada = () => {
     S.el ? `Relieve de ${lugar()}, con sus dos lugares marcados` : "Relieve de la Argentina, con los 48 lugares marcados",
   )}</div><div id="cred" class="agua">${EOX}</div><div id="resto">${empezados()}${
     S.el ? `<section class="dos">${L.map((k) => tarjeta(k, 1)).join("")}</section>` : muro()
-  }<section class="puertas"><h2 id="q-puertas">${S.el ? "Otros problemas" : "Problemas que pasan en todos lados"}</h2><div class="tramo" role="group" aria-labelledby="q-puertas">${CAT.filter(
-    ([k]) => k === "siglo" || k === "barrio" || (k === "prov" && S.el),
-  )
-    .sort((a, b) => (b[0] === "prov") - (a[0] === "prov"))
-    .map(([k, n]) => bt("cat", k, k === "prov" && S.pv === "02" ? "En toda CABA" : n, "", pulsado(z === k)))
-    .join(
-      "",
-    )}</div><div class="filas">${deCat(z, S.pv).map(fila).join("")}</div>${S.el ? "" : `<p class="ay">Hay 12 más con el dato de cada provincia. Aparecen cuando elegís la tuya.</p>`}</section><section class="mio"><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</section></div></main>${final()}`;
+  }${indice()}<section class="mio"><h2>¿No está el tuyo?</h2><p>Si ya sabés qué te preocupa, empezá por ahí. El recorrido es el mismo.</p>${bt("tema", "propio", "Escribir mi problema", "borde")}</section></div></main>${final()}`;
 };
 const final = () =>
   `<footer><p>Sin registrarse. Lo que escribís queda en esta pestaña y no se envía a ningún lado.${LOC ? " También quedó guardado en este aparato, porque lo pediste." : ""}</p>${
@@ -224,7 +224,7 @@ const conDato = () => {
     L = PV.filter((p) => val(p) !== undefined),
     todas = PV.filter((p) => val(p) !== undefined || p === S.pv).map((p) => [p, D.P[p]]);
   if (!S.el)
-    return `<p class="dato-g">En el país, ${marcada("00")}.</p><div class="campo"><label for="pv">¿Y en tu provincia?</label><p class="ay" id="ay-pv">Elegila de la lista o tocala en el mapa.</p>${sel(
+    return `<p class="dato-g">En el país, ${marcada("00")}.</p><div class="campo"><label for="pv">¿Y en tu provincia?</label><p class="ay" id="ay-pv">Para seguir, elegila de la lista o tocala en el mapa.</p>${sel(
       "pv",
       L.map((p) => [p, D.P[p]]),
       "",
@@ -633,7 +633,7 @@ const encabezado = () =>
   `<header id="top">${LOGO}${bt("paso", -1, ic("atras") + "<span>Problemas</span>", "atras", ' aria-label="Volver a los problemas"')}<div class="quien">${mini(S.pr)}<p><b>${esc(titulo())}</b><small>${esc(sitio())}</small></p></div>${bt("ficha", 1, `${ic("ficha")}<span>Mi ficha</span><span>Ficha</span>`, "borde", ' aria-label="Mi ficha"')}</header>${S.ej ? "" : `<nav id="pasos" aria-label="Los siete pasos">${PASOS.map((p, i) => `<button type="button" id="p-${i}" data-a="paso" data-x="${i}"${i === S.v ? ' aria-current="step"' : ""}>${p[0]}${hecho(i) ? ic("listo") + '<span class="sr">, hecho</span>' : ""}</button>`).join("")}</nav>`}`;
 // la barra de abajo: siempre se puede seguir, también sin haber contestado
 const pie = () => {
-  if (S.v === 0 && T().d && !S.el) return "";
+  if (sinLugar()) return "";
   const va = (v, sb, t, c, id) => `<button type="button" id="${id}" class="${c}" data-a="paso" data-x="${v}${sb ? "_1" : ""}">${t}</button>`,
     atras = S.v === 0 ? S.sb && va(0, 0, "Volver", "borde", "b-ant") : va(S.v - 1, S.v === 1, "Volver", "borde", "b-ant");
   return `${S.ej ? "" : atras || ""}${
@@ -720,6 +720,7 @@ const RU = ["ver", "escuchar", "desarmar", "elegir", "probar", "mover", "dejar"]
   pon = (h) => {
     S.sb = h === "averiguar" ? 1 : 0;
     S.v = S.sb ? 0 : RU.indexOf(h);
+    if (S.v >= 0 && sinLugar()) S.v = S.sb = 0;
     if (S.v >= 0) S.u = S.v;
   };
 const llega = () => {
@@ -748,6 +749,7 @@ const anima = (q, c) => {
 };
 const ir = (v, sb = 0) => {
   if (S.v < 0) YE = scrollY;
+  if (v >= 0 && sinLugar()) v = sb = 0;
   S.v = v;
   S.sb = sb;
   if (v >= 0) S.u = v;
@@ -766,9 +768,10 @@ addEventListener("hashchange", () => {
 });
 // del ejemplo se vuelve a donde se estaba
 const sale = () => {
-  const { pv, el, cat } = S.de || {};
-  S = Object.assign(nuevo(deCat("aca", pv || "38")[0], pv || "38"), { el: el || 0, cat: cat || "aca" });
+  const { pv, el } = S.de || {};
+  S = Object.assign(nuevo(deAca(pv || "38")[0], pv || "38"), { el: el || 0 });
 };
+const suave = () => (matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth");
 // contestada una pregunta, el foco pasa a la que sigue
 const sigue = (k) => {
   ED = "";
@@ -778,7 +781,7 @@ const sigue = (k) => {
   if (!q) $("q-" + k)?.focus({ preventScroll: true });
   else {
     q.focus({ preventScroll: true });
-    q.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    q.scrollIntoView({ block: "center", behavior: suave() });
   }
 };
 const copia = (t, bien, nodo) =>
@@ -825,6 +828,10 @@ const A = {
   paso: (x) => {
     const [v, sb] = x.split("_");
     if (S.ej) sale();
+    if (+v > 0 && sinLugar()) {
+      avisa("Primero elegí una provincia.");
+      return $("pv").focus();
+    }
     ir(+v, sb ? 1 : 0);
   },
   tema: (x) => {
@@ -836,11 +843,12 @@ const A = {
       const o = OT[x];
       cambia(o.pr, o.pv);
     }
+    if (T().d) S.el = 1; // lo empezado con el dato de una provincia se retoma en ella
     ir(S.u);
   },
-  cat: (x) => {
-    S.cat = x;
-    dib();
+  temas: () => {
+    $("q-temas").focus({ preventScroll: true });
+    $("q-temas").scrollIntoView({ behavior: suave() });
   },
   todos: () => {
     TODOS = 1;
@@ -848,7 +856,7 @@ const A = {
     $("q-muro").focus({ preventScroll: true });
   },
   ejemplo: () => {
-    const de = { pv: S.pv, el: S.el, cat: S.cat };
+    const de = { pv: S.pv, el: S.el };
     if (!vacio(S)) OT[clave(S)] = S;
     S = Object.assign(nuevo("hospital", "38"), structuredClone(EJEMPLO), { v: S.v, de });
     ir(6);
@@ -1034,7 +1042,7 @@ const A = {
     else {
       BO = LOC = 0;
       OT = {};
-      S = Object.assign(nuevo(S.pr, S.pv), { el: S.el, cat: S.cat });
+      S = Object.assign(nuevo(S.pr, S.pv), { el: S.el });
       try {
         localStorage.removeItem("lab2");
         localStorage.removeItem("lab2-otros");
@@ -1054,7 +1062,6 @@ const A = {
     OT[clave(a)] = a;
     S = Object.assign(n, {
       v: a.v,
-      cat: a.cat,
       vis: [...a.vis],
       cau: a.cau.map((c) => ({ ...c, m: "Sospecha" })),
       foco: a.foco,
@@ -1093,9 +1100,8 @@ const provincia = (p) => {
     mudar(p);
   } else {
     if (p) {
-      cambia(deCat("aca", p)[0], p);
+      cambia(deAca(p)[0], p);
       S.el = 1;
-      S.cat = "aca";
     } else S.el = 0;
     scrollTo(0, 0);
   }

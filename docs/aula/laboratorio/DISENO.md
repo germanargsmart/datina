@@ -10,6 +10,7 @@ Cómo se ve y cómo se usa el laboratorio de problemas, desde el rediseño del 1
 4. **Las causas pasan de a una, como cartas.** Ocho casillas juntas se marcan sin leer.
 5. **La ficha se escribe sola**, al costado en la computadora y detrás de un botón en el celular. Nadie llega al final a llenar un formulario.
 6. **Lo que es para docentes va plegado al pie de cada paso.** Quien entra por su cuenta no lo necesita.
+7. **Lo que no es de un lugar va por tema, todo a la vista** (2 de enero de 2027). Hasta ese día eran tres pestañas, "De este siglo", "En toda la provincia" y "Del barrio o la escuela", que mezclaban cuándo con dónde y dejaban ver un solo grupo por vez. Un índice se recorre de un vistazo y agrupa con un solo criterio. Las cifras salieron de la lista porque había filas con y sin número, y aparecen al abrir cada problema.
 
 Lo que no va, porque es lo que hacía que la primera maqueta pareciera de molde: etiquetas en mayúsculas arriba de los títulos, tarjetas iguales repetidas, íconos o dibujos de adorno, barras de avance, "Paso 1 de 7", textos encima de las fotos, emojis, degradés y más de un color de acento.
 
@@ -24,7 +25,7 @@ Son los de Datina (`scripts/datina.css` y `scripts/noche.css`) y están en `:roo
 | `--tinta`, `--gris` | `#18212b`, `#56606c` | `#e9ebee`, `#aeb5bd` | El texto y lo que acompaña |
 | `--azul`, `--hondo` | `#2c74b5`, `#1f5e97` | `#8fc1ec`, `#b4d6f3` | El único acento. `--hondo` es para texto sobre un fondo de color |
 | `--lleno`, `--enlleno` | `#2c74b5`, `#ffffff` | `#74acdf`, `#0e1012` | El botón principal y su letra |
-| `--sol`, `--marca`, `--solsuave` | `#f6b40e`, `#fbdb82`, `#fdf0cc` | `#f6b40e`, `#604d1a`, `#3d3519` | Solo para marcar: un lugar en el mapa, la cifra del dato y un aviso |
+| `--sol`, `--marca`, `--solsuave` | `#f6b40e`, `#fbdb82`, `#fdf0cc` | `#f6b40e`, `#604d1a`, `#3d3519` | Solo para marcar: un lugar en el mapa, la cifra del dato, los problemas que más pesan en la provincia y un aviso |
 | `--mal` | `#b34700` | `#ff9e63` | Un error |
 | `--m0`, `--m1` | `#d5e5f3`, `#174a79` | `#33424f`, `#c3e0f8` | Los extremos del mapa pintado con el dato |
 | `--borde`, `--linea` | `#7f8c99`, `#dfe6ee` | `#7c858f`, `#33383e` | El borde de lo que se toca y la línea que separa |
@@ -54,12 +55,12 @@ Cada una es una función de `pantallas.js` y una clase de `laboratorio.css`.
 | Carta | `.mazo` | | La pila de atrás se achica a medida que quedan menos. Al final dice cuántas causas pasan |
 | Desplegable | `det()`, `summary` | | Recuerda si estaba abierto |
 | Lugar | `tarjeta()`, `.lugar` | Grande y chico | Al pasar o con foco, se marca su punto en el mapa |
-| Fila | `fila()`, `.fila` | Con cifra o con pregunta | Sin dato en esa provincia: lo dice y no se puede tocar |
+| Índice por tema | `indice()`, `.temas` | Dos columnas en el celular y tres en la computadora. Con la letra muy grande, una | Resaltado: pesa más ahí que en la mayoría, y el lector de pantalla lo dice. Sin dato en esa provincia: lo avisa y no se puede tocar |
 | Dato | `.dato-g` con `mark` | | La cifra marcada es la misma que dice el texto |
 | Fotos | `foto()`, `.par`, `.cuad` | Una, o dos para comparar | La línea se mueve con el dedo, el mouse o las flechas |
 | Línea de lugares | `tira()`, `.tira` | Provincias o departamentos | El propio en amarillo y el que se compara, con su nombre |
 | Ficha | `hoja()`, `.hoja` | Al costado, o en una ventana en el celular | Arranca con el problema y su dato. Lo que no se contestó no aparece. Las tareas de afuera van al final, en "Lo que falta hacer" |
-| Aviso | `avisa()`, `#avi` | | Dura seis segundos y lo lee el lector de pantalla |
+| Aviso | `avisa()`, `#avi` | Arriba de la barra de abajo o, si no hay barra, al pie | Dura seis segundos y lo lee el lector de pantalla. Nunca tapa lo que hay que tocar |
 
 Una pieza nueva usa estos valores. Si hace falta otro color u otra medida, primero se suma arriba.
 
@@ -88,6 +89,7 @@ El contraste de lo que más se usa. Hace falta 4,5 para el texto y 3 para los bo
 | Azul sobre el fondo | 4,92 | 8,87 |
 | Letra del botón principal | 4,92 | 7,91 |
 | La cifra marcada | 12,05 | 6,83 |
+| Un problema resaltado | 5,01 | 5,38 |
 | Un error sobre el fondo | 5,50 | 8,32 |
 | Borde de un campo | 3,43 | 4,52 |
 

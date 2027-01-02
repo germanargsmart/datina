@@ -14,16 +14,17 @@ Una página en la que cualquiera elige un problema de su lugar, averigua por qu�
 3. Problemas "del siglo XXI y más locales".
 4. "Hay problemas nativos de cada provincia y/o núcleo urbano, tener una perspectiva muy generalista también creo que hace pecar de parroquialismo". Por eso la página empieza por los dos problemas propios de la provincia elegida, y no por una lista igual para todo el país.
 5. La primera maqueta le pareció de molde: "pienses en el ux ui del usuario, que sea lindo y responsive". De ahí salió el rediseño: se entra por el lugar y su foto de satélite, y cada pantalla hace una sola pregunta.
+6. El 2 de enero de 2027 dudó de la entrada: "no estoy seguro si la etiqueta este siglo funciona, incluso si el apartado funciona en sí". No funcionaba. Dos etiquetas decían dónde pasa algo y esa decía cuándo, y los 77 problemas son de este siglo. Además, las tres separaban por el dato que había detrás y no por lo que le preocupa a quien entra. Ahora no hay etiquetas: los 29 que no son de un lugar están todos a la vista, por tema.
 
 ## Cómo se arma
 
-`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, que se abre sin servidor junto con su carpeta `fotos/`. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en un minuto y medio: las 24 jurisdicciones, las cuatro puertas, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche y la letra al doble. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez.
+`python scripts/aula_laboratorio.py` controla los problemas y escribe `laboratorio.html`, que se abre sin servidor junto con su carpeta `fotos/`. `node scripts/prueba_aula_laboratorio.mjs` la recorre en Chrome en un minuto y medio: las 24 jurisdicciones, sus problemas propios y los 29 por tema, cada paso y cada prueba, en 1280, 768, 390 y 320 píxeles, más de 10.000 pantallas. También el teclado, los colores de día y de noche y la letra al doble. Con `--parte 1/3`, `2/3` y `3/3` se reparte en tres corridas a la vez.
 
 | Archivo | Qué tiene |
 |---|---|
 | `problemas.json` | Los 48 problemas propios, dos por jurisdicción |
 | `temas.js` | Los otros 29 y el que escribe cada uno, con la explicación de cada campo al comienzo, y los textos de la guía docente de cada paso |
-| `siglo.json` | El dato y la fuente de cinco problemas de este siglo que no salen de una tabla de Datina |
+| `hechos.json` | El dato y la fuente de cinco problemas que no salen de una tabla de Datina, como el de la inteligencia artificial o el de las apuestas |
 | `motor.js` | Lo que no se ve: lo que escribió cada uno, los datos, las cuentas de las cuatro pruebas, la ficha y la nota |
 | `pantallas.js` | Lo que se ve: la entrada, los siete pasos, las piezas y lo que pasa al tocar |
 | `laboratorio.css` | Los estilos, de día y de noche |
@@ -48,12 +49,22 @@ Un lugar nuevo: se suma a `fotos.json` con su centro, sus kilómetros, un día s
 
 ## Los problemas
 
-| Puerta | Cuántos | De dónde sale el dato |
+Son 77, más el que escribe cada uno:
+
+| Cómo se llega | Cuántos | De dónde sale el dato |
 |---|---|---|
-| De acá | 48 | Un documento puntual o un censo, con su año y su enlace |
-| De este siglo | 11 | Cuatro con dato por provincia y siete con uno de todo el país |
-| En toda la provincia | 12 | Las tablas de Datina, para comparar las 24. El del hospital no tiene dato en CABA, donde no hay secundarias rurales |
-| Del barrio o la escuela | 6 | Ninguna base: lo mide quien lo trabaja |
+| Por el lugar | 48 | Un documento puntual o un censo, con su año y su enlace |
+| Por un tema | 16 | Las tablas de Datina, para comparar las 24. El del hospital no tiene dato en CABA, donde no hay secundarias rurales |
+| Por un tema | 7 | Un dato de todo el país: cinco de `hechos.json` y dos de las tablas de Datina |
+| Por un tema | 6 | Ninguna base: lo mide quien lo trabaja |
+
+### Los que no son de un lugar
+
+Van en ocho temas: la escuela, las pantallas, el trabajo, la casa, la calle, la salud, el ambiente y la población. El orden está en `INDICE`, al final de `temas.js`. La lista no lleva cifras: cada una aparece al abrir el problema, con qué mide, de cuándo es y con qué se compara.
+
+Con una provincia elegida se resaltan hasta tres, los que ahí pesan más que en la mayoría (`pesan()`, en `motor.js`). Tienen que cumplir dos cosas: que la provincia esté entre las seis peores de las 24 y que dé peor que el país. No es un puntaje ni dice cuál conviene elegir.
+
+Los 16 con dato por provincia también se abren sin haberla elegido, con el valor del país. Ahí la piden, y hasta elegirla no se pasa de Ver: las cuentas, las pruebas y la ficha hablan de un lugar.
 
 ### Cómo se escribe uno propio
 

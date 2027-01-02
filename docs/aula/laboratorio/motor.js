@@ -14,7 +14,7 @@ const km = (a, b) => {
 };
 // ---------------------------------------------------------------- lo que se guarda
 // Un campo nuevo va acá, con su valor de arranque, para que siga andando lo que quedó guardado con una versión anterior
-const nuevo = (pr = deCat("aca", "38")[0] || "internet", pv = "38") => ({
+const nuevo = (pr = deAca("38")[0], pv = "38") => ({
   v: -1, // la pantalla: -1 es la entrada y de 0 a 6, los pasos
   sb: 0, // Ver tiene dos: 0, mirar, y 1, anotar lo que falta saber
   u: 0, // el último paso que se abrió, para volver a él desde la entrada
@@ -22,7 +22,6 @@ const nuevo = (pr = deCat("aca", "38")[0] || "internet", pv = "38") => ({
   pr,
   pv,
   el: 0, // si eligió su provincia. Sin elegir, la entrada muestra todo el país
-  cat: "aca",
   cmp: "",
   dp: "",
   no: [],
@@ -117,13 +116,13 @@ const guarda = () => {
 const clave = (s) => s.pr + (TEMAS[s.pr].d ? "-" + s.pv : ""),
   vacio = (s) => {
     const n = nuevo(s.pr, s.pv);
-    return Object.keys(n).every((k) => /^(v|sb|u|doc|pr|pv|el|cat|cmp|ban|dp|ej)$/.test(k) || JSON.stringify(n[k]) === JSON.stringify(s[k]));
+    return Object.keys(n).every((k) => /^(v|sb|u|doc|pr|pv|el|cmp|ban|dp|ej)$/.test(k) || JSON.stringify(n[k]) === JSON.stringify(s[k]));
   };
 const cambia = (pr, pv) => {
   if (!S.ej && !vacio(S)) OT[clave(S)] = S;
   const n = nuevo(pr, pv),
     k = clave(n);
-  S = Object.assign(OT[k] || n, { v: S.v, sb: 0, doc: S.doc, cat: S.cat, el: S.el });
+  S = Object.assign(OT[k] || n, { v: S.v, sb: 0, doc: S.doc, el: S.el });
   delete OT[k];
 };
 // otra provincia para el mismo problema: se va lo que depende del lugar y queda lo escrito
@@ -153,9 +152,28 @@ const hayDep = () => T().dep && D.DP[S.pv].some((d) => D.DV[S.pr][d[0]] !== unde
   dep = () => (hayDep() && S.dp ? D.DP[S.pv].find((d) => d[0] === S.dp) : null);
 const cur = () => (dep() ? D.DV[S.pr][S.dp] : val()),
   sitio = () => (dep() ? `${dep()[1]}, ${lugar()}` : T().lugar || (S.el ? lugar() : ""));
+// con un dato por provincia no se pasa de Ver hasta elegirla: todo lo que sigue, las cuentas y la ficha, habla de un lugar
+const sinLugar = () => !!T().d && !S.el;
 const nombre = (s) => (s.pr === "propio" ? s.tit.trim() || "Mi problema" : TEMAS[s.pr].n),
   titulo = () => nombre(S);
 const PV = Object.keys(D.P).sort((a, b) => D.P[a].localeCompare(D.P[b], "es"));
+// los problemas, hasta tres, que en una jurisdicción pesan más que en la mayoría: está entre las seis primeras, contando desde donde es más problema,
+// y da peor que el país. Si dos empatan, va antes el que más se aparta del valor del medio
+const pesan = (p) =>
+  INDICE.flatMap((x) => x[1])
+    .filter((k) => val(p, k) !== undefined)
+    .map((k) => {
+      const s = TEMAS[k].mal ? 1 : -1,
+        v = val(p, k) * s,
+        L = PV.map((q) => val(q, k) * s).filter((x) => !isNaN(x)),
+        medio = (a) => a.sort((x, y) => x - y)[a.length >> 1],
+        m = medio([...L]);
+      return [k, v > val("00", k) * s ? L.filter((x) => x > v).length : L.length, (v - m) / medio(L.map((x) => Math.abs(x - m)))];
+    })
+    .filter((x) => x[1] < 6)
+    .sort((a, b) => a[1] - b[1] || b[2] - a[2])
+    .slice(0, 3)
+    .map((x) => x[0]);
 const AP = ["Dato", "Testimonio", "Sospecha"],
   DE = ["La escuela", "El municipio", "La provincia", "La Nación", "Una empresa o cooperativa", "No sabemos"],
   TI = ["Construir o poner algo", "Acercar un servicio", "Cambiar una regla"],
@@ -454,7 +472,6 @@ const hecho = (i) =>
   ][i];
 // el ejemplo terminado: los datos son reales, y el curso y lo que averigua, inventados
 const EJEMPLO = {
-  cat: "prov",
   ej: 1,
   el: 1,
   cmp: "66",

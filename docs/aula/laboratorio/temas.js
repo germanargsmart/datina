@@ -1,6 +1,6 @@
-// Los problemas del laboratorio que no son de un lugar solo: los de toda la provincia, los de este siglo y los del barrio o la escuela, y el que
-// escribe cada uno (propio). Los 48 propios de cada jurisdicción están en problemas.json, con los mismos campos (id3 es id, y su hecho, con su
-// fuente, reemplaza al dato por provincia). Los arma en una página scripts/aula_laboratorio.py, que también pone D, los datos.
+// Los problemas del laboratorio que no son de un lugar solo, y el que escribe cada uno (propio). Los 48 propios de cada jurisdicción están en
+// problemas.json, con los mismos campos (id3 es id, y su hecho, con su fuente, reemplaza al dato por provincia). Los arma en una página
+// scripts/aula_laboratorio.py, que también pone D, los datos.
 //
 // Cada problema es un solo bloque: sumar uno es escribir otro, con estos campos.
 //   n     el nombre, corto                          q     la pregunta, sin la respuesta adentro
@@ -12,9 +12,8 @@
 //                                                         se miran varias, en vez de contar cinco días)
 // Con dato por provincia: d (qué mide), a (el año), fu (la fuente), fi (la ficha de Datina), f (%, km o n), frase (cómo se dice), mal (1: más es peor),
 // u, falta y tiene (qué se cuenta en "Con números"), mil (1: se cuenta de cada 1.000 chicos), esc (los extremos de la escala del mapa) y dep (1: también
-// hay dato por departamento). Con un dato de todo el país: hecho, cifra (el pedazo del hecho que se marca), fu y url, o sg, el id de siglo.json que los
-// trae.
-// s es "De este siglo" y b, "Del barrio o la escuela". Sin ninguno de los dos, "En toda la provincia".
+// hay dato por departamento). Con un dato de todo el país: hecho, cifra (el pedazo del hecho que se marca), fu y url. Cinco los traen de hechos.json.
+// Con b (1) no hay ningún dato: lo mide quien lo trabaja. En qué tema está cada uno lo dice INDICE, al final.
 
 // las cuatro preguntas de Desarmar, de Mario Bunge
 const GR = ["Qué hay", "Qué lo rodea", "Cómo se conecta", "Dónde se traba"];
@@ -398,11 +397,10 @@ const nf = (x, d = 0) => {
   return r.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: r >= 1000 ? "always" : false });
 };
 const r1 = (x) => nf(x, 1).replace(/,0$/, "");
-// los de este siglo, los del barrio o la escuela y los que tienen dato por departamento
+// los que se sumaron después, y los que tienen dato por departamento
 Object.assign(TEMAS.leer, { dep: 1 });
 const MAS = {
   compu: {
-    s: 1,
     n: "Computadora en casa",
     q: "¿Por qué hay hogares que se arreglan sin computadora?",
     f: "%",
@@ -532,7 +530,6 @@ const MAS = {
     ban: ["personas"],
   },
   aulas: {
-    s: 1,
     n: "Cada vez menos chicos",
     q: "¿Qué hacemos cuando hay menos chicos en la escuela?",
     mal: 1,
@@ -569,7 +566,6 @@ const MAS = {
     ban: ["personas"],
   },
   mayores: {
-    s: 1,
     n: "Una población que envejece",
     q: "¿Está pensado este lugar para quienes son mayores?",
     mal: 1,
@@ -601,7 +597,6 @@ const MAS = {
     ban: ["personas"],
   },
   cuidar: {
-    s: 1,
     dep: 1,
     n: "Cuidar y trabajar",
     q: "¿Por qué trabajan menos mujeres que varones fuera de casa?",
@@ -636,7 +631,6 @@ const MAS = {
     ban: ["personas"],
   },
   calor: {
-    s: 1,
     n: "Días de más calor",
     q: "¿Cómo se pasa el calor en la escuela y en el barrio?",
     hecho: `En ${D.NAC.calor[0]} la temperatura media del país fue ${r1(D.NAC.calor[1])} grados más alta que el promedio de 1991 a 2020.`,
@@ -661,7 +655,6 @@ const MAS = {
     med: { que: "La temperatura del aula a la misma hora, con un termómetro lejos del sol", u: "grados", mejor: "baja" },
   },
   joven: {
-    s: 1,
     n: "El primer trabajo",
     q: "¿Por qué cuesta tanto que el primer trabajo sea en blanco?",
     hecho: `En las ciudades que releva el INDEC, ${r1(D.NAC.joven)} de cada 100 personas de hasta 24 años que trabajan tienen un empleo informal.`,
@@ -686,10 +679,8 @@ const MAS = {
     med: { que: "Avisos de trabajo de la zona que aceptan a alguien sin experiencia", u: "avisos", mejor: "sube", parte: 1 },
   },
   pantallas: {
-    s: 1,
     n: "El celular en clase",
     q: "¿El celular ayuda o molesta para aprender?",
-    sg: "pantallas",
     no: [
       "Si se distraen por el celular o por otra cosa",
       "Si es propio o del compañero",
@@ -712,10 +703,8 @@ const MAS = {
     med: { que: "Veces que cada uno miró el celular en una hora de clase, anotadas por uno mismo y sin nombre", u: "veces", mejor: "baja" },
   },
   ia: {
-    s: 1,
     n: "Hacer la tarea con IA",
     q: "¿Qué se aprende cuando la tarea la hace una máquina?",
-    sg: "ia",
     no: ["Para qué la usan", "Si controlan lo que les contesta", "Si aprendieron más o menos", "Qué piensan sus docentes"],
     voz: ["Alguien que la usa siempre", "Alguien que no quiere usarla", "Una docente que corrige trabajos hechos con IA"],
     pre: ["Contame la última vez que la usaste, paso a paso.", "¿Cómo te das cuenta de que se equivocó?", "¿Qué tarea no le darías nunca?"],
@@ -737,10 +726,8 @@ const MAS = {
     med: { que: "Respuestas de una IA que tienen un error, en las que alguien del curso lo encuentra", u: "respuestas", mejor: "sube", parte: 1 },
   },
   falsa: {
-    s: 1,
     n: "Lo que circula y no es cierto",
     q: "¿Por qué compartimos cosas que no son ciertas?",
-    sg: "falsa",
     cui: "No se usan cadenas sobre compañeros ni vecinos, y nadie muestra sus mensajes.",
     no: ["Qué hacen en la práctica, y no lo que dicen", "Qué temas engañan más", "Qué pasa con las personas adultas", "Cuántas veces se corrige algo falso"],
     voz: ["Una persona mayor que recibe cadenas", "Alguien que maneja un grupo del barrio", "Una periodista o un periodista local"],
@@ -759,10 +746,8 @@ const MAS = {
     med: { que: "Noticias preparadas para la prueba que otra persona clasifica bien como ciertas o falsas", u: "noticias", mejor: "sube", parte: 1 },
   },
   ewaste: {
-    s: 1,
     n: "Aparatos que se tiran",
     q: "¿Adónde van a parar los aparatos que ya no usamos?",
-    sg: "ewaste",
     cui: "No se desarman aparatos ni baterías. Solo se cuentan y se guardan en un lugar seco.",
     no: ["Cuántos están guardados en un cajón", "Cuántos se podían arreglar", "Quién los junta en tu ciudad", "Qué pasa con las pilas y baterías"],
     voz: ["Quien arregla celulares", "Quien junta y vende materiales", "Alguien de higiene urbana del municipio"],
@@ -781,10 +766,8 @@ const MAS = {
     med: { que: "Aparatos en desuso que llegan en el día a la caja de la escuela", u: "aparatos", mejor: "sube" },
   },
   apuestas: {
-    s: 1,
     n: "Apostar desde el celular",
     q: "¿Por qué apostar se volvió tan fácil para los adolescentes?",
-    sg: "apuestas",
     cui: "Nadie cuenta si él o un compañero apuesta. Avisá antes al equipo de orientación de la escuela, y si alguien pide ayuda, se acompaña y no se trabaja en clase. No se entra a sitios de apuestas.",
     no: ["Cuánta plata y cada cuánto", "Cómo empezaron", "Qué hizo la familia o la escuela", "Si los sitios son legales"],
     voz: ["Alguien del equipo de orientación", "Una madre o un padre que se ocupa del tema", "Un entrenador o una entrenadora del club"],
@@ -940,23 +923,21 @@ const MAS = {
 Object.assign(TEMAS, MAS);
 Object.assign(TEMAS.propio, { med: { que: "", u: "veces", mejor: "baja" } });
 for (const [k, t] of Object.entries(TEMAS)) {
-  if (t.sg && D.SG[t.sg]) Object.assign(t, D.SG[t.sg], { id: t.id });
+  if (D.HE[k]) Object.assign(t, D.HE[k], { id: t.id });
   if (t.med) t.ban = ["medir", "personas"];
 }
 for (const t of D.NV) TEMAS[t.id] = { ...t, nat: 1, id: t.id3, ban: ["medir", "personas"] };
-// las cuatro puertas de la entrada
-const CAT = [
-  ["aca", "De acá"],
-  ["siglo", "De este siglo"],
-  ["prov", "En toda la provincia"],
-  ["barrio", "Del barrio o la escuela"],
+// los dos propios de una jurisdicción
+const deAca = (p) => D.NV.filter((t) => t.p === p).map((t) => t.id);
+// los otros 29, por tema: dónde los buscaría alguien. Cada uno va en un solo tema, y están todos a la vista. El orden también reparte parejo las
+// columnas, dos en un celular y tres en una pantalla ancha
+const INDICE = [
+  ["La escuela", ["abandono", "leer", "comida", "canilla"]],
+  ["Las pantallas", ["pantallas", "ia", "falsa", "apuestas"]],
+  ["El trabajo", ["joven", "cuidar"]],
+  ["La casa", ["internet", "compu", "cloaca", "cocina", "hacin"]],
+  ["La calle", ["inunda", "basura", "colectivo", "plaza", "transito"]],
+  ["La salud", ["hospital", "medicos", "dengue"]],
+  ["El ambiente", ["calor", "monte", "ewaste"]],
+  ["La población", ["aulas", "mayores", "vacian"]],
 ];
-const deCat = (c, p) =>
-  Object.keys(TEMAS).filter((k) => {
-    const t = TEMAS[k];
-    return k !== "propio" && (c === "aca" ? t.nat && t.p === p : c === "siglo" ? t.s : c === "barrio" ? t.b : !t.nat && !t.s && !t.b);
-  });
-const catDe = (k) => {
-  const t = TEMAS[k];
-  return t.nat ? "aca" : t.s ? "siglo" : t.b ? "barrio" : "prov";
-};
