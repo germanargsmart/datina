@@ -41,8 +41,8 @@ const enFalta = s => { throw new Error(`datina, inglés: falta "${s}" en EN.UI (
 const PAGINA = document.body.dataset.pagina || "inicio";
 const TITULO_INICIAL = document.title;
 // sección a la que pertenece la página: en un artículo es "articulos"
-// en una pieza del Laboratorio con página propia (etapa 33), "laboratorio"
-const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "laboratorio" : PAGINA;
+// en una pieza de Dato por dato con página propia (etapa 33), "dato-por-dato"
+const SECCION = PAGINA.startsWith("a-") ? "articulos" : document.querySelector("section.pieza") ? "dato-por-dato" : PAGINA;
 const SITIO = D.indice, UBIC = SITIO.ubic;
 // F15 (plan de mejora, aprobado por el autor el 28 de octubre de 2026): la ficha sola, para insertarla en otro sitio (pagina.html?insertar#f-...).
 // La página entera sigue en el documento (el resto del código la usa) y la hoja de estilos oculta todo lo que no lleva a la ficha. Los enlaces
@@ -2743,7 +2743,7 @@ function mapaDep(el, cfg) {
 let TOPO_CONC = null;
 const cargarConc = () => TOPO_CONC ? Promise.resolve(TOPO_CONC) : d3.json(RAIZ + "datos/concesiones.topo.json").then(t => (TOPO_CONC = t));
 const PROV_CUENCA = new Set(["Neuquén", "Rio Negro", "Mendoza", "La Pampa"]);
-// los textos del mapa de pozos, que usan la página Petróleo y gas y el Laboratorio: su inglés está en scripts/en/comun.js, uno solo para las dos
+// los textos del mapa de pozos, que usan la página Petróleo y gas y Dato por dato: su inglés está en scripts/en/comun.js, uno solo para las dos
 const POZOS_TX = textosDe("pozos", {
   nombre: (n, cuenca) => `Mapa de los ${n0(n)} pozos no convencionales${cuenca ? " de la cuenca Neuquina" : " del país"} sobre las áreas de concesión`,
   nomProv: n => n,
@@ -2906,7 +2906,7 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
   anios_senado: d.sen, sigue: d.sigue})), "total", "");
 
 
-/* ---------- Laboratorio (etapa 33): piezas visuales grandes, como The Viz Lab de USAFacts ----------
+/* ---------- Dato por dato (etapa 33, hasta el 2 de enero de 2027 Laboratorio): piezas visuales grandes, como The Viz Lab de USAFacts ----------
    Cada pieza usa el mismo dibujo que su ficha, con un texto corto que sale del resumen. Se dibujan al entrar en pantalla (vistasL, al
    final) y se vuelven a dibujar al cambiar el ancho o la provincia, como las fichas */
 /* ---------- ¿Cuáles son las montañas más altas de la Argentina? (f-cumbres, Naturaleza y ambiente) ----------
@@ -2925,8 +2925,8 @@ TX["anioscong"] = $t("anioscong").textContent = textoAnios(AC.top.map(d => ({nom
 CU.tinte = d3.scaleLinear().domain([3000, 4500, 5500, 6400, 7000]).range(["#EADCB8", "#F1E7CF", "#F4EFE4", "#F6F9FC", "#FFFFFF"]).clamp(true);
 const RELIEVE = /*RELIEVE*/{};   // id de cada cumbre -> huella de su archivo (la escribe 03)
 
-// los textos de los gráficos de sus dos piezas que se dibujan acá (los pozos y los cruces): en inglés, scripts/en/partes/laboratorio.js
-const LAB_TX = textosDe("laboratorio", {
+// los textos de los gráficos de sus dos piezas que se dibujan acá (los pozos y los cruces): en inglés, scripts/en/partes/dato-por-dato.js
+const LAB_TX = textosDe("dato-por-dato", {
   cortes: c => [`Hasta ${c[0]}`, `${c[0] + 1} a ${c[1]}`, `${c[1] + 1} a ${c[2]}`, `${c[2] + 1} a ${c[3]}`, `Desde ${c[3] + 1}`],
   nomProv: n => n,
   nombre: m => m.nombre,
@@ -3011,10 +3011,10 @@ function trayectorias(el, cfg) {
   svg.append("rect").attr("width", C.w).attr("height", C.h).attr("fill", "transparent").style("touch-action", "pan-y")
     .on("pointermove", ver).on("pointerdown", ver).on("pointerleave", ocultarSiMouse);
 }
-/* ---------- La Corte Suprema (etapa 33): pieza del Laboratorio con página propia ----------
-   Está en scripts/partes/corte.js (plan técnico, fase 5): la piden laboratorio.html (la pieza lab-corte) y corte-suprema.html (la nota
+/* ---------- La Corte Suprema (etapa 33): pieza de Dato por dato con página propia ----------
+   Está en scripts/partes/corte.js (plan técnico, fase 5): la piden dato-por-dato.html (la pieza lab-corte) y corte-suprema.html (la nota
    #l-corte), y datina.js la corre acá. Usa mayus, que queda abajo en el núcleo: solo la lee al pasar el mouse por un juez */
-parte("corte");  // la Corte Suprema, en el Laboratorio y en su página: scripts/partes/corte.js
+parte("corte");  // la Corte Suprema, en Dato por dato y en su página: scripts/partes/corte.js
 
 
 // de las votaciones: la fecha larga la usa también el calendario, y la mayúscula inicial, la Corte (scripts/partes/corte.js)
@@ -5359,7 +5359,7 @@ const PREG = [
    En el celular ocupa la pantalla debajo de la barra y la página queda quieta detrás (clase menu-abierto en la raíz). Los temas que
    ya están en la barra se ven en la lista solo cuando la barra no los muestra. Desde la etapa 39 los cuatro grupos de la barra abren
    cada uno su lista con el mismo código, y abrir una cierra la que estaba abierta. Desde la Fase 2 (23 de octubre de 2026) la barra
-   tiene Temas, Provincias, Historias y Herramientas, y "Más" pasó a ser "Menú", que se ve solo hasta 1080 píxeles */
+   tiene Temas, Provincias, Historias, Herramientas y, desde el 2 de enero de 2027, Laboratorio, y "Más" pasó a ser "Menú", que se ve solo hasta 1080 píxeles */
 const MENUS = [];
 const menuBarra = (btn, panel) => {
   if (!btn || !panel) return;
@@ -6414,8 +6414,8 @@ if (PAGINA !== "inicio") {
 
 /* buscador de la lupa y de la portada: secciones, fichas, preguntas, artículos, piezas, provincias y herramientas de todo el sitio (cada
    página tiene el índice entero). Desde la Fase 2 (paso 3, 23 de octubre de 2026): indexa también los cuatro artículos de series, las
-   piezas del Laboratorio, el consultor de pobreza, el Explorador de relaciones y Contacto, agrupa los resultados como la barra (Fichas,
-   Temas, Provincias, Historias, Herramientas y Datina), se recorre con las flechas (patrón combobox de WAI-ARIA, como el selector de
+   piezas de Dato por dato, el consultor de pobreza, el Explorador de relaciones y Contacto, agrupa los resultados como la barra (Fichas,
+   Temas, Provincias, Historias, Herramientas, Laboratorio y Datina), se recorre con las flechas (patrón combobox de WAI-ARIA, como el selector de
    provincias), un aviso aparte dice cuántos resultados hay y, si no hay ninguno, ofrece seguir en el catálogo de datos con lo escrito, ver
    los temas o una pregunta de ejemplo. Desde el 26 de octubre de 2026, arriba de los resultados, una respuesta rápida sin IA (respuesta()) */
 (() => {
@@ -6425,7 +6425,7 @@ if (PAGINA !== "inicio") {
   const st = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const ir = (id, hash) => { const p = paginaDe(id); return p === PAGINA ? hash : urlPagina(p, hash); };
   // el grupo de cada página, como en la barra: lo dice el índice del sitio (MENUS en el constructor). Lo que no está en un menú es un tema
-  const MENU_G = {provincias: "Provincias", historias: "Historias", herramientas: "Herramientas"};
+  const MENU_G = {provincias: "Provincias", historias: "Historias", herramientas: "Herramientas", laboratorio: "Laboratorio"};
   const grupoPag = id => MENU_G[SITIO.menu[id]] || "Temas";
   const SEC_FICHA = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[1]]));
   const FUENTE = Object.fromEntries(SITIO.fichas.map(f => [f[0], f[9] || ""]));
@@ -6435,11 +6435,11 @@ if (PAGINA !== "inicio") {
     Object.values(SEC).forEach(t => IDX.push({t: t.t, g: grupoPag(t.id), u: urlPagina(t.id), x: t.x, sec: 1}));
     IDX.push({t: "Tu provincia", g: "Provincias", u: "provincia", x: "perfil provincia provincias comparar país posición historia", sec: 1});
     Object.entries(NOMBRES).forEach(([c, n]) => IDX.push({t: `${n} en números`, g: "Provincias", u: urlProv(c), x: n, sec: 2, c}));
-    IDX.push({t: "Laboratorio", g: "Historias", u: "laboratorio", x: "piezas visuales gráficos", sec: 1});
+    IDX.push({t: "Dato por dato", g: "Historias", u: "dato-por-dato", x: "piezas visuales gráficos", sec: 1});
     IDX.push({t: "¿Qué gobierno designó a cada juez de la Corte Suprema?", g: "Historias", u: "corte-suprema",
-      x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial laboratorio", sec: 1});
+      x: "corte suprema justicia jueces ministros designación presidentes gobiernos de facto poder judicial dato por dato", sec: 1});
     IDX.push({t: tr("¿Qué cambió en la Constitución desde 1853?"), g: "Temas", sm: nombreSec("politica"), u: "politica#g-constitucion", x: tr("constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis")});
-    SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Laboratorio", u: "laboratorio#" + id, x: "laboratorio pieza visual"}));
+    SITIO.lab.forEach(([id, t]) => IDX.push({t, g: "Historias", sm: "Dato por dato", u: "dato-por-dato#" + id, x: "dato por dato pieza visual"}));
     IDX.push({t: "Consultor de pobreza", g: "Temas", u: "pobreza/", x: "pobreza indigencia aglomerado partido comuna consultas sql parquet descargar", sec: 1});
     IDX.push({t: "Explorador de relaciones", g: "Datina", u: "relaciones", x: "de dónde sale cada número origen fuentes organismos archivos", sec: 1});
     IDX.push({t: "Sobre nosotros", g: "Datina", u: "nosotros", x: "propósito quiénes fuentes principios cómo se hace método"});
@@ -6740,7 +6740,7 @@ const vistasG = new IntersectionObserver(es => es.forEach(en => {
   if (en.target.offsetParent) DIB[en.target.dataset.g](!REDUCIR && !LLEGADA.activa);
 }), {threshold: .12, rootMargin: "0px 0px -8% 0px"});
 document.querySelectorAll("article.nota .grafico[data-g]").forEach(gr => vistasG.observe(gr));
-// En el Laboratorio (etapa 33) cada pieza se dibuja al entrar en pantalla y queda marcada como vista, así se vuelve a dibujar al cambiar
+// En Dato por dato (etapa 33) cada pieza se dibuja al entrar en pantalla y queda marcada como vista, así se vuelve a dibujar al cambiar
 // el ancho o la provincia, como las fichas
 const vistasL = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;

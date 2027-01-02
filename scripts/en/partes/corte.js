@@ -1,5 +1,5 @@
 // La Corte Suprema en inglés (docs/roadmap/INGLES.md): los textos de scripts/partes/corte.js, uno solo para las dos páginas que lo usan, el
-// Laboratorio (la pieza lab-corte) y La Corte Suprema (la nota con sus tres gráficos). Ninguna cifra va escrita a mano. Los nombres de jueces,
+// Dato por dato (la pieza lab-corte) y La Corte Suprema (la nota con sus tres gráficos). Ninguna cifra va escrita a mano. Los nombres de jueces,
 // presidentes y partidos quedan como son, con una explicación corta la primera vez (los partidos, las fuentes y los gobiernos de facto).
 (() => {
 const {lista} = EN;
@@ -34,7 +34,7 @@ EN.anotar("TXP:corte", () => {
     nVacantes: n => `${n} vacant ${n === 1 ? "seat" : "seats"}`,
     presidente: p => `<b>${p.presidente}</b>, took office in ${p.inicio.slice(0, 4)}<br>${jueces(p.designados)}: ${lista(p.jueces.map(j => j.nombre))}`,
     // la nota de la página
-    meta: "Lab. Updated with every change on the Court",
+    meta: "Point by point. Updated with every change on the Court",
     titulo: "Which government appointed each Supreme Court justice?",
     hoyTiene: (n, ley) => `Argentina's Supreme Court now has ${n} justices, of the ${ley} set by law.`,
     llegaron: (js, desde, p) => `${lista(js)} joined in ${desde}, appointed by ${p}.`,
@@ -84,7 +84,7 @@ EN.anotar("TXP:corte", () => {
     csvJueces: "Justices, with sources and notes (CSV)", csvComposicion: "Makeup of the Court by year (CSV)", csvPresidentes: "Appointments by president (CSV)",
   });
 });
-// la pieza del Laboratorio: su castellano se escribe en la parte, después de los demás textos
+// la pieza de Dato por dato: su castellano se escribe en la parte, después de los demás textos
 EN.anotar("corte", () => { const CO = R.corte; EN.notas({
   "lab-corte": `Since ${CO.desde}, ${CO.personas} people have been Supreme Court justices, appointed by ${CO.presidentes} presidents. The bands show how many justices there were at ` +
     `the end of each year, in the color of the government that appointed each one. The striped areas are vacant seats, up to the number set by law.`,

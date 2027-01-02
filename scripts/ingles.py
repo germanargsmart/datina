@@ -511,7 +511,7 @@ def _armar(paginas_es, cruda, resumen, sitio, *, frecuencia, frase_frecuencia, a
         h = _cabeza(h, conf, publicar and pid != "404", pid, sitio, url_sitio, T["comun"][_LEMA_ES])
         h = _a_la_raiz(h)
         # sus partes en inglés, después de las castellanas y antes de datina.js
-        # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: el Laboratorio)
+        # ("partes_en": una página sin parte castellana propia, con sus textos en datina.js, que igual tiene su parte en inglés: Dato por dato)
         # ("articulos" nombra dos cosas: el código de las páginas de los artículos y la página de la lista, que es la que tiene ese archivo en inglés)
         partes = [p for p in re.findall(r'<script src="\.\./partes/([\w-]+)\.js\?v=', h) if (JS_EN / "partes" / f"{p}.js").exists()
                   and not (p == "articulos" and pid.startswith("a-"))] + conf.get("partes_en", [])
@@ -1267,8 +1267,8 @@ def _resto(h, pid, conf, T, cruda, viejos):
         en = ingles(m[2], m[1])
         return m[0] if en is None else f'{m[1]}="{html.escape(en)}"'
     cuerpo = re.sub(r'\b(aria-label|aria-roledescription|title|placeholder|alt|data-corta|data-falla)="([^"]+)"', atributo, cuerpo)
-    # y, en los menús de la barra, lo que menu-b.js lee de cada fila y de su columna para armar la ficha (data-ver también es una clave en otras partes)
-    cuerpo = re.sub(r'<(?:a class="mn-item|aside class="mn-lado)[^>]*>', lambda m: re.sub(r'\b(data-etq|data-ver)="([^"]+)"', atributo, m[0]), cuerpo)
+    # y, en los menús de la barra, lo que menu-b.js lee de cada fila y de su columna para armar la ficha (data-ver y data-txt también son claves en otras partes)
+    cuerpo = re.sub(r'<(?:a class="mn-item|aside class="mn-lado)[^>]*>', lambda m: re.sub(r'\b(data-etq|data-txt|data-ver)="([^"]+)"', atributo, m[0]), cuerpo)
     if faltan:
         raise FallaIngles(f"{pid}: textos sin inglés fuera de las fichas ({len(faltan)}): " + "; ".join(faltan[:80]) +
                           ' (van en "comun" de textos.json, o en "textos" de la página con su huella: python scripts/ingles.py --pagina ' + pid + ")")

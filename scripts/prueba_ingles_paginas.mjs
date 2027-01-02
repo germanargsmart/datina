@@ -448,7 +448,7 @@ async function recorrer(url, idioma, completo, provGuardada = null) {
     const n = await p.eval(`document.querySelectorAll("#juego-lista .juego-res b").length`);
     if (n !== 5) errores.push(`el juego da ${n} respuestas y no 5`);
   }
-  // el Laboratorio y la Corte Suprema (29 de diciembre de 2026): sus gráficos no están en fichas. El cuadro (o la lectura) de cada fila, año, cuadrado,
+  // Dato por dato y la Corte Suprema (29 de diciembre de 2026): sus gráficos no están en fichas. El cuadro (o la lectura) de cada fila, año, cuadrado,
   // línea y pozo, y las cifras de cada pieza con sus textos. También el mapa de los pozos de Petróleo y gas, que usa los mismos textos
   const barrer = async (g, nx, ny, minimo, lectura = "") => {
     if (!(await p.eval(`!!document.querySelector('.grafico[data-g="${g}"] svg')`))) { errores.push(`${g}: no está su gráfico`); return; }
@@ -592,7 +592,9 @@ for (const pid of PAGS) {
       const deFichas = estados[idioma].flatMap(x => x.enlaces).map(u => [new URL(u, `${B}${ruta}relaciones`).href]);
       for (const [u, hl, c] of [...enlaces, ...deFichas]) { if (!u.startsWith(B)) continue;
         const pth = decodeURIComponent(new URL(u).pathname); if (!existsSync(archivoDe(pth))) problemas.push(`relaciones: enlace a un archivo que no existe: ${pth}`);
-        if (idioma === "en" && hl === "es" && c !== "idioma-btn") problemas.push(`relaciones: un enlace lleva a una página en castellano: ${pth}`); }
+        // las que están solo en castellano, como el laboratorio de problemas (2 de enero de 2027), sí: su enlace lo avisa con hreflang="es"
+        if (idioma === "en" && hl === "es" && c !== "idioma-btn" && confDe(pth.slice(1) || "inicio"))
+          problemas.push(`relaciones: un enlace lleva al castellano de una página que está en inglés: ${pth}`); }
     }
     compararRelaciones(estados.es, estados.en, datos.es, datos.en, new Set(Object.keys(TEXTOS.paginas)), numeros).forEach(x => problemas.push(`relaciones: ${x}`));
     console.log(`relaciones: ${estados.en.length} estados en cada idioma, ${Math.round((Date.now() - t0) / 1000)} s`);
@@ -678,15 +680,15 @@ for (const pid of PAGS) {
     // y las iniciales de cada nombre, que van en el círculo de quien no tiene foto o escudo (iniciales() en scripts/partes/deportes.js)
     lugares.forEach(x => INICIALES.add(x.replace(/['’.]/g, "").split(/[\s-]+/).filter(w => w && !/^(de|del|la|las|los|el|y)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase()));
   }
-  // la Corte Suprema y el Laboratorio: los jueces, los presidentes que los designaron, los partidos, y las siglas, las áreas y las empresas de los pozos
-  if (pid === "corte-suprema" || pid === "laboratorio") {
+  // la Corte Suprema y Dato por dato: los jueces, los presidentes que los designaron, los partidos, y las siglas, las áreas y las empresas de los pozos
+  if (pid === "corte-suprema" || pid === "dato-por-dato") {
     for (const [n, cs] of [["corte_jueces", ["nombre", "designado_por"]], ["corte_presidentes", ["presidente"]], ["corte_no_asumieron", ["nombre"]],
-      ...(pid === "laboratorio" ? [["pozos_no_convencionales", ["sigla", "area", "empresa"]], ["areas_produccion", ["area", "nombre", "empresa"]]] : [])]) {
+      ...(pid === "dato-por-dato" ? [["pozos_no_convencionales", ["sigla", "area", "empresa"]], ["areas_produccion", ["area", "nombre", "empresa"]]] : [])]) {
       const [cab, ...filas] = filasCsv(readFileSync(join(SITIO, "datos", `${n}.csv`), "utf8"));
       cs.map(c => cab.indexOf(c)).filter(i => i >= 0).forEach(i => filas.forEach(f => f[i]?.length > 1 && lugares.add(f[i].trim().normalize("NFC"))));
     }
     // las áreas de concesión sin pozos no convencionales están solo en el mapa
-    if (pid === "laboratorio") JSON.parse(readFileSync(join(SITIO, "datos", "concesiones.topo.json"), "utf8")).objects.concesiones.geometries
+    if (pid === "dato-por-dato") JSON.parse(readFileSync(join(SITIO, "datos", "concesiones.topo.json"), "utf8")).objects.concesiones.geometries
       .forEach(g => Object.values(g.properties || {}).forEach(v => typeof v === "string" && v.length > 3 && /\p{L}/u.test(v) && lugares.add(v.normalize("NFC"))));
     ["UCR", "Justo José de Urquiza", "PAN", "Concordancia", "La Libertad Avanza", "Boletín Oficial", "InfoLEG", "Casa Rosada", "Vaca Muerta"].forEach(x => lugares.add(x));
   }

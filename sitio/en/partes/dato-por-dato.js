@@ -1,6 +1,6 @@
 (() => {
 const {per, nom, val} = EN;
-EN.anotar("TXP:laboratorio", () => EN.textos("laboratorio", {
+EN.anotar("TXP:dato-por-dato", () => EN.textos("dato-por-dato", {
 cortes: c => [`Through ${c[0]}`, `${c[0] + 1}–${c[1]}`, `${c[1] + 1}–${c[2]}`, `${c[2] + 1}–${c[3]}`, `${c[3] + 1} and later`],
 nomProv: nom,
 nombre: m => val(m.nombre),

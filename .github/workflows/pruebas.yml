@@ -91,6 +91,19 @@ jobs:
       # la cifra destacada de cada ficha, en su vista inicial (plan de mejora, E11 y T7): unos tres minutos
       - run: node scripts/prueba_cifras.mjs
       - run: node scripts/prueba_fallas.mjs
+  # el laboratorio de problemas (docs/aula/laboratorio/LABORATORIO.md, 2 de enero de 2027): las 24 jurisdicciones, cada pantalla y cada prueba en cuatro
+  # anchos, el teclado, el contraste de dia y de noche y su lugar en el sitio: unos minutos. Con --parte 1/3 a 3/3 se reparte en tres
+  laboratorio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Version de Chrome
+        run: google-chrome --version
+      - run: node scripts/prueba_laboratorio.mjs
   # la edicion en ingles en Chrome (docs/roadmap/INGLES.md, 28 de noviembre de 2026): cada pagina en ingles y su gemela en castellano
   # (castellano a la vista, cifras, errores y enlaces), unos 2 minutos por pagina. No la corre la actualizacion automatica: ahi un
   # problema del ingles no frena el castellano. Las paginas se reparten solas entre las partes: si se suman muchas, se agregan partes aca

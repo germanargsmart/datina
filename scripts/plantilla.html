@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add("js");
 // transición entre páginas: mientras dura, las fichas que ya se ven entran con la página y no por su cuenta
 window.LLEGADA = {activa: false};
-addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = true; e.viewTransition.finished.finally(() => { LLEGADA.activa = false; }); } });</script>
+addEventListener("pagereveal", e => { if (e.viewTransition) { const l = window.LLEGADA; l.activa = true; e.viewTransition.finished.catch(() => {}).finally(() => { l.activa = false; }); } });</script>
 <!--LETRAS-->
 <!-- D3 y topojson en el head, con defer (como fichas.js y datina.js, al final): se ejecutan en este orden cuando termina de leerse la página.
      El 11 de octubre de 2026 se había probado y descartado: la página se mostraba antes, vacía, y después saltaba cuando datina.js armaba el
@@ -42,7 +42,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </div>
       <!-- la lupa (rediseño de la navegación, 28 de noviembre de 2026): desde 1081 píxeles se ve como un campo, con el atajo del teclado
            (Ctrl K, o ⌘K en una Mac: lo cambia datina.js). Abre el mismo buscador de siempre, que también se abre con la tecla / -->
-      <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" class="lupa-btn" id="lupa-btn" aria-expanded="false" aria-controls="buscador" aria-label="Buscar en Datina" aria-keyshortcuts="Control+K /"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="lupa-txt" aria-hidden="true">Buscar datos, temas, provincias</span><span class="lupa-corto" aria-hidden="true">Buscar</span><kbd class="lupa-atajo" aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </div>
   <div class="buscador" id="buscador" role="dialog" aria-label="Buscar en Datina" hidden>
@@ -57,12 +57,12 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   </div>
 </header>
 <!-- "Menú" (Fase 2, 23 de octubre de 2026; antes "Más", de la etapa 32): hasta 1080 píxeles, donde la barra no tiene lugar, las mismas
-     cuatro partes de la barra (Temas, Provincias, Historias y Herramientas), plegables. Va fuera de la barra. Lo arma el constructor desde
+     cinco partes de la barra (Temas, Provincias, Historias, Herramientas y Laboratorio), plegables. Va fuera de la barra. Lo arma el constructor desde
      GRUPOS y MENUS (03_construir_sitio.py) -->
 <nav class="menu-panel" id="menu-panel" aria-label="Menú" hidden>
 <!--TEMAS-MENU-->
 </nav>
-<!-- los menús de la barra (Temas, Provincias, Historias y Herramientas): los arma el constructor desde GRUPOS y MENUS -->
+<!-- los menús de la barra (Temas, Provincias, Historias, Herramientas y Laboratorio): los arma el constructor desde GRUPOS y MENUS -->
 <!--GRUPOS-MENU-->
 <div id="contenido" tabindex="-1"></div>
 
@@ -147,7 +147,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="articulos-home pb-seccion" aria-labelledby="arth-tit">
     <h2 class="pb-tit" id="arth-tit">Historias con datos</h2>
     <div class="pb-historias" id="art-grid-home"><!--HISTORIAS-HOME--></div>
-    <div class="pb-botones"><a class="pb-boton pb-boton--primario" href="articulos">Todos los artículos</a><a class="pb-boton" href="laboratorio">Laboratorio</a><a class="pb-boton" href="curiosidades">Curiosidades</a></div>
+    <div class="pb-botones"><a class="pb-boton pb-boton--primario" href="articulos">Todos los artículos</a><a class="pb-boton" href="dato-por-dato">Dato por dato</a><a class="pb-boton" href="curiosidades">Curiosidades</a></div>
   </section>
 
   <section class="herramientas-home pb-seccion" aria-labelledby="herr-titulo">
@@ -323,11 +323,11 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
     <p class="no-acciones"><a class="boton principal" href="./">Ir a la portada</a><a class="boton" href="./#secciones">Ver todos los temas</a></p>
   </section>
 
-  <!-- Laboratorio (etapa 33, 6 de octubre de 2026, pedido del autor: "agregá o sustituí alguna sección con esto
+  <!-- Dato por dato, que hasta el 2 de enero de 2027 se llamó Laboratorio (etapa 33, 6 de octubre de 2026, pedido del autor: "agregá o sustituí alguna sección con esto
        https://usafacts.org/the-viz-lab/"): piezas visuales grandes, como The Viz Lab de USAFacts, cada una con su gráfico vivo y un
-       texto corto que calcula datina.js. Arriba lo más nuevo y abajo "Más del Laboratorio". Las que salen de una ficha llevan a ella -->
-  <section class="laboratorio" id="laboratorio" aria-labelledby="lab-tit">
-    <!-- el título es una pregunta (decisión del autor del 14 de noviembre de 2026). El nombre "Laboratorio" de los menús y las migas sale
+       texto corto que calcula datina.js. Arriba lo más nuevo y abajo "Más gráficos". Las que salen de una ficha llevan a ella -->
+  <section class="dato-por-dato" id="dato-por-dato" aria-labelledby="lab-tit">
+    <!-- el título es una pregunta (decisión del autor del 14 de noviembre de 2026). El nombre "Dato por dato" de los menús y las migas sale
          de TITULO_DE en 03_construir_sitio.py. El hemiciclo y los años en el Congreso salieron ese día: repetían fichas de Instituciones políticas -->
     <h2 id="lab-tit">¿Cómo se ve la Argentina dato por dato?</h2>
     <div class="tema-intro">
@@ -347,7 +347,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
         <div class="grafico" data-g="lab-corte" data-forma="lineas"></div>
       </div>
     </article>
-    <h2 class="bloque-grupo">Más del Laboratorio</h2>
+    <h2 class="bloque-grupo">Más gráficos</h2>
     <div class="lab-grid">
       <article class="lab-pieza" id="l-pozos" aria-labelledby="l-pozos-t">
         <div class="lab-texto">
@@ -377,7 +377,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   </section>
 
   <!-- La Corte Suprema (etapa 33, pedido del autor: "agregá algo de la justicia argentina, del poder judicial nacional, miembros, cantidad de
-       miembros, designados por tipo de gobierno, radical, peronista, pan, etc, desde 1853 en adelante"): pieza del Laboratorio con página
+       miembros, designados por tipo de gobierno, radical, peronista, pan, etc, desde 1853 en adelante"): pieza de Dato por dato con página
        propia, como "The Supreme Court has had 116 justices. Here's who put them there" de USAFacts. El texto y los tres gráficos los arma
        datina.js (PIEZA_CORTE) con las tablas que calcula 02_procesar.py -->
   <section class="pieza" id="corte-suprema" data-ico="balanza" data-titulo="¿Qué gobierno designó a cada juez de la Corte Suprema?" data-descr="Cada juez de la Corte Suprema de Justicia de la Nación desde 1863, cuánto estuvo en el cargo y qué gobierno lo designó, con la composición de cada año y las leyes que fijaron cuántos jueces tiene.">
@@ -438,7 +438,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="trabajo">
     <h2>Trabajo</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto empleo registrado hay?">¿Cuánto empleo registrado hay en cada provincia y cuánto se gana?</p>
+      <p class="pregunta" data-corta="¿Dónde hay empleo, cuánto se gana y cuánto es informal?">¿Cuánto empleo registrado hay en cada provincia y cuánto se gana?</p>
       <p>La página abre con el empleo asalariado registrado en el sector privado de cada provincia, que se cuenta cada mes con los registros de la seguridad social. Le siguen el salario promedio, el tiempo que llevan los asalariados en su empleo, las personas que cobran el seguro de desempleo y lo que exporta cada provincia por habitante. Las finanzas de cada provincia están en <a href="gobierno#f-fiscal">Cuentas públicas</a>.</p>
     </div>
     <!--EXPLICADOR:trabajo-->
@@ -561,7 +561,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="economia">
     <h2>Precios y actividad</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto suben los precios?">¿Cuánto suben los precios y cuánto cambia la actividad económica?</p>
+      <p class="pregunta" data-corta="¿Para qué alcanza el sueldo, qué sube más y qué crece?">¿Cuánto suben los precios y cuánto cambia la actividad económica?</p>
       <p>Primero, los precios: la inflación del país, de cada región y de cada rubro, la que espera la gente y cuánto cuesta la canasta que marca la línea de pobreza. Después, los salarios descontada la inflación, la actividad económica, las ventas en supermercados y la confianza de los consumidores. Al final, el dólar, las tasas de interés y el dinero, con los datos del Banco Central. Los salarios de cada provincia están en <a href="trabajo#f-salarios">Trabajo</a>, y cuántas personas son pobres, en <a href="pobreza">Pobreza y hogares</a>.</p>
     </div>
     <!--EXPLICADOR:economia-->
@@ -858,7 +858,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="pobreza">
     <h2>Pobreza y hogares</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántos no llegan a cubrir lo básico?">¿Cuántas personas no llegan a cubrir lo básico y qué servicios tienen los hogares?</p>
+      <p class="pregunta" data-corta="¿A quién no le alcanza y qué falta en las casas?">¿Cuántas personas no llegan a cubrir lo básico y qué servicios tienen los hogares?</p>
       <p>La pobreza por ingresos cambia rápido con los precios y los salarios. La misma encuesta muestra cuánto ingresan los hogares de cada ciudad. El censo muestra lo que cambia más despacio: la vivienda, los servicios y la conexión a internet. Las pensiones no contributivas y la Asignación Universal por Hijo son parte de lo que el Estado transfiere a los hogares.</p>
     </div>
     <!--EXPLICADOR:pobreza-->
@@ -1006,7 +1006,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="salud">
     <h2>Salud</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto se vive y de qué se muere?">¿Cuánto se vive y de qué se muere en cada provincia?</p>
+      <p class="pregunta" data-corta="¿Dónde se vive más, de qué se muere y dónde hay médicos?">¿Cuánto se vive y de qué se muere en cada provincia?</p>
       <p>La esperanza de vida y la mortalidad infantil son dos medidas habituales para comparar la salud de una población. Dependen del sistema de salud y también de las condiciones de vida. La vacunación, el dengue, los médicos y los hospitales muestran la prevención y la atención. El capítulo «Mortalidad y sus causas» ordena las causas de muerte más frecuentes, sigue cómo cambiaron desde {{causas_muerte.dm.desde}} y termina con las muertes por causas externas, como los siniestros viales, los homicidios y los suicidios, que muestran problemas que se pueden prevenir.</p>
     </div>
     <!--EXPLICADOR:salud-->
@@ -1258,7 +1258,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="seguridad">
     <h2>Seguridad</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántos delitos se registran?">¿Cuántos delitos se registran en cada provincia y cuántas personas están presas?</p>
+      <p class="pregunta" data-corta="¿Qué delitos se registran y cuánta gente está presa?">¿Cuántos delitos se registran en cada provincia y cuántas personas están presas?</p>
       <p>Cuántos delitos registran las fuerzas policiales y de seguridad y cuáles son los más frecuentes. Cuántos robos, hurtos y homicidios hay en cada provincia y cuántas personas están en las cárceles. Son registros de hechos denunciados o detectados: los delitos que nadie denuncia no figuran. Los homicidios y los robos por departamento están en <a href="departamentos">Departamentos</a>. La serie de muertes por homicidio, en siniestros viales y por femicidio está en <a href="salud#f-muertes">Salud</a>.</p>
     </div>
     <!--EXPLICADOR:seguridad-->
@@ -1334,7 +1334,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="educacion">
     <h2>Educación</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántos chicos aprenden lo esperado?">¿Cuántos chicos aprenden lo esperado y cuánto se invierte en su educación?</p>
+      <p class="pregunta" data-corta="¿Cuánto aprenden los chicos y cuánto cobran sus maestros?">¿Cuántos chicos aprenden lo esperado y cuánto se invierte en su educación?</p>
       <p>La página sigue a los chicos en la escuela: cuántos adolescentes van a la secundaria, cuántos alumnos de 6° grado alcanzan el nivel esperado en lengua y matemática y cómo le va al país en las pruebas internacionales PISA. También muestra cuánto cobra un maestro de grado en cada provincia, cuánto invierte el Estado por alumno de escuela estatal y cuántas escuelas primarias hay por chico.</p>
     </div>
     <!--EXPLICADOR:educacion-->
@@ -1456,7 +1456,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="poblacion">
     <h2>Población</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Qué tan rápido envejece la población?">¿Cuántos chicos nacen y qué tan rápido envejece la población?</p>
+      <p class="pregunta" data-corta="¿Cuántos nacen, cuántos se separan y cuántos vamos a ser?">¿Cuántos chicos nacen y qué tan rápido envejece la población?</p>
       <p>Menos nacimientos hoy son menos alumnos dentro de unos años y, más adelante, menos personas en edad de trabajar por cada persona mayor. Quién llega desde otros países y desde otras provincias está en <a href="migraciones">Migraciones</a>.</p>
     </div>
     <!--EXPLICADOR:poblacion-->
@@ -1757,7 +1757,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="politica">
     <h2>Instituciones políticas</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cómo se reparten bancas y fondos?">¿Cómo vota cada provincia y cómo se reparten entre ellas las bancas y los fondos?</p>
+      <p class="pregunta" data-corta="¿A quién vota cada provincia y qué votan sus legisladores?">¿Cómo vota cada provincia y cómo se reparten entre ellas las bancas y los fondos?</p>
       <p>Cómo votó cada provincia para presidente, dónde nacieron los presidentes y los ministros y cuánta confianza genera el gobierno nacional. Quiénes representan a cada provincia en el Congreso y cuánto pesa su voto allí, cómo votan los legisladores las leyes y los proyectos clave, y cuánto recibe cada provincia de la Nación sin una fórmula fija. La justicia tiene su propia página. Los colores indican el espacio político, con una clasificación propia que cada ficha explica.</p>
     </div>
     <!--EXPLICADOR:politica-->
@@ -1991,7 +1991,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="justicia">
     <h2>Justicia</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántos jueces hay?">¿Cuántos casos resuelve la Corte Suprema y cuántos jueces, fiscales y defensores hay en cada provincia?</p>
+      <p class="pregunta" data-corta="¿Dónde faltan jueces y cuánto resuelve la Corte?">¿Cuántos casos resuelve la Corte Suprema y cuántos jueces, fiscales y defensores hay en cada provincia?</p>
       <p>Los casos que llegan a la Corte Suprema y los que resuelve, los cargos de juez federal de cada provincia y cuántos tienen titular, las fiscalías y defensorías federales, los jueces de la corte de cada provincia y los jueces, fiscales y defensores de cada justicia provincial.</p>
     </div>
     <!-- "Para entender los datos" de la justicia (plan de mejora, etapa 6, 28 de octubre de 2026): datos/manual/explicadores.json -->
@@ -2197,7 +2197,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="externo">
     <h2>Sector externo</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Qué le vende y qué le compra al mundo?">¿Qué le vende y qué le compra la Argentina al mundo?</p>
+      <p class="pregunta" data-corta="¿Qué vendemos al mundo, qué compramos y qué nos queda?">¿Qué le vende y qué le compra la Argentina al mundo?</p>
       <p>Cada ficha contesta una parte de la pregunta: qué exporta y qué importa la Argentina, con qué países comercia y desde qué provincias salen las ventas. Al final están el saldo de las cuentas con el resto del mundo y las reservas del Banco Central. El dólar, las tasas y el dinero están en <a href="economia#f-bcra">Precios y actividad</a>. Lo que exporta cada provincia por habitante está en <a href="trabajo#f-exportaciones">Trabajo</a>.</p>
     </div>
     <!-- "Para entender los datos" del sector externo (plan de mejora, sección 5: era la única página de su grupo sin él, 28 de octubre de 2026):
@@ -2390,7 +2390,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="movilidad">
     <h2>Movilidad</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto se usa el transporte público?">¿Cuánto se usa el transporte público y cuántas rutas y vías de tren hay?</p>
+      <p class="pregunta" data-corta="¿En qué viajamos, por dónde y cuánto cuesta la nafta?">¿Cuánto se usa el transporte público y cuántas rutas y vías de tren hay?</p>
       <p>Las fichas de esta página muestran cuántas tarjetas SUBE se usan por día en colectivos, trenes y subtes, cuántos autos y motos nuevos se inscriben cada año y en cada provincia, y cuánto cuestan la nafta y el gasoil en el surtidor. También cuántos kilómetros de rutas y de vías de tren hay, por dónde pasan, cómo cambiaron y cuántos pasajeros y cuánta carga llevan los trenes.</p>
     </div>
     <!--EXPLICADOR:movilidad-->
@@ -2705,7 +2705,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="energia">
     <h2>Energía</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánta energía usamos?">¿Cuánta electricidad y cuánto gas se usan en cada provincia?</p>
+      <p class="pregunta" data-corta="¿De dónde sale la luz, cuánto cuesta y cuánta usamos?">¿Cuánta electricidad y cuánto gas se usan en cada provincia?</p>
       <p>Esta página muestra cuánta electricidad usan los hogares, los comercios y las industrias de cada provincia, en qué meses se usa más y dónde están las centrales que la generan. También muestra qué parte de los hogares cocina con gas de red, cuánto gas consume cada usuario residencial y cuánto gasta el Estado nacional en subsidios a la energía. La producción de petróleo y gas tiene su propia página: <a class="enlace" href="petroleo">Petróleo y gas</a>.</p>
     </div>
     <!--EXPLICADOR:energia-->
@@ -3070,7 +3070,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="turismo">
     <h2>Turismo</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántos turistas llegan?">¿Cuántos turistas del exterior llegan y a qué provincias van?</p>
+      <p class="pregunta" data-corta="¿Cuántos vienen de afuera y qué provincias eligen?">¿Cuántos turistas del exterior llegan y a qué provincias van?</p>
       <p>Los registros de Migraciones dicen cuántos turistas del exterior llegan al país. Dos encuestas que el INDEC hace con el área de turismo de la Nación suman cuántos viajeros se alojan en hoteles y qué provincias visitan quienes se van por Ezeiza o Aeroparque. Las dos están en pausa mientras el INDEC las reformula.</p>
     </div>
     <!--EXPLICADOR:turismo-->
@@ -3111,7 +3111,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="naturaleza">
     <h2>Naturaleza y ambiente</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuánto territorio está protegido?">¿Cuánto territorio está protegido, cuánto se pesca, dónde se siembra soja, cuántos glaciares hay, cuánto cambió la temperatura y qué hay en la Antártida?</p>
+      <p class="pregunta" data-corta="¿Qué se protege, qué se pierde y qué hay en la Antártida?">¿Cuánto territorio está protegido, cuánto se pesca, dónde se siembra soja, cuántos glaciares hay, cuánto cambió la temperatura y qué hay en la Antártida?</p>
       <p>Las fichas muestran cuánto territorio protege cada provincia, cuánta superficie cubren las áreas protegidas nacionales y cuántas visitas reciben los parques nacionales. También, cuántas especies animales se registran en esas áreas, cuánto se pesca en el mar y en los ríos, dónde se siembra soja, cuántos glaciares tiene cada provincia y cuánto cambió la temperatura media del país.</p>
     </div>
     <!--EXPLICADOR:naturaleza-->
@@ -3397,7 +3397,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
   <section class="tema con-pregunta" id="deportes">
     <h2>Deportes</h2>
     <div class="tema-intro">
-      <p class="pregunta" data-corta="¿Cuántas medallas y Mundiales ganó?">Historia del deporte argentino</p>
+      <p class="pregunta" data-corta="¿Quién gana los clásicos y cómo le fue a la Argentina?">Historia del deporte argentino</p>
       <p class="dep-bajada">La Selección en los Mundiales y en todos sus partidos desde {{deportes.fut_sel_ini}}, los Juegos Olímpicos, los títulos y los clásicos de los clubes, y la temporada de la Liga Profesional.</p>
     </div>
 
@@ -4450,6 +4450,26 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { LLEGADA.activa = t
       </details>
     </div>
     <script src="gobiernos.js?v=__V_GOBIERNOS_JS__" defer></script>
+  </section>
+
+  <section class="tema herramienta" id="laboratorio">
+    <!-- Laboratorio de problemas (2 de enero de 2027, pedido del autor: su propia pestaña en la barra, al lado de Herramientas). Lo que hace y por qué:
+         docs/aula/laboratorio/LABORATORIO.md. De acá salen el nombre, la pregunta y las palabras que encuentra la lupa, y en la página 03 los saca: la
+         entrada dibuja su propio título. La escribe scripts/laboratorio/pantallas.js y texto_en_html.mjs la deja en #app, así se ve antes de que lleguen
+         el código y los datos. "espera": si hay algo empezado, un problema en la dirección o una provincia elegida, lo que va a verse es otra cosa -->
+    <h2>Laboratorio</h2>
+    <div class="tema-intro">
+      <p class="pregunta">¿Qué problema querés trabajar?</p>
+      <p>Problemas de cada provincia y por tema, para resolver en siete pasos, por tu cuenta, en la escuela o con un curso.</p>
+    </div>
+    <div id="lab" class="entrada" data-datos="datos/laboratorio.json?v=__V_LABORATORIO__">
+      <script>try{if(/[?&](problema|prov)=/.test(location.search)||sessionStorage.lab2||localStorage.lab2||localStorage.prov)document.getElementById("lab").classList.add("espera")}catch(e){}</script>
+      <div id="app"></div>
+      <div id="fallo" role="alert" hidden><p>No se pudieron cargar los datos del laboratorio. Revisá la conexión y probá de nuevo.</p><button type="button" class="borde" id="reintenta">Probar de nuevo</button></div>
+      <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+      <div id="avi" role="status"></div>
+    </div>
+    <script src="laboratorio.js?v=__V_LABORATORIO_JS__" defer onerror="document.getElementById('lab').classList.remove('espera');document.getElementById('fallo').hidden=false;document.getElementById('reintenta').onclick=()=>location.reload()"></script>
   </section>
 
   <section class="tema herramienta" id="catalogo">

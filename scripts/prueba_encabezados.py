@@ -4,7 +4,7 @@ Cada página de contenido tiene un solo h1, que es el primer encabezado de <main
 cada una con su motivo:
 - Redirecciones (alias de una dirección vieja, como emprendedores.html): no son páginas de contenido. Llevan robots noindex, un
   canonical y ningún encabezado.
-- Piezas del Laboratorio (<section class="pieza">): datina.js arma la pieza entera al cargar, así que en el HTML no hay h1. Se controla
+- Piezas de Dato por dato (<section class="pieza">): datina.js arma la pieza entera al cargar, así que en el HTML no hay h1. Se controla
   que datina.js escriba el título como h1 (class="nota-tit"). Los artículos (<article class="nota">) eran así hasta el 16 de noviembre de
   2026: desde entonces vienen escritos en el HTML (plan técnico, fase 4) y su título (h1.nota-tit) sigue la regla de todas las páginas.
 - El consultor de pobreza (sitio/pobreza/) lo arma Observable Framework: se controla que tenga un solo h1, sin exigir el resto.

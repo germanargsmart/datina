@@ -1,6 +1,6 @@
 /* ==========================================================================
    Datina · Menú B (29 de diciembre de 2026, diseño del autor)
-   Los cuatro desplegables de la barra: Temas, Provincias, Historias y Herramientas.
+   Los desplegables de la barra: Temas, Provincias, Historias, Herramientas y, desde el 2 de enero de 2027, Laboratorio.
    Lista de enlaces a la izquierda y, a la derecha, una ficha blanca que cambia según el enlace que se apoya o se enfoca.
    Todo usa el prefijo mn- y vive dentro de .grupo-panel. Va después de datina.css, en todas las páginas, en castellano y en inglés.
    No toca el menú de celular (#menu-panel) ni la lógica que abre y cierra los paneles (menuBarra, en datina.js).
@@ -54,7 +54,7 @@
 /* ---------- 0 bis. Velo: con un menú de la barra abierto, la página de atrás se desenfoca ----------
    En datina.css el velo (html.menu-abierto body::before) existe solo hasta 1080 px, para el menú de celular, y es oscuro.
    Este es el de escritorio: tiñe apenas y desenfoca, y deja la barra nítida por encima. Es un bloque aparte: si no se quiere, se borra entero */
-@media (min-width: 1081px) {
+@media (min-width: 67.5625em) {
   html.menu-abierto body::before {
     content: ""; position: fixed; inset: 0; z-index: 30;
     background: rgb(31 94 151 / .14);
@@ -65,7 +65,7 @@
   html.menu-abierto .barra { z-index: 32; }
 }
 @keyframes mn-velo { from { opacity: 0; } }
-@media (min-width: 1081px) and (prefers-reduced-transparency: reduce) {
+@media (min-width: 67.5625em) and (prefers-reduced-transparency: reduce) {
   html.menu-abierto body::before { background: rgb(24 33 43 / .32); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -93,7 +93,7 @@
 .mn-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .mn-col ul { display: flex; flex-direction: column; gap: 2px; }
 .grupo-panel .mn ul { margin: 0; padding: 0; list-style: none; }
-/* rótulo de un grupo dentro de una columna (Laboratorio, Artículos, Mapas...) */
+/* rótulo de un grupo dentro de una columna (Dato por dato, Artículos, Mapas...) */
 .mn-rot { padding: 12px 8px 4px; font-size: 12.5px; line-height: 1.3; font-weight: 600; color: var(--mn-azul-hondo); }
 .mn-col > .mn-rot:first-child { padding-top: 2px; }
 
@@ -109,7 +109,7 @@
 .mn-item__txt b { font-size: 15.5px; line-height: 1.3; font-weight: 600; }
 .mn-item__txt span { font-size: 12.5px; line-height: 1.35; font-weight: 400; color: var(--mn-texto-2); }
 .mn-item:has(.mn-item__txt span) { min-height: 46px; }
-/* títulos largos, en forma de pregunta: artículos y piezas del laboratorio */
+/* títulos largos, en forma de pregunta: artículos y piezas de Dato por dato */
 .mn-item--largo .mn-item__txt b { font-size: 14.5px; font-weight: 500; }
 /* provincias: una línea, sin corte */
 .mn-item--prov .mn-item__txt b { font-size: 15px; font-weight: 500; white-space: nowrap; }
@@ -175,6 +175,13 @@
 /* el botón de la ficha se pone amarillo al apoyar la ficha entera */
 .grupo-panel a.mn-ficha:hover .mn-boton, .grupo-panel a.mn-ficha:focus-visible .mn-boton { background: var(--mn-sol); border-color: var(--mn-sol-trazo); color: var(--mn-tinta); }
 
+/* ficha de Laboratorio (2 de enero de 2027): la foto de satélite de uno de sus lugares, de borde a borde arriba. El alto fijo hace que la ficha no pase de
+   las demás y que el panel no salte cuando la foto llega, recién al abrir el menú */
+.grupo-panel .mn-ficha .mn-ficha__foto {
+  display: block; flex: none; width: calc(100% + 32px); height: 104px; margin: -16px -16px 4px; object-fit: cover;
+  border-radius: calc(var(--mn-r-ficha) - 1px) calc(var(--mn-r-ficha) - 1px) 0 0; background: var(--mn-sup-2);
+}
+
 /* ficha de Provincias: lleva adentro el buscador que ya tiene el sitio (.prov-filtro.mx-filtro, de datina.css) */
 .grupo-panel .mn-ficha.mx-tarj { grid-column: 1; grid-row: 1; align-self: stretch; }
 .grupo-panel .mn-ficha .prov-filtro.mx-filtro { margin: auto 0 0; min-height: 38px; }
@@ -239,7 +246,7 @@
 .mn-serie circle.ext { fill: var(--mn-sol); stroke: var(--mn-azul-hondo); stroke-width: 1.5; }
 
 /* ---------- 6. Pie del panel de Temas: los subtemas, en un renglón ---------- */
-.mn-pie { margin-top: 12px; padding: 12px 8px 0; border-top: 1px solid var(--mn-linea); font-size: 13px; line-height: 1.5; color: var(--mn-texto-2); }
+.grupo-panel .mn p.mn-pie { margin-top: 12px; padding: 12px 8px 0; border-top: 1px solid var(--mn-linea); font-size: 13px; line-height: 1.5; color: var(--mn-texto-2); }
 .grupo-panel .mn-pie a {
   display: inline; padding: 0; border-radius: 4px; background: none; font: inherit; font-weight: 500;
   color: var(--mn-azul-hondo); text-decoration: underline; text-underline-offset: 3px;

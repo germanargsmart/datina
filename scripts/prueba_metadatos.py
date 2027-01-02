@@ -51,6 +51,11 @@ def _sin_licencia(x):
     return x
 
 
+# una dirección vieja que lleva a otra página: sin contenido propio
+def _redirige(h):
+    return "location.replace(" in h and "<main" not in h
+
+
 def revisar(url_sitio=None):
     if url_sitio is None:
         url_sitio = json.loads((RAIZ / "datos" / "manual" / "sitio.json").read_text(encoding="utf-8"))["url"].strip().rstrip("/")
@@ -61,7 +66,7 @@ def revisar(url_sitio=None):
     titulos = Counter(re.search(r"<title>(.*?)</title>", h, re.S).group(1) if "<title>" in h else None for h in textos.values())
     descrs = Counter(m.group(1) for h in textos.values() if (m := re.search(r'<meta name="description" content="([^"]*)"', h)))
     for nombre, h in textos.items():
-        alias = "location.replace(" in h and "<main" not in h
+        alias = _redirige(h)
         noindex = re.search(r'<meta name="robots" content="[^"]*noindex', h) is not None
         t = re.search(r"<title>(.*?)</title>", h, re.S)
         if not t or not t.group(1).strip():
@@ -242,6 +247,15 @@ def revisar_ingles(textos_es):
         nombre, h = f"en/{p.name}", p.read_text(encoding="utf-8")
         if '<html lang="en">' not in h:
             problemas.append(f'{nombre}: sin <html lang="en">')
+        if _redirige(h):
+            # una página que cambió de nombre (en/laboratorio, desde el 2 de enero de 2027): no se indexa, lleva a una que existe y no la nombran ni el
+            # sitemap ni llms.txt
+            destino = re.search(r'<link rel="canonical" href="([\w-]+)">', h)
+            if not re.search(r'<meta name="robots" content="[^"]*noindex', h) or not destino or not (carpeta / f"{destino.group(1)}.html").exists():
+                problemas.append(f"{nombre}: redirección sin noindex o a una página que no existe")
+            if any(re.search(rf"/en/{p.stem}(?![\w-])", (SITIO / f).read_text(encoding="utf-8")) for f in ("sitemap.xml", "llms.txt") if (SITIO / f).exists()):
+                problemas.append(f"{nombre}: el sitemap o llms.txt nombran una dirección que cambió")
+            continue
         t = re.search(r"<title>(.*?)</title>", h, re.S)
         if not t or not t.group(1).strip() or t.group(1) in tit_es:
             problemas.append(f"{nombre}: sin <title> propio en inglés")
@@ -299,6 +313,8 @@ def _ingles_publicado(textos_es):
     gemelas, titulos = set(), Counter()
     for p in sorted((SITIO / "en").glob("*.html")):
         nombre, h = f"en/{p.name}", p.read_text(encoding="utf-8")
+        if _redirige(h):
+            continue
         if p.name == "404.html":
             # la de las direcciones que no existen debajo de /en/ (29 de diciembre de 2026), como la castellana: no se indexa, no se comparte y no la
             # nombran el sitemap ni llms.txt. Se ve en cualquier dirección, así que sus enlaces parten de /en/

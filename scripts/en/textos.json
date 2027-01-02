@@ -1910,9 +1910,9 @@
         "breves"
       ]
     },
-    "laboratorio": {
-      "titulo": "Lab",
-      "titulo_google": "Datina's Lab: Argentina in large, detailed charts | Datina",
+    "dato-por-dato": {
+      "titulo": "Point by point",
+      "titulo_google": "Argentina, one data point at a time, in charts | Datina",
       "descripcion": "Large charts made with public data: every justice of Argentina's Supreme Court, every well in Vaca Muerta and the 24 jurisdictions year by year, with their sources.",
       "fichas": [],
       "resumen": [
@@ -1929,19 +1929,19 @@
         "corte"
       ],
       "partes_en": [
-        "laboratorio"
+        "dato-por-dato"
       ],
       "js": [
         "TX.lab-pozos",
         "TX.lab-cruces",
-        "laboratorio.cortes",
-        "laboratorio.nomProv",
-        "laboratorio.nombre",
-        "laboratorio.unidad",
-        "laboratorio.enAnio",
-        "laboratorio.grafico",
-        "laboratorio.tip",
-        "laboratorio.bajan"
+        "dato-por-dato.cortes",
+        "dato-por-dato.nomProv",
+        "dato-por-dato.nombre",
+        "dato-por-dato.unidad",
+        "dato-por-dato.enAnio",
+        "dato-por-dato.grafico",
+        "dato-por-dato.tip",
+        "dato-por-dato.bajan"
       ],
       "textos": [
         [
@@ -1985,8 +1985,8 @@
           "See the full piece"
         ],
         [
-          "a0d694a6",
-          "More from the Lab"
+          "7dd352e9",
+          "More charts"
         ],
         [
           "19920b65",
@@ -2042,8 +2042,8 @@
           "From 105% of Western Europe's GDP per capita in 1911–1913 to 42% in 2020–2022."
         ],
         [
-          "dd933f01",
-          "See all Lab charts"
+          "10ce9a5d",
+          "More charts, point by point"
         ]
       ]
     },
@@ -6451,6 +6451,14 @@
     [
       "Hasta (\\d{4}) la herramienta llega al departamento, y los senadores, a la jurisdicción\\. Los departamentos no son el escrutinio definitivo y pueden no sumar exacto el total oficial\\. El detalle está en \"Para entender los datos\"\\.",
       "Through $1, the tool goes down to the department, and for senators, to the jurisdiction. The department results are not the final count and may not add up exactly to the official total. The details are in “Understanding the data.”"
+    ],
+    [
+      "(\\d+) problemas",
+      "$1 problems"
+    ],
+    [
+      "(\\d+) de las provincias y (\\d+) por tema",
+      "$1 by province and $2 by topic"
     ]
   ],
   "comun": {
@@ -6542,6 +6550,7 @@
     "¿Cuánto petróleo produce el país?": "How much oil does Argentina produce?",
     "¿Cuántos años se vive en la Argentina?": "How long do people live in Argentina?",
     "¿Cuánto suben los precios?": "How fast are prices rising?",
+    "¿Para qué alcanza el sueldo, qué sube más y qué crece?": "How far do wages go, which prices rise most and what is growing?",
     "¿Qué parte de las personas presas no tiene condena?": "What share of prisoners have not been convicted?",
     "¿Cuántas bases tiene la Argentina en la Antártida?": "How many bases does Argentina have in Antarctica?",
     "¿Cuántas personas viven bajo la línea de pobreza?": "How many people live below the poverty line?",
@@ -6550,20 +6559,20 @@
     "¿Cuánto cuesta la nafta?": "How much does gasoline cost?",
     "Ver todos los datos destacados": "See all key figures",
     "Explorá la Argentina por tema": "Argentina by topic",
-    "¿Qué tan rápido envejece la población?": "How fast is the population aging?",
-    "¿Cuánto se vive y de qué se muere?": "How long do people live, and what do they die of?",
-    "¿Cuántos chicos aprenden lo esperado?": "How many children learn what they are expected to?",
-    "¿Cuántos no llegan a cubrir lo básico?": "How many people can't cover the basics?",
-    "¿Cuánto empleo registrado hay?": "How much registered employment is there?",
+    "¿Cuántos nacen, cuántos se separan y cuántos vamos a ser?": "How many are born, how many split up and how many will there be?",
+    "¿Dónde se vive más, de qué se muere y dónde hay médicos?": "Where do people live longest, and what do they die of?",
+    "¿Cuánto aprenden los chicos y cuánto cobran sus maestros?": "How much do children learn, and what do their teachers earn?",
+    "¿A quién no le alcanza y qué falta en las casas?": "Who can't cover the basics, and what do homes lack?",
+    "¿Dónde hay empleo, cuánto se gana y cuánto es informal?": "Where is the work, what does it pay and how much is informal?",
     "Economía:": "Economy:",
-    "¿Qué le vende y qué le compra al mundo?": "What does Argentina sell and buy abroad?",
-    "¿Cuántos turistas llegan?": "How many tourists arrive?",
-    "¿Cómo se reparten bancas y fondos?": "How are seats in Congress and federal funds divided?",
-    "¿Cuántos jueces hay?": "How many judges are there?",
-    "¿Cuántos delitos se registran?": "How many crimes are recorded?",
-    "¿Cuánta energía usamos?": "How much energy does Argentina use?",
-    "¿Cuánto se usa el transporte público?": "How much is public transportation used?",
-    "¿Cuánto territorio está protegido?": "How much land is protected?",
+    "¿Qué vendemos al mundo, qué compramos y qué nos queda?": "What does Argentina sell and buy abroad, and what's the balance?",
+    "¿Cuántos vienen de afuera y qué provincias eligen?": "How many come from abroad, and to which provinces?",
+    "¿A quién vota cada provincia y qué votan sus legisladores?": "How does each province vote, and how do its members of Congress?",
+    "¿Dónde faltan jueces y cuánto resuelve la Corte?": "Where are judgeships vacant, and how busy is the Supreme Court?",
+    "¿Qué delitos se registran y cuánta gente está presa?": "Which crimes are recorded, and how many people are in prison?",
+    "¿De dónde sale la luz, cuánto cuesta y cuánta usamos?": "Where does power come from, how much is used and at what price?",
+    "¿En qué viajamos, por dónde y cuánto cuesta la nafta?": "How and where do people travel, and what does gasoline cost?",
+    "¿Qué se protege, qué se pierde y qué hay en la Antártida?": "What is protected, what is lost and what is in Antarctica?",
     "¿Qué gobierno designó a cada juez de la Corte Suprema?": "Which government appointed each Supreme Court justice?",
     "Todos los artículos": "All articles",
     "Herramienta": "Tool",
@@ -6615,7 +6624,7 @@
     "Naturaleza y ambiente": "Nature and environment",
     "Cultura y deportes": "Culture and sports",
     "Deportes": "Sports",
-    "¿Cuántas medallas y Mundiales ganó?": "How many Olympic medals and soccer World Cups has Argentina won?",
+    "¿Quién gana los clásicos y cómo le fue a la Argentina?": "Who wins classic soccer rivalries, and how has Argentina fared?",
     "¿Cuántas medallas ganó la Argentina en cada Juego Olímpico?": "How many medals did Argentina win at each Olympic Games?",
     "¿En qué deportes ganó más medallas?": "In which sports has Argentina won the most Olympic medals?",
     "¿Cuántos atletas compiten en cada Juego Olímpico?": "How many athletes compete for Argentina at each Olympic Games?",
@@ -6669,6 +6678,7 @@
     "Artículos": "Articles",
     "Datos destacados": "Key figures",
     "Grupo de temas": "Topic groups",
+    "Dato por dato": "Point by point",
     "Laboratorio": "Lab",
     "La Corte Suprema": "The Supreme Court",
     "Curiosidades": "Odd facts",
@@ -6815,7 +6825,43 @@
     "Anterior (en castellano)": "Previous. In Spanish.",
     "Siguiente (en castellano)": "Next. In Spanish.",
     "Grandes empresas": "Large companies",
-    "La Constitución": "The Constitution"
+    "La Constitución": "The Constitution",
+    "¿Por qué hay chicos que la dejan y qué se desperdicia?": "Why do some students drop out, and what goes to waste?",
+    "¿Cuándo ayudan, cuándo distraen y a qué creerle?": "When do they help or distract, and what can you trust?",
+    "¿Por qué cuesta que sea en blanco y quién cuida en casa?": "Why are formal jobs hard to get, and who gives care at home?",
+    "¿Hay internet, cloacas y lugar para todos?": "Is there internet, a sewer connection and room for everyone?",
+    "¿Por qué se inunda y por qué no llega el colectivo?": "Why does it flood, and why doesn't the bus come?",
+    "¿Queda cerca el hospital, se consigue médico y hay dengue?": "Is the hospital close, can you see a doctor and is there dengue?",
+    "¿Cuánto calor hace, cuánto monte queda y qué se tira?": "How hot is it, how much wild land is left and what is discarded?",
+    "¿Qué pasa cuando hay menos chicos y un lugar se vacía?": "What happens when there are fewer children and places empty out?",
+    "¿Qué problema querés trabajar?": "Which problem do you want to work on?",
+    "La escuela": "School",
+    "Las pantallas": "Screens",
+    "El trabajo": "Work",
+    "La casa": "At home",
+    "La calle": "Streets",
+    "La salud": "Health",
+    "El ambiente": "Environment",
+    "La población": "Population",
+    "Dejar la secundaria, entender lo que se lee, comida que se tira, agua que se pierde": "Dropping out of secondary school, understanding what you read, wasted food, wasted water",
+    "El celular en clase, hacer la tarea con IA, lo que circula y no es cierto, apostar desde el celular": "Phones in class, homework done with AI, false claims that spread, betting from a phone",
+    "El primer trabajo, cuidar y trabajar": "The first job, combining care work and paid work",
+    "Internet en casa, computadora en casa, cloacas, cocinar con garrafa o leña, casas donde falta lugar": "Internet at home, a computer at home, sewers, cooking with bottled gas or firewood, crowded homes",
+    "La calle se inunda, basura fuera del tacho, el colectivo que no llega, la plaza que no se usa, muertes en el tránsito": "Streets that flood, trash outside the bin, buses that don't come, a public square nobody uses, traffic deaths",
+    "Lejos del hospital, conseguir un médico, dengue": "Far from a hospital, finding a doctor, dengue",
+    "Días de más calor, monte que se pierde, aparatos que se tiran": "Hotter days, disappearing natural vegetation, discarded devices",
+    "Cada vez menos chicos, una población que envejece, lugares que se vacían": "Fewer and fewer children, an aging population, places losing residents",
+    "Todos los problemas": "All problems",
+    "Ver un ejemplo terminado": "See a finished example",
+    "Escribir mi problema": "Describe your own problem",
+    "¿No está el tuyo?": "Don't see yours?",
+    "Ver los problemas": "See the problems",
+    "Elegir provincia": "Choose a province",
+    "Dos de cada provincia": "Two from each province",
+    "Uno de una zona amplia y otro de una ciudad, con su foto de satélite.": "One covers a wider area and the other a city, each with its satellite image.",
+    "Uno de una zona amplia y otro de una ciudad": "One covers a wider area and the other a city",
+    "El recorrido entero, ya completo": "Every step, already filled in",
+    "Si el tuyo no está en la lista": "If yours isn't on the list"
   },
   "ui": {
     "Medida": "Measure",
@@ -7042,6 +7088,7 @@
     "Rubro": "Sector",
     "¿Qué cambió en la Constitución desde 1853?": "How has the Constitution changed since 1853?",
     "constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis": "constitution national reform amendment article preamble full text 1853 1860 1866 1898 1949 1957 1994 14 bis",
+    "Laboratorio": "Lab",
     "Las tres carnes (CSV)": "All three meats (CSV)",
     "Carne vacuna (CSV)": "Beef (CSV)"
   },

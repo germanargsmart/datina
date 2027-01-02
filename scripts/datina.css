@@ -303,10 +303,16 @@ html[lang="en"] :is(a[hreflang="es"]:is(.tm-t,.boton,.pb-boton,.mn-boton,.pb-enl
   font:500 var(--t-1)/1 var(--mono);font-variation-settings:normal;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
 html[lang="en"] a[hreflang="es"]:is(:not([class])):has(>svg)::after{margin-right:auto}
 html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
+/* el menú del laboratorio lleva entero a una página en castellano: lo dice una vez, al lado de su nombre, y no en cada renglón (2 de enero de 2027). Va con
+   :has() para que la marca se vaya sola el día que esa página tenga su inglés */
+html[lang="en"] :is(#gm-laboratorio,[data-parte="laboratorio"]):has(a[hreflang="es"]) :is(a[hreflang="es"],a[hreflang="es"] :is(b,.mp-tit))::after{content:none}
+html[lang="en"] #gm-laboratorio:has(a[hreflang="es"]) .mn-tit::after,html[lang="en"] [data-parte="laboratorio"]:has(a[hreflang="es"])>summary::after{content:"ESP";content:"ESP" / " (in Spanish)";order:1;margin:0 auto 0 var(--e-2);
+  font:500 var(--t-1)/1 var(--mono);font-variation-settings:normal;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+html[lang="en"] [data-parte="laboratorio"]:has(a[hreflang="es"])>summary>svg{order:2}
 /* desde 1081 píxeles la lupa se ve como un campo (rediseño de la navegación, 28 de noviembre de 2026), con el atajo del teclado a la derecha.
    Más angosta, solo el ícono, como antes */
-.lupa-txt,.lupa-atajo{display:none}
-@media (min-width:1081px){
+.lupa-txt,.lupa-corto,.lupa-atajo{display:none}
+@media (min-width:67.5625em){
   .lupa-btn{width:clamp(250px,24vw,340px);justify-content:flex-start;gap:var(--e-2);padding:0 var(--e-2) 0 var(--e-3);
     font:400 var(--t-3)/1.2 var(--f);letter-spacing:normal;text-transform:none}
   .lupa-txt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--en-azul-texto)}
@@ -318,12 +324,17 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
   .lupa-btn[aria-expanded="true"] .lupa-txt,.barra.clara .lupa-btn[aria-expanded="true"] .lupa-txt,
   .barra.clara .lupa-btn[aria-expanded="true"] .lupa-atajo{color:inherit;border-color:currentColor}
 }
-@media (min-width:1081px) and (max-width:1200px){.lupa-atajo{display:none}}
+@media (min-width:67.5625em) and (max-width:75em){.lupa-atajo{display:none}}
 /* con la luna, la lupa cede el lugar del atajo del teclado (Ctrl K sigue andando): si no, el nombre de la provincia elegida se cortaba */
-@media (min-width:1081px){.noche-btn ~ .lupa-btn{width:clamp(250px,24vw,280px)}.noche-btn ~ .lupa-btn .lupa-atajo{display:none}}
+@media (min-width:67.5625em){.noche-btn ~ .lupa-btn{width:clamp(250px,24vw,280px)}.noche-btn ~ .lupa-btn .lupa-atajo{display:none}}
 /* hasta 1200, con una provincia elegida no entran las dos cosas: la lupa queda como ícono */
-@media (min-width:1081px) and (max-width:1200px){.prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn{width:40px;padding:0;justify-content:center}
+@media (min-width:67.5625em) and (max-width:75em){.prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn{width:40px;padding:0;justify-content:center}
   .prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn .lupa-txt{display:none}}
+/* desde 1201, con las cinco partes de la barra (2 de enero de 2027), la lupa dice solo "Buscar": con el campo entero no quedaba lugar para el nombre */
+@media (min-width:75.0625em){.prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn{width:auto;padding-right:var(--e-3)}
+  .prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn .lupa-txt{display:none}
+  .prov-chip:not([hidden]) ~ .noche-btn ~ .lupa-btn .lupa-corto{display:block}
+  .barra.clara .lupa-corto{color:var(--faint-texto)}.barra.clara .lupa-btn[aria-expanded="true"] .lupa-corto{color:inherit}}
 @media (max-width:760px){.lupa-btn{width:44px;min-height:44px}}
 /* "Más" (etapa 32): termina la fila de temas, con su misma letra y una flecha que gira al abrir */
 .menu-btn{display:inline-flex;align-items:center;gap:var(--e-1);padding:var(--e-2) 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;
@@ -373,7 +384,7 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
    con su ícono. Siguen la regla del autor del 4 de octubre de 2026: la letra del texto, un solo tamaño para los nombres y sin negrita, salvo Temas,
    que desde el 28 de noviembre de 2026 lleva jerarquía (abajo). La línea que dice qué hay en cada parte va en gris y más chica.
    Fondo blanco casi lleno (antes un vidrio al 72%, del 11 de octubre de 2026): con texto debajo, el vidrio se leía mal.
-   Hasta 1080 píxeles, "Menú" abre un panel propio al costado (en el celular, toda la pantalla) con el buscador y las cuatro partes */
+   Hasta 1080 píxeles, "Menú" abre un panel propio al costado (en el celular, toda la pantalla) con el buscador y las partes de la barra */
 .menu-panel{position:fixed;z-index:30;left:var(--menu-izq,var(--margen));top:calc(env(safe-area-inset-top,0px) + 66px);
   width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;
   padding:var(--e-3);background:var(--panel-menu);-webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
@@ -386,8 +397,8 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
 .menu-panel ul{margin:0;padding:0;list-style:none}
 .menu-panel .menu-cab,.menu-panel li.cat span{display:block;margin:0;padding:var(--e-2) var(--e-3);font-family:var(--f);font-size:var(--t-3);font-weight:400;
   line-height:1.3;color:var(--muted)}
-/* hasta 1080 píxeles se ve "Menú" y no los cuatro menús de la barra, y desde 1081 al revés */
-@media (min-width:1081px){#menu-btn{display:none}}
+/* hasta 1080 píxeles se ve "Menú" y no los menús de la barra, y desde 1081 al revés */
+@media (min-width:67.5625em){#menu-btn{display:none}}
 /* todos los enlaces iguales: la letra del texto, el mismo tamaño y sin negrita */
 .menu-panel a{display:block;padding:var(--e-2) var(--e-3);border-radius:var(--r-control);
   font-family:var(--f);font-size:var(--t-3);font-weight:400;font-variation-settings:normal;letter-spacing:normal;line-height:1.3;
@@ -415,7 +426,7 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
   .menu-panel a.mp-herr:hover{background:var(--superficie);border-color:var(--borde-claro)}
 }
 @media (max-width:1180px){.barra .temas{gap:var(--e-4);font-size:var(--t-2)}}
-@media (max-width:1080px){.barra .temas a,.barra .temas .grupo-btn,.grupo-panel{display:none}}
+@media (max-width:67.5em){.barra .temas a,.barra .temas .grupo-btn,.grupo-panel{display:none}}
 /* ---------- menús de la barra ----------
    El diseño es el Menú B (29 de diciembre de 2026), en menu-b.css. Acá queda lo que comparte con el resto del sitio: el panel, la ficha de Provincias con su
    buscador (.mx-tarj y .mx-filtro, que usa el código del filtro) y su botón. Los estilos de los menús en cajas anteriores se sacaron el 1 de enero
@@ -460,7 +471,7 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
 .menu-panel .prov-lista li{break-inside:avoid}
 .menu-panel a.con-bandera{display:flex;align-items:center;gap:var(--e-2)}
 .menu-panel .mp-atajos{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-2);margin-top:var(--e-3);padding-top:var(--e-3);border-top:1px solid var(--line)}
-/* Historias: Artículos, el Laboratorio (con la Corte Suprema, una de sus piezas) y Curiosidades, y al costado un artículo */
+/* Historias: Artículos, Dato por dato (con la Corte Suprema, una de sus piezas) y Curiosidades, y al costado un artículo */
 .menu-panel a.mp-destacada{display:flex;flex-direction:column;gap:var(--e-3);padding:var(--e-4);background:var(--superficie);border-radius:var(--r-interno)}
 .mp-dest-ico .iso{width:48px;height:48px}
 .mp-tipo{font-family:var(--mono);font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste-fuerte)}
@@ -472,14 +483,14 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
 .menu-panel a.mp-herr{display:flex;align-items:flex-start;flex:1;gap:var(--e-3);padding:var(--e-3);border:1px solid var(--line);
   transition:background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
 .mp-herr .mp-ico{flex:none;width:36px;height:36px}
-/* "Menú" (hasta 1080 píxeles): un panel al costado, con el buscador arriba y las cuatro partes, de a una abierta. La página queda quieta y
+/* "Menú" (hasta 1080 píxeles): un panel al costado, con el buscador arriba y las partes de la barra, de a una abierta. La página queda quieta y
    velada detrás, y tocar el velo lo cierra sin tocar lo que hay debajo */
 #menu-panel{left:auto;right:0;top:0;bottom:0;width:min(440px,100vw);max-height:none;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--e-4) calc(env(safe-area-inset-bottom,0px) + var(--e-8));
   background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:var(--sombra-panel);
   transform:translateX(24px);translate:none;z-index:31}
 .barra.compacta ~ #menu-panel{translate:none}
 #menu-panel.abierto{transform:none}
-@media (max-width:1080px){
+@media (max-width:67.5em){
   html.menu-abierto{overflow:hidden}
   /* el velo va en body::before: body::after es el marco azul de la ventana */
   html.menu-abierto body::before{content:"";position:fixed;inset:0;z-index:30;background:var(--velo-menu)}
@@ -606,7 +617,7 @@ html[lang="en"] a[hreflang="es"]:is(:not([class]))>svg{order:2}
 @media (max-width:1199px){.busca-portada.abierta{position:absolute;inset:0;z-index:1;width:auto}}
 /* un solo buscador a la vista (1 de diciembre de 2026, decisión del autor después de la revisión de la portada): desde 1081 píxeles la lupa de la
    barra ya es un campo, justo arriba, y este no se ve. Más angosto la barra muestra solo la lupa, y este sigue */
-@media (min-width:1081px){.busca-portada{display:none}}
+@media (min-width:67.5625em){.busca-portada{display:none}}
 /* "Elegí tu provincia" en un renglón (1 de diciembre de 2026): hasta 360 píxeles no entraban los dos en la fila, y el buscador queda solo con la lupa */
 .atajos .boton{white-space:nowrap}
 @media (max-width:360px){.busca-portada:not(.abierta){width:44px}.busca-rotulo{display:none}}
@@ -838,11 +849,11 @@ html:not(.js) .busca-portada{display:none}
 /* las herramientas, en su propio grupo con título: se distinguen por eso y no por el color */
 .bloque-grupo{margin:var(--e-8) 0 var(--e-2);font-size:var(--t-8);line-height:1;font-weight:500;color:var(--azul);font-variation-settings:"wdth" 55,"opsz" 144;font-family:var(--f-c55)}
 /* ---------- títulos de página: cada sección, Tu provincia y Sobre nosotros ---------- */
-.tema,.provincias,.nosotros,.contacto,.no-encontrada,.laboratorio{padding-top:var(--e-7)}
-.tema>:is(h1,h2,.tema-nombre):where(:not(.bloque-grupo)),.provincias>:is(h1,h2),.nosotros>:is(h1,h2),.contacto>:is(h1,h2),.no-encontrada>:is(h1,h2),.laboratorio>:is(h1,h2):where(:not(.bloque-grupo)){position:relative;display:inline-block;margin:var(--ritmo) 0 var(--e-4);font-size:var(--t-10);line-height:.95;font-weight:500;
+.tema,.provincias,.nosotros,.contacto,.no-encontrada,.dato-por-dato{padding-top:var(--e-7)}
+.tema>:is(h1,h2,.tema-nombre):where(:not(.bloque-grupo)),.provincias>:is(h1,h2),.nosotros>:is(h1,h2),.contacto>:is(h1,h2),.no-encontrada>:is(h1,h2),.dato-por-dato>:is(h1,h2):where(:not(.bloque-grupo)){position:relative;display:inline-block;margin:var(--ritmo) 0 var(--e-4);font-size:var(--t-10);line-height:.95;font-weight:500;
   letter-spacing:-.005em;color:var(--azul);font-variation-settings:"wdth" 55,"opsz" 144;font-family:var(--f-c55)}
 /* el mini sol de los títulos */
-.tema>:is(h1,h2,.tema-nombre):where(:not(.bloque-grupo))::after,.provincias>:is(h1,h2)::after,.nosotros>:is(h1,h2)::after,.contacto>:is(h1,h2)::after,.no-encontrada>:is(h1,h2)::after,.laboratorio>:is(h1,h2):where(:not(.bloque-grupo))::after{content:"";position:absolute;top:.06em;right:-.32em;width:.2em;height:.2em;border-radius:50%;
+.tema>:is(h1,h2,.tema-nombre):where(:not(.bloque-grupo))::after,.provincias>:is(h1,h2)::after,.nosotros>:is(h1,h2)::after,.contacto>:is(h1,h2)::after,.no-encontrada>:is(h1,h2)::after,.dato-por-dato>:is(h1,h2):where(:not(.bloque-grupo))::after{content:"";position:absolute;top:.06em;right:-.32em;width:.2em;height:.2em;border-radius:50%;
   background:radial-gradient(circle,var(--sol) 34%,transparent 37%),repeating-conic-gradient(var(--sol) 0 7deg,transparent 7deg 22.5deg)}
 /* La pregunta como título (etapa 35, pedido del autor tras la auditoría de diseño del 6 de octubre de 2026: primero en Trabajo y después, con la
    decisión que el autor dejó en manos de Claude, en Pobreza, Salud, Educación y Población, las secciones con class="tema con-pregunta"): el nombre de la sección queda chico
@@ -1232,9 +1243,9 @@ html.insertar .ins-ficha{margin:0}
   .nos-ico .iso{width:58px;height:58px}
 }
 
-/* ---------- Laboratorio (etapa 33): piezas visuales grandes, como The Viz Lab de USAFacts ----------
+/* ---------- Dato por dato (etapa 33, antes Laboratorio): piezas visuales grandes, como The Viz Lab de USAFacts ----------
    Cada pieza es una tarjeta blanca, como las fichas, con su texto corto, su gráfico vivo y el enlace a su ficha. Las grandes llevan el
-   texto a un costado desde 1080 píxeles. Las de "Más del Laboratorio" van en una grilla de tres, dos o una columna, y sus filas se
+   texto a un costado desde 1080 píxeles. Las de "Más gráficos" van en una grilla de tres, dos o una columna, y sus filas se
    comparten (subgrid): los gráficos empiezan a la misma altura y los enlaces quedan en la misma línea aunque los textos midan distinto */
 .lab-pieza{position:relative;display:flex;flex-direction:column;gap:var(--e-3);margin:var(--e-6) 0;padding:clamp(var(--e-4),3vw,var(--e-7)) clamp(var(--e-4),3vw,var(--e-7));
   background:var(--bg);border:1px solid var(--borde);border-radius:var(--r-tarjeta);box-shadow:var(--sombra-tarjeta);transition:border-color var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out)}
@@ -1311,10 +1322,10 @@ html.insertar .ins-ficha{margin:0}
 /* La bajada (etapa 38, pedido del autor: "poné una fuente más linda para todo lo que sea subtítulos después del título ... Cambiá la fuente
    para todos", y la opción A que eligió): Roboto Flex más grande (20 píxeles, 18 en el celular) y más liviana (340), con el tamaño óptico
    de 28 y un gris más oscuro que el de los textos secundarios. En las páginas donde la pregunta todavía es el subtítulo (las herramientas,
-   el Laboratorio y Artículos) la pregunta toma la misma letra, un tamaño más grande */
+   Dato por dato y Artículos) la pregunta toma la misma letra, un tamaño más grande */
 .tema-intro p:not(.pregunta),.prov-sub,.nos-bajada,.nota .nota-bajada{font-family:var(--f-bajada);font-size:var(--t-5);line-height:1.5;
   font-weight:340;font-variation-settings:"opsz" 28;letter-spacing:-.003em;color:var(--tinta-bajada)}
-.tema:not(.con-pregunta) .tema-intro .pregunta,.laboratorio .tema-intro .pregunta{font-family:var(--f-bajada);font-weight:340;font-variation-settings:"opsz" 28;letter-spacing:-.003em;color:var(--ink)}
+.tema:not(.con-pregunta) .tema-intro .pregunta,.dato-por-dato .tema-intro .pregunta{font-family:var(--f-bajada);font-weight:340;font-variation-settings:"opsz" 28;letter-spacing:-.003em;color:var(--ink)}
 /* en la portada, sobre el azul, la misma letra con su tamaño y su blanco */
 .portada .bajada{font-family:var(--f-bajada);font-weight:340;font-variation-settings:"opsz" 28;letter-spacing:-.003em}
 /* en el celular, una fila de secciones que se desliza de costado, con el mismo estilo que la barra */
@@ -1951,7 +1962,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 .lg-lista .lg-hemis{grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr;grid-template-areas:"f0 f1" "l0 l1" "pie pie";align-items:end;
   gap:var(--e-3) var(--e-7);margin-bottom:var(--e-4)}
 .hemi{margin:0}
-/* el nombre de cada cámara en el Laboratorio conserva el tamaño y los márgenes que tenía como h4 (pasó a h3 el 25 de octubre de 2026) */
+/* el nombre de cada cámara en Dato por dato conserva el tamaño y los márgenes que tenía como h4 (pasó a h3 el 25 de octubre de 2026) */
 .hemi-svg svg{display:block;width:100%;height:auto}
 .lg-hemis .pol-ley{align-self:start;margin:0}
 .ha-f0{grid-area:f0}.ha-f1{grid-area:f1}.ha-l0{grid-area:l0}.ha-l1{grid-area:l1}
@@ -2128,7 +2139,7 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
    entre el campo */
 .pie-sitio{margin-top:var(--ritmo);padding:var(--e-7) 0;background:var(--bg);border-top:3px solid var(--azul);font-size:var(--t-3);line-height:1.5;color:var(--muted)}
 .pie-sitio .envoltura{max-width:var(--ancho-max);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"marca" "mapa";gap:var(--e-6)}
-@media (min-width:1081px){.pie-sitio .envoltura:not(:has(.form-suscripcion)){grid-template-columns:minmax(0,11rem) minmax(0,1fr);grid-template-areas:"marca mapa";gap:var(--e-8)}}
+@media (min-width:67.5625em){.pie-sitio .envoltura:not(:has(.form-suscripcion)){grid-template-columns:minmax(0,11rem) minmax(0,1fr);grid-template-areas:"marca mapa";gap:var(--e-8)}}
 .pie-marca{grid-area:marca}.pie-mapa{grid-area:mapa}
 .pie-sitio .marca{display:inline-block;font-size:40px;line-height:1;font-weight:500;letter-spacing:.01em;text-transform:uppercase;
   color:var(--azul);text-decoration:none;font-variation-settings:"wdth" 25,"opsz" 144}
@@ -2141,8 +2152,8 @@ svg.mapa-prov .caba-aparte line{stroke:var(--muted);stroke-width:.8}
 .pie-mapa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e-6)}
 /* desde el 12 de diciembre de 2026 son nueve columnas (cinco grupos de temas, tres menús y Datina): cinco por fila en la computadora y tres en
    las pantallas medianas */
-@media (min-width:1081px){.pie-mapa{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (min-width:761px) and (max-width:1080px){.pie-mapa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:67.5625em){.pie-mapa{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:47.5625em) and (max-width:67.5em){.pie-mapa{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pie-sitio ul{margin:0;padding:0;list-style:none}
 .pie-sitio li{margin:0 0 var(--e-1);break-inside:avoid}
 .pie-mapa a{color:var(--azul);text-decoration:none}

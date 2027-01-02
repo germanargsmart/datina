@@ -721,7 +721,7 @@ for (const [pg, pide] of Object.entries(SIN_CDN)) {
   if (pide.graficos && !r.graficos) problemas.push(`${donde}: sin gráficos`);
 }
 // Los menús de la barra con el teclado (Fase 2, 23 de octubre de 2026): Enter abre Temas y lleva el foco adentro, Escape lo cierra y
-// devuelve el foco al botón. En el celular, "Menú" abre sus cuatro partes plegadas con el foco en la primera
+// devuelve el foco al botón. En el celular, "Menú" abre sus cinco partes plegadas con el foco en la primera
 await q.send("Network.setBlockedURLs", {urls: []});
 const tecla = async k => {
   for (const type of ["keyDown", "keyUp"])
@@ -1119,6 +1119,32 @@ await abreMenu("herramientas");
 const herr1 = await fichaMenu("herramientas"); await enFila("herramientas", "rutas"); const herr2 = await fichaMenu("herramientas");
 if (!/^mn-f-democracia\|salud-democratica\|0,\d\d\|$/.test(herr1) || !/^mn-f-rutas\|rutas\|[\d,]+%\|$/.test(herr2)) problemas.push(`trabajo.html: el menú Herramientas no muestra Salud democrática al abrir o Rutas en su fila (${herr1}, ${herr2})`);
 await tecla("Escape");
+// Laboratorio, la quinta parte de la barra (2 de enero de 2027, pedido del autor): abre con la ficha de los problemas de cada provincia, con su foto, y una fila
+// muestra su tema y lleva a sus problemas. Arriba y al pie, la página entera, un ejemplo terminado y el problema propio. Los ocho temas llegan a uno que existe
+await abreMenu("laboratorio");
+const lab1 = await fichaMenu("laboratorio"); await enFila("laboratorio", "laboratorio#la-casa"); const lab2 = await fichaMenu("laboratorio");
+if (lab1 !== "mn-f-lugares|laboratorio#donde|Dos de cada provincia|Elegir provincia" || lab2 !== "molde|laboratorio#la-casa|La casa|Ver los problemas")
+  problemas.push(`trabajo.html: el menú Laboratorio no abre con la ficha de las provincias o no muestra La casa en su fila (${lab1}, ${lab2})`);
+const labMenu = JSON.parse(await q.eval(`(async () => { const m = document.getElementById("gm-laboratorio"), f = m.querySelector(".mn-ficha__foto"); await f.decode().catch(() => {});
+  const pag = new DOMParser().parseFromString(await (await fetch("laboratorio")).text(), "text/html"), ancla = a => a.getAttribute("href").split("#")[1];
+  return JSON.stringify({temas: m.querySelectorAll(".mn-item").length, sinLugar: [...m.querySelectorAll('a[href*="#"]:not(.mn-ficha--molde)')].map(ancla).filter(x => !pag.getElementById(x)),
+    sinTexto: [...m.querySelectorAll(".mn-item")].filter(a => !/^\\d+ problemas?$/.test(a.dataset.etq) || !a.dataset.txt).map(ancla), foto: f.naturalWidth > 0,
+    otros: [...m.querySelectorAll(".mn-acc a, .mn-pie a")].map(a => a.getAttribute("href")).join(" ")}); })()`));
+if (labMenu.temas !== 8 || labMenu.sinLugar.length || labMenu.sinTexto.length || !labMenu.foto || labMenu.otros !== "laboratorio laboratorio?problema=ejemplo laboratorio?problema=propio")
+  problemas.push(`trabajo.html: el menú Laboratorio no tiene sus ocho temas, su foto y sus tres enlaces, o alguno no llega (${JSON.stringify(labMenu)})`);
+await tecla("Escape");
+// con cinco partes y una provincia elegida, la barra entra en un renglón y el nombre de la provincia se lee entero (con cinco no quedaba lugar: la lupa pasa a
+// decir solo "Buscar"). El más largo es el de Santiago del Estero, que la barra escribe "Sgo. del Estero"
+for (const W of [1100, 1201, 1280, 1440]) {
+  await q.tamano(W, 900); await q.ir(B + "trabajo.html?prov=86", 700);
+  const barra = JSON.parse(await q.eval(`(() => { const c = document.querySelector(".prov-chip"), l = document.querySelector(".lupa-btn"), n = [...c.querySelectorAll("*")].find(x => !x.children.length && /del Estero/.test(x.textContent)) || c;
+    return JSON.stringify({alto: document.querySelector(".barra").offsetHeight, corre: document.documentElement.scrollWidth - document.documentElement.clientWidth, nombre: n.textContent.trim(), corta: n.scrollWidth - n.clientWidth, ancho: n.clientWidth,
+      partes: new Set([...document.querySelectorAll(".barra .grupo-btn")].map(b => Math.round(b.getBoundingClientRect().top))).size, lupa: l.innerText.trim(), sale: Math.round(l.getBoundingClientRect().right - document.documentElement.clientWidth)}); })()`));
+  if (barra.alto > 80 || barra.corre > 0 || !/del Estero/.test(barra.nombre) || barra.corta > 1 || barra.ancho < 20 || barra.partes !== 1 || barra.sale > 0)
+    problemas.push(`trabajo.html en ${W} píxeles con Santiago del Estero elegida: la barra no entra o corta el nombre (${JSON.stringify(barra)})`);
+}
+await q.eval(`localStorage.removeItem("prov")`);
+await q.tamano(1280, 900);
 await q.ir(B + "trabajo.html", 1000);
 // El buscador de la lupa (Fase 2, paso 3): las flechas marcan una opción sin sacar el foco del campo y Enter la abre. Sin coincidencias,
 // la primera opción lleva al catálogo con lo escrito y el aviso para lectores de pantalla lo dice
@@ -1225,10 +1251,11 @@ await q.tamano(390, 844);
 await q.ir(B + "trabajo.html", 1000);
 await q.eval(`document.getElementById("menu-btn").focus()`);
 await tecla("Enter");
-// desde el rediseño de la navegación (28 de noviembre de 2026) lo primero del panel es el buscador, y después las cuatro partes
+// desde el rediseño de la navegación (28 de noviembre de 2026) lo primero del panel es el buscador, y después las partes de la barra: cinco desde el
+// 2 de enero de 2027, con Laboratorio (pedido del autor)
 if (!(await enFoco()).endsWith("|Buscar datos, temas, provincia")) problemas.push(`trabajo.html en 390 píxeles: "Menú" no abre con el foco en el buscador (${await enFoco()})`);
-if (!(await q.eval(`[...document.querySelectorAll("#menu-panel details.menu-parte > summary")].map(s => s.textContent.trim()).join(",") === "Temas,Provincias,Historias,Herramientas"`)))
-  problemas.push("trabajo.html en 390 píxeles: \"Menú\" no tiene Temas, Provincias, Historias y Herramientas");
+if (!(await q.eval(`[...document.querySelectorAll("#menu-panel details.menu-parte > summary")].map(s => s.textContent.trim()).join(",") === "Temas,Provincias,Historias,Herramientas,Laboratorio"`)))
+  problemas.push("trabajo.html en 390 píxeles: \"Menú\" no tiene Temas, Provincias, Historias, Herramientas y Laboratorio");
 // una parte abierta por vez, y el buscador del panel abre la lupa
 const unaSola = await q.eval(`(() => { const d = [...document.querySelectorAll("#menu-panel details.menu-parte")]; d[0].open = true; d[1].open = true;
   return new Promise(r => setTimeout(() => r(d.filter(x => x.open).length), 100)); })()`);

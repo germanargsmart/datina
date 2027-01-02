@@ -396,7 +396,7 @@ def prueba_mandatos(d, t):
 
 
 # ---------------------------------------------------------------- 7. la Corte Suprema (etapa 33)
-# Las tablas de la pieza del Laboratorio se arman a mano (datos/manual/corte_*.csv y presidentes_fuerza.csv): estas pruebas buscan errores
+# Las tablas de la pieza de la Corte Suprema (Dato por dato) se arman a mano (datos/manual/corte_*.csv y presidentes_fuerza.csv): estas pruebas buscan errores
 # de carga. Para contar jueces a la vez, las fechas sin día van del lado prudente (un ingreso desde el final de su mes o año y una salida
 # desde su principio), así una fecha incompleta no inventa una superposición
 def fecha_corte(s, modo):

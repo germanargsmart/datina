@@ -2,7 +2,7 @@
 // medio de datos en inglés y los mismos datos que el castellano (scripts/partes/petroleo.js y datina.js). Ninguna cifra va escrita a mano.
 // 03 lo publica en sitio/en/partes/petroleo.js y lo pide sitio/en/petroleo.html después de nucleo.js y comun.js, antes de datina.js. Los
 // textos fijos de las fichas y de la página van en scripts/en/textos.json. Solo textos: los gráficos son los del castellano, que leen sus
-// rótulos de TXP.petroleo (los del mapa de los pozos, que también está en el Laboratorio, van en comun.js).
+// rótulos de TXP.petroleo (los del mapa de los pozos, que también está en Dato por dato, van en comun.js).
 (() => {
 const {per, nom, mes, lista, cambio, val, art} = EN;
 // "21st", "15th"

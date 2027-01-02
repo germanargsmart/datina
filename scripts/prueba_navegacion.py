@@ -1,8 +1,9 @@
 """
 Prueba de la navegación (Fase 2 del rediseño, paso 1, 23 de octubre de 2026). Revisa las páginas armadas de sitio/ y controla que:
-- todas tengan la misma barra: Temas, Provincias, Historias y Herramientas, en ese orden, cada uno con su menú, y "Menú" (el del celular)
-  con las mismas cuatro partes. El Explorador de relaciones, que no carga datina.js, las tiene como enlaces;
-- cada sección de tema esté una sola vez en los menús, y estén todas las herramientas, Tu provincia, el Laboratorio y la Corte Suprema.
+- todas tengan la misma barra: Temas, Provincias, Historias, Herramientas y Laboratorio, en ese orden, cada uno con su menú, y "Menú" (el
+  del celular) con las mismas cinco partes. Laboratorio es la quinta desde el 2 de enero de 2027 (pedido del autor). El Explorador de relaciones, que no carga datina.js, las tiene como enlaces;
+- cada sección de tema esté una sola vez en los menús, y estén todas las herramientas, Tu provincia, Dato por dato (hasta el 2 de enero de
+  2027, "Laboratorio"), la Corte Suprema y el laboratorio de problemas.
   Desde la etapa 6 del plan de mejora (menú simplificado, decisión del autor del 27 de octubre de 2026), el Diagnóstico educativo va en
   Educación, Consultas con IA en el pie (y la ofrece el Catálogo), el consultor de pobreza en Pobreza y hogares, y el Explorador de
   relaciones fuera de los menús, enlazado desde Sobre nosotros, el pie y el Catálogo. Desde el 29 de diciembre de 2026 ("Menú B", decisión
@@ -15,10 +16,10 @@ import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SITIO = RAIZ / "sitio"
-BARRA = ["temas", "provincias", "historias", "herramientas"]
-NOMBRES = ["Temas", "Provincias", "Historias", "Herramientas"]
+BARRA = ["temas", "provincias", "historias", "herramientas", "laboratorio"]
+NOMBRES = ["Temas", "Provincias", "Historias", "Herramientas", "Laboratorio"]
 PIE = ["Personas y bienestar", "Trabajo y economía", "Estado y sociedad", "Territorio y recursos", "Cultura y deportes", "Provincias", "Historias con datos",
-       "Herramientas", "Datina"]
+       "Herramientas", "Laboratorio", "Datina"]
 # las direcciones que el sitio tenía el 22 de octubre de 2026, antes del rediseño: ninguna puede desaparecer
 DIRECCIONES = """404 a-alquiler-pobreza a-atn-presupuesto a-cloacas-mortalidad a-cobertura-adolescentes a-cobertura-esperanza a-dolar-inversion
 a-empleo-pobreza a-exportaciones-dolar a-exportaciones-empleo a-internet-aprender a-inversion-aprender a-milei-empleo a-nafta-dolares
@@ -67,13 +68,13 @@ def revisar():
     pie_ref = tramo(ref, '<nav class="pie-mapa"', "</nav>")
     botones = re.findall(r'<button type="button" class="menu-btn grupo-btn" id="gb-(\w+)"[^>]*>([^<]+)<', barra_ref)
     if [b[0] for b in botones] != BARRA or [b[1] for b in botones] != NOMBRES:
-        problemas.append(f"la barra no es Temas, Provincias, Historias y Herramientas: {botones}")
+        problemas.append(f"la barra no es {', '.join(NOMBRES)}: {botones}")
     for m in BARRA:
         if f'id="gm-{m}"' not in menus_ref:
             problemas.append(f"falta el menú de {m}")
     partes = re.findall(r'<details class="menu-parte"[^>]*><summary>([^<]+)<', menus_ref)
     if partes != NOMBRES:
-        problemas.append(f'"Menú" no tiene las cuatro partes de la barra: {partes}')
+        problemas.append(f'"Menú" no tiene las partes de la barra: {partes}')
     if not re.search(r'id="menu-btn"[^>]*>Menú<', barra_ref):
         problemas.append('falta el botón "Menú"')
     cols = re.findall(r"<h2>([^<]+)</h2>", pie_ref)
@@ -97,7 +98,7 @@ def revisar():
     rx = tramo(html.get("relaciones.html", ""), '<nav class="temas"', "</nav>")
     enlaces_rx = re.findall(r"<a href=\"[^\"]+\">([^<]+)</a>", rx)
     if enlaces_rx != NOMBRES:
-        problemas.append(f"relaciones.html: la barra no tiene Temas, Provincias, Historias y Herramientas como enlaces: {enlaces_rx}")
+        problemas.append(f"relaciones.html: la barra no tiene {', '.join(NOMBRES)} como enlaces: {enlaces_rx}")
 
     # 3. qué hay en los menús
     menus = "".join(tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>") for m in BARRA)
@@ -111,7 +112,7 @@ def revisar():
         if n != 1:
             problemas.append(f"la sección {s} aparece {n} veces en los menús (va una)")
     for d in [f"{s[0]}.html" for s in indice["secciones"] if s[4] and s[0] not in FUERA_DE_MENU] + ["provincia.html", "articulos.html",
-                                                                                                  "laboratorio.html", "corte-suprema.html"]:
+                                                                                                  "dato-por-dato.html", "corte-suprema.html"]:
         if d not in destinos:
             problemas.append(f"{d} no está en ningún menú")
     # lo que salió de los menús: no vuelve a ellos y se llega desde donde dice la decisión
@@ -127,15 +128,15 @@ def revisar():
         for x in donde:
             if f'href="{d.removesuffix(".html")}' not in (pie_ref if x == "pie" else html.get(x, "")):
                 problemas.append(f"{d}: no lo enlaza {'el pie' if x == 'pie' else x}")
-    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el menú Temas, la Corte Suprema dentro del
-    # Laboratorio, en Historias, y Provincias y Temas tienen su entrada a la vista (Tu provincia, Todos los temas)
+    # el rediseño de la navegación (28 de noviembre de 2026): Datos destacados va en el menú Temas, la Corte Suprema primera entre las
+    # piezas de Dato por dato, en Historias, y Provincias y Temas tienen su entrada a la vista (Tu provincia, Todos los temas)
     panel = lambda m: tramo(ref, f'<nav class="menu-panel grupo-panel panel-{m}"', "</nav>")
     if 'href="datos-destacados"' not in tramo(panel("temas"), '<div class="mn-cab">', "</div></div>"):
         problemas.append("Datos destacados no está arriba del menú Temas")
     if 'href="datos-destacados"' in panel("historias"):
         problemas.append("Datos destacados sigue en Historias (desde el 28 de noviembre de 2026 va en Temas)")
     if not re.search(r'id="mn-r-lab">[^<]+</p><ul aria-labelledby="mn-r-lab"><li><a class="[^"]*" href="corte-suprema"', panel("historias")):
-        problemas.append("la Corte Suprema no va primera entre las piezas del Laboratorio en Historias")
+        problemas.append("la Corte Suprema no va primera entre las piezas de Dato por dato en Historias")
     # "Menú B" (29 de diciembre de 2026): en cada menú, una sola ficha a la vista al abrir, y cada fila con su ficha (data-ficha) la tiene armada
     for m in BARRA:
         x = panel(m)
@@ -215,6 +216,8 @@ def revisar_ingles(html_es):
         return out
     for p in sorted(carpeta.glob("*.html")):
         h = p.read_text(encoding="utf-8")
+        if "location.replace(" in h and "<main" not in h:  # una página que cambió de nombre: no tiene barra
+            continue
         gemela = html_es.get(p.name)
         if gemela is None:
             problemas.append(f"en/{p.name}: no tiene su página en castellano")
