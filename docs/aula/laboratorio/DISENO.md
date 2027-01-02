@@ -84,7 +84,8 @@ Dos cosas se imprimen: las hojas de cada problema (`scripts/laboratorio/hojas.cs
 | Texto | 10,5 puntos, y 9,25 la ayuda | Lo más chico, 7,75, es solo para créditos |
 | Título | 25 puntos, condensada | La pregunta del paso |
 | `--gris` | `#4c5762` | Más oscuro que en la página, para que salga en la fotocopia |
-| `--raya`, `--fina` | `#8b97a4`, `#c9d2db` | Los renglones para escribir y las líneas que separan |
+| `--raya` | `#8b97a4` | Todo lo que se usa para escribir o dibujar: los renglones, los recuadros y la cuadrícula |
+| `--fina` | `#c9d2db` | Solo las líneas que separan. En una fotocopia clara se pierden |
 
 Lo que sobra de cada hoja se llena de renglones: el programa mide cuántos entran. El PDF lleva su título y sus etiquetas, para que lo lea un lector de pantalla.
 

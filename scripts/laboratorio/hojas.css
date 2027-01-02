@@ -104,7 +104,7 @@ figure{font-size:9.25pt;line-height:1.36}
 .cinco td{height:11mm;border:.3mm solid var(--raya)}
 .cinco td:last-child{border-width:.6mm;border-color:var(--gris)}
 .grilla{display:block;width:100%;margin-top:2mm}
-.grilla path{stroke:var(--fina);stroke-width:.2;fill:none}
+.grilla path{stroke:var(--raya);stroke-width:.25;fill:none}
 .grilla .eje{stroke:var(--gris);stroke-width:.4}
 .grilla text{font:400 3.1px Texto;text-anchor:middle;fill:var(--gris)}
 .palos{display:grid;grid-template-columns:1fr 1fr;margin-top:2mm}
