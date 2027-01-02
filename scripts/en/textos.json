@@ -1874,8 +1874,8 @@
           "What names do Argentines give their babies, and how much beef, wine and yerba mate do they consume?"
         ],
         [
-          "75a2ad12",
-          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much beef is eaten per resident, how much wine is sold, whether people consume more coffee or yerba mate (the dried leaves brewed to make a drink called mate), and where both come from. Glaciers and temperature are on the Nature and environment page."
+          "a53fad04",
+          "This page brings together figures on different topics: what people in Argentina are searching for on Google right now, the names they give their babies, how much meat is eaten per resident, how much wine is sold, whether people consume more coffee or yerba mate (the dried leaves brewed to make a drink called mate), and where both come from. Glaciers and temperature are on the Nature and environment page."
         ],
         [
           "a77c591d",
@@ -5987,6 +5987,14 @@
     [
       "caedcfe8",
       "This is Datina's selection, not a complete list. Each date was checked against the sources in the fuentes column, whose links are in the url column."
+    ],
+    [
+      "41265c6e",
+      "Apparent consumption: production plus imports minus exports, divided by population. Poultry means chicken. Poultry and pork figures before 2015 were read off the source's charts and can be off by up to a tenth of a kilogram. Beef comes from a different publication, so the total can differ slightly from the one published by the Secretariat of Agriculture."
+    ],
+    [
+      "221dec07",
+      "Shipments are the wine that leaves wineries for stores, not what is drunk at home. For the years before this table's shipment figures begin, liters per resident are the figures INV publishes. From the first year with shipments on, they are shipments divided by the population INDEC estimates for each year."
     ]
   ],
   "organismos": {
@@ -6157,6 +6165,10 @@
     "org:indec": [
       "de3e9382",
       "INDEC (National Institute of Statistics and Censuses)"
+    ],
+    "org:inv": [
+      "8c5510c7",
+      "INV (National Institute of Viticulture)"
     ],
     "org:ingei": [
       "fb2819cf",
@@ -7076,7 +7088,9 @@
     "Rubro": "Sector",
     "¿Qué cambió en la Constitución desde 1853?": "How has the Constitution changed since 1853?",
     "constitución nacional reforma artículo preámbulo texto completo 1853 1860 1866 1898 1949 1957 1994 14 bis": "constitution national reform amendment article preamble full text 1853 1860 1866 1898 1949 1957 1994 14 bis",
-    "Laboratorio": "Lab"
+    "Laboratorio": "Lab",
+    "Las tres carnes (CSV)": "All three meats (CSV)",
+    "Carne vacuna (CSV)": "Beef (CSV)"
   },
   "columnas": {
     "territorio": "Jurisdiction",
@@ -8870,11 +8884,15 @@
       "cantidad": "Babies registered"
     },
     "f-carne": {
-      "kg_por_habitante": "Beef per resident (kg a year)"
+      "vacuna_kg": "Beef (kg per resident)",
+      "aviar_kg": "Chicken (kg per resident)",
+      "porcina_kg": "Pork (kg per resident)",
+      "total_kg": "All three (kg per resident)"
     },
     "f-vino": {
       "hl": "Hectoliters",
-      "millones_litros": "Million liters"
+      "millones_litros": "Million liters",
+      "litros_por_habitante": "Liters per resident"
     },
     "f-yerba": {
       "millones_kg": "Million kilograms"
@@ -16011,16 +16029,24 @@
     },
     "f-carne": {
       "h2": [
-        "e0bd4b2e",
-        "How much beef does each resident eat?"
+        "1c4975c6",
+        "How much meat does each resident eat?"
       ],
       "sub": [
-        "cc21f669",
-        "Beef consumption per resident, in kilograms a year, {{curiosidades.carne_ini}} through {{curiosidades.carne_anio}}"
+        "ed1da221",
+        "Apparent consumption of beef, chicken and pork per resident, in kilograms a year, {{curiosidades.carne_ini}} through {{curiosidades.carne_anio}}"
+      ],
+      "m.comparadas": [
+        "3b3018be",
+        "Side by side"
+      ],
+      "m.sumadas": [
+        "ba603ec5",
+        "Added up"
       ],
       "fuente": [
-        "f7d477c0",
-        "Source: Ministry of Economy, sector indicators (SSPMI), with data from the Ministry of Agriculture"
+        "d70c1591",
+        "Sources: Secretariat of Agriculture, Livestock and Fisheries and, for beef, its data in the Ministry of Economy's sector indicators (SSPMI)"
       ]
     },
     "f-vino": {
@@ -16029,12 +16055,20 @@
         "How much wine is sold in Argentina?"
       ],
       "sub": [
-        "758ef1f7",
-        "Wine shipped for sale in Argentina, in millions of liters a year, {{curiosidades.vino_ini}} through {{curiosidades.vino_anio}}"
+        "ef118d52",
+        "Wine shipped for sale in Argentina, in liters per resident, {{curiosidades.vh_ini}} through {{curiosidades.vino_anio}}, and in millions of liters a year, {{curiosidades.vino_ini}} through {{curiosidades.vino_anio}}"
+      ],
+      "m.hab": [
+        "af8c1997",
+        "Per person"
+      ],
+      "m.total": [
+        "f3cb1974",
+        "Nationwide"
       ],
       "fuente": [
-        "43b865e4",
-        "Source: Ministry of Economy (SSPMI), with data from the National Institute of Viticulture"
+        "12eff73d",
+        "Sources: Ministry of Economy (SSPMI), with data from the National Institute of Viticulture (INV). For wine per resident, INV and population estimates from INDEC (National Institute of Statistics and Censuses)"
       ]
     },
     "f-yerba": {
@@ -18645,16 +18679,16 @@
           "The National Registry of Persons (RENAPER) publishes on its open data portal the most frequent first names by year, sex and province, from 2012 through 2024. Each row says how many registered people were given a name in one year and one province. It shows the most common names, not the full list. The series runs one year behind the calendar."
         ],
         [
-          "f0d1f93c",
-          "Beef consumption per resident",
-          "8d15dc32",
-          "The Ministry of Economy publishes beef consumption per resident among its sector indicators, with data from the Secretariat of Agriculture, Livestock and Fisheries. The same series includes slaughter, production, cattle stocks and average carcass weight. It is a national average in kilograms per person per year: it does not distinguish between provinces or households, and it does not come from asking people what they eat."
+          "a3bc96dc",
+          "Apparent meat consumption per resident",
+          "70a1da77",
+          "All three series measure apparent consumption: production plus imports minus exports, divided by the population estimated by INDEC (National Institute of Statistics and Censuses). Beef comes from the Ministry of Economy's sector indicators, with data from the Secretariat of Agriculture, Livestock and Fisheries. The secretariat publishes the poultry (chicken) and pork figures in its annual report on consumption per resident, as provisional data that it may revise. These are national averages in kilograms per person per year: they do not distinguish between provinces or households, and they do not come from asking people what they eat."
         ],
         [
           "01987ce7",
           "Wine: shipments to the domestic market",
-          "80b3be39",
-          "The National Institute of Viticulture (INV) was created by Law 14,878, passed on October 23, 1959, to promote the production, processing and trade of wine and to exercise technical control over them. Bottling plants report to it every month what they bottle and ship to the domestic market. Those shipments, measured in hectoliters, are the wine that leaves wineries for the market. They show how much wine goes on sale, not how much is drunk at home."
+          "43f02bfa",
+          "The National Institute of Viticulture (INV) was created by Law 14,878, passed on October 23, 1959, to promote the production, processing and trade of wine and to exercise technical control over them. Bottling plants report to it every month what they bottle and ship to the domestic market. Those shipments, measured in hectoliters, are the wine that leaves wineries for the market. They show how much wine goes on sale, not how much is drunk at home. Divided by the population estimated by INDEC (National Institute of Statistics and Censuses), they give liters per resident, which INV publishes going back to 1963."
         ],
         [
           "31dd5412",
@@ -23442,6 +23476,14 @@
       "ds:manual/cepal_vab_provincias.csv": [
         "249ea428",
         "Gross value added by province and industry, at 2004 prices, 2004–2025"
+      ],
+      "ds:manual/consumo_carnes.csv": [
+        "7e7c2e5a",
+        "Apparent consumption of poultry and pork per resident, by year"
+      ],
+      "ds:manual/inv_vino_por_habitante.csv": [
+        "c89fff7d",
+        "Wine consumption per resident, by year, since 1963"
       ]
     },
     "organismos": {
@@ -23608,7 +23650,8 @@
       "millones de toneladas de CO2 equivalente": "million metric tons of CO2 equivalent",
       "toneladas de CO2 equivalente por habitante": "metric tons of CO2 equivalent per resident",
       "kilos por habitante por año": "kilograms per resident a year",
-      "millones de kg": "million kilograms"
+      "millones de kg": "million kilograms",
+      "litros por habitante por año": "liters per resident a year"
     },
     "origen": {
       "Se descarga en la actualización mensual": "Downloaded in the monthly update",

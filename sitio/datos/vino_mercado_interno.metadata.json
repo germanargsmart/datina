@@ -1,38 +1,45 @@
 {
  "tabla": "vino_mercado_interno.csv",
  "titulo": "¿Cuánto vino se vende en el país?",
- "descripcion": "Vino despachado para la venta en el país, en millones de litros por año, 1991 a 2025",
+ "descripcion": "Vino despachado para la venta en el país, en litros por habitante, 1963 a 2025, y en millones de litros por año, 1991 a 2025",
  "seccion": "Curiosidades",
  "ficha": "https://datina.com.ar/curiosidades#f-vino",
- "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura.",
+ "fuente": "Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura (INV), e INV y población del INDEC para el vino por habitante.",
  "organismos": [
+  "INDEC (Instituto Nacional de Estadística y Censos)",
+  "INV (Instituto Nacional de Vitivinicultura)",
   "SSPMI (Subsecretaría de Programación Microeconómica)"
  ],
  "actualizacion": "Se actualiza cada mes.",
  "cobertura": "Sin desglose territorial",
- "periodo": "1991 a 2025",
- "anio_desde": 1991,
+ "periodo": "1963 a 2025",
+ "anio_desde": 1963,
  "anio_hasta": 2025,
- "filas": 35,
+ "filas": 63,
  "columnas": [
   {
    "nombre": "anio",
    "tipo": "Año",
-   "valores": "1991 a 2025"
+   "valores": "1963 a 2025"
+  },
+  {
+   "nombre": "litros_por_habitante",
+   "tipo": "Número",
+   "valores": "16,08 a 91,8"
   },
   {
    "nombre": "hl",
    "tipo": "Número",
-   "valores": "7.460.504 a 17.083.505"
+   "valores": "7.460.504 a 17.083.505 (28 celdas vacías)"
   },
   {
    "nombre": "millones_litros",
    "tipo": "Número",
-   "valores": "746,05 a 1.708,35"
+   "valores": "746,05 a 1.708,35 (28 celdas vacías)"
   }
  ],
  "unidades": [],
- "como_se_calcula": "",
+ "como_se_calcula": "Los despachos son la salida de vino de las bodegas hacia el comercio, no lo que se toma en las casas. Los litros por habitante son los que publica el INV hasta el año anterior al primero con despachos en esta tabla. Desde ahí, los despachos divididos por la población del INDEC de cada año.",
  "origen": [
   {
    "archivo": "datos/crudo/sspmi_vitivinicultura.csv",
@@ -42,10 +49,32 @@
    "ultimo_intento": "2026-12-23",
    "estado": "error: <urlopen error [Errno 110] Connection timed out>",
    "url": "https://www.economia.gob.ar/catalogo-sspmi/nuevo_dataset/sspmi_vitivinicultura.csv"
+  },
+  {
+   "archivo": "datos/manual/inv_vino_por_habitante.csv",
+   "nombre": "Consumo de vino por habitante, por año, desde 1963",
+   "organismo": "INV",
+   "armado": "2027-01-02",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2018/10/consumo_per_capita_1963-2024.pdf"
+  },
+  {
+   "archivo": "datos/manual/indec_poblacion_edad_1979_2021.csv",
+   "nombre": "Población del país por sexo y edad de 1979 a 2021, de las estimaciones del INDEC con base en los censos 2001 y 2010",
+   "organismo": "INDEC",
+   "armado": "2026-12-07"
+  },
+  {
+   "archivo": "datos/crudo/indec_proyecciones_provincias.csv",
+   "nombre": "Proyecciones de población por provincia, sexo y edad, 2022 a 2040",
+   "organismo": "INDEC",
+   "descargado": "2026-12-23",
+   "ultimo_intento": "2026-12-23",
+   "estado": "ok",
+   "url": "https://censo.gob.ar/wp-content/uploads/2025/10/proyecciones_jurisdicciones_2022_2040_base.csv"
   }
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
- "como_citar": "Datina (año de la consulta). ¿Cuánto vino se vende en el país? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura. https://datina.com.ar/curiosidades#f-vino. Consultado el día de la consulta.",
+ "como_citar": "Datina (año de la consulta). ¿Cuánto vino se vende en el país? Con datos de Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura (INV), e INV y población del INDEC para el vino por habitante. https://datina.com.ar/curiosidades#f-vino. Consultado el día de la consulta.",
  "datos_actualizados": "23/12/2026"
 }

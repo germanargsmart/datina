@@ -1083,6 +1083,30 @@
    "ficha": "https://datina.com.ar/curiosidades#f-yerba"
   },
   {
+   "variable": "consumo_carne_aviar_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "Secretaría de Agricultura, Ganadería y Pesca",
+   "desde": "1991",
+   "hasta": "2025",
+   "filas": 35,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-carne"
+  },
+  {
+   "variable": "consumo_carne_porcina_por_habitante",
+   "unidad": "kilos por habitante por año",
+   "fuente": "Secretaría de Agricultura, Ganadería y Pesca",
+   "desde": "1998",
+   "hasta": "2025",
+   "filas": 28,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-carne"
+  },
+  {
    "variable": "consumo_carne_vacuna_por_habitante",
    "unidad": "kilos por habitante por año",
    "fuente": "Ministerio de Economía, SSPMI",
@@ -4805,6 +4829,18 @@
    "desde": "1991",
    "hasta": "2025",
    "filas": 35,
+   "jurisdicciones": [
+    "00"
+   ],
+   "ficha": "https://datina.com.ar/curiosidades#f-vino"
+  },
+  {
+   "variable": "vino_por_habitante",
+   "unidad": "litros por habitante por año",
+   "fuente": "INV e INDEC",
+   "desde": "1963",
+   "hasta": "2025",
+   "filas": 63,
    "jurisdicciones": [
     "00"
    ],

@@ -3633,7 +3633,7 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { const l = window.L
     <h2>Curiosidades</h2>
     <div class="tema-intro">
       <p class="pregunta" data-corta="¿Cuánta carne y yerba consumimos?">¿Qué nombres se eligen para los bebés y cuánta carne, vino y yerba consumimos?</p>
-      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne vacuna come cada habitante, cuánto vino se vende, si se consume más café o yerba mate y de dónde vienen los dos. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
+      <p>Esta página junta datos de temas distintos: qué buscan los argentinos en Google en este momento, qué nombres se eligen para los bebés, cuánta carne come cada habitante, cuánto vino se vende, si se consume más café o yerba mate y de dónde vienen los dos. Los glaciares y la temperatura están en Naturaleza y ambiente.</p>
     </div>
     <!--EXPLICADOR:curiosidades-->
 
@@ -3663,21 +3663,29 @@ addEventListener("pagereveal", e => { if (e.viewTransition) { const l = window.L
     </article>
 
     <article class="ficha" id="f-carne">
-      <h2>¿Cuánta carne vacuna come cada habitante?</h2>
-      <p class="ficha-sub">Consumo de carne vacuna por habitante, en kilos por año, {{curiosidades.carne_ini}} a {{curiosidades.carne_anio}}</p>
+      <h2>¿Cuánta carne come cada habitante?</h2>
+      <p class="ficha-sub">Consumo aparente de carne vacuna, pollo y cerdo por habitante, en kilos por año, {{curiosidades.carne_ini}} a {{curiosidades.carne_anio}}</p>
+      <div class="conmutador" role="group" aria-label="Vista" data-g="carne">
+        <button type="button" data-m="comparadas" aria-pressed="true">Comparadas</button>
+        <button type="button" data-m="sumadas" aria-pressed="false">Sumadas</button>
+      </div>
       <div class="grafico" data-g="carne" data-forma="lineas"></div>
       <p class="lead" data-t="carne"></p>
       <p class="nota" data-t="carne-nota"></p>
-      <div class="pie"><span>Fuente: Ministerio de Economía, indicadores sectoriales (SSPMI), con datos del Ministerio de Agricultura</span><a href="datos/carne_vacuna.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuentes: Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI)</span><a href="datos/consumo_carnes.csv" download>Las tres carnes (CSV)</a><a href="datos/carne_vacuna.csv" download>Carne vacuna (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-vino">
       <h2>¿Cuánto vino se vende en el país?</h2>
-      <p class="ficha-sub">Vino despachado para la venta en el país, en millones de litros por año, {{curiosidades.vino_ini}} a {{curiosidades.vino_anio}}</p>
+      <p class="ficha-sub">Vino despachado para la venta en el país, en litros por habitante, {{curiosidades.vh_ini}} a {{curiosidades.vino_anio}}, y en millones de litros por año, {{curiosidades.vino_ini}} a {{curiosidades.vino_anio}}</p>
+      <div class="conmutador" role="group" aria-label="Medida" data-g="vino">
+        <button type="button" data-m="hab" aria-pressed="true">Por persona</button>
+        <button type="button" data-m="total" aria-pressed="false">Total del país</button>
+      </div>
       <div class="grafico" data-g="vino" data-forma="lineas"></div>
       <p class="lead" data-t="vino"></p>
       <p class="nota" data-t="vino-nota"></p>
-      <div class="pie"><span>Fuente: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura</span><a href="datos/vino_mercado_interno.csv" download>Descargar tabla (CSV)</a></div>
+      <div class="pie"><span>Fuentes: Ministerio de Economía (SSPMI), con datos del Instituto Nacional de Vitivinicultura (INV), e INV y población del INDEC para el vino por habitante</span><a href="datos/vino_mercado_interno.csv" download>Descargar tabla (CSV)</a></div>
     </article>
 
     <article class="ficha" id="f-precio-consumo">

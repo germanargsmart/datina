@@ -1869,9 +1869,12 @@ const TX = {
     `En ${cu.nom_ini}, el primer año de la serie, los más inscriptos habían sido ${cu.nena0} para las nenas ${yE(cu.varon0)} para los varones.` +
     (cu.lionel_anio ? ` En ${cu.lionel_anio} se inscribieron ${n0(cu.lionel_max)} bebés llamados Lionel, ${veces(cu.lionel_max, cu.lionel_prev)} veces los del año anterior.` : ""),
   // la cifra destacada ya dice el consumo del último año y el del primero: el texto empieza por lo que va del año
-  carne: `Entre enero y ${cu.carne_ytd_hasta}, cada habitante consumió carne vacuna a un ritmo de ${n1(cu.carne_ytd)} kilos por año${cu.carne_min_serie ? ", por debajo del promedio de cualquier año completo de la serie" : ""}. En ${cu.asado_hasta}, un kilo de asado costaba lo mismo que ${n1(cu.asado)} kilos de pollo en el Gran Buenos Aires. En ${cu.asado_ini_anio} equivalía a ${n1(cu.asado_ini)} kilos.`,
-  // la cifra destacada ya dice las ventas del último año y cuánto cambiaron: el texto empieza por Mendoza
-  vino: `El ${pct(cu.vino_mza)} del vino vendido en el país en ${cu.vino_anio} salió de bodegas de Mendoza.` + enLoQueVa(R.ytd.vino, cu.vino_anio, "las ventas", "subieron", "bajaron"),
+  carne: `En ${cu.ca_anio}, sumando ${n1(cu.ca_pollo)} kilos de pollo y ${n1(cu.ca_cerdo)} de cerdo, el consumo de las tres carnes fue de ${n1(cu.ca_total)} kilos por habitante. ` +
+    (cu.ca_pollo_mas ? `El pollo superó a la carne vacuna por primera vez en ${cu.ca_pollo_mas}. `
+      : `La carne vacuna sigue arriba del pollo, pero la distancia pasó de ${n1(cu.ca_ini_vacuna - cu.ca_ini_pollo)} kilos en ${cu.ca_ini} a ${n1(cu.ca_vacuna - cu.ca_pollo)} en ${cu.ca_anio}. `) +
+    `Entre enero y ${cu.carne_ytd_hasta}, cada habitante consumió carne vacuna a un ritmo de ${n1(cu.carne_ytd)} kilos por año${cu.carne_min_serie ? ", por debajo del promedio de cualquier año completo de la serie" : ""}. En ${cu.asado_hasta}, un kilo de asado costaba lo mismo que ${n1(cu.asado)} kilos de pollo en el Gran Buenos Aires. En ${cu.asado_ini_anio} equivalía a ${n1(cu.asado_ini)} kilos.`,
+  // la cifra destacada ya dice los litros por habitante: el texto empieza por el total del país
+  vino: `En ${cu.vino_anio} se vendieron ${n0(cu.vino_v)} millones de litros en todo el país, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "menos" : "más"} que en ${cu.vino_ini}. El ${pct(cu.vino_mza)} del vino vendido en el país en ${cu.vino_anio} salió de bodegas de Mendoza.` + enLoQueVa(R.ytd.vino, cu.vino_anio, "las ventas", "subieron", "bajaron"),
   // Mate y café (29 de diciembre de 2026). El orden que afirman estos textos lo controla cyb_resumen() en 02_procesar.py
   yerba: `En ${CY.anio}, por cada kilo de café se consumieron ${n1(CY.razon)} kilos de yerba: ${n1(CY.yerba_hab)} kilos por persona contra ${n1(CY.cafe_hab)}. ` +
     `El café por persona ${CY.cafe_p1 > CY.cafe_p0 ? "creció" : "no creció"} en veinte años: el promedio fue de ${n2(CY.cafe_p0)} kilos por año entre ${CY.p0_ini} y ${CY.p0_fin} y de ${n2(CY.cafe_p1)} entre ${CY.p1_ini} y ${CY.anio}.`,
@@ -4249,9 +4252,9 @@ const CLAVE = {
   "f-soja": [n1(SJ.millones_ha), `millones de hectáreas se sembraron con soja en el país en la campaña ${SJ.campania}`, "millones de hectáreas sembradas en todo el país"],
   "f-nombres": [cu.nena, `${yE(cu.varon)} fueron los nombres más elegidos para los bebés en ${cu.nom_anio}`, `para las nenas ${yE(cu.varon)} para los varones, en todo el país`],
   "f-carne": [`${n1(cu.carne_v)} kg`, `de carne vacuna por habitante en ${cu.carne_anio}. En ${cu.carne_ini} eran ${n1(cu.carne_ini_v)} kg`,
-    `por año en ${cu.carne_anio}, contra ${n1(cu.carne_ini_v)} kg en ${cu.carne_ini}`],
-  "f-vino": [n0(cu.vino_v), `millones de litros de vino vendidos en el país en ${cu.vino_anio}`,
-    `millones de litros en ${cu.vino_anio}, ${pct(Math.abs(cu.vino_caida))} ${cu.vino_caida < 0 ? "menos" : "más"} que en ${cu.vino_ini}`],
+    `de carne vacuna por habitante en ${cu.carne_anio}, contra ${n1(cu.carne_ini_v)} kg en ${cu.carne_ini}`],
+  "f-vino": [`${n1(cu.vh)} litros`, `de vino por habitante se despacharon para la venta en el país en ${cu.vino_anio}. En ${cu.vh_max_anio}, el máximo de la serie, fueron ${n1(cu.vh_max)}`,
+    `por habitante en ${cu.vino_anio}, contra ${n1(cu.vh_max)} en ${cu.vh_max_anio}, el máximo de la serie`],
   "f-yerba": [n1(CY.razon), `kilos de yerba mate se consumieron por cada kilo de café en ${CY.anio}`, `kilos de yerba por cada kilo de café, en ${CY.anio}`],
   "f-origen-cafe-yerba": [`${CY.misiones}%`, `de la hoja de yerba mate de ${CY.hoja_anio} se cosechó en Misiones`, `de la hoja de yerba de ${CY.hoja_anio} se cosechó en Misiones`],
   "f-yerba-exportacion": [n1(CY.exp), `millones de kilos de yerba mate se exportaron en ${CY.anio}`, `millones de kilos exportados en ${CY.anio}`],
@@ -5896,7 +5899,7 @@ if (calDatos) {
 // los textos de los datos breves (en inglés, scripts/en/partes/articulos.js). ficha: la pregunta y la descripción de cada ficha, del índice del sitio
 const BREVES_TX = textosDe("breves", {
   ficha: f => [f[2], f[7]],
-  argentina: "Argentina", ocde: "OCDE", turistas: "Turistas", autos: "Autos", motos: "Motos", carne: "Carne vacuna",
+  argentina: "Argentina", ocde: "OCDE", turistas: "Turistas", autos: "Autos", motos: "Motos", carne: "Carne vacuna", carneCorta: "Vacuna", pollo: "Pollo", cerdo: "Cerdo",
   otroPais: "Nacidos en otro país", otroPaisCorto: "Otro país", limitrofes: "Nacidos en países limítrofes", limitrofesCorto: "Limítrofes",
   total: "Total", residentes: "Residentes", noResidentes: "No residentes",
   millones: v => n2(v / 1e6) + " M", millonesEje: M, miles: v => n0(v / 1e3) + " mil",
@@ -5911,8 +5914,9 @@ if (brevesLista) {
       yf: BREVES_TX.millonesEje, series: [{k: "turistas", lab: BREVES_TX.turistas, c: NAR, w: 3}]})},
     {id: "f-patentes", t: "patentes", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.patentamientos_anual, x: "anio", y0: 0, vf: BREVES_TX.miles,
       yf: BREVES_TX.miles, series: [{k: "autos", lab: BREVES_TX.autos, c: NAR, w: 3}, {k: "motos", lab: BREVES_TX.motos, c: FRI, w: 2.4}]})},
-    {id: "f-carne", t: "carne", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.carne_vacuna, x: "anio", y0: 0, vf: v => n1(v) + " kg", yf: v => v + " kg",
-      series: [{k: "kg_por_habitante", lab: BREVES_TX.carne, c: NAR, w: 3}]})},
+    {id: "f-carne", t: "carne", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.consumo_carnes, x: "anio", y0: 0, vf: v => n1(v) + " kg", yf: v => v + " kg",
+      series: [{k: "vacuna_kg", lab: BREVES_TX.carne, corto: BREVES_TX.carneCorta, c: NAR, w: 3}, {k: "aviar_kg", lab: BREVES_TX.pollo, c: FRI, ct: "--sol-texto", w: 2.4},
+        {k: "porcina_kg", lab: BREVES_TX.cerdo, c: css("--muted"), w: 2.4}]})},
     {id: "f-migracion-historia", t: "migracion-historia", dib: (el, a) => lineas(el, {anim: a, h: 220, data: T.migracion_censos, x: "anio", y0: 0, vf: pct,
       yf: v => n0(v) + "%", series: [{k: "nacidos_otro_pais_pct", lab: BREVES_TX.otroPais, corto: BREVES_TX.otroPaisCorto, c: NAR},
         {k: "limitrofes_pct", lab: BREVES_TX.limitrofes, corto: BREVES_TX.limitrofesCorto, c: FRI}]})},
@@ -6244,7 +6248,7 @@ const SERIE_CIFRA = {
   "f-visitas": () => serieM("Visitas a parques nacionales por año, en millones", T.visitas_parques_nacionales.map(r => [r.anio, r.total / 1e6]), n1),
   "f-pesca": () => serieM("Pescados y mariscos desembarcados por año, en toneladas", T.desembarques_especies.map(r => [r.anio, r.Total]), n0),
   "f-carne": () => serieM("Carne vacuna por habitante, en kilos por año", T.carne_vacuna.map(r => [r.anio, r.kg_por_habitante]), n1),
-  "f-vino": () => serieM("Vino vendido en el país, en millones de litros por año", T.vino_mercado_interno.map(r => [r.anio, r.millones_litros]), n0),
+  "f-vino": () => serieM("Vino vendido en el país, en litros por habitante por año", T.vino_mercado_interno.map(r => [r.anio, r.litros_por_habitante]), n1),
   "f-yerba": () => serieM("Yerba mate por persona, en kilos por año", T.cafe_yerba.map(r => [r.anio, r.yerba_kg_por_habitante]), n1),
   "f-yerba-exportacion": () => serieM("Yerba mate exportada, en millones de kilos por año", T.yerba_exportacion.map(r => [r.anio, r.millones_kg]), n1),
   "f-clima": () => serieM("Desvío de la temperatura media anual respecto del promedio de 1991 a 2020, en °C", T.clima_desvio.map(r => [r.anio, r.desvio_temperatura]), grados, 10, cu.cl_max_anio),
@@ -6503,7 +6507,7 @@ if (PAGINA !== "inicio") {
     "f-importaciones": ["importaciones"], "f-reservas-bcra": ["reservas"], "f-riesgo-pais": ["riesgo pais", "embi", "bonos"], "f-deuda": ["deuda"], "f-haberes": ["jubilacion", "jubilados", "jubilado"],
     "f-auh": ["auh", "asignacion universal"], "f-desempleo": ["desempleo"], "f-aprender": ["aprender"], "f-escolarizacion": ["escolarizacion", "secundaria"],
     "f-censo": ["cloacas", "agua red"], "f-cobertura": ["obra social", "prepaga", "cobertura de salud", "sin cobertura"], "f-dengue": ["dengue", "mosquito"], "f-vacunas": ["vacuna", "vacunas", "vacunacion", "sarampion", "triple viral"], "f-internet": ["internet"], "f-glaciares": ["glaciares"], "f-cumbres": ["montaña", "montañas", "cerro", "cerros", "cumbre", "cumbres", "aconcagua", "altura"], "f-receptivo": ["turistas", "turismo"], "f-isac": ["construccion"],
-    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne"], "f-vino": ["vino"], "f-yerba": ["yerba", "mate", "cafe", "cafe o yerba"], "f-origen-cafe-yerba": ["de donde viene el cafe", "de donde viene la yerba"], "f-yerba-exportacion": ["exportacion de yerba"], "f-yerba-paises": ["yerba uruguay", "mate uruguay"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
+    "f-precio-consumo": ["precio de la carne", "precio de la yerba", "precio del vino"], "f-carne": ["carne", "pollo", "cerdo"], "f-vino": ["vino"], "f-yerba": ["yerba", "mate", "cafe", "cafe o yerba"], "f-origen-cafe-yerba": ["de donde viene el cafe", "de donde viene la yerba"], "f-yerba-exportacion": ["exportacion de yerba"], "f-yerba-paises": ["yerba uruguay", "mate uruguay"], "f-electricidad-provincias": ["electricidad", "luz"], "f-subsidios": ["subsidios"],
     "f-empresas": ["empresas", "empleadores"], "f-socios-que": ["que le vendemos", "que le compramos", "comparar paises"], "f-valor-kilo": ["valor por kilo", "precio por kilo", "dolares por kilo"], "f-mayoristas": ["precios mayoristas", "mayoristas", "ipim"], "f-sectores-empleo": ["empleo por sector", "productividad"], "f-canastas": ["canasta", "canasta basica"], "f-crianza": ["crianza", "canasta de crianza", "cuota alimentaria"], "f-industria": ["industria", "produccion industrial", "ipi", "mineria"], "f-socios": ["socios comerciales", "saldo con china", "comercio con brasil", "deficit comercial con"], "f-socios-hist": ["historia del comercio exterior", "socios comerciales desde 1986"], "f-emae": ["actividad economica", "emae"], "f-carceles": ["carceles", "presos"], "f-sin-condena": ["sin condena", "presos sin condena", "procesados", "prision preventiva"],
     "f-coparticipacion": ["coparticipacion", "coparticipacion federal", "reparto de impuestos"],
     "f-grandes-empresas": ["grandes empresas", "principales empresas", "empresas más grandes", "fábricas", "plantas", "industrias", "Arcor", "Techint", "YPF"],

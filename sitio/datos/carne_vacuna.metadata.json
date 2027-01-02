@@ -1,10 +1,10 @@
 {
  "tabla": "carne_vacuna.csv",
- "titulo": "¿Cuánta carne vacuna come cada habitante?",
- "descripcion": "Consumo de carne vacuna por habitante, en kilos por año, 1990 a 2025",
+ "titulo": "¿Cuánta carne come cada habitante?",
+ "descripcion": "Consumo aparente de carne vacuna, pollo y cerdo por habitante, en kilos por año, 1990 a 2025",
  "seccion": "Curiosidades",
  "ficha": "https://datina.com.ar/curiosidades#f-carne",
- "fuente": "Ministerio de Economía, indicadores sectoriales (SSPMI), con datos del Ministerio de Agricultura.",
+ "fuente": "Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI).",
  "organismos": [
   "SSPMI (Subsecretaría de Programación Microeconómica)"
  ],
@@ -41,6 +41,6 @@
  ],
  "licencia": "Creative Commons Atribución 4.0 (CC BY 4.0): se puede copiar y adaptar, también con fines comerciales, citando a Datina y a la fuente de cada dato. Los datos de base son de cada organismo y se rigen por sus condiciones",
  "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
- "como_citar": "Datina (año de la consulta). ¿Cuánta carne vacuna come cada habitante? Con datos de Ministerio de Economía, indicadores sectoriales (SSPMI), con datos del Ministerio de Agricultura. https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta.",
+ "como_citar": "Datina (año de la consulta). ¿Cuánta carne come cada habitante? Con datos de Secretaría de Agricultura, Ganadería y Pesca y, para la carne vacuna, sus datos en los indicadores sectoriales del Ministerio de Economía (SSPMI). https://datina.com.ar/curiosidades#f-carne. Consultado el día de la consulta.",
  "datos_actualizados": "23/12/2026"
 }

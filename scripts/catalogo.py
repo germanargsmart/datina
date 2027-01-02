@@ -260,7 +260,8 @@ def armar(plantilla, secciones, ubic, grupos, sitio=RAIZ / "sitio", indice=None,
 
     def conjuntos_de(t, us):
         """Los archivos que alimentan la tabla en el Explorador de relaciones: primero las relaciones que la nombran, si no, las de su ficha."""
-        con_tabla = [a["de"] for a in al if a.get("tabla") == t]
+        # "otras_tablas" (2 de enero de 2027): un archivo que alimenta más de una tabla de la misma ficha, como la carne vacuna en f-carne
+        con_tabla = [a["de"] for a in al if a.get("tabla") == t or t in a.get("otras_tablas", [])]
         return list(dict.fromkeys(con_tabla or [a["de"] for i, _ in us for a in al if a["a"] == i]))
 
     # una sigla o un nombre se reconoce como palabra entera (1 de diciembre de 2026): "SE" y "BAS" aparecían dentro de "Database" y la tabla

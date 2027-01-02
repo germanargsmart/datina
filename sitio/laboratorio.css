@@ -43,6 +43,9 @@ html[data-lab~="paso"] #laboratorio > :is(.pildoras, .migas, .pasos) {
   position: absolute;
   margin: 16px 0 0 var(--m);
 }
+#laboratorio > .migas a {
+  color: var(--azul-hondo); /* en el celular van sobre el celeste, y con el azul de siempre daban 4,04 */
+}
 #laboratorio > .pasos {
   max-width: var(--col);
   margin: var(--capitulo) auto 0;
