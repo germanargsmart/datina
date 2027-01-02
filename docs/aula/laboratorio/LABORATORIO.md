@@ -100,7 +100,7 @@ Los números de los 48 están en la fuente que cita cada uno. 30 los encontró u
 
 Para mirar primero:
 
-- **El plomo de Abra Pampa** (`p38b`) es el más delicado: el dato es de 2006 y habla de la sangre de chicos de la ciudad. Falta que el autor decida si queda. Para sacarlo hace falta otro problema de Jujuy, porque cada jurisdicción lleva dos.
+- **El plomo de Abra Pampa** (`p38b`) es el más delicado: el dato es de 2006 y habla de la sangre de chicos de la ciudad. El autor decidió publicarlo el 2 de enero de 2027, con su año y su fuente a la vista. Si alguien de ahí pide sacarlo, hace falta otro problema de Jujuy, porque cada jurisdicción lleva dos.
 - **Datos viejos**: Santa Fe (`p82b`, 2003), Santa Rosa (`p42b`, 2009), el Pilcomayo (`p66a`, 2009), el Reconquista (`p06a`, 2014), los pozos de La Rioja (`p46a`, 2015) y el río nuevo de San Luis (`p74a`, 2016). Cada texto dice su año.
 - **La fuente es un medio que cita a un organismo** en seis: `p10a`, `p14a`, `p34b`, `p46b`, `p50a` y `p58a`.
 - **Cambian rápido**: el cierre del paso de Clorinda (`p34b`, diciembre de 2026) y el pronóstico de nieve de Mendoza (`p50a`).
